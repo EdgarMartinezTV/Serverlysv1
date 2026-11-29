@@ -319,6 +319,20 @@ export const SCENES = {
       ${["What areas do you cover?", "Do you give free estimates?", "Are you licensed and insured?"].map((q) => `<div class="row between" style="padding:15px 0;border-bottom:1px solid #eef1f6;font-size:18px"><span>${q}</span><span class="pill ok">Live</span></div>`).join("")}
     </div></div>`, "left:64px;top:84px;width:780px;height:760px")}
     ${float(`<div class="lab" style="margin-bottom:10px">PREVIEW</div><div style="display:flex;flex-direction:column;gap:10px"><div class="bubble me">Can someone come today?</div><div class="bubble bot">Yes, if you book before 11 am. Want me to check a time for you?</div></div>`, "right:40px;top:470px;width:340px")}`],
+  "year-end-website-checklist": ["d", `
+    ${appwin("Year-end check · yourbrand.com", `<div class="app">${wpSide("Tools")}<div class="main gray">
+      <div class="row between"><h1 class="h">Before 2027</h1><span class="pill warn">8 of 12 done</span></div>
+      <div class="grid3" style="margin-top:16px">${[["Renew & back up", [["Domain auto-renew on", 1], ["Card on file valid", 1], ["Backup downloaded", 1], ["Hosting renewal date", 1]]], ["Secure", [["Plugins updated", 1], ["PHP 8.3 or newer", 0], ["Old users removed", 1], ["Two-factor on", 0]]], ["Polish", [["Contact form tested", 1], ["Holiday hours set", 0], ["© 2027 in footer", 0], ["Broken links fixed", 1]]]].map(([t, items]) => `<div class="card"><div style="font-weight:700;font-size:19px;margin-bottom:4px">${t}</div>${checklist(items)}</div>`).join("")}</div>
+    </div></div>`, MAINW)}
+    ${float(`<div class="lab">Domain renews</div><div class="big" style="color:#16a34a">Mar 14, 2027</div><div class="muted sm">Auto-renew on · card valid</div>`, "right:40px;bottom:50px;width:360px")}`],
+
+  "fix-404-errors-broken-links": ["c", `
+    ${appwin("Search Console · Pages", `<div class="app">${gscSide("Pages")}<div class="main">
+      <h1 class="h">Not found (404)</h1><div class="muted sm" style="margin-bottom:18px">Pages Google tried that returned 404</div>
+      <table class="t"><tr><th>URL</th><th>Last crawled</th><th>Fix</th></tr>
+      ${[["/our-services", "Nov 27, 2026", "info", "301 → /services"], ["/shop/blue-mug-v1", "Nov 24, 2026", "info", "301 → /shop/blue-mug"], ["/contact-us.html", "Nov 21, 2026", "info", "301 → /contact"], ["/events/summer-2023", "Nov 18, 2026", "warn", "Leave as 404"]].map(([u, d, c, f]) => `<tr><td class="mono" style="font-size:15px">${u}</td><td class="muted">${d}</td><td><span class="pill ${c}">${f}</span></td></tr>`).join("")}</table>
+    </div></div>`, "left:64px;top:84px;width:900px;height:760px")}
+    ${float(`<div style="font-size:64px;font-weight:800;letter-spacing:-2px;line-height:1">404</div><div style="font-size:20px;font-weight:700;margin:8px 0 6px">Page not found</div><div class="muted sm" style="margin-bottom:14px">Try one of these instead:</div>${["Services", "Pricing", "Contact us"].map((l) => `<div class="row between" style="padding:10px 0;border-bottom:1px solid #eef1f6;font-size:17px;color:#1f55ff"><span>${l}</span><span>→</span></div>`).join("")}`, "right:40px;top:470px;width:320px")}`],
 };
 
 export const render = (slug) => {
