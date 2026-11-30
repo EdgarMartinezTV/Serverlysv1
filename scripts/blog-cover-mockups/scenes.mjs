@@ -333,6 +333,14 @@ export const SCENES = {
       ${[["/our-services", "Nov 27, 2026", "info", "301 → /services"], ["/shop/blue-mug-v1", "Nov 24, 2026", "info", "301 → /shop/blue-mug"], ["/contact-us.html", "Nov 21, 2026", "info", "301 → /contact"], ["/events/summer-2023", "Nov 18, 2026", "warn", "Leave as 404"]].map(([u, d, c, f]) => `<tr><td class="mono" style="font-size:15px">${u}</td><td class="muted">${d}</td><td><span class="pill ${c}">${f}</span></td></tr>`).join("")}</table>
     </div></div>`, "left:64px;top:84px;width:900px;height:760px")}
     ${float(`<div style="font-size:64px;font-weight:800;letter-spacing:-2px;line-height:1">404</div><div style="font-size:20px;font-weight:700;margin:8px 0 6px">Page not found</div><div class="muted sm" style="margin-bottom:14px">Try one of these instead:</div>${["Services", "Pricing", "Contact us"].map((l) => `<div class="row between" style="padding:10px 0;border-bottom:1px solid #eef1f6;font-size:17px;color:#1f55ff"><span>${l}</span><span>→</span></div>`).join("")}`, "right:40px;top:470px;width:320px")}`],
+  "email-mailbox-full": ["b", `
+    ${appwin("Webmail · Settings · Folders", `<div class="app">${inboxSide("Trash")}<div class="main">
+      <h1 class="h">Folders</h1><div class="muted sm" style="margin-bottom:18px">Size of each folder in this mailbox</div>
+      <table class="t"><tr><th>Folder</th><th>Messages</th><th>Size</th><th></th></tr>
+      ${[["Inbox", "4,182", "1.9 GB", ""], ["Sent", "2,960", "3.1 GB", "Archive old"], ["Trash", "6,417", "3.8 GB", "Empty"], ["Spam", "2,233", "0.6 GB", "Empty"], ["Drafts", "41", "0.2 GB", ""]].map(([f, m, z, a]) => `<tr><td style="font-weight:600">${f}</td><td class="muted">${m}</td><td>${z}</td><td>${a ? `<span class="pill ${a === "Empty" ? "warn" : "info"}">${a}</span>` : ""}</td></tr>`).join("")}</table>
+    </div></div>`, MAIN)}
+    ${float(`<div class="lab">Mailbox storage</div><div class="big" style="color:#dc2626">9.6 / 10 GB</div><div style="height:12px;border-radius:999px;background:#eef1f6;margin:12px 0 10px;overflow:hidden"><div style="width:96%;height:100%;background:#dc2626"></div></div><div class="muted sm">New mail is bouncing: 552 Mailbox full</div>`, "right:40px;top:120px;width:360px")}
+    ${float(`<div class="lab">After emptying Trash + Spam</div><div class="big" style="color:#16a34a">5.2 / 10 GB</div><div class="row sm" style="gap:8px;margin-top:6px">${TICK}<span>Receiving mail again</span></div>`, "right:40px;bottom:60px;width:360px")}`],
 };
 
 export const render = (slug) => {

@@ -106,6 +106,7 @@ export const COVERS: ReadonlySet<string> = new Set([
   "php-8-2-end-of-life-update-php-version",
   "year-end-website-checklist",
   "fix-404-errors-broken-links",
+  "email-mailbox-full",
   "prepare-online-store-for-holiday-traffic",
   "website-accessibility-checklist",
   "website-migration-cost",
