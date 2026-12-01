@@ -341,6 +341,13 @@ export const SCENES = {
     </div></div>`, MAIN)}
     ${float(`<div class="lab">Mailbox storage</div><div class="big" style="color:#dc2626">9.6 / 10 GB</div><div style="height:12px;border-radius:999px;background:#eef1f6;margin:12px 0 10px;overflow:hidden"><div style="width:96%;height:100%;background:#dc2626"></div></div><div class="muted sm">New mail is bouncing: 552 Mailbox full</div>`, "right:40px;top:120px;width:360px")}
     ${float(`<div class="lab">After emptying Trash + Spam</div><div class="big" style="color:#16a34a">5.2 / 10 GB</div><div class="row sm" style="gap:8px;margin-top:6px">${TICK}<span>Receiving mail again</span></div>`, "right:40px;bottom:60px;width:360px")}`],
+  "too-many-redirects-error": ["c", `
+    ${appwin("DevTools · Network · Preserve log", `<div class="main" style="padding:26px 30px">
+      <div class="row between" style="margin-bottom:16px"><div><h1 class="h">This page isn't working</h1><div class="muted sm">yourbrand.com redirected you too many times · ERR_TOO_MANY_REDIRECTS</div></div><span class="pill bad" style="font-size:16px;padding:8px 14px">Loop</span></div>
+      <table class="t"><tr><th>Request</th><th>Status</th><th>Location</th></tr>
+      ${Array.from({ length: 7 }, (_, i) => i % 2 ? ["https://yourbrand.com/", "301", "http://yourbrand.com/"] : ["http://yourbrand.com/", "301", "https://yourbrand.com/"]).map(([u, c, l]) => `<tr><td class="mono" style="font-size:15px">${u}</td><td><span class="pill warn">${c}</span></td><td class="mono muted" style="font-size:15px">→ ${l}</td></tr>`).join("")}</table>
+    </div>`, MAIN)}
+    ${float(`<div class="lab">Cloudflare · SSL/TLS mode</div>${[["Flexible", 0], ["Full", 0], ["Full (strict)", 1]].map(([m, on]) => `<div class="row between" style="padding:11px 0;border-bottom:1px solid #eef1f6;font-size:18px"><span style="${on ? "font-weight:700" : "color:#64748b"}">${m}</span>${on ? TICK : RING}</div>`).join("")}<div class="row sm" style="gap:8px;margin-top:12px">${TICK}<span>Loop fixed, site loads</span></div>`, "right:40px;top:300px;width:340px")}`],
 };
 
 export const render = (slug) => {
