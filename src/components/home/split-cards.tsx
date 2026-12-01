@@ -43,7 +43,7 @@ export function SplitCards() {
                 </span>
                 /mo
                 {blackFridayActive()
-                  ? ` for the first month during Black Friday (until ${BLACK_FRIDAY.endsLabel}), then ${formatPrice(lowestRate)}/mo.`
+                  ? ` for the first month during Cyber Week (until ${BLACK_FRIDAY.endsLabel}), then ${formatPrice(lowestRate)}/mo.`
                   : "."}
               </p>
             </div>

@@ -180,7 +180,7 @@ function saleDoc(active: boolean): FeedDocument {
     title: "Current Serverlys promotion",
     url: company.url,
     content: active
-      ? `Black Friday is ON until ${BLACK_FRIDAY.endsLabel}: ${pct} off the FIRST payment (plan and setup fee, every billing term) on all hosting plans, the three email plans and ConvoAI Pro. Applied automatically at checkout — no code needed (it is ${BLACK_FRIDAY.code} if they ask). The plan then renews at its regular price. Always give both the Black Friday first payment and the regular renewal price; never the sale price alone. SEO, ServerCare, social media, website design, contractor plans, restaurant plans and domains are NOT in the sale.`
+      ? `Cyber Week is ON until ${BLACK_FRIDAY.endsLabel}: ${pct} off the FIRST payment (plan and setup fee, every billing term) on all hosting plans, the three email plans and ConvoAI Pro. Applied automatically at checkout — no code needed (it is ${BLACK_FRIDAY.code} if they ask). The plan then renews at its regular price. Always give both the Cyber Week first payment and the regular renewal price; never the sale price alone. SEO, ServerCare, social media, website design, contractor plans, restaurant plans and domains are NOT in the sale.`
       : "There is no sale running right now. Quote regular prices (what they pay today including any setup fee, and the renewal price).",
   };
 }
@@ -191,7 +191,7 @@ export function buildFeed(now = new Date()): AssistantFeed {
     version: 1,
     generatedAt: now.toISOString(),
     site: company.url,
-    sale: active ? { active, name: "Black Friday", endsLabel: BLACK_FRIDAY.endsLabel, code: BLACK_FRIDAY.code, pct: BLACK_FRIDAY.pct } : null,
+    sale: active ? { active, name: "Cyber Week", endsLabel: BLACK_FRIDAY.endsLabel, code: BLACK_FRIDAY.code, pct: BLACK_FRIDAY.pct } : null,
     documents: [saleDoc(active), plansDoc(), productsDoc(), servicesDoc(), companyDoc(), selfServiceDoc(), faqDoc()],
     pages: NAVIGABLE.map((p) => ({ path: p.path, label: p.label, sections: p.sections.map((s) => ({ id: s.id, label: s.label })) })),
   };

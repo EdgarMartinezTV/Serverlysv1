@@ -9,7 +9,7 @@ import { BLACK_FRIDAY, bfPrice, blackFridayActive, formatPrice, lowestRate } fro
 /* Black Friday 2026 (data/pricing.ts BLACK_FRIDAY): a sentence appended to the
    pages whose plans are in the sale, only while it runs. */
 const BF_NOTE = blackFridayActive()
-  ? ` Black Friday until ${BLACK_FRIDAY.endsLabel}: ${Math.round(BLACK_FRIDAY.pct * 100)}% off the first payment on hosting, email and ConvoAI Pro (hosting from ${formatPrice(bfPrice(lowestRate))} for the first month, then ${formatPrice(lowestRate)}/mo), applied automatically at checkout; plans renew at their regular price.`
+  ? ` Cyber Week until ${BLACK_FRIDAY.endsLabel}: ${Math.round(BLACK_FRIDAY.pct * 100)}% off the first payment on hosting, email and ConvoAI Pro (hosting from ${formatPrice(bfPrice(lowestRate))} for the first month, then ${formatPrice(lowestRate)}/mo), applied automatically at checkout; plans renew at their regular price.`
   : "";
 /**
  * The AI-facing index of this site — the content of `/llms.txt`.
@@ -254,7 +254,7 @@ export const LLMS_SUMMARIES: Record<string, string> = {
     "Free tool. Look up any domain's registrar, registration and expiry dates, nameservers and transfer lock, live from the registry over RDAP. No account needed.",
 
   "/ai-agents":
-    `Serverlys AI agents answer your customers in website chat, WhatsApp, email and on the phone, capture the lead and hand the rest to a person. ConvoAI Essentials ($0) comes with every hosting plan, ConvoAI Pro is $49/month, Enterprise and CallFlow voice are quoted.${blackFridayActive() ? ` Black Friday until ${BLACK_FRIDAY.endsLabel}: ConvoAI Pro is ${Math.round(BLACK_FRIDAY.pct * 100)}% off the first payment (${formatPrice(bfPrice(49))} first month), then $49/month.` : ""}`,
+    `Serverlys AI agents answer your customers in website chat, WhatsApp, email and on the phone, capture the lead and hand the rest to a person. ConvoAI Essentials ($0) comes with every hosting plan, ConvoAI Pro is $49/month, Enterprise and CallFlow voice are quoted.${blackFridayActive() ? ` Cyber Week until ${BLACK_FRIDAY.endsLabel}: ConvoAI Pro is ${Math.round(BLACK_FRIDAY.pct * 100)}% off the first payment (${formatPrice(bfPrice(49))} first month), then $49/month.` : ""}`,
   "https://convoai.cloud/":
     "ConvoAI is the Serverlys chat agent: trained on your own content, it answers customers around the clock, captures the lead and hands the rest to a person.",
   "https://callflow.serverlys.com/":

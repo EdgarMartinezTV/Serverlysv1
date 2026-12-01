@@ -78,7 +78,7 @@ export function PlansPromo() {
           <p className="mt-2 text-small text-fg-on-dark-muted">
             {quote(turbo, "monthly").bf ? (
               <>
-                Black Friday: first month{" "}
+                Cyber Week: first month{" "}
                 <span className="tabular text-fg-on-dark-secondary line-through">{formatPrice(turbo.monthly)}</span>{" "}
                 {formatPrice(quote(turbo, "monthly").bf!.today)}, {Math.round(BLACK_FRIDAY.pct * 100)}% off. Renews at {formatPrice(turbo.monthly)}/mo. Ends {BLACK_FRIDAY.endsLabel}.
               </>

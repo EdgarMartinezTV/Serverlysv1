@@ -8,7 +8,7 @@ import { company, emailDisplay, sisterProducts } from "@/data/company";
 import { BLACK_FRIDAY, bfPrice, blackFridayActive, formatPrice, groupById, lowestRate, lowestSaleRate, saleMonthly } from "@/data/pricing";
 
 /* Black Friday 2026: "from" prices are the first-month sale price, labelled as such. */
-const BF_TAG = blackFridayActive() ? " first month, Black Friday" : "";
+const BF_TAG = blackFridayActive() ? " first month, Cyber Week" : "";
 /** Email Essentials, the cheapest email plan (store pid 20). */
 const EMAIL_FROM = 5.95;
 import { formatDesignPrice, designFromPrice } from "@/data/design-plans";

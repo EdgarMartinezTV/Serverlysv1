@@ -73,7 +73,7 @@ export function BlackFridayHero() {
 
       <Container width="wide" className="relative pb-48 pt-36 sm:pb-60 sm:pt-44 lg:pb-52">
         <div className="mx-auto flex max-w-4xl flex-col items-center text-center">
-          <h1 className="font-display text-[clamp(3.5rem,1.6rem+7.4vw,8.25rem)] font-semibold leading-[0.95] tracking-[-0.05em] text-white">{tx("Black Friday")}</h1>
+          <h1 className="font-display text-[clamp(3.5rem,1.6rem+7.4vw,8.25rem)] font-semibold leading-[0.95] tracking-[-0.05em] text-white">{tx("Cyber Week")}</h1>
 
           {/* Sale badge: red slab with the scalloped "ENDS DEC 7" sticker
               biting into its left edge, like a price tag slapped on. */}

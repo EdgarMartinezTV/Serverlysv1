@@ -91,7 +91,7 @@ export function MegaMenuPromo({ promo }: { promo: MegaPromo }) {
  */
 const TURBO = planGroups[0].plans.find((p) => p.tier === "turbo")!;
 /* Today vs renewal for Turbo monthly. WHMCS renews at the monthly price itself
-   (not `standard`); "today" is the Black Friday price while the sale runs. */
+   (not `standard`); "today" is the Cyber Week price while the sale runs. */
 const TURBO_TODAY = quote(TURBO, "monthly").bf?.perMonth ?? TURBO.monthly;
 const TURBO_RENEW = TURBO.monthly;
 

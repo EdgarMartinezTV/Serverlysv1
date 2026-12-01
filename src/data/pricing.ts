@@ -455,7 +455,7 @@ export function monthlyLine(plan: Plan): string {
   const setup = plan.setupFee ? (blackFridayActive() ? bfPrice(plan.setupFee) : plan.setupFee) : 0;
   const setupText = setup ? `, plus a ${formatPrice(setup)} one-off setup fee` : "";
   return blackFridayActive()
-    ? `${formatPrice(bfPrice(plan.monthly))}/mo for the first month during Black Friday (until ${BLACK_FRIDAY.endsLabel}), then ${formatPrice(plan.monthly)}/mo${setupText}`
+    ? `${formatPrice(bfPrice(plan.monthly))}/mo for the first month during Cyber Week (until ${BLACK_FRIDAY.endsLabel}), then ${formatPrice(plan.monthly)}/mo${setupText}`
     : `${formatPrice(plan.monthly)}/mo, renewing at the same price${setupText}`;
 }
 

@@ -167,7 +167,7 @@ function Card({
 
       {p.bf && (
         <p className="relative mt-6 flex items-center gap-2 text-small">
-          <span className="rounded-md bg-error-fill px-2 py-0.5 text-micro font-semibold text-white">{tx("Black Friday")}</span>
+          <span className="rounded-md bg-error-fill px-2 py-0.5 text-micro font-semibold text-white">{tx("Cyber Week")}</span>
           <span className={cn("line-through", dark ? "text-white/50" : "text-fg-muted")}>
             <span className="sr-only">{tx("Regular price ")}</span>
             {tx(money(p.price))}

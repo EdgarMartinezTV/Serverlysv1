@@ -154,7 +154,7 @@ export function PlanFinder() {
                     {/* WHMCS renews at the monthly price itself, not `standard`. */}
                     {blackFridayActive() ? (
                       <>
-                        /mo first month (Black Friday, until {BLACK_FRIDAY.endsLabel}) · then{" "}
+                        /mo first month (Cyber Week, until {BLACK_FRIDAY.endsLabel}) · then{" "}
                         <span className="tabular">{formatPrice(plan.monthly)}</span>/mo
                       </>
                     ) : (

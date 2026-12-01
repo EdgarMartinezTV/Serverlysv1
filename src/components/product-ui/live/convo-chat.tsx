@@ -7,7 +7,7 @@ import { BLACK_FRIDAY, bfPrice, blackFridayActive, formatPrice, lowestRate } fro
 /* The demo's price answer, from data/pricing.ts: the Black Friday first month
    while the sale runs, and the regular price it renews at. */
 const PRICE_ANSWER = blackFridayActive()
-  ? `Black Friday is on until ${BLACK_FRIDAY.endsLabel}: plans start at ${formatPrice(bfPrice(lowestRate))} for the first month, then ${formatPrice(lowestRate)}/mo — we show both up front. That includes free SSL, free migration and daily backups.`
+  ? `Cyber Week is on until ${BLACK_FRIDAY.endsLabel}: plans start at ${formatPrice(bfPrice(lowestRate))} for the first month, then ${formatPrice(lowestRate)}/mo — we show both up front. That includes free SSL, free migration and daily backups.`
   : `Plans start at ${formatPrice(lowestRate)}/mo and renew at the same price — we show both up front. That includes free SSL, free migration and daily backups.`;
 import { DemoBadge } from "./shell";
 import { ConvoAiLogo } from "@/components/layout/convoai-logo";

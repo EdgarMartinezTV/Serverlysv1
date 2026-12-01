@@ -93,13 +93,13 @@ const starterRenewal = starter ? formatPrice(starter.monthly) : "";
 /** "$7.95/mo", or during the sale "$5.01 first month (Black Friday, until Dec 7), then $7.95/mo". */
 const starterFrom = starter
   ? BF_ON
-    ? `${formatPrice(bfPrice(starter.monthly))} first month (Black Friday, until ${BLACK_FRIDAY.endsLabel}), then ${starterRate}/mo`
+    ? `${formatPrice(bfPrice(starter.monthly))} first month (Cyber Week, until ${BLACK_FRIDAY.endsLabel}), then ${starterRate}/mo`
     : `${starterRate}/mo`
   : "";
 /** starterFrom without the "then $X/mo" tail, for sentences that state the renewal right after it. */
 const starterFromShort = starter
   ? BF_ON
-    ? `${formatPrice(bfPrice(starter.monthly))} first month (Black Friday, until ${BLACK_FRIDAY.endsLabel})`
+    ? `${formatPrice(bfPrice(starter.monthly))} first month (Cyber Week, until ${BLACK_FRIDAY.endsLabel})`
     : `${formatPrice(starter.monthly)}/mo`
   : "";
 const comRegister = com ? formatPrice(com.register) : "";
@@ -111,7 +111,7 @@ const ROWS: ReadonlyArray<{ label: string; serverlys: React.ReactNode; godaddy: 
     serverlys: (
       <>
         {BF_ON
-          ? `${priceList(PLANS.map(saleMonthly))} for the first month (Black Friday, until ${BLACK_FRIDAY.endsLabel}), then ${priceList(PLANS.map((p) => p.monthly))} per month`
+          ? `${priceList(PLANS.map(saleMonthly))} for the first month (Cyber Week, until ${BLACK_FRIDAY.endsLabel}), then ${priceList(PLANS.map((p) => p.monthly))} per month`
           : `${priceList(PLANS.map((p) => p.monthly))} per month`}
         {setupNow ? ` (Starter adds a one-off ${formatPrice(setupNow)} setup fee)` : ""}
       </>
@@ -347,7 +347,7 @@ export default function GoDaddyAlternativePage() {
                     <dd className="mt-2 text-micro text-fg-secondary">
                       <span className="block text-body-lg font-semibold text-fg">{formatPrice(firstInvoice)} first invoice</span>
                       {starter
-                        ? `${formatPrice(saleMonthly(starter))}/mo + ${formatPrice(setupNow)} setup${BF_ON ? ` (Black Friday, until ${BLACK_FRIDAY.endsLabel})` : ""}. Renews at ${starterRenewal}/mo.`
+                        ? `${formatPrice(saleMonthly(starter))}/mo + ${formatPrice(setupNow)} setup${BF_ON ? ` (Cyber Week, until ${BLACK_FRIDAY.endsLabel})` : ""}. Renews at ${starterRenewal}/mo.`
                         : ""}{" "}
                       .com: {comRegister}, renews at {comRenew}/yr.
                     </dd>
@@ -433,7 +433,7 @@ export default function GoDaddyAlternativePage() {
             </p>
             <p className="mt-4 max-w-[60ch] text-body text-fg-secondary">
               Our {starterRate}/mo is what a single month costs, and it renews at that same price
-              {BF_ON && starter ? ` (during Black Friday the first month is ${formatPrice(bfPrice(starter.monthly))})` : ""}. That makes GoDaddy cheaper to start if you commit three years, and Serverlys
+              {BF_ON && starter ? ` (during Cyber Week the first month is ${formatPrice(bfPrice(starter.monthly))})` : ""}. That makes GoDaddy cheaper to start if you commit three years, and Serverlys
               easier to test, to budget and to leave.
             </p>
             <p className="mt-4 max-w-[60ch] text-body text-fg-secondary">
@@ -451,7 +451,7 @@ export default function GoDaddyAlternativePage() {
                   <span className="block text-body-lg font-semibold text-fg">
                     {formatPrice(saleMonthly(plan))}/mo{BF_ON ? " first month" : ""}
                   </span>
-                  {BF_ON ? `Black Friday, until ${BLACK_FRIDAY.endsLabel}. ` : ""}Renews at {formatPrice(plan.monthly)}/mo. {plan.specs.sites}, {plan.specs.memory} RAM.
+                  {BF_ON ? `Cyber Week, until ${BLACK_FRIDAY.endsLabel}. ` : ""}Renews at {formatPrice(plan.monthly)}/mo. {plan.specs.sites}, {plan.specs.memory} RAM.
                 </p>
               </li>
             ))}

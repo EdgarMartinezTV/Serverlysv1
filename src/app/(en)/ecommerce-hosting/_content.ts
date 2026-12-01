@@ -353,7 +353,7 @@ export const FAQS: FaqItem[] = [
         runs: [
           {
             text: blackFridayActive()
-              ? `Our WooCommerce hosting costs from ${formatPrice(saleMonthly(WOO_START))} for the first month during Black Friday (until ${BLACK_FRIDAY.endsLabel}), then ${formatPrice(WOO_START.monthly)}/mo, for a plan with unlimited NVMe storage, a free domain, and free unlimited SSL.`
+              ? `Our WooCommerce hosting costs from ${formatPrice(saleMonthly(WOO_START))} for the first month during Cyber Week (until ${BLACK_FRIDAY.endsLabel}), then ${formatPrice(WOO_START.monthly)}/mo, for a plan with unlimited NVMe storage, a free domain, and free unlimited SSL.`
               : `Our WooCommerce hosting costs from ${formatPrice(WOO_START.monthly)}/mo for a plan with unlimited NVMe storage, a free domain, and free unlimited SSL.`,
           },
         ],

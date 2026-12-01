@@ -193,7 +193,7 @@ const FAQS: readonly Faq[] = [
   },
   {
     question: "Does Serverlys hosting go up at renewal?",
-    answer: `No. Every Serverlys plan renews at the same price for the term you chose: ${STARTER && sMonthly ? `${STARTER.name} is ${formatPrice(sMonthly.total)}/mo on the monthly term and renews at ${formatPrice(sMonthly.total)}/mo` : "the monthly term renews at the monthly price"}, and 12, 24 or 36-month terms renew at that term's price.${BF_ON ? ` During Black Friday (until ${BLACK_FRIDAY.endsLabel}) your first payment is ${PCT} off; renewals are at the regular price.` : ""}`,
+    answer: `No. Every Serverlys plan renews at the same price for the term you chose: ${STARTER && sMonthly ? `${STARTER.name} is ${formatPrice(sMonthly.total)}/mo on the monthly term and renews at ${formatPrice(sMonthly.total)}/mo` : "the monthly term renews at the monthly price"}, and 12, 24 or 36-month terms renew at that term's price.${BF_ON ? ` During Cyber Week (until ${BLACK_FRIDAY.endsLabel}) your first payment is ${PCT} off; renewals are at the regular price.` : ""}`,
     scopes: [PATH],
   },
   {
@@ -357,7 +357,7 @@ export default function RenewalPricesPage() {
         {BF_ON && sMonthly?.bf && s36?.bf && STARTER && (
           <div className="mx-auto mt-6 max-w-[880px] rounded-2xl bg-canvas p-5 ring-1 ring-error-fill/40">
             <p className="text-small text-fg">
-              <span className="mr-2 inline-flex rounded-md bg-error-fill px-2 py-0.5 text-micro font-semibold text-white">Black Friday</span>
+              <span className="mr-2 inline-flex rounded-md bg-error-fill px-2 py-0.5 text-micro font-semibold text-white">Cyber Week</span>
               Until {BLACK_FRIDAY.endsLabel}, your first Serverlys payment is {PCT} off, applied automatically at checkout:{" "}
               {STARTER.name} monthly is {formatPrice(sMonthly.bf.today)} for the first month (setup included, regular{" "}
               {formatPrice(sMonthly.today)}), and 36 months is {formatPrice(s36.bf.today)} (regular {formatPrice(s36.today)}).
@@ -472,7 +472,7 @@ export default function RenewalPricesPage() {
                 </span>
                 <span className="mt-2 text-micro text-fg-secondary">
                   Renews at {formatPrice(q.total)}/mo{q.setup ? `, ${formatPrice(q.setup)} one-off setup` : ""}
-                  {q.bf ? `. Black Friday first month ${formatPrice(q.bf.today)}` : ""}
+                  {q.bf ? `. Cyber Week first month ${formatPrice(q.bf.today)}` : ""}
                 </span>
                 <ul className="mt-5 flex flex-col gap-2 text-small text-fg">
                   {[plan.specs.sites, plan.specs.visits, `${plan.specs.memory} RAM`, `${plan.specs.storage} storage`].map((s) => (

@@ -44,7 +44,7 @@ const PAGES: Record<string, OgCard> = {
     eyebrow: "Cloud hosting",
     title: "Resources that flex when traffic does.",
     detail: blackFridayActive()
-      ? `Black Friday: ${formatPrice(bfPrice(CLOUD_FROM))} first month, then ${formatPrice(CLOUD_FROM)}/mo. Ends ${BLACK_FRIDAY.endsLabel}.`
+      ? `Cyber Week: ${formatPrice(bfPrice(CLOUD_FROM))} first month, then ${formatPrice(CLOUD_FROM)}/mo. Ends ${BLACK_FRIDAY.endsLabel}.`
       : `From ${formatPrice(CLOUD_FROM)}/mo. Free migration, free SSL, daily backups.`,
   },
   "/wordpress-hosting": {

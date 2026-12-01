@@ -86,7 +86,7 @@ export function Products() {
                         /mo
                         {blackFridayActive() && regular !== null && (
                           <span className="block text-micro">
-                            First month, Black Friday until {BLACK_FRIDAY.endsLabel}. Then {formatPrice(regular)}/mo.
+                            First month, Cyber Week until {BLACK_FRIDAY.endsLabel}. Then {formatPrice(regular)}/mo.
                           </span>
                         )}
                       </p>

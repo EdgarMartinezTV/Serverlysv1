@@ -74,7 +74,7 @@ const setupNow = starter?.setupFee ? (BF_ON ? bfPrice(starter.setupFee) : starte
 /** "$7.95/mo", or during the sale "$5.01 first month (Black Friday, until Dec 7), then $7.95/mo". */
 const priceText = (p: Plan) =>
   BF_ON
-    ? `${formatPrice(bfPrice(p.monthly))} first month (Black Friday, until ${BLACK_FRIDAY.endsLabel}), then ${formatPrice(p.monthly)}/mo`
+    ? `${formatPrice(bfPrice(p.monthly))} first month (Cyber Week, until ${BLACK_FRIDAY.endsLabel}), then ${formatPrice(p.monthly)}/mo`
     : `${formatPrice(p.monthly)}/mo`;
 
 const priceList = (values: readonly number[]) => values.map(formatPrice).join(" / ");
@@ -92,7 +92,7 @@ const ROWS: ReadonlyArray<{ label: string; serverlys: React.ReactNode; bluehost:
     serverlys: (
       <>
         {BF_ON
-          ? `${priceList(PLANS.map(saleMonthly))} for the first month (Black Friday, until ${BLACK_FRIDAY.endsLabel}), then ${priceList(PLANS.map((p) => p.monthly))} per month`
+          ? `${priceList(PLANS.map(saleMonthly))} for the first month (Cyber Week, until ${BLACK_FRIDAY.endsLabel}), then ${priceList(PLANS.map((p) => p.monthly))} per month`
           : `${priceList(PLANS.map((p) => p.monthly))} per month`}
         {setupNow ? ` (Starter adds a one-off ${formatPrice(setupNow)} setup fee)` : ""}
       </>
@@ -265,7 +265,7 @@ const FAQS: readonly Faq[] = [
   },
   {
     question: "Is Bluehost's renewal price higher than its advertised price?",
-    answer: `Yes, and Bluehost prints both. On ${SOURCE_LABEL} its Starter plan was ${formatPrice(BLUEHOST[0].intro)}/mo for a 36-month term and renewed at ${formatPrice(BLUEHOST[0].renews)}/mo, a ${jump(BLUEHOST[0].intro, BLUEHOST[0].renews)} increase. Our Starter renews at the same ${starter ? formatPrice(starter.monthly) : ""}/mo it costs every month${BF_ON && starter ? ` (during Black Friday the first month is ${formatPrice(bfPrice(starter.monthly))})` : ""}.${starter && BLUEHOST[0].renews < starter.monthly ? " Their renewal rate on that plan is still lower than ours." : ""}`,
+    answer: `Yes, and Bluehost prints both. On ${SOURCE_LABEL} its Starter plan was ${formatPrice(BLUEHOST[0].intro)}/mo for a 36-month term and renewed at ${formatPrice(BLUEHOST[0].renews)}/mo, a ${jump(BLUEHOST[0].intro, BLUEHOST[0].renews)} increase. Our Starter renews at the same ${starter ? formatPrice(starter.monthly) : ""}/mo it costs every month${BF_ON && starter ? ` (during Cyber Week the first month is ${formatPrice(bfPrice(starter.monthly))})` : ""}.${starter && BLUEHOST[0].renews < starter.monthly ? " Their renewal rate on that plan is still lower than ours." : ""}`,
     scopes: [PATH],
   },
   {
@@ -330,7 +330,7 @@ export default function BluehostAlternativePage() {
                     <dd className="mt-2 text-micro text-fg-secondary">
                       <span className="block text-body-lg font-semibold text-fg">{formatPrice(firstInvoice)} first invoice</span>
                       {starter
-                        ? `${formatPrice(saleMonthly(starter))}/mo + ${formatPrice(setupNow)} setup${BF_ON ? ` (Black Friday, until ${BLACK_FRIDAY.endsLabel})` : ""}. Renews at ${formatPrice(starter.monthly)}/mo.`
+                        ? `${formatPrice(saleMonthly(starter))}/mo + ${formatPrice(setupNow)} setup${BF_ON ? ` (Cyber Week, until ${BLACK_FRIDAY.endsLabel})` : ""}. Renews at ${formatPrice(starter.monthly)}/mo.`
                         : ""}
                     </dd>
                   </div>
@@ -420,7 +420,7 @@ export default function BluehostAlternativePage() {
             <p className="mt-4 max-w-[60ch] text-body text-fg-secondary">
               Bluehost shows {formatPrice(BLUEHOST[0].intro)}/mo &ldquo;for {BLUEHOST_TERM}&rdquo;. Our{" "}
               {starter ? formatPrice(starter.monthly) : ""}/mo is what a single month costs, with no
-              term attached{BF_ON && starter ? ` (${formatPrice(bfPrice(starter.monthly))} for the first month during Black Friday)` : ""}. That makes Bluehost cheaper if you stay the full term, and Serverlys easier
+              term attached{BF_ON && starter ? ` (${formatPrice(bfPrice(starter.monthly))} for the first month during Cyber Week)` : ""}. That makes Bluehost cheaper if you stay the full term, and Serverlys easier
               to start, to test, and to leave.
             </p>
             <p className="mt-4 max-w-[60ch] text-body text-fg-secondary">
@@ -443,7 +443,7 @@ export default function BluehostAlternativePage() {
                   <span className="block text-body-lg font-semibold text-fg">
                     {formatPrice(saleMonthly(plan))}/mo{BF_ON ? " first month" : ""}
                   </span>
-                  {BF_ON ? `Black Friday, until ${BLACK_FRIDAY.endsLabel}. ` : ""}Renews at {formatPrice(plan.monthly)}/mo. {plan.specs.sites}, {plan.specs.memory} RAM.
+                  {BF_ON ? `Cyber Week, until ${BLACK_FRIDAY.endsLabel}. ` : ""}Renews at {formatPrice(plan.monthly)}/mo. {plan.specs.sites}, {plan.specs.memory} RAM.
                 </p>
               </li>
             ))}

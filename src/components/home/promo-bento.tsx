@@ -58,7 +58,7 @@ export function PromoBento() {
             <div className="flex gap-8 text-white md:flex-col md:gap-4 md:text-right">
               <p>
                 <span className="block text-small text-fg-on-brand-muted">
-                  {starter && quote(starter, "monthly").bf ? tx(`Black Friday, until ${BLACK_FRIDAY.endsLabel}`) : tx("Starts at")}
+                  {starter && quote(starter, "monthly").bf ? tx(`Cyber Week, until ${BLACK_FRIDAY.endsLabel}`) : tx("Starts at")}
                 </span>
                 <span className="tabular block text-[48px] leading-none font-medium tracking-[-0.03em]">
                   {tx(formatPrice((starter && quote(starter, "monthly").bf?.perMonth) || lowestRate))}

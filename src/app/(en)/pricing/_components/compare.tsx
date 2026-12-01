@@ -47,7 +47,7 @@ export function Compare() {
       case "setupFee":
         return p.setupFee
           ? blackFridayActive()
-            ? `${formatPrice(bfPrice(p.setupFee))} (Black Friday; regular ${formatPrice(p.setupFee)})`
+            ? `${formatPrice(bfPrice(p.setupFee))} (Cyber Week; regular ${formatPrice(p.setupFee)})`
             : formatPrice(p.setupFee)
           : "None";
       default:

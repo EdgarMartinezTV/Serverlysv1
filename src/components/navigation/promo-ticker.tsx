@@ -20,7 +20,7 @@ import { t as tx } from "@/i18n/t";
  * reduced motion it simply stands still (the first copy fills the bar).
  */
 const ITEMS = [
-  "Black Friday: 37% off",
+  "Cyber Week: 37% off",
   "Hosting, email and ConvoAI Pro",
   "Ends Dec 7",
   "30-day money-back guarantee",
@@ -48,7 +48,7 @@ export function PromoTicker() {
   if (pathname !== "/") return null;
   return (
     <div className="relative overflow-hidden bg-error text-small font-semibold text-white">
-      <p className="sr-only">{tx("Black Friday: 37% off your first payment on hosting, email and ConvoAI Pro, until December 7. 30-day money-back guarantee, free migration.")}</p>
+      <p className="sr-only">{tx("Cyber Week: 37% off your first payment on hosting, email and ConvoAI Pro, until December 7. 30-day money-back guarantee, free migration.")}</p>
       <div className="animate-ticker flex w-max py-1.5">
         <Row />
         <Row hidden />

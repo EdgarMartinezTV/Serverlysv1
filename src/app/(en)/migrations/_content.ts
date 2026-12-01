@@ -29,7 +29,7 @@ import { billing } from "@/data/company";
 
 export const HERO = {
   /** While Black Friday runs: "Up to 37% off" + this line. */
-  bfTitle: "Website migration this Black Friday",
+  bfTitle: "Website migration this Cyber Week",
   /** After the sale. */
   accent: "Free",
   title: "website migration for every site you bring",

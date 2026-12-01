@@ -91,13 +91,13 @@ const starterRenewal = starter ? formatPrice(starter.monthly) : "";
 /** "$7.95/mo", or during the sale "$5.01 first month (Black Friday, until Dec 7), then $7.95/mo". */
 const starterFrom = starter
   ? BF_ON
-    ? `${formatPrice(bfPrice(starter.monthly))} first month (Black Friday, until ${BLACK_FRIDAY.endsLabel}), then ${starterRate}/mo`
+    ? `${formatPrice(bfPrice(starter.monthly))} first month (Cyber Week, until ${BLACK_FRIDAY.endsLabel}), then ${starterRate}/mo`
     : `${starterRate}/mo`
   : "";
 /** starterFrom without the "then $X/mo" tail, for sentences that state the renewal right after it. */
 const starterFromShort = starter
   ? BF_ON
-    ? `${formatPrice(bfPrice(starter.monthly))} first month (Black Friday, until ${BLACK_FRIDAY.endsLabel})`
+    ? `${formatPrice(bfPrice(starter.monthly))} first month (Cyber Week, until ${BLACK_FRIDAY.endsLabel})`
     : `${formatPrice(starter.monthly)}/mo`
   : "";
 const comRegister = com ? formatPrice(com.register) : "";

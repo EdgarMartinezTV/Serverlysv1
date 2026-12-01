@@ -92,7 +92,7 @@ export function BlackFridayProductHero({ id, groupId, headline, bullets, guarant
               {LONG.bf && (
                 <span className="relative inline-flex items-center rounded-r-lg rounded-l-md bg-error-fill py-1.5 pr-3 pl-5 font-semibold text-white [clip-path:polygon(10px_0,100%_0,100%_100%,10px_100%,0_50%)]">
                   <span aria-hidden="true" className="absolute top-1/2 left-2.5 size-1.5 -translate-y-1/2 rounded-full bg-black/80" />
-                  <span className="sr-only">{tx("Black Friday price ")}</span>
+                  <span className="sr-only">{tx("Cyber Week price ")}</span>
                   {tx(formatPrice(LONG.bf.perMonth))}{tx("/mo")}</span>
               )}
             </p>
