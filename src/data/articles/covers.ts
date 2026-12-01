@@ -108,6 +108,7 @@ export const COVERS: ReadonlySet<string> = new Set([
   "fix-404-errors-broken-links",
   "email-mailbox-full",
   "too-many-redirects-error",
+  "500-internal-server-error",
   "prepare-online-store-for-holiday-traffic",
   "website-accessibility-checklist",
   "website-migration-cost",

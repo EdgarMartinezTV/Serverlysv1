@@ -348,6 +348,13 @@ export const SCENES = {
       ${Array.from({ length: 7 }, (_, i) => i % 2 ? ["https://yourbrand.com/", "301", "http://yourbrand.com/"] : ["http://yourbrand.com/", "301", "https://yourbrand.com/"]).map(([u, c, l]) => `<tr><td class="mono" style="font-size:15px">${u}</td><td><span class="pill warn">${c}</span></td><td class="mono muted" style="font-size:15px">→ ${l}</td></tr>`).join("")}</table>
     </div>`, MAIN)}
     ${float(`<div class="lab">Cloudflare · SSL/TLS mode</div>${[["Flexible", 0], ["Full", 0], ["Full (strict)", 1]].map(([m, on]) => `<div class="row between" style="padding:11px 0;border-bottom:1px solid #eef1f6;font-size:18px"><span style="${on ? "font-weight:700" : "color:#64748b"}">${m}</span>${on ? TICK : RING}</div>`).join("")}<div class="row sm" style="gap:8px;margin-top:12px">${TICK}<span>Loop fixed, site loads</span></div>`, "right:40px;top:300px;width:340px")}`],
+  "500-internal-server-error": ["c", `
+    ${appwin("cPanel · File Manager · public_html/error_log", `<div class="main" style="padding:26px 30px">
+      <div class="row between" style="margin-bottom:16px"><div><h1 class="h">HTTP ERROR 500</h1><div class="muted sm">yourbrand.com is currently unable to handle this request</div></div><span class="pill bad" style="font-size:16px;padding:8px 14px">500</span></div>
+      <table class="t"><tr><th>Time</th><th>error_log</th></tr>
+      ${[["09:40:51", "PHP Warning: Undefined array key \"id\"", 0], ["09:41:02", "Fatal error: memory size exhausted", 0], ...Array.from({ length: 6 }, (_, i) => [`09:41:${String(7 + i * 5).padStart(2, "0")}`, "Fatal error: plugins/slider-pro", 1])].map(([t, l, hot]) => `<tr><td class="mono muted" style="font-size:15px">${t}</td><td class="mono" style="font-size:15px;${hot ? "color:#dc2626" : ""}">${l}</td></tr>`).join("")}</table>
+    </div>`, MAIN)}
+    ${float(`<div class="lab">wp-content</div>${[["plugins-off", 1, "renamed"], ["themes", 0, ""], ["uploads", 0, ""]].map(([m, on, n]) => `<div class="row between" style="padding:11px 0;border-bottom:1px solid #eef1f6;font-size:18px"><span class="mono" style="${on ? "font-weight:700" : "color:#64748b"}">${m}/</span><span class="muted sm">${n}</span></div>`).join("")}<div class="row sm" style="gap:8px;margin-top:12px">${TICK}<span>Site loads again: 200 OK</span></div>`, "right:40px;top:300px;width:340px")}`],
 };
 
 export const render = (slug) => {
