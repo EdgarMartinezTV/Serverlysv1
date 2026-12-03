@@ -21,6 +21,7 @@ import { batch20261129 } from "./batch-2026-11-29";
 import { batch20261130 } from "./batch-2026-11-30";
 import { batch20261201 } from "./batch-2026-12-01";
 import { batch20261201b } from "./batch-2026-12-01b";
+import { batch20261202 } from "./batch-2026-12-02";
 
 export type { Article, ArticleCategory, Block };
 
@@ -45,7 +46,7 @@ export type { Article, ArticleCategory, Block };
  * head of this list as its lead article, and "whatever happened to be first in
  * the file" is not an editorial decision.
  */
-export const articles: readonly Article[] = [...originalArticles, ...batch20261025, ...batch20261029, ...batch20261109, ...batch20261112, ...batch20261114, ...batch20261115, ...batch20261116, ...batch20261120, ...batch20261121, ...batch20261122, ...batch20261123, ...batch20261123b, ...batch20261124, ...batch20261124b, ...batch20261125, ...batch20261125b, ...batch20261129, ...batch20261130, ...batch20261201, ...batch20261201b, ...legacyArticles].sort(
+export const articles: readonly Article[] = [...originalArticles, ...batch20261025, ...batch20261029, ...batch20261109, ...batch20261112, ...batch20261114, ...batch20261115, ...batch20261116, ...batch20261120, ...batch20261121, ...batch20261122, ...batch20261123, ...batch20261123b, ...batch20261124, ...batch20261124b, ...batch20261125, ...batch20261125b, ...batch20261129, ...batch20261130, ...batch20261201, ...batch20261201b, ...batch20261202, ...legacyArticles].sort(
   (a, b) => b.published.localeCompare(a.published),
 );
 

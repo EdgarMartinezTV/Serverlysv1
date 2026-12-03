@@ -355,6 +355,13 @@ export const SCENES = {
       ${[["09:40:51", "PHP Warning: Undefined array key \"id\"", 0], ["09:41:02", "Fatal error: memory size exhausted", 0], ...Array.from({ length: 6 }, (_, i) => [`09:41:${String(7 + i * 5).padStart(2, "0")}`, "Fatal error: plugins/slider-pro", 1])].map(([t, l, hot]) => `<tr><td class="mono muted" style="font-size:15px">${t}</td><td class="mono" style="font-size:15px;${hot ? "color:#dc2626" : ""}">${l}</td></tr>`).join("")}</table>
     </div>`, MAIN)}
     ${float(`<div class="lab">wp-content</div>${[["plugins-off", 1, "renamed"], ["themes", 0, ""], ["uploads", 0, ""]].map(([m, on, n]) => `<div class="row between" style="padding:11px 0;border-bottom:1px solid #eef1f6;font-size:18px"><span class="mono" style="${on ? "font-weight:700" : "color:#64748b"}">${m}/</span><span class="muted sm">${n}</span></div>`).join("")}<div class="row sm" style="gap:8px;margin-top:12px">${TICK}<span>Site loads again: 200 OK</span></div>`, "right:40px;top:300px;width:340px")}`],
+  "403-forbidden-error": ["c", `
+    ${appwin("cPanel · File Manager · public_html", `<div class="main" style="padding:26px 30px">
+      <div class="row between" style="margin-bottom:16px"><div><h1 class="h">403 Forbidden</h1><div class="muted sm">You don't have permission to access this resource</div></div><span class="pill bad" style="font-size:16px;padding:8px 14px">403</span></div>
+      <table class="t"><tr><th>Name</th><th>Permissions</th><th></th></tr>
+      ${[["wp-admin/", "755", 0], ["wp-content/", "700", 1], ["wp-includes/", "755", 0], [".htaccess", "644", 0], ["index.php", "644", 0], ["wp-config.php", "640", 0], ["wp-login.php", "644", 0]].map(([f, m, bad]) => `<tr><td class="mono" style="font-size:15px;${bad ? "font-weight:700" : ""}">${f}</td><td class="mono" style="font-size:15px;${bad ? "color:#dc2626;font-weight:700" : ""}">${m}</td><td>${bad ? `<span class="pill bad">Too tight</span>` : ""}</td></tr>`).join("")}</table>
+    </div>`, MAIN)}
+    ${float(`<div class="lab">Change permissions · wp-content/</div>${[["Folders", "755"], ["Files", "644"]].map(([m, v]) => `<div class="row between" style="padding:11px 0;border-bottom:1px solid #eef1f6;font-size:18px"><span>${m}</span><span class="mono" style="font-weight:700">${v}</span></div>`).join("")}<div class="row sm" style="gap:8px;margin-top:12px">${TICK}<span>Page loads again: 200 OK</span></div>`, "right:40px;top:300px;width:340px")}`],
 };
 
 export const render = (slug) => {
