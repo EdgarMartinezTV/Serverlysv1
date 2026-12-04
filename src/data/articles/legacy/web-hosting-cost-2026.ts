@@ -35,11 +35,11 @@ export const article: Article = {
   description: "Most websites pay $5–$25/month ($60–$300/year) for hosting in 2026. Real intro vs renewal prices from Hostinger, Bluehost, SiteGround and GoDaddy, plus the hidden fees.",
   category: "Hosting",
   published: "2026-06-20",
-  updated: "2026-11-13",
+  updated: "2026-12-04",
   body: [
     { type: "p", text: "Web hosting pricing is deliberately confusing. Providers advertise introductory rates that look affordable, then raise the price at renewal. They sell \"unlimited\" plans that have limits buried in their terms of service. They offer low base prices but charge extra for features that should be standard — like SSL certificates, backups, and email." },
     { type: "p", text: `This guide gives you the price ranges for every type of hosting, then the real advertised and renewal prices of five of the biggest hosts, read off their own pricing pages on ${COMPETITOR_SOURCE_LABEL}. Use it to work out what hosting will actually cost you per year — not just in the first month.` },
-    { type: "h2", id: "the-quick-answer", text: "The Quick Answer" },
+    { type: "h2", id: "the-quick-answer", text: "How much does web hosting cost?" },
     { type: "p", text: "Most websites should budget **$5–$25/month ($60–$300/year)** for quality hosting in 2026. That gets you cloud hosting with NVMe storage, free SSL, daily backups, and decent support. Anything below $3/month is almost always an introductory price that renews much higher. Anything above $50/month is unnecessary unless you have high-traffic or enterprise requirements." },
     {
       type: "table",

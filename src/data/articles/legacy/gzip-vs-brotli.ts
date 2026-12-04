@@ -6,6 +6,7 @@ export const article: Article = {
   description: "Compare GZIP and Brotli compression for web servers. Learn how each algorithm works, compression ratios, speed benchmarks, browser support",
   category: "Performance",
   published: "2026-05-16",
+  updated: "2026-12-04",
   body: [
     { type: "p", text: "Every time your web server sends a text-based file to a browser — HTML, CSS, JavaScript, JSON, XML, SVG — it can compress that file first. A 200KB JavaScript file might compress to 50KB, saving 150KB of bandwidth and significantly reducing download time. This compression happens transparently: the server compresses, the browser decompresses, and the user sees the content faster." },
     { type: "p", text: "Two compression algorithms dominate the web: **GZIP**, which has been the standard since the mid-1990s, and **Brotli**, developed by Google and released in 2015. Both are widely supported, but they have different performance characteristics that matter for your site speed." },
@@ -124,6 +125,8 @@ export const article: Article = {
     },
     { type: "quote", text: "If you're not compressing your text resources, you're sending 60–80% more data than necessary. Enabling GZIP is the bare minimum. Brotli takes it further with 15–25% better compression and is now supported by 97%+ of browsers." },
     { type: "h2", id: "frequently-asked-questions", text: "Frequently Asked Questions" },
+{ type: "h3", text: "Why do Google and Amazon still use gzip instead of Brotli?" },
+    { type: "p", text: "They use both: large sites serve Brotli to browsers that ask for it and fall back to gzip for clients that do not, such as older tools, some proxies and many API clients. Gzip also stays common for responses compressed on the fly, because Brotli's higher compression levels cost more CPU per request than they save in bytes." },
     { type: "h3", text: "Is Brotli always better than GZIP?" },
     { type: "p", text: "For compression ratio, yes. Brotli consistently produces smaller files. However, at high compression levels, Brotli is much slower to compress. For dynamic content that needs to be compressed on every request, GZIP at level 6 and Brotli at level 4–6 are comparable in CPU usage, but Brotli still wins on compression ratio. For pre-compressed static assets, Brotli at level 11 is definitively better." },
     { type: "h3", text: "Does Brotli work with HTTP (not HTTPS)?" },

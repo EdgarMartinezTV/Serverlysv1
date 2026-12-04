@@ -35,6 +35,7 @@ export const batch20261125: readonly Article[] = [
       "A missed hosting payment rarely deletes your website overnight. Here is the usual timeline from overdue invoice to suspension to deletion, what visitors and email see at each step, and how to get your site back or leave cleanly.",
     category: "Hosting",
     published: "2026-11-25",
+    updated: "2026-12-04",
     body: [
       {
         type: "p",
@@ -142,6 +143,11 @@ export const batch20261125: readonly Article[] = [
         text: "Daily backups are included on our hosting plans, but they are a service, not a replacement for your own copy. Keep one of your own as well. And if you are thinking of leaving a host where renewals have become hard to justify, our team moves your website for you as part of free [website migration](/migrations).",
       },
       { type: "h2", id: "faq", text: "Common questions" },
+      { type: "h3", text: "After how many days will Wix stop my website if I don't renew?" },
+      {
+        type: "p",
+        text: "Wix does not take the site offline after a set number of days. When a Premium plan ends, the site drops back to Wix's free plan: it shows Wix ads, loses its connection to your custom domain and is only reachable at its free wixsite.com address, while your content stays in your Wix account. Renewing the plan reconnects the domain and removes the ads, but a domain bought through Wix has its own renewal date, so check that one too.",
+      },
       { type: "h3", text: "Will my website be deleted as soon as the payment is late?" },
       {
         type: "p",

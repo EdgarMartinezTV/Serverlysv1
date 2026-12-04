@@ -1157,6 +1157,7 @@ export const originalArticles: readonly Article[] = [
       "An AI assistant is only as good as what you give it. What to write, how to structure it, and how to test it so customers get answers you stand behind.",
     category: "AI",
     published: "2026-10-12",
+    updated: "2026-12-04",
     body: [
       {
         type: "p",
@@ -1165,6 +1166,11 @@ export const originalArticles: readonly Article[] = [
       {
         type: "p",
         text: "The assistant cannot know what you have not written down. The good news is that writing it down well is not a technical job. It is the same knowledge you would give a new employee on their first day, organised so it can be found.",
+      },
+      { type: "h2", id: "writing-assistant-for-customer-support-replies", text: "Can a writing assistant polish customer support email replies?" },
+      {
+        type: "p",
+        text: "Yes: AI writing assistants are good at rewriting a support reply so it is clear, polite and in your tone, and many helpdesks now have one built in. What they cannot do is supply the facts, so every reply is only as accurate as the answers you have written down for it, which is what the rest of this guide covers.",
       },
       {
         type: "h2",
