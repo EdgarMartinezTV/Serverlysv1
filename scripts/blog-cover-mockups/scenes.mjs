@@ -370,6 +370,13 @@ export const SCENES = {
       ${[["brightsmiledental.com", "ok", "Available"], ["brightsmiledental.net", "ok", "Available"], ["bright-smile-dental.com", "warn", "Hyphens"], ["brightsmile4dental.com", "warn", "Number"], ["brightsmile.com", "bad", "Taken"]].map(([d, c, l]) => `<tr><td class="mono" style="font-size:17px">${d}</td><td><span class="pill ${c}">${l}</span></td></tr>`).join("")}</table>
     </div>`, MAIN)}
     ${float(`<div class="lab">Before you buy</div>${[["Passes the radio test", 1], ["No trademark conflict", 1], ["Clean history", 1], ["Fair renewal price", 1], ["Registered in your name", 1]].map(([m, ok]) => `<div class="row" style="gap:10px;padding:10px 0;border-bottom:1px solid #eef1f6;font-size:18px">${ok ? TICK : X}<span>${ok ? m : "No " + m.toLowerCase()}</span></div>`).join("")}`, "right:40px;top:300px;width:340px")}`],
+  "503-service-unavailable-error": ["c", `
+    ${appwin("cPanel · Resource Usage", `<div class="main" style="padding:26px 30px">
+      <div class="row between" style="margin-bottom:16px"><div><h1 class="h">503 Service Unavailable</h1><div class="muted sm">The server is temporarily busy, try again later!</div></div><span class="pill bad" style="font-size:16px;padding:8px 14px">503</span></div>
+      <table class="t"><tr><th>Limit</th><th>Usage</th><th>Faults (24h)</th></tr>
+      ${[["Entry processes", "20 / 20", 148, 1], ["CPU", "100%", 61, 1], ["Physical memory", "41%", 0, 0], ["I/O", "12%", 0, 0], ["Processes", "38%", 0, 0]].map(([l, u, f, bad]) => `<tr><td style="font-size:16px;${bad ? "font-weight:700" : ""}">${l}</td><td class="mono" style="font-size:15px;${bad ? "color:#dc2626;font-weight:700" : ""}">${u}</td><td>${bad ? `<span class="pill bad">${f}</span>` : `<span class="muted sm">0</span>`}</td></tr>`).join("")}</table>
+    </div>`, MAIN)}
+    ${float(`<div class="lab">Fixes applied</div>${[["Page cache on"], ["Bad bots blocked"], ["Real cron, every 15 min"]].map(([m]) => `<div class="row" style="gap:10px;padding:10px 0;border-bottom:1px solid #eef1f6;font-size:18px">${TICK}<span>${m}</span></div>`).join("")}<div class="row sm" style="gap:8px;margin-top:12px">${TICK}<span>Site loads again: 200 OK</span></div>`, "right:40px;top:300px;width:340px")}`],
 };
 
 export const render = (slug) => {
