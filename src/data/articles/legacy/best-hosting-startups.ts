@@ -34,7 +34,7 @@ export const article: Article = {
       head: ["Hosting Type", "Starting Cost", "Auto-Scaling", "Performance", "Startup Score"],
       rows: [
         ["Shared Hosting", "$2–$5/mo", "No", "Basic", "5/10"],
-        ["Cloud Hosting", "$3–$10/mo", "Yes", "Excellent", "9/10"],
+        ["Cloud Hosting", "$3–$10/mo", "Often", "Excellent", "9/10"],
         ["Managed WordPress", "$10–$30/mo", "Sometimes", "Very Good", "7/10"],
         ["VPS", "$20–$60/mo", "Manual", "Excellent", "6/10"],
         ["Dedicated", "$80–$300/mo", "No", "Maximum", "3/10"],
@@ -44,7 +44,7 @@ export const article: Article = {
     {
       type: "callout",
       title: "Serverlys Tip",
-      text: "Our [cloud hosting for startups](/startup-hosting) starts at $7.95/month on the monthly term, renewing at that same price, with auto-scaling, NVMe storage, and free migration. You start small and scale seamlessly as your business grows — no plan changes, no migrations, no downtime.",
+      text: "Our [cloud hosting for startups](/startup-hosting) starts at $7.95/month on the monthly term, renewing at that same price, with NVMe storage, free SSL, daily backups and free migration. You start small and, when you outgrow it, upgrade to a bigger plan on the same account without moving your site.",
     },
     { type: "h2", id: "the-startup-hosting-lifecycle", text: "The Startup Hosting Lifecycle" },
     { type: "p", text: "Startups go through predictable hosting phases. Understanding these phases helps you choose a hosting plan that works at every stage without forcing expensive migrations." },

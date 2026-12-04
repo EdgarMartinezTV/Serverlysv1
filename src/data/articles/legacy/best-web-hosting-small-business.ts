@@ -32,12 +32,12 @@ export const article: Article = {
     { type: "p", text: "Your website shares server resources (CPU, RAM, storage) with dozens or hundreds of other sites. It's the cheapest option and works fine for new businesses with under 10,000 monthly visitors. The downside: if a neighboring site gets a traffic surge, your site can slow down." },
     { type: "p", text: "**Best for:** New businesses, blogs, portfolio sites, and local service companies just getting online." },
     { type: "h3", text: "Cloud Hosting ($5–$30/mo)" },
-    { type: "p", text: "Instead of one physical server, your site runs on a network of virtual servers. If one goes down, another takes over. Cloud hosting also scales automatically — when your Black Friday sale drives 10x traffic, your site stays fast without manual intervention." },
+    { type: "p", text: "Instead of one physical server, your site runs on a network of virtual servers. If one goes down, another takes over. Cloud hosting also makes it easier to add resources: most cloud plans can be upgraded without moving the site, and some scale automatically when a sale or a mention sends a spike of traffic." },
     { type: "p", text: "**Best for:** Growing businesses, ecommerce stores, and anyone who needs reliability without managing a server." },
     {
       type: "callout",
       title: "Serverlys Tip",
-      text: "Cloud hosting has become the sweet spot for most small businesses in 2026. The price gap between shared and cloud has shrunk to $3–$5/month, but the performance and reliability improvements are dramatic. Our [cloud hosting plans](/cloud-hosting) start at $7.95/month (and it renews at that same price) with auto-scaling included.",
+      text: "Cloud hosting has become the sweet spot for most small businesses in 2026. The price gap between shared and cloud has shrunk to $3–$5/month, but the performance and reliability improvements are dramatic. Our [cloud hosting plans](/cloud-hosting) start at $7.95/month (and it renews at that same price) with NVMe storage, free SSL and daily backups included, and you can upgrade to a bigger plan when you outgrow it.",
     },
     { type: "h3", text: "VPS Hosting ($20–$80/mo)" },
     { type: "p", text: "A Virtual Private Server gives you dedicated resources on a shared physical machine. You get root access, custom configurations, and guaranteed CPU/RAM. But you also need some technical knowledge to manage it — or pay for managed VPS hosting." },
@@ -103,7 +103,7 @@ export const article: Article = {
     },
     { type: "p", text: "The biggest hidden cost is usually the renewal. Our guide to [how much web hosting costs in 2026](/blog/web-hosting-cost-2026) lists the advertised and renewal prices of five major hosts side by side, and our [web hosting renewal prices](/web-hosting-renewal-prices) page shows how much each one goes up after the first term." },
     { type: "h2", id: "our-recommendation-for-small-businesses-in-2026", text: "Our Recommendation for Small Businesses in 2026" },
-    { type: "p", text: "After three months of testing, the pattern is clear: **cloud hosting is the best value for most small businesses**. The performance gap between shared and cloud hosting has widened, while the price gap has narrowed. For $5–$15/month, you get auto-scaling, NVMe storage, and uptimes that used to require a $50+ VPS plan." },
+    { type: "p", text: "After three months of testing, the pattern is clear: **cloud hosting is the best value for most small businesses**. The performance gap between shared and cloud hosting has widened, while the price gap has narrowed. For $5–$15/month, you get dedicated resources, NVMe storage, and uptimes that used to require a $50+ VPS plan." },
     { type: "quote", text: "The businesses that struggle with hosting are almost always on plans they chose based on the lowest price, not the best fit. Spending an extra $3–$5/month on proper hosting pays for itself in faster load times, fewer support calls, and higher conversion rates." },
     { type: "h3", text: "When Shared Hosting Still Makes Sense" },
     {

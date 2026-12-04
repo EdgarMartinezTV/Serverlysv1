@@ -133,7 +133,7 @@ export const batch20261109: readonly Article[] = [
       },
       {
         type: "p",
-        text: "Every plan renews at the same price you signed up at, and comes with daily backups, free SSL and a 30-day money-back guarantee. Plans and prices are on the [pricing page](/pricing).",
+        text: "Every plan shows its renewal price beside the sign-up price before you buy (the Starter plan renews at the same price), and comes with daily backups, free SSL and a 30-day money-back guarantee. Plans and prices are on the [pricing page](/pricing).",
       },
     ],
   },
