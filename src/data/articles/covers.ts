@@ -110,6 +110,7 @@ export const COVERS: ReadonlySet<string> = new Set([
   "too-many-redirects-error",
   "500-internal-server-error",
   "403-forbidden-error",
+  "how-to-check-if-a-domain-name-is-good",
   "prepare-online-store-for-holiday-traffic",
   "website-accessibility-checklist",
   "website-migration-cost",

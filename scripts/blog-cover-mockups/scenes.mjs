@@ -362,6 +362,14 @@ export const SCENES = {
       ${[["wp-admin/", "755", 0], ["wp-content/", "700", 1], ["wp-includes/", "755", 0], [".htaccess", "644", 0], ["index.php", "644", 0], ["wp-config.php", "640", 0], ["wp-login.php", "644", 0]].map(([f, m, bad]) => `<tr><td class="mono" style="font-size:15px;${bad ? "font-weight:700" : ""}">${f}</td><td class="mono" style="font-size:15px;${bad ? "color:#dc2626;font-weight:700" : ""}">${m}</td><td>${bad ? `<span class="pill bad">Too tight</span>` : ""}</td></tr>`).join("")}</table>
     </div>`, MAIN)}
     ${float(`<div class="lab">Change permissions · wp-content/</div>${[["Folders", "755"], ["Files", "644"]].map(([m, v]) => `<div class="row between" style="padding:11px 0;border-bottom:1px solid #eef1f6;font-size:18px"><span>${m}</span><span class="mono" style="font-weight:700">${v}</span></div>`).join("")}<div class="row sm" style="gap:8px;margin-top:12px">${TICK}<span>Page loads again: 200 OK</span></div>`, "right:40px;top:300px;width:340px")}`],
+  "how-to-check-if-a-domain-name-is-good": ["c", `
+    ${browser("serverlys.com/domain-name", `<div class="main" style="padding:34px 40px">
+      <h1 class="h">Find your domain</h1><div class="muted sm" style="margin-bottom:22px">Check a name across the popular endings</div>
+      <div class="row" style="gap:12px;margin-bottom:24px"><div style="flex:1;height:56px;border:2px solid #1f55ff;border-radius:12px;display:flex;align-items:center;padding:0 18px;font-size:20px">brightsmiledental</div><span class="btn" style="height:56px;font-size:18px;padding:0 26px">Search</span></div>
+      <table class="t"><tr><th>Domain</th><th>Status</th></tr>
+      ${[["brightsmiledental.com", "ok", "Available"], ["brightsmiledental.net", "ok", "Available"], ["bright-smile-dental.com", "warn", "Hyphens"], ["brightsmile4dental.com", "warn", "Number"], ["brightsmile.com", "bad", "Taken"]].map(([d, c, l]) => `<tr><td class="mono" style="font-size:17px">${d}</td><td><span class="pill ${c}">${l}</span></td></tr>`).join("")}</table>
+    </div>`, MAIN)}
+    ${float(`<div class="lab">Before you buy</div>${[["Passes the radio test", 1], ["No trademark conflict", 1], ["Clean history", 1], ["Fair renewal price", 1], ["Registered in your name", 1]].map(([m, ok]) => `<div class="row" style="gap:10px;padding:10px 0;border-bottom:1px solid #eef1f6;font-size:18px">${ok ? TICK : X}<span>${ok ? m : "No " + m.toLowerCase()}</span></div>`).join("")}`, "right:40px;top:300px;width:340px")}`],
 };
 
 export const render = (slug) => {
