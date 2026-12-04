@@ -10,7 +10,7 @@ import { pageMetadata, faqGraph } from "@/lib/seo";
 import type { Faq } from "@/data/faqs";
 import { billing } from "@/data/company";
 import { breadcrumbTrail } from "@/data/routes";
-import { BLACK_FRIDAY, bfPrice, blackFridayActive, groupById, formatPrice } from "@/data/pricing";
+import { bfPrice, blackFridayActive, groupById, formatPrice } from "@/data/pricing";
 import { tldBySlug } from "@/data/tld-catalog";
 import { designPlans, designFromPrice, formatDesignPrice } from "@/data/design-plans";
 import { businessPlans, formatBusinessPrice } from "@/data/business-plans";
@@ -89,21 +89,21 @@ const dollars = (values: readonly number[]) => values.map((n) => `$${n}`).join("
 const starterRate = starter ? formatPrice(starter.monthly) : "";
 /*
  * Black Friday 2026 (WHMCS code BLACKFRIDAY, auto-applied in the cart): 37% off
- * the first payment until Dec 7. WHMCS renews every plan at its own monthly
+ * the first payment. WHMCS renews every plan at its own monthly
  * price, so the renewal figure on this page is `monthly`, never `standard`.
  */
 const BF_ON = blackFridayActive();
 const starterRenewal = starter ? formatPrice(starter.monthly) : "";
-/** "$7.95/mo", or during the sale "$5.01 first month (Black Friday, until Dec 7), then $7.95/mo". */
+/** "$7.95/mo", or during the sale "$5.01 first month (Christmas Sale), then $7.95/mo". */
 const starterFrom = starter
   ? BF_ON
-    ? `${formatPrice(bfPrice(starter.monthly))} first month (Cyber Week, until ${BLACK_FRIDAY.endsLabel}), then ${starterRate}/mo`
+    ? `${formatPrice(bfPrice(starter.monthly))} first month (Christmas Sale), then ${starterRate}/mo`
     : `${starterRate}/mo`
   : "";
 /** starterFrom without the "then $X/mo" tail, for sentences that state the renewal right after it. */
 const starterFromShort = starter
   ? BF_ON
-    ? `${formatPrice(bfPrice(starter.monthly))} first month (Cyber Week, until ${BLACK_FRIDAY.endsLabel})`
+    ? `${formatPrice(bfPrice(starter.monthly))} first month (Christmas Sale)`
     : `${formatPrice(starter.monthly)}/mo`
   : "";
 const comRegister = com ? formatPrice(com.register) : "";

@@ -27,7 +27,7 @@ export type PlanCard = {
   popular?: boolean;
   href: string;
   /** Black Friday first-month price and setup fee (data/pricing.ts bfPrice); absent outside the sale. */
-  bf?: { price: number; setup: number; ends: string };
+  bf?: { price: number; setup: number };
 };
 
 const EASE = [0.16, 1, 0.3, 1] as const;
@@ -167,7 +167,7 @@ function Card({
 
       {p.bf && (
         <p className="relative mt-6 flex items-center gap-2 text-small">
-          <span className="rounded-md bg-error-fill px-2 py-0.5 text-micro font-semibold text-white">{tx("Cyber Week")}</span>
+          <span className="rounded-md bg-error-fill px-2 py-0.5 text-micro font-semibold text-white">{tx("Christmas Sale")}</span>
           <span className={cn("line-through", dark ? "text-white/50" : "text-fg-muted")}>
             <span className="sr-only">{tx("Regular price ")}</span>
             {tx(money(p.price))}
@@ -211,7 +211,7 @@ function Card({
       </a>
       <p className={cn("relative mt-3 text-center text-caption", dark ? "text-white/50" : "text-fg-muted")}>
         {p.bf
-          ? tx(`First month, then ${money(p.price)}/mo · ${money(p.bf.setup)} setup fee · ends ${p.bf.ends}`)
+          ? tx(`First month, then ${money(p.price)}/mo · ${money(p.bf.setup)} setup fee`)
           : tx(`Billed monthly · one-time ${money(setupFee)} setup fee`)}
       </p>
 

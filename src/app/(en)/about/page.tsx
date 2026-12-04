@@ -5,10 +5,10 @@ import { JsonLd } from "@/components/ui/json-ld";
 import { pageMetadata, faqGraph } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 import { company, emailDisplay, sisterProducts } from "@/data/company";
-import { BLACK_FRIDAY, bfPrice, blackFridayActive, formatPrice, groupById, lowestRate, lowestSaleRate, saleMonthly } from "@/data/pricing";
+import { bfPrice, blackFridayActive, formatPrice, groupById, lowestRate, lowestSaleRate, saleMonthly } from "@/data/pricing";
 
 /* Black Friday 2026: "from" prices are the first-month sale price, labelled as such. */
-const BF_TAG = blackFridayActive() ? " first month, Cyber Week" : "";
+const BF_TAG = blackFridayActive() ? " first month, Christmas Sale" : "";
 /** Email Essentials, the cheapest email plan (store pid 20). */
 const EMAIL_FROM = 5.95;
 import { formatDesignPrice, designFromPrice } from "@/data/design-plans";
@@ -709,7 +709,7 @@ export default function AboutPage() {
         }}
         thumb="/mock/about-miami.jpg"
         title={tx("Put your whole online side with one team")}
-        body={`Hosting from ${formatPrice(lowestSaleRate)}/mo${blackFridayActive() ? ` for the first month until ${BLACK_FRIDAY.endsLabel}, then ${formatPrice(lowestRate)}/mo,` : ""} with free migration, or tell us what you need and we will scope it.`}
+        body={`Hosting from ${formatPrice(lowestSaleRate)}/mo${blackFridayActive() ? ` for the first month, then ${formatPrice(lowestRate)}/mo,` : ""} with free migration, or tell us what you need and we will scope it.`}
         primary={{ label: "See plans", href: "/pricing" }}
       />
       <PageBreadcrumbs trail={tx(breadcrumbTrail(PATH))} />

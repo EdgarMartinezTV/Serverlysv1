@@ -418,20 +418,21 @@ export type TermQuote = {
  * (7.95 → 7.95 − 2.94 = 5.01; verified against the live cart: Starter 36 mo
  * $178.20 → $112.27).
  *
- * ⚠ Static pages decide "is the sale on" when they are BUILT. Redeploy on
- * 2026-12-08 (or remove this block) so the site stops showing the sale the
- * day WHMCS stops honouring it.
+ * OPEN-ENDED since 2026-12-04 (Edgar: the offer stays until he changes it).
+ * WHMCS promotion #8 has no expiry either, and the site's copy names no end
+ * date ("Christmas Sale", no "until …"). To end it: set the expiry on
+ * promotion #8 in WHMCS AND put the same last day in `ends` below, then
+ * redeploy — static pages decide "is the sale on" when they are BUILT.
  */
-export const BLACK_FRIDAY = {
+export const BLACK_FRIDAY: { code: string; pct: number; ends: string | null } = {
   code: "BLACKFRIDAY",
   pct: 0.37,
-  /** Last day the code is valid (inclusive), store time. */
-  ends: "2026-12-07",
-  endsLabel: "Dec 7",
-} as const;
+  /** Last day the code is valid (inclusive, store time); null = no end date. */
+  ends: null,
+};
 
 export function blackFridayActive(now: Date = new Date()): boolean {
-  return now.toISOString().slice(0, 10) <= BLACK_FRIDAY.ends;
+  return BLACK_FRIDAY.ends === null || now.toISOString().slice(0, 10) <= BLACK_FRIDAY.ends;
 }
 
 /** WHMCS percentage promo on one amount: discount rounded to the cent. */
@@ -455,7 +456,7 @@ export function monthlyLine(plan: Plan): string {
   const setup = plan.setupFee ? (blackFridayActive() ? bfPrice(plan.setupFee) : plan.setupFee) : 0;
   const setupText = setup ? `, plus a ${formatPrice(setup)} one-off setup fee` : "";
   return blackFridayActive()
-    ? `${formatPrice(bfPrice(plan.monthly))}/mo for the first month during Cyber Week (until ${BLACK_FRIDAY.endsLabel}), then ${formatPrice(plan.monthly)}/mo${setupText}`
+    ? `${formatPrice(bfPrice(plan.monthly))}/mo for the first month during the Christmas Sale, then ${formatPrice(plan.monthly)}/mo${setupText}`
     : `${formatPrice(plan.monthly)}/mo, renewing at the same price${setupText}`;
 }
 

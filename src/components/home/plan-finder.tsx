@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Container } from "@/components/ui/container";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/animations/reveal";
-import { BLACK_FRIDAY, blackFridayActive, planGroups, formatPrice, orderUrl, saleMonthly } from "@/data/pricing";
+import { blackFridayActive, planGroups, formatPrice, orderUrl, saleMonthly } from "@/data/pricing";
 import { billing } from "@/data/company";
 import { cn } from "@/lib/utils";
 
@@ -154,7 +154,7 @@ export function PlanFinder() {
                     {/* WHMCS renews at the monthly price itself, not `standard`. */}
                     {blackFridayActive() ? (
                       <>
-                        /mo first month (Cyber Week, until {BLACK_FRIDAY.endsLabel}) · then{" "}
+                        /mo first month (Christmas Sale) · then{" "}
                         <span className="tabular">{formatPrice(plan.monthly)}</span>/mo
                       </>
                     ) : (

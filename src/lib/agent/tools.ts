@@ -102,7 +102,7 @@ function plans(group?: string): ToolResult {
     data: {
       currency: "USD",
       note: blackFridayActive()
-        ? `Prices are for the monthly term. Cyber Week until ${BLACK_FRIDAY.endsLabel}: ${Math.round(BLACK_FRIDAY.pct * 100)}% off the first payment (plan and setup fee, any term), applied automatically at checkout (code ${BLACK_FRIDAY.code}). Each plan then renews at its regular price (renewsAt). Quote the sale price together with the regular price.`
+        ? `Prices are for the monthly term. Christmas Sale: ${Math.round(BLACK_FRIDAY.pct * 100)}% off the first payment (plan and setup fee, any term), applied automatically at checkout (code ${BLACK_FRIDAY.code}). Each plan then renews at its regular price (renewsAt). Quote the sale price together with the regular price.`
         : "Prices are for the monthly term. Each plan renews at the same regular price (renewsAt).",
       groups: groups.map((g) => ({
         id: g.id,
@@ -117,7 +117,7 @@ function plans(group?: string): ToolResult {
           blackFridayFirstPayment: (() => {
             const bf = quote(p, "monthly").bf;
             return bf
-              ? { firstMonth: formatPrice(bf.perMonth), setupFee: bf.setup ? formatPrice(bf.setup) : null, dueToday: formatPrice(bf.today), endsOn: BLACK_FRIDAY.ends }
+              ? { firstMonth: formatPrice(bf.perMonth), setupFee: bf.setup ? formatPrice(bf.setup) : null, dueToday: formatPrice(bf.today), endsOn: BLACK_FRIDAY.ends ?? "no end date announced" }
               : null;
           })(),
           websites: p.specs.sites,

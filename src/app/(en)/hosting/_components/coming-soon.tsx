@@ -65,7 +65,7 @@ export function CloudPlansToday() {
             </p>
             <p className="mt-1 text-small text-fg-secondary">
               {/* WHMCS renews at the monthly price itself, not `standard`. */}
-              {blackFridayActive() ? `Cyber Week first month, until ${BLACK_FRIDAY.endsLabel}. ` : ""}
+              {blackFridayActive() ? `Christmas Sale first month. ` : ""}
               Renews at {formatPrice(plan.monthly)}/mo
               {plan.setupFee ? ` · ${formatPrice(blackFridayActive() ? bfPrice(plan.setupFee) : plan.setupFee)} setup fee` : ""}
             </p>
@@ -92,9 +92,9 @@ export function CloudPlansToday() {
         <p className="max-w-[720px] text-micro text-fg-muted">
           Monthly rates excluding applicable taxes.
           {blackFridayActive()
-            ? ` Cyber Week takes ${Math.round(BLACK_FRIDAY.pct * 100)}% off the first payment until ${BLACK_FRIDAY.endsLabel}; the plan then renews at its regular monthly rate.`
+            ? ` Christmas Sale takes ${Math.round(BLACK_FRIDAY.pct * 100)}% off the first payment; the plan then renews at its regular monthly rate.`
             : " Each plan renews at the same monthly rate."}
-          {setup?.setupFee ? ` ${setup.name} carries a one-off ${formatPrice(setup.setupFee)} setup fee${blackFridayActive() ? ` (${formatPrice(bfPrice(setup.setupFee))} during Cyber Week)` : ""}.` : ""}{" "}
+          {setup?.setupFee ? ` ${setup.name} carries a one-off ${formatPrice(setup.setupFee)} setup fee${blackFridayActive() ? ` (${formatPrice(bfPrice(setup.setupFee))} during the Christmas Sale)` : ""}.` : ""}{" "}
           Unlimited storage and unmetered bandwidth are subject to fair use. Full feature list on{" "}
           <Link href="/cloud-hosting" className="font-semibold text-primary hover:text-primary-hover">
             the cloud hosting page

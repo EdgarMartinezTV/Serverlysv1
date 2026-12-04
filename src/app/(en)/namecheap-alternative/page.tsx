@@ -11,7 +11,7 @@ import { pageMetadata, faqGraph } from "@/lib/seo";
 import type { Faq } from "@/data/faqs";
 import { billing } from "@/data/company";
 import { breadcrumbTrail } from "@/data/routes";
-import { BLACK_FRIDAY, bfPrice, blackFridayActive, groupById, formatPrice, saleMonthly } from "@/data/pricing";
+import { bfPrice, blackFridayActive, groupById, formatPrice, saleMonthly } from "@/data/pricing";
 import { tldBySlug } from "@/data/tld-catalog";
 import { designFromPrice, formatDesignPrice } from "@/data/design-plans";
 
@@ -72,7 +72,7 @@ const com = tldBySlug("com");
 
 /*
  * Black Friday 2026 (WHMCS code BLACKFRIDAY, auto-applied in the cart): 37% off
- * the first payment until Dec 7. WHMCS renews every plan at its own monthly
+ * the first payment. WHMCS renews every plan at its own monthly
  * price, so the renewal figure on this page is `monthly`, never `standard`.
  */
 const BF_ON = blackFridayActive();
@@ -83,16 +83,16 @@ const firstInvoice = starter
 const priceList = (values: readonly number[]) => values.map(formatPrice).join(" / ");
 const starterRate = starter ? formatPrice(starter.monthly) : "";
 const starterRenewal = starter ? formatPrice(starter.monthly) : "";
-/** "$7.95/mo", or during the sale "$5.01 first month (Black Friday, until Dec 7), then $7.95/mo". */
+/** "$7.95/mo", or during the sale "$5.01 first month (Christmas Sale), then $7.95/mo". */
 const starterFrom = starter
   ? BF_ON
-    ? `${formatPrice(bfPrice(starter.monthly))} first month (Cyber Week, until ${BLACK_FRIDAY.endsLabel}), then ${starterRate}/mo`
+    ? `${formatPrice(bfPrice(starter.monthly))} first month (Christmas Sale), then ${starterRate}/mo`
     : `${starterRate}/mo`
   : "";
 /** starterFrom without the "then $X/mo" tail, for sentences that state the renewal right after it. */
 const starterFromShort = starter
   ? BF_ON
-    ? `${formatPrice(bfPrice(starter.monthly))} first month (Cyber Week, until ${BLACK_FRIDAY.endsLabel})`
+    ? `${formatPrice(bfPrice(starter.monthly))} first month (Christmas Sale)`
     : `${formatPrice(starter.monthly)}/mo`
   : "";
 const comRegister = com ? formatPrice(com.register) : "";
@@ -106,7 +106,7 @@ const ROWS: ReadonlyArray<{ label: string; serverlys: React.ReactNode; namecheap
     serverlys: (
       <>
         {BF_ON
-          ? `${priceList(PLANS.map(saleMonthly))} for the first month (Cyber Week, until ${BLACK_FRIDAY.endsLabel}), then ${priceList(PLANS.map((p) => p.monthly))} per month`
+          ? `${priceList(PLANS.map(saleMonthly))} for the first month (Christmas Sale), then ${priceList(PLANS.map((p) => p.monthly))} per month`
           : `${priceList(PLANS.map((p) => p.monthly))} per month`}
         {setupNow ? ` (Starter adds a one-off ${formatPrice(setupNow)} setup fee)` : ""}
       </>
@@ -356,7 +356,7 @@ export default function NamecheapAlternativePage() {
                     <dd className="mt-2 text-micro text-fg-secondary">
                       <span className="block text-body-lg font-semibold text-fg">{formatPrice(firstInvoice)} first invoice</span>
                       {starter
-                        ? `${formatPrice(saleMonthly(starter))}/mo + ${formatPrice(setupNow)} setup${BF_ON ? ` (Cyber Week, until ${BLACK_FRIDAY.endsLabel})` : ""}. Renews at ${starterRenewal}/mo.`
+                        ? `${formatPrice(saleMonthly(starter))}/mo + ${formatPrice(setupNow)} setup${BF_ON ? ` (Christmas Sale)` : ""}. Renews at ${starterRenewal}/mo.`
                         : ""}{" "}
                       .com: {comRegister}, renews at {comRenew}/yr.
                     </dd>
@@ -455,7 +455,7 @@ export default function NamecheapAlternativePage() {
                   <span className="block text-body-lg font-semibold text-fg">
                     {formatPrice(saleMonthly(plan))}/mo{BF_ON ? " first month" : ""}
                   </span>
-                  {BF_ON ? `Cyber Week, until ${BLACK_FRIDAY.endsLabel}. ` : ""}Renews at {formatPrice(plan.monthly)}/mo. {plan.specs.sites}, {plan.specs.memory} RAM.
+                  {BF_ON ? `Christmas Sale. ` : ""}Renews at {formatPrice(plan.monthly)}/mo. {plan.specs.sites}, {plan.specs.memory} RAM.
                 </p>
               </li>
             ))}

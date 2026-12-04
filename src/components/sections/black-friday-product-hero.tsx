@@ -92,14 +92,14 @@ export function BlackFridayProductHero({ id, groupId, headline, bullets, guarant
               {LONG.bf && (
                 <span className="relative inline-flex items-center rounded-r-lg rounded-l-md bg-error-fill py-1.5 pr-3 pl-5 font-semibold text-white [clip-path:polygon(10px_0,100%_0,100%_100%,10px_100%,0_50%)]">
                   <span aria-hidden="true" className="absolute top-1/2 left-2.5 size-1.5 -translate-y-1/2 rounded-full bg-black/80" />
-                  <span className="sr-only">{tx("Cyber Week price ")}</span>
+                  <span className="sr-only">{tx("Christmas Sale price ")}</span>
                   {tx(formatPrice(LONG.bf.perMonth))}{tx("/mo")}</span>
               )}
             </p>
             {LONG.bf && (
               <p className="mt-2 max-w-[520px] text-small text-white/70">
                 {tx(starter.name)}{tx(" on 36 months: ")}{tx(formatPrice(LONG.bf.today))}{tx(" today (regular ")}{tx(formatPrice(LONG.today))}{tx("), renews at")}{" "}
-                {tx(formatPrice(LONG.total))}. {tx(PCT)}{tx(" off your first payment until ")}{tx(BLACK_FRIDAY.endsLabel)}.
+                {tx(formatPrice(LONG.total))}. {tx(PCT)}{tx(" off your first payment.")}
               </p>
             )}
 

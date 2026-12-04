@@ -11,7 +11,7 @@ import { pageMetadata, faqGraph } from "@/lib/seo";
 import type { Faq } from "@/data/faqs";
 import { billing } from "@/data/company";
 import { breadcrumbTrail } from "@/data/routes";
-import { BLACK_FRIDAY, bfPrice, blackFridayActive, groupById, formatPrice, saleMonthly } from "@/data/pricing";
+import { bfPrice, blackFridayActive, groupById, formatPrice, saleMonthly } from "@/data/pricing";
 import { designFromPrice, formatDesignPrice } from "@/data/design-plans";
 
 const PATH = "/hostinger-alternative";
@@ -60,7 +60,7 @@ const jump = (from: number, to: number) => `${Math.round(((to - from) / from) * 
 
 /*
  * Black Friday 2026 (WHMCS code BLACKFRIDAY, auto-applied in the cart): 37% off
- * the first payment until Dec 7. WHMCS renews every plan at its own monthly
+ * the first payment. WHMCS renews every plan at its own monthly
  * price, so the renewal figure on this page is `monthly`, never `standard`.
  */
 const BF_ON = blackFridayActive();
@@ -68,16 +68,16 @@ const setupNow = starter?.setupFee ? (BF_ON ? bfPrice(starter.setupFee) : starte
 const firstInvoice = starter
   ? Math.round(((BF_ON ? bfPrice(starter.monthly) : starter.monthly) + setupNow) * 100) / 100
   : 0;
-/** "$7.95/mo", or during the sale "$5.01 first month (Black Friday, until Dec 7), then $7.95/mo". */
+/** "$7.95/mo", or during the sale "$5.01 first month (Christmas Sale), then $7.95/mo". */
 const starterFrom = starter
   ? BF_ON
-    ? `${formatPrice(bfPrice(starter.monthly))} first month (Cyber Week, until ${BLACK_FRIDAY.endsLabel}), then ${formatPrice(starter.monthly)}/mo`
+    ? `${formatPrice(bfPrice(starter.monthly))} first month (Christmas Sale), then ${formatPrice(starter.monthly)}/mo`
     : `${formatPrice(starter.monthly)}/mo`
   : "";
 /** starterFrom without the "then $X/mo" tail, for sentences that state the renewal right after it. */
 const starterFromShort = starter
   ? BF_ON
-    ? `${formatPrice(bfPrice(starter.monthly))} first month (Cyber Week, until ${BLACK_FRIDAY.endsLabel})`
+    ? `${formatPrice(bfPrice(starter.monthly))} first month (Christmas Sale)`
     : `${formatPrice(starter.monthly)}/mo`
   : "";
 
@@ -90,7 +90,7 @@ const ROWS: ReadonlyArray<{ label: string; serverlys: React.ReactNode; hostinger
     serverlys: (
       <>
         {BF_ON
-          ? `${priceList(PLANS.map(saleMonthly))} for the first month (Cyber Week, until ${BLACK_FRIDAY.endsLabel}), then ${priceList(PLANS.map((p) => p.monthly))} per month`
+          ? `${priceList(PLANS.map(saleMonthly))} for the first month (Christmas Sale), then ${priceList(PLANS.map((p) => p.monthly))} per month`
           : `${priceList(PLANS.map((p) => p.monthly))} per month`}
         {setupNow ? ` (Starter adds a one-off ${formatPrice(setupNow)} setup fee)` : ""}
       </>
@@ -217,7 +217,7 @@ const FAQS: readonly Faq[] = [
   },
   {
     question: "Is Hostinger's renewal price higher than its advertised price?",
-    answer: `Yes, and Hostinger prints both. On ${SOURCE_LABEL} its Premium plan was advertised at ${formatPrice(HOSTINGER[0].intro)}/mo and renewed at ${formatPrice(HOSTINGER[0].renews)}/mo, a ${jump(HOSTINGER[0].intro, HOSTINGER[0].renews)} increase. Our Starter plan renews at the same ${starter ? formatPrice(starter.monthly) : ""}/mo it costs every month${BF_ON && starter ? ` (during Cyber Week the first month is ${formatPrice(bfPrice(starter.monthly))})` : ""}.${starter && HOSTINGER[0].renews < starter.monthly ? " Their renewal rate on that plan is still lower than ours." : ""}`,
+    answer: `Yes, and Hostinger prints both. On ${SOURCE_LABEL} its Premium plan was advertised at ${formatPrice(HOSTINGER[0].intro)}/mo and renewed at ${formatPrice(HOSTINGER[0].renews)}/mo, a ${jump(HOSTINGER[0].intro, HOSTINGER[0].renews)} increase. Our Starter plan renews at the same ${starter ? formatPrice(starter.monthly) : ""}/mo it costs every month${BF_ON && starter ? ` (during the Christmas Sale the first month is ${formatPrice(bfPrice(starter.monthly))})` : ""}.${starter && HOSTINGER[0].renews < starter.monthly ? " Their renewal rate on that plan is still lower than ours." : ""}`,
     scopes: [PATH],
   },
   {
@@ -282,7 +282,7 @@ export default function HostingerAlternativePage() {
                     <dd className="mt-2 text-micro text-fg-secondary">
                       <span className="block text-body-lg font-semibold text-fg">{formatPrice(firstInvoice)} first invoice</span>
                       {starter
-                        ? `${formatPrice(saleMonthly(starter))}/mo + ${formatPrice(setupNow)} setup${BF_ON ? ` (Cyber Week, until ${BLACK_FRIDAY.endsLabel})` : ""}. Renews at ${formatPrice(starter.monthly)}/mo.`
+                        ? `${formatPrice(saleMonthly(starter))}/mo + ${formatPrice(setupNow)} setup${BF_ON ? ` (Christmas Sale)` : ""}. Renews at ${formatPrice(starter.monthly)}/mo.`
                         : ""}
                     </dd>
                   </div>
@@ -375,7 +375,7 @@ export default function HostingerAlternativePage() {
               Hostinger&rsquo;s {formatPrice(HOSTINGER[0].intro)}/mo is the total of a{" "}
               {HOSTINGER[0].months}-month plan divided by {HOSTINGER[0].months}; its pages say all
               plans are paid upfront. Our {starter ? formatPrice(starter.monthly) : ""}/mo is what a
-              single month costs{BF_ON && starter ? ` (${formatPrice(bfPrice(starter.monthly))} for the first month during Cyber Week)` : ""}. That makes Hostinger cheaper over a long prepaid stretch, and
+              single month costs{BF_ON && starter ? ` (${formatPrice(bfPrice(starter.monthly))} for the first month during the Christmas Sale)` : ""}. That makes Hostinger cheaper over a long prepaid stretch, and
               Serverlys cheaper to start, to test, and to leave.
             </p>
             <p className="mt-4 max-w-[60ch] text-body text-fg-secondary">
@@ -393,7 +393,7 @@ export default function HostingerAlternativePage() {
                   <span className="block text-body-lg font-semibold text-fg">
                     {formatPrice(saleMonthly(plan))}/mo{BF_ON ? " first month" : ""}
                   </span>
-                  {BF_ON ? `Cyber Week, until ${BLACK_FRIDAY.endsLabel}. ` : ""}Renews at {formatPrice(plan.monthly)}/mo. {plan.specs.sites}, {plan.specs.memory} RAM.
+                  {BF_ON ? `Christmas Sale. ` : ""}Renews at {formatPrice(plan.monthly)}/mo. {plan.specs.sites}, {plan.specs.memory} RAM.
                 </p>
               </li>
             ))}

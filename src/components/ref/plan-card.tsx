@@ -66,7 +66,7 @@ export function PlanCard({
   const bf = q.bf;
   const bfPct = `${Math.round(BLACK_FRIDAY.pct * 100)}% off`;
   const pill = bf
-    ? featured ? `Most popular · Cyber Week ${bfPct}` : `Cyber Week · ${bfPct}`
+    ? featured ? `Most popular · Christmas Sale ${bfPct}` : `Christmas Sale · ${bfPct}`
     : featured
       ? q.savePct ? `Most popular · ${q.savePct}% off` : "Most popular"
       : q.savePct ? `${q.savePct}% off` : "No commitment";
@@ -163,8 +163,8 @@ export function PlanCard({
       <p className={cn("relative mt-3 text-micro", dark ? "text-fg-on-dark-muted" : "text-fg-muted")}>
         {bf
           ? q.months === 1
-            ? tx(`Cyber Week: today you pay ${formatPrice(bf.today)}${bf.setup ? `, including a ${formatPrice(bf.setup)} setup fee` : ""} (regular ${formatPrice(q.today)}). Renews at ${formatPrice(q.total)}/mo. Ends ${BLACK_FRIDAY.endsLabel}.`)
-            : tx(`Cyber Week: today you pay ${formatPrice(bf.today)} for ${q.months} months (regular ${formatPrice(q.today)}). Renews at ${formatPrice(q.total)}. Ends ${BLACK_FRIDAY.endsLabel}.`)
+            ? tx(`Christmas Sale: today you pay ${formatPrice(bf.today)}${bf.setup ? `, including a ${formatPrice(bf.setup)} setup fee` : ""} (regular ${formatPrice(q.today)}). Renews at ${formatPrice(q.total)}/mo.`)
+            : tx(`Christmas Sale: today you pay ${formatPrice(bf.today)} for ${q.months} months (regular ${formatPrice(q.today)}). Renews at ${formatPrice(q.total)}.`)
           : q.months === 1
             ? tx(`Today you pay ${formatPrice(q.today)}${q.setup ? `, including a one-off ${formatPrice(q.setup)} setup fee` : ""}. Renews at ${formatPrice(q.total)}/mo. Cancel anytime.`)
             : tx(`Today you pay ${formatPrice(q.today)} for ${q.months} months. Renews at the same price. Cancel anytime.`)}

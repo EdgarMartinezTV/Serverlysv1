@@ -55,7 +55,7 @@ export function PricingBand() {
           </h2>
           <p className="mx-auto mt-5 max-w-lg text-body-lg text-fg-secondary">
             {blackFridayActive()
-              ? tx(`Cyber Week: ${Math.round(BLACK_FRIDAY.pct * 100)}% off your first payment until ${BLACK_FRIDAY.endsLabel}. Every card shows the regular price beside the sale price, what it renews at, and the setup fee where one applies.`)
+              ? tx(`Christmas Sale: ${Math.round(BLACK_FRIDAY.pct * 100)}% off your first payment. Every card shows the regular price beside the sale price, what it renews at, and the setup fee where one applies.`)
               : tx("The monthly rate on every card, the standard rate it discounts beside it, and the setup fee where one applies.")}
           </p>
           <ul className="mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
@@ -115,7 +115,7 @@ export function PricingBand() {
                       )}
                     >
                       {quote(plan, "monthly").bf
-                        ? featured ? tx(`Most popular · Cyber Week ${Math.round(BLACK_FRIDAY.pct * 100)}% off`) : tx(`Cyber Week · ${Math.round(BLACK_FRIDAY.pct * 100)}% off`)
+                        ? featured ? tx(`Most popular · Christmas Sale ${Math.round(BLACK_FRIDAY.pct * 100)}% off`) : tx(`Christmas Sale · ${Math.round(BLACK_FRIDAY.pct * 100)}% off`)
                         : featured ? tx(`Most popular · ${formatSavings(plan)} off`) : tx(`${formatSavings(plan)} off`)}
                     </span>
                     <h3 className={cn("mt-2 truncate text-body-lg font-semibold", featured ? "text-white" : "text-fg")}>
@@ -169,7 +169,7 @@ export function PricingBand() {
                       /* WHMCS renews at the monthly price itself, not at `standard`. */
                       const bf = quote(plan, "monthly").bf;
                       return bf
-                        ? `Cyber Week first month${bf.setup ? `, ${formatPrice(bf.setup)} setup fee included` : ""}: ${formatPrice(bf.today)}. Renews at ${formatPrice(plan.monthly)}/mo. Ends ${BLACK_FRIDAY.endsLabel}.`
+                        ? `Christmas Sale first month${bf.setup ? `, ${formatPrice(bf.setup)} setup fee included` : ""}: ${formatPrice(bf.today)}. Renews at ${formatPrice(plan.monthly)}/mo.`
                         : `Renews at ${formatPrice(plan.monthly)}/mo.${plan.setupFee ? ` ${formatPrice(plan.setupFee)} one-off setup fee.` : " No setup fee."}`;
                     })())}
                   </p>

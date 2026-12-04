@@ -1,5 +1,5 @@
 import type { FaqItem } from "@/components/ref/faqs";
-import { BLACK_FRIDAY, blackFridayActive, formatPrice, groupById, saleMonthly } from "@/data/pricing";
+import { blackFridayActive, formatPrice, groupById, saleMonthly } from "@/data/pricing";
 
 const CLOUD_PLANS = groupById("cloud")?.plans ?? [];
 
@@ -252,12 +252,12 @@ export const FAQS: FaqItem[] = [
       /* Re-pointed at our real plans, because these prices sit on the same
          page as the slider — leaving the reference's would have the page
          quoting two different price lists. Read from data/pricing.ts (2026-10-31)
-         so the Cyber Week price and the regular one both come from the store data. */
+         so the Christmas Sale price and the regular one both come from the store data. */
       {
         type: "ul",
         items: CLOUD_PLANS.map((p) =>
           blackFridayActive()
-            ? `${p.name} – ${formatPrice(saleMonthly(p))} first month (Cyber Week, until ${BLACK_FRIDAY.endsLabel}), then ${formatPrice(p.monthly)}/month`
+            ? `${p.name} – ${formatPrice(saleMonthly(p))} first month (Christmas Sale), then ${formatPrice(p.monthly)}/month`
             : `${p.name} – ${formatPrice(p.monthly)}/month`,
         ),
       },

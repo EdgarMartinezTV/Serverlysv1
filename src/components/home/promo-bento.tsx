@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight, CtaButton, Grid, PillLabel } from "@/components/ref/kit";
-import { BLACK_FRIDAY, formatPrice, groupById, lowestRate, quote } from "@/data/pricing";
+import { formatPrice, groupById, lowestRate, quote } from "@/data/pricing";
 import { t as tx } from "@/i18n/t";
 import { lh } from "@/i18n/href";
 
@@ -58,7 +58,7 @@ export function PromoBento() {
             <div className="flex gap-8 text-white md:flex-col md:gap-4 md:text-right">
               <p>
                 <span className="block text-small text-fg-on-brand-muted">
-                  {starter && quote(starter, "monthly").bf ? tx(`Cyber Week, until ${BLACK_FRIDAY.endsLabel}`) : tx("Starts at")}
+                  {starter && quote(starter, "monthly").bf ? tx(`Christmas Sale`) : tx("Starts at")}
                 </span>
                 <span className="tabular block text-[48px] leading-none font-medium tracking-[-0.03em]">
                   {tx(formatPrice((starter && quote(starter, "monthly").bf?.perMonth) || lowestRate))}

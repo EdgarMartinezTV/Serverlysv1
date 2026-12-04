@@ -56,9 +56,9 @@ const FROM = LONG ? formatPrice(LONG.bf?.perMonth ?? LONG.perMonth) : "";
 const MONTHLY = STARTER ? quote(STARTER, "monthly") : null;
 
 export const metadata = pageMetadata({
-  title: BF ? `Cloud Hosting for Startups, Cyber Week ${PCT} Off | Serverlys` : "Cloud Hosting for Startups, Managed and Simple | Serverlys",
+  title: BF ? `Cloud Hosting for Startups, Christmas Sale ${PCT} Off | Serverlys` : "Cloud Hosting for Startups, Managed and Simple | Serverlys",
   description: BF
-    ? `Managed cloud hosting for startups from ${FROM}/mo this Cyber Week, ${PCT} off your first payment until ${BLACK_FRIDAY.endsLabel}. Renewal price shown, free migration.`
+    ? `Managed cloud hosting for startups from ${FROM}/mo this Christmas, ${PCT} off your first payment. Renewal price shown, free migration.`
     : `Managed cloud hosting for startups from ${FROM}/mo: no DevOps hire, unmetered bandwidth, free migration and the renewal price shown before you pay.`,
   path: PATH,
 });
@@ -111,7 +111,7 @@ const FAQS: readonly Faq[] = [
   {
     question: `Is there a startup discount${BF ? " right now" : ""}?`,
     answer: BF
-      ? `Yes: the Cyber Week sale takes ${PCT} off your first payment on every cloud, WordPress, WooCommerce and email plan, and ConvoAI Pro, until ${BLACK_FRIDAY.endsLabel}. It is applied automatically at checkout. There is no separate startup programme or credits scheme.`
+      ? `Yes: the Christmas Sale takes ${PCT} off your first payment on every cloud, WordPress, WooCommerce and email plan, and ConvoAI Pro. It is applied automatically at checkout. There is no separate startup programme or credits scheme.`
       : "There is no separate startup programme or credits scheme. Longer terms cost less per month, and every plan shows the renewal price before you pay, so the price you budget is the price you keep.",
     scopes: [PATH],
   },
@@ -156,7 +156,7 @@ export default function StartupHostingPage() {
         <BlackFridayProductHero
           id="startup-bf-hero"
           groupId="cloud"
-          headline="Cloud hosting for startups this Cyber Week"
+          headline="Cloud hosting for startups this Christmas"
           bullets={["No DevOps hire: we run the server", "Unmetered bandwidth, renewal price shown up front", "Free migration from any host"]}
           ctaHref="#plans"
         />
@@ -317,7 +317,7 @@ export default function StartupHostingPage() {
               </dl>
               {BF && (
                 <p className="mt-4 text-micro text-fg-on-dark-muted">
-                  First-payment figures include the Cyber Week {PCT} off, applied automatically at checkout until {BLACK_FRIDAY.endsLabel}.
+                  First-payment figures include the Christmas Sale {PCT} off, applied automatically at checkout.
                 </p>
               )}
             </div>

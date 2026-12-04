@@ -41,7 +41,7 @@ import { lh } from "@/i18n/href";
 const PATH = "/ai-agents";
 const PRO = formatAgentPrice(convoPro.monthly ?? 0);
 const PRO_LINE = BF_ON
-  ? `Pro is ${formatAgentPrice(bfPrice(convoPro.monthly ?? 0))} for the first month during Cyber Week (until ${BLACK_FRIDAY.endsLabel}), then ${PRO}/month`
+  ? `Pro is ${formatAgentPrice(bfPrice(convoPro.monthly ?? 0))} for the first month during the Christmas Sale, then ${PRO}/month`
   : `Pro is ${PRO}/month`;
 const DESCRIPTION = `AI agents that answer customers in chat, WhatsApp, email and by phone, capture the lead and hand off to a person. Included with hosting; ${PRO_LINE}.`;
 
@@ -322,12 +322,12 @@ export default function AiAgentsPage() {
                   </p>
                   <p className={cn("mt-2 text-[13px]", blue ? "text-white/80" : MUTED)}>
                     {p.id === "pro" && BF_ON && p.monthly !== null && p.yearly
-                      ? tx(`Cyber Week, ${Math.round(BLACK_FRIDAY.pct * 100)}% off your first payment: ${formatAgentPrice(bfPrice(p.monthly))} first month or ${formatAgentPrice(bfPrice(p.yearly))} first year (regular ${formatAgentPrice(p.yearly)}). Renews at the regular price. Ends ${BLACK_FRIDAY.endsLabel}.`)
+                      ? tx(`Christmas Sale, ${Math.round(BLACK_FRIDAY.pct * 100)}% off your first payment: ${formatAgentPrice(bfPrice(p.monthly))} first month or ${formatAgentPrice(bfPrice(p.yearly))} first year (regular ${formatAgentPrice(p.yearly)}). Renews at the regular price.`)
                       : tx(p.priceNote)}
                   </p>
                 </div>
               }
-              cta={p.id === "pro" && BF_ON ? { label: "Claim Cyber Week price", href: billing.order("convoai", "convoai-pro") } : tx(p.cta)}
+              cta={p.id === "pro" && BF_ON ? { label: "Claim Christmas Sale price", href: billing.order("convoai", "convoai-pro") } : tx(p.cta)}
               listTitle={tx(p.listTitle)}
               list={tx(p.features)}
             />

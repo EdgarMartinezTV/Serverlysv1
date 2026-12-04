@@ -361,7 +361,7 @@ const FAQS = [
   {
     q: "How much does Serverlys cost?",
     a: sale
-      ? `Starter Cloud is ${formatPrice(perMonth)}/mo on a 12-month plan during Cyber Week — ${pct}% off your first payment until ${BLACK_FRIDAY.endsLabel} (${formatPrice(today)} today). It renews at ${formatPrice(q.total)}/yr. There is no free trial; instead, every hosting plan has a 30-day money-back guarantee.`
+      ? `Starter Cloud is ${formatPrice(perMonth)}/mo on a 12-month plan during the Christmas Sale — ${pct}% off your first payment (${formatPrice(today)} today). It renews at ${formatPrice(q.total)}/yr. There is no free trial; instead, every hosting plan has a 30-day money-back guarantee.`
       : `Starter Cloud is ${formatPrice(perMonth)}/mo on a 12-month plan (${formatPrice(today)} today) and renews at the same price. There is no free trial; instead, every hosting plan has a 30-day money-back guarantee.`,
   },
   {
@@ -390,7 +390,7 @@ export default function StartPage() {
           <div className="rounded-[32px] bg-white px-7 pb-7 pt-6 shadow-[0_20px_60px_rgba(0,0,0,0.25)]">
             {sale && (
               <p className="mb-3 inline-block rounded-full bg-[#0000ff] px-3 py-1 text-[12px] font-semibold text-white">
-                Cyber Week · {pct}% off until {BLACK_FRIDAY.endsLabel}
+                Christmas Sale · {pct}% off
               </p>
             )}
             <h1 className="font-display text-[34px] font-medium leading-[1.08] tracking-[-0.02em] text-black sm:text-[40px]">
@@ -455,7 +455,7 @@ export default function StartPage() {
             Start for {formatPrice(perMonth)}/month.
           </h2>
           <p className="mt-4 text-[15px] text-white/85">
-            {sale ? `${pct}% off your first payment until ${BLACK_FRIDAY.endsLabel}. ` : ""}Renews at {formatPrice(q.total)}/yr.
+            {sale ? `${pct}% off your first payment. ` : ""}Renews at {formatPrice(q.total)}/yr.
           </p>
           <div className="mt-7 w-full max-w-[400px]">
             <NameField id="start-footer" variant="light" />

@@ -3,7 +3,7 @@ import { convoEssentials, convoPro, formatAgentPrice } from "./ai-agent-plans";
 import { BLACK_FRIDAY, bfPrice, blackFridayActive, formatPrice, groupById } from "./pricing";
 
 /* Price strings for the answers below, derived from data/pricing.ts. WHMCS
-   renews every plan at its own regular price; during Cyber Week the first
+   renews every plan at its own regular price; during the Christmas Sale the first
    payment (plan + setup fee) is 37% off. */
 const STARTER = groupById("cloud")?.plans.find((p) => p.tier === "starter");
 const BF_ON = blackFridayActive();
@@ -13,7 +13,7 @@ const SETUP = STARTER?.setupFee ? formatPrice(STARTER.setupFee) : "";
 const START_LINE = !STARTER
   ? ""
   : BF_ON
-    ? `During Cyber Week (until ${BLACK_FRIDAY.endsLabel}) Starter is ${formatPrice(bfPrice(STARTER.monthly))} for the first month, with its one-off setup fee cut to ${STARTER.setupFee ? formatPrice(bfPrice(STARTER.setupFee)) : "nothing"}, then ${START}/mo. The ${BF_PCT} discount applies to the first payment on every hosting, email and ConvoAI Pro plan and is added automatically at checkout.`
+    ? `During the Christmas Sale, Starter is ${formatPrice(bfPrice(STARTER.monthly))} for the first month, with its one-off setup fee cut to ${STARTER.setupFee ? formatPrice(bfPrice(STARTER.setupFee)) : "nothing"}, then ${START}/mo. The ${BF_PCT} discount applies to the first payment on every hosting, email and ConvoAI Pro plan and is added automatically at checkout.`
     : `Starter is ${START}/mo${SETUP ? ` with a one-off ${SETUP} setup fee` : ""}, and it renews at the same ${START}/mo.`;
 /**
  * FAQ content, taken verbatim in substance from the live pricing page.
@@ -42,14 +42,14 @@ export const faqs: readonly Faq[] = [
     question: "Do your prices go up when I renew?",
     answer:
       BF_ON
-        ? `Only after a Cyber Week first payment. A plan bought in the sale (until ${BLACK_FRIDAY.endsLabel}) gets ${BF_PCT} off its first payment, then renews at its regular price — the same price it renews at outside the sale. Otherwise no: every plan renews at the price you signed up at, and we print that renewal next to today's price.`
+        ? `Only after a Christmas Sale first payment. A plan bought in the sale gets ${BF_PCT} off its first payment, then renews at its regular price — the same price it renews at outside the sale. Otherwise no: every plan renews at the price you signed up at, and we print that renewal next to today's price.`
         : "No. Every plan renews at the price of the term you chose, and we print that renewal next to what you pay today, so you can see the long-run cost before you buy.",
     scopes: ["/", "/pricing"],
   },
   {
     question: "Are there hidden fees or setup charges?",
     answer:
-      `No hidden ones. The only setup fee is a one-off ${SETUP || "fee"} on the monthly term of the entry plans (Starter hosting) and on email plans, and it is printed on the plan card${BF_ON ? ` (${BF_PCT} off during Cyber Week)` : ""}. Migration is free, SSL is free, WHOIS privacy on domains is free, and restoring a backup is free. Domain registrations renew at published rates, and premium domains are labelled as premium before checkout.`,
+      `No hidden ones. The only setup fee is a one-off ${SETUP || "fee"} on the monthly term of the entry plans (Starter hosting) and on email plans, and it is printed on the plan card${BF_ON ? ` (${BF_PCT} off during the Christmas Sale)` : ""}. Migration is free, SSL is free, WHOIS privacy on domains is free, and restoring a backup is free. Domain registrations renew at published rates, and premium domains are labelled as premium before checkout.`,
     scopes: ["/", "/pricing"],
   },
   {
@@ -162,7 +162,7 @@ export const faqs: readonly Faq[] = [
   },
   {
     question: "How much do Serverlys AI agents cost?",
-    answer: `ConvoAI Essentials is ${formatAgentPrice(convoEssentials.monthly ?? 0)} and comes with every Serverlys hosting plan: one AI agent in the chat window on your website, with 65 AI replies every 2 weeks. ConvoAI Pro is ${formatAgentPrice(convoPro.monthly ?? 0)}/month, or ${formatAgentPrice(convoPro.yearly ?? 0)}/year${BF_ON ? ` (during Cyber Week, until ${BLACK_FRIDAY.endsLabel}, your first payment is ${BF_PCT} off: ${formatAgentPrice(bfPrice(convoPro.monthly ?? 0))} for the first month or ${formatAgentPrice(bfPrice(convoPro.yearly ?? 0))} for the first year, then the regular price)` : ""}, with unlimited AI replies and the same agent on WhatsApp and email. ConvoAI Enterprise is priced to your setup. CallFlow, the voice agent, is usage-based and quoted for your setup.`,
+    answer: `ConvoAI Essentials is ${formatAgentPrice(convoEssentials.monthly ?? 0)} and comes with every Serverlys hosting plan: one AI agent in the chat window on your website, with 65 AI replies every 2 weeks. ConvoAI Pro is ${formatAgentPrice(convoPro.monthly ?? 0)}/month, or ${formatAgentPrice(convoPro.yearly ?? 0)}/year${BF_ON ? ` (during the Christmas Sale, your first payment is ${BF_PCT} off: ${formatAgentPrice(bfPrice(convoPro.monthly ?? 0))} for the first month or ${formatAgentPrice(bfPrice(convoPro.yearly ?? 0))} for the first year, then the regular price)` : ""}, with unlimited AI replies and the same agent on WhatsApp and email. ConvoAI Enterprise is priced to your setup. CallFlow, the voice agent, is usage-based and quoted for your setup.`,
     scopes: ["/ai-agents"],
   },
   {

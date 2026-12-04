@@ -3,7 +3,7 @@ import { Section, SectionHeader } from "@/components/ui/section";
 import { Badge } from "@/components/ui/badge";
 import { products, upcomingProducts, startingPrice, saleStartingPrice } from "@/data/products";
 import { resolveNavTarget } from "@/data/nav-target";
-import { BLACK_FRIDAY, blackFridayActive, formatPrice } from "@/data/pricing";
+import { blackFridayActive, formatPrice } from "@/data/pricing";
 
 /**
  * Product grid.
@@ -86,7 +86,7 @@ export function Products() {
                         /mo
                         {blackFridayActive() && regular !== null && (
                           <span className="block text-micro">
-                            First month, Cyber Week until {BLACK_FRIDAY.endsLabel}. Then {formatPrice(regular)}/mo.
+                            First month, Christmas Sale. Then {formatPrice(regular)}/mo.
                           </span>
                         )}
                       </p>

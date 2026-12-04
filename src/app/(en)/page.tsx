@@ -1,4 +1,6 @@
-import { BlackFridayHero } from "@/components/home/black-friday-hero";
+import { Hero } from "@/components/home/hero";
+import { CampaignHero } from "@/components/campaign/campaign-hero";
+import { activeCampaign } from "@/campaigns";
 import { StageDeck } from "@/components/home/stage-deck";
 import { StageBuild } from "@/components/home/stage-build";
 import { StageLaunch } from "@/components/home/stage-launch";
@@ -28,6 +30,13 @@ import { t as tx } from "@/i18n/t";
  * important page on the site — ships with none of them. A rewrite of this file
  * dropped it once and only the SEO audit caught it.
  */
+/**
+ * Re-render hourly so seasonal campaigns (campaigns/index.ts) switch on and
+ * off on their dates by themselves — no deploy needed. Still static HTML from
+ * the cache between refreshes.
+ */
+export const revalidate = 3600;
+
 export const metadata = pageMetadata({
   title: `${company.name} — Web Hosting, Domains & AI for Small Business`,
   description: company.description,
@@ -86,6 +95,7 @@ const CLOUD_RATES = (groupById("cloud")?.plans ?? []).map((plan) => plan.monthly
 
 export default function HomePage() {
   const faqs = faqsFor("/");
+  const campaign = activeCampaign();
 
   return (
     <>
@@ -114,8 +124,8 @@ export default function HomePage() {
         })}
       />
 
-      {/* Black Friday 2026 campaign. Swap back to <Hero /> (components/home/hero) afterwards. */}
-      <BlackFridayHero />
+      {/* Seasonal campaign hero (campaigns/index.ts) while one is active, else the evergreen hero. */}
+      {campaign ? <CampaignHero campaign={campaign} /> : <Hero />}
       {/* Reference order: hero → idea prompt → promo bento → tools tabs →
           essentials → AI co-worker → pricing → closing CTA.
           BriefBand IS the reference's prompt band — read its header: it was

@@ -20,7 +20,7 @@ export function Hero() {
       <BlackFridayProductHero
         id="cloud-bf-hero"
         groupId="cloud"
-        headline={tx("Cloud hosting this Cyber Week")}
+        headline={tx("Cloud hosting this Christmas")}
         bullets={tx(HERO.bullets)}
         guarantee={tx(HERO.guarantee)}
         ctaHref="#pricing"
@@ -39,7 +39,7 @@ function StandardHero() {
         <div className="grid items-center gap-14 lg:grid-cols-[1fr_1.05fr]">
           <div>
             <span className="inline-flex rounded-md bg-brand-50 px-2.5 py-1 text-small font-medium text-primary">
-              {blackFridayActive() ? tx(`Cyber Week: ${Math.round(BLACK_FRIDAY.pct * 100)}% off until ${BLACK_FRIDAY.endsLabel}`) : tx("Up to 37% off managed cloud hosting")}
+              {blackFridayActive() ? tx(`Christmas Sale: ${Math.round(BLACK_FRIDAY.pct * 100)}% off`) : tx("Up to 37% off managed cloud hosting")}
             </span>
             <h1 id="cloud-hero-heading" className="display-lg mt-5 text-fg">
               {tx(HERO.title)}
@@ -56,7 +56,7 @@ function StandardHero() {
               <span className="text-[22px] font-semibold tracking-[-0.02em]">
                 {tx(formatPrice(lowestSaleRate))}
               </span>{tx("/mo")}{blackFridayActive() && (
-                <span className="block text-small text-fg-secondary">{tx("Cyber Week first month, until ")}{tx(BLACK_FRIDAY.endsLabel)}{tx(". Then ")}{tx(formatPrice(lowestRate))}{tx("/mo.")}</span>
+                <span className="block text-small text-fg-secondary">{tx("Christmas Sale first month. Then ")}{tx(formatPrice(lowestRate))}{tx("/mo.")}</span>
               )}
             </p>
             <div className="mt-5">

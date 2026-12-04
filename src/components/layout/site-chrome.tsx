@@ -11,6 +11,7 @@ import {
 } from "@/lib/analytics/config";
 import { publicEnv } from "@/lib/env";
 import { t } from "@/i18n/t";
+import { activeCampaign, fillOffer } from "@/campaigns";
 
 /**
  * Everything around a page that speaks a language: skip link, cookie notice,
@@ -20,6 +21,10 @@ import { t } from "@/i18n/t";
  * through t(), which is a no-op on English pages.
  */
 export function SiteChrome({ children }: { children: React.ReactNode }) {
+  const campaign = activeCampaign();
+  const ticker = campaign
+    ? { theme: campaign.theme, items: campaign.ticker.items.map((s) => fillOffer(s, campaign)), summary: fillOffer(campaign.ticker.summary, campaign) }
+    : null;
   return (
     <>
       {/* Keyboard users must be able to bypass the nav. Visible on focus. */}
@@ -48,7 +53,7 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
         marketingItems={marketingDisclosures(publicEnv.analytics)}
       />
 
-      <PromoTicker />
+      <PromoTicker ticker={ticker} />
       <AnnouncementBar />
       <SiteHeader />
       <main id="main" className="flex-1">

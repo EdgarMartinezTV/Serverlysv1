@@ -13,7 +13,7 @@ import { lh } from "@/i18n/href";
  *   price line → one white button → the guarantee, with 3D shapes round it.
  *
  * ⚠ THE OFFER IS THE REAL ONE: WHMCS promotion BLACKFRIDAY, 37% off the first
- * payment of every hosting, email and ConvoAI Pro plan until Dec 7, applied to
+ * payment of every hosting, email and ConvoAI Pro plan, applied to
  * every cart by a WHMCS hook (see BLACK_FRIDAY in data/pricing.ts). The
  * figures here come from quote(), which uses WHMCS's rounding, and the regular
  * price and renewal sit right under the headline price.
@@ -73,19 +73,18 @@ export function BlackFridayHero() {
 
       <Container width="wide" className="relative pb-48 pt-36 sm:pb-60 sm:pt-44 lg:pb-52">
         <div className="mx-auto flex max-w-4xl flex-col items-center text-center">
-          <h1 className="font-display text-[clamp(3.5rem,1.6rem+7.4vw,8.25rem)] font-semibold leading-[0.95] tracking-[-0.05em] text-white">{tx("Cyber Week")}</h1>
+          <h1 className="font-display text-[clamp(3.5rem,1.6rem+7.4vw,8.25rem)] font-semibold leading-[0.95] tracking-[-0.05em] text-white">{tx("Christmas Sale")}</h1>
 
           {/* Sale badge: red slab with the scalloped "ENDS DEC 7" sticker
               biting into its left edge, like a price tag slapped on. */}
           <p className="relative mt-3 inline-flex items-center sm:mt-4">
-            <span className="sr-only">{tx(PCT)}{tx(" off, ends ")}{tx(BLACK_FRIDAY.endsLabel)}</span>
+            <span className="sr-only">{tx(PCT)}{tx(" OFF")}</span>
             <span
               aria-hidden="true"
               className="absolute -left-[0.7em] top-1/2 z-10 flex size-[clamp(4.25rem,2.6rem+4vw,6.5rem)] -translate-y-1/2 -rotate-[18deg] items-center justify-center text-[clamp(1rem,0.6rem+1vw,1.5rem)]"
             >
               <Scallop />
-              <span className="relative font-display font-bold uppercase leading-[0.9] tracking-[-0.02em] text-fg">{tx("Ends")}<br />
-                <span className="whitespace-nowrap text-[0.8em]">{tx(BLACK_FRIDAY.endsLabel)}</span>
+              <span className="relative font-display font-bold uppercase leading-[0.9] tracking-[-0.02em] text-fg">{tx("Up to")}
               </span>
             </span>
             <span

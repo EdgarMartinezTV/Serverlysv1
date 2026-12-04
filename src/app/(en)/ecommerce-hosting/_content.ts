@@ -1,5 +1,5 @@
 import type { FaqItem } from "@/components/ref/faqs";
-import { BLACK_FRIDAY, blackFridayActive, formatPrice, groupById, saleMonthly, type Plan } from "@/data/pricing";
+import { blackFridayActive, formatPrice, groupById, saleMonthly, type Plan } from "@/data/pricing";
 
 /** Entry WooCommerce plan, for copy that quotes a starting price. */
 const WOO_START = groupById("ecommerce")?.plans.find((p) => p.tier === "starter") as Plan;
@@ -353,7 +353,7 @@ export const FAQS: FaqItem[] = [
         runs: [
           {
             text: blackFridayActive()
-              ? `Our WooCommerce hosting costs from ${formatPrice(saleMonthly(WOO_START))} for the first month during Cyber Week (until ${BLACK_FRIDAY.endsLabel}), then ${formatPrice(WOO_START.monthly)}/mo, for a plan with unlimited NVMe storage, a free domain, and free unlimited SSL.`
+              ? `Our WooCommerce hosting costs from ${formatPrice(saleMonthly(WOO_START))} for the first month during the Christmas Sale, then ${formatPrice(WOO_START.monthly)}/mo, for a plan with unlimited NVMe storage, a free domain, and free unlimited SSL.`
               : `Our WooCommerce hosting costs from ${formatPrice(WOO_START.monthly)}/mo for a plan with unlimited NVMe storage, a free domain, and free unlimited SSL.`,
           },
         ],

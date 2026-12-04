@@ -426,7 +426,7 @@ function PlanOffer({ plan, groupSlug, recommended, domain }: { plan: Plan; group
         <span className="tabular text-h4 font-semibold text-fg">{tx(formatPrice(first))}</span>
         <span className="text-small text-fg-muted">{tx("/mo billed yearly")}</span>
         <span className="block text-micro text-fg-muted">
-          {q.bf ? tx(`Cyber Week first year; renews at ${formatPrice(q.perMonth)}/mo`) : tx("Renews at the same price")}
+          {q.bf ? tx(`Christmas Sale first year; renews at ${formatPrice(q.perMonth)}/mo`) : tx("Renews at the same price")}
           {q.setup ? tx(` · ${formatPrice(q.bf ? q.bf.setup : q.setup)} one-off setup`) : ""}
         </span>
       </p>

@@ -2,7 +2,7 @@ import { Container } from "@/components/ui/container";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/animations/reveal";
 import { billing } from "@/data/company";
-import { BLACK_FRIDAY, blackFridayActive, lowestRate, lowestSaleRate, formatPrice } from "@/data/pricing";
+import { blackFridayActive, lowestRate, lowestSaleRate, formatPrice } from "@/data/pricing";
 import { sisterProducts } from "@/data/company";
 
 /**
@@ -43,7 +43,7 @@ export function SplitCards() {
                 </span>
                 /mo
                 {blackFridayActive()
-                  ? ` for the first month during Cyber Week (until ${BLACK_FRIDAY.endsLabel}), then ${formatPrice(lowestRate)}/mo.`
+                  ? ` for the first month during the Christmas Sale, then ${formatPrice(lowestRate)}/mo.`
                   : "."}
               </p>
             </div>

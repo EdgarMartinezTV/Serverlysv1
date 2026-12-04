@@ -11,7 +11,7 @@ import { UptimePanel } from "@/components/product-ui/panels";
 import { pageMetadata, faqGraph, productGraph, serviceGraph } from "@/lib/seo";
 import type { Faq } from "@/data/faqs";
 import { billing } from "@/data/company";
-import { formatPrice, groupById, BLACK_FRIDAY, blackFridayActive, quote, saleMonthly } from "@/data/pricing";
+import { formatPrice, groupById, blackFridayActive, quote, saleMonthly } from "@/data/pricing";
 import { PageBreadcrumbs } from "@/components/ui/page-breadcrumbs";
 import { breadcrumbTrail } from "@/data/routes";
 
@@ -30,12 +30,12 @@ const ENTRY = CLOUD[0];
 const BF = blackFridayActive();
 const FROM = ENTRY ? formatPrice(saleMonthly(ENTRY)) : "";
 const REGULAR = ENTRY ? formatPrice(ENTRY.monthly) : "";
-const AFTER = BF ? `Cyber Week first month until ${BLACK_FRIDAY.endsLabel}, then ${REGULAR}/mo` : `renews at ${REGULAR}/mo`;
+const AFTER = BF ? `Christmas Sale first month, then ${REGULAR}/mo` : `renews at ${REGULAR}/mo`;
 const TOP = CLOUD.at(-1);
 
 export const metadata = pageMetadata({
   title: BF
-    ? `Managed Hosting Pricing & Services, Cyber Week from ${FROM}/mo`
+    ? `Managed Hosting Pricing & Services, Christmas Sale from ${FROM}/mo`
     : `Managed Hosting Pricing & Services from ${FROM}/mo | Serverlys`,
   description: `Managed web hosting for small business from ${FROM}/mo (${AFTER}): patching, security, daily backups, free restores and migration included.`,
   path: PATH,
@@ -183,7 +183,7 @@ export default function ManagedHostingPage() {
           { name: "Managed hosting" },
         ]}
         specs={[
-          { label: BF ? "Cyber Week from" : "Plans from", value: BF ? `${FROM}/mo first month` : `${FROM}/mo` },
+          { label: BF ? "Christmas Sale from" : "Plans from", value: BF ? `${FROM}/mo first month` : `${FROM}/mo` },
           { label: "Patching", value: "Ours" },
           { label: "Restores", value: "Free" },
           { label: "Migration", value: "Free" },
@@ -258,15 +258,15 @@ export default function ManagedHostingPage() {
                     <td className="p-4 text-fg-secondary">{plan.specs.sites}, {plan.specs.visits}, {plan.specs.memory} RAM</td>
                     <td className="p-4 text-fg">
                       {formatPrice(m.total)}/mo{m.setup ? ` + ${formatPrice(m.setup)} setup` : ""}
-                      {m.bf && <span className="block text-micro text-error">Cyber Week: {formatPrice(m.bf.today)} first month</span>}
+                      {m.bf && <span className="block text-micro text-error">Christmas Sale: {formatPrice(m.bf.today)} first month</span>}
                     </td>
                     <td className="p-4 text-fg">
                       {formatPrice(y.total)} ({formatPrice(y.perMonth)}/mo)
-                      {y.bf && <span className="block text-micro text-error">Cyber Week: {formatPrice(y.bf.today)} first year</span>}
+                      {y.bf && <span className="block text-micro text-error">Christmas Sale: {formatPrice(y.bf.today)} first year</span>}
                     </td>
                     <td className="p-4 text-fg">
                       {formatPrice(t.total)} ({formatPrice(t.perMonth)}/mo)
-                      {t.bf && <span className="block text-micro text-error">Cyber Week: {formatPrice(t.bf.today)} first term</span>}
+                      {t.bf && <span className="block text-micro text-error">Christmas Sale: {formatPrice(t.bf.today)} first term</span>}
                     </td>
                   </tr>
                 );
@@ -275,7 +275,7 @@ export default function ManagedHostingPage() {
           </table>
         </div>
         <p className="mx-auto mt-6 max-w-[70ch] text-center text-small text-fg-secondary">
-          Every term renews at the price shown{BF ? `; the Cyber Week discount (until ${BLACK_FRIDAY.endsLabel}) applies to the first payment only` : ""}. See how that compares with other hosts in{" "}
+          Every term renews at the price shown{BF ? `; the Christmas Sale discount applies to the first payment only` : ""}. See how that compares with other hosts in{" "}
           <Link href="/web-hosting-renewal-prices" className="text-primary underline underline-offset-4">
             web hosting renewal prices, compared
           </Link>
