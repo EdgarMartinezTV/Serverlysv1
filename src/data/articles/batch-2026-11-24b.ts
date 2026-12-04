@@ -249,6 +249,7 @@ export const batch20261124b: readonly Article[] = [
       "Most domain transfers finish within five days, and many finish the same day. Here is what decides the timing, why a domain cannot move within 60 days of registration, and how to speed a transfer up safely.",
     category: "Domains",
     published: "2026-11-24",
+    updated: "2026-12-04",
     body: [
       {
         type: "p",
@@ -275,7 +276,11 @@ export const batch20261124b: readonly Article[] = [
         type: "p",
         text: "The longest step is the one in the middle. ICANN's [Transfer Policy](https://www.icann.org/resources/pages/transfer-policy-2016-06-01-en), the rulebook for .com, .net, .org and the other generic endings, gives the registrar you are leaving five calendar days to respond once the transfer is requested. If it does nothing in that time, the transfer is approved by default. So five days is the ceiling for a normal transfer, not the typical time.",
       },
-      { type: "h2", id: "60-day-rule", text: "The 60-day rule: why some domains cannot move yet" },
+      { type: "h2", id: "60-day-rule", text: "Do I have to wait 60 days to transfer a domain?" },
+      {
+        type: "p",
+        text: "Yes, in almost every case: if the domain was registered or transferred in the last 60 days, the registrar you are leaving will refuse the transfer, and there is no fee or form that skips the wait. Once the 60 days have passed, you can start the transfer straight away and it usually finishes within five days.",
+      },
       {
         type: "p",
         text: "Under ICANN's policy, a registrar may refuse a transfer in two situations tied to time, and in practice almost every registrar does:",
@@ -352,6 +357,11 @@ export const batch20261124b: readonly Article[] = [
       {
         type: "p",
         text: "Up to five days once it has been requested, and often a few hours if you approve it at the registrar you are leaving. It cannot start if the domain was registered or transferred in the last 60 days.",
+      },
+      { type: "h3", text: "How long does it take to transfer a domain from GoDaddy?" },
+      {
+        type: "p",
+        text: "The same as from any other registrar for endings like .com: up to five days once the transfer is requested, and often a few hours if you approve it in the account you are leaving. The rules come from ICANN, not from the registrar, so GoDaddy, Bluehost, Enom, Tucows, IONOS and the rest all work to the same five-day window and the same 60-day locks.",
       },
       { type: "h3", text: "Can I speed up a domain transfer?" },
       {

@@ -6,9 +6,13 @@ export const article: Article = {
   description: "Should you hire a freelancer or an agency to build your website? We compare cost ranges, turnaround times, quality differences, red flags",
   category: "Getting started",
   published: "2026-05-06",
+  updated: "2026-12-04",
   body: [
     { type: "p", text: "You need a website for your business, and you have decided not to build it yourself. Smart choice — a professionally built website pays for itself through better design, faster development, and fewer mistakes. But now you face another decision: do you hire a freelancer or an agency?" },
     { type: "p", text: "Both options can produce excellent results, and both can produce disasters. The difference often comes down to project scope, budget, communication style, and knowing what to look for (and what to avoid). This guide gives you the honest comparison most articles skip." },
+    { type: "h2", id: "diy-website-builder-vs-freelancer-vs-agency-cost", text: "DIY website builder vs freelancer vs agency: what does each cost?" },
+    { type: "p", text: "A DIY website builder costs about $15–$50 a month plus your own time, a freelancer typically charges $500–$3,000 for a simple 5–7 page business site, and an agency charges $3,000–$10,000 for the same project. The builder is cheapest to start, the freelancer is the best value for a straightforward site, and an agency is worth it when you need strategy, design, development and ongoing support from one team." },
+    { type: "p", text: "A builder also carries hidden costs: you pay every month for as long as the site exists, and you usually cannot move it to another host without rebuilding it. The table below breaks freelancer and agency prices down by project type." },
     { type: "h2", id: "cost-comparison-what-you-will-actually-pay", text: "Cost Comparison: What You Will Actually Pay" },
     { type: "p", text: "Pricing varies enormously in web development, and published \"average costs\" are often misleading. Here are realistic 2026 price ranges based on project complexity:" },
     {

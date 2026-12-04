@@ -6,9 +6,13 @@ export const article: Article = {
   description: "How to judge a host on uptime, speed, support and real cost — the criteria that matter for a small business site, and the traps that cost you later.",
   category: "Hosting",
   published: "2026-07-28",
+  updated: "2026-12-04",
   body: [
     { type: "p", text: "Choosing web hosting feels simple until you start comparing. There are hundreds of providers, and they all claim the same things: 99.9% uptime, blazing-fast speeds, and 24/7 support. But when you actually sign up and run a business on their servers, the differences become obvious fast." },
     { type: "p", text: "We spent three months testing over 40 hosting providers by deploying identical WordPress sites, running traffic simulations, and timing support responses. This guide shares what we found — no affiliate rankings, no sponsored picks, just data." },
+    { type: "h2", id: "best-balance-of-price-speed-and-reliability", text: "Which web hosting plan delivers the best balance of price, speed and reliability for a small business site?" },
+    { type: "p", text: "For most small business sites, a cloud hosting plan in the $5–$15 a month range is the best balance: it is fast enough for good Core Web Vitals, isolates your site from other customers, and costs only a few dollars more than basic shared hosting. Check the renewal price before you buy, because that is what you will pay from year two." },
+    { type: "p", text: "Basic shared hosting is only cheaper on day one, and it is the type most likely to slow down when a neighbouring site gets busy. A VPS or dedicated server costs more and needs someone to manage it, which most small businesses do not need." },
     { type: "h2", id: "what-small-businesses-actually-need-from-web-hosting", text: "What Small Businesses Actually Need from Web Hosting" },
     { type: "p", text: "Before diving into providers, let's define what matters for a small business website. Your priorities are different from a developer running a side project or an enterprise managing 50 microsites." },
     { type: "h3", text: "The Five Non-Negotiables" },

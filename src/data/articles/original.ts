@@ -634,6 +634,7 @@ export const originalArticles: readonly Article[] = [
       "A plain way to size a hosting plan from your sites, your visitors and what your pages do, so you neither overpay nor outgrow it in a month.",
     category: "Hosting",
     published: "2026-10-12",
+    updated: "2026-12-04",
     body: [
       {
         type: "p",
@@ -642,6 +643,15 @@ export const originalArticles: readonly Article[] = [
       {
         type: "p",
         text: "You do not need to understand servers to size a plan properly. You need answers to four questions, and you can answer all of them in about ten minutes.",
+      },
+      { type: "h2", id: "how-much-webspace-for-a-wordpress-site", text: "How much webspace do I need for a WordPress site?" },
+      {
+        type: "p",
+        text: "Less than most plans offer: WordPress itself takes well under 100 MB, and a typical small business site with its theme, plugins, images and database fits in 1–5 GB. Sites only need more when they store many large images, videos or a big online-store catalogue, or keep backups on the same account.",
+      },
+      {
+        type: "p",
+        text: "That is why storage is rarely the limit that matters. The number of websites, your monthly visitors and what your pages do decide the plan far more often, and the four questions below cover each one.",
       },
       { type: "h2", id: "four-questions", text: "The four questions that decide it" },
       { type: "h3", text: "1. How many websites will live on it?" },

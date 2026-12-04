@@ -32,7 +32,7 @@ export const batch20261114: readonly Article[] = [
       "Black Friday 2026 is November 27 and Cyber Monday is November 30. Nine checks that separate a real web hosting deal from a renewal trap, plus every Serverlys Black Friday price.",
     category: "Hosting",
     published: "2026-11-14",
-    updated: "2026-11-23",
+    updated: "2026-12-04",
     body: [
       {
         type: "p",
@@ -46,6 +46,15 @@ export const batch20261114: readonly Article[] = [
         type: "callout",
         title: "The quick answer",
         text: "**Black Friday 2026 is Friday, November 27, and Cyber Monday is November 30.** Before you buy any hosting deal, find three numbers: the price you pay at checkout, the renewal price, and the length of the refund window. A deal with a low renewal price and a 30-day money-back guarantee is low risk. A deal that hides its renewal price is not a deal. [Serverlys hosting is 37% off the first payment until December 7](#serverlys-black-friday).",
+      },
+      { type: "h2", id: "is-black-friday-the-best-time-to-buy-web-hosting", text: "Is Black Friday the best time to buy web hosting?" },
+      {
+        type: "p",
+        text: "Usually, yes: most hosts run their deepest discount of the year between late November and Cyber Monday, so the first payment is rarely lower at any other time. But the discount normally covers only the first term, so the best time to buy is when the renewal price is also fair, and a Black Friday deal with a high renewal can cost more over three years than a smaller discount from an honest host.",
+      },
+      {
+        type: "p",
+        text: "If you already need a host, or your current one has become slow or expensive, Black Friday is a good week to switch. If you are happy where you are, or you will not build the site for months, there is no reason to rush: see [when it is better not to buy](#when-to-wait).",
       },
       { type: "h2", id: "dates", text: "Black Friday and Cyber Monday 2026: the dates" },
       {
@@ -175,11 +184,6 @@ export const batch20261114: readonly Article[] = [
         ],
       },
       { type: "h2", id: "faq", text: "Frequently asked questions" },
-      { type: "h3", text: "Is Black Friday the cheapest time to buy web hosting?" },
-      {
-        type: "p",
-        text: "Usually, yes. Most hosts run their deepest discounts of the year between late November and Cyber Monday. The important part is that the discount normally covers the first term only, so the cheapest first payment is not always the cheapest host over several years.",
-      },
       { type: "h3", text: "Should I choose the longest term to get the biggest discount?" },
       {
         type: "p",

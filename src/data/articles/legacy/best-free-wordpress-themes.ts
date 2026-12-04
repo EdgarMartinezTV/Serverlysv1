@@ -6,9 +6,13 @@ export const article: Article = {
   description: "Free WordPress themes that look premium — how to judge one on performance, design quality and customisation before you build a business site on it.",
   category: "WordPress",
   published: "2026-06-22",
+  updated: "2026-12-04",
   body: [
     { type: "p", text: "The WordPress theme marketplace has over 11,000 free themes in the official repository, but most of them are poorly coded, visually dated, or abandoned by their developers. Finding a genuinely good free theme means testing dozens of options and evaluating performance, design, updates, and compatibility." },
     { type: "p", text: "We did that work for you. After testing over 40 free WordPress themes on identical hosting environments, here are the ones that genuinely deliver premium quality at zero cost — specifically for business websites that need to look professional and load fast." },
+    { type: "h2", id: "best-free-wordpress-theme-for-business", text: "What is the best free WordPress theme for business?" },
+    { type: "p", text: "GeneratePress is the best free WordPress theme for most business websites: it is lightweight, scores 98–100 on PageSpeed out of the box, and is actively maintained. If you want more design control without paying, Kadence is the strongest alternative." },
+    { type: "p", text: "Both work with the block editor and popular page builders, so you can start free and upgrade later without rebuilding the site. The full comparison, with performance numbers and the limits of each free version, is below." },
     { type: "h2", id: "what-makes-a-good-free-wordpress-theme", text: "What Makes a Good Free WordPress Theme?" },
     { type: "p", text: "Before listing our picks, here are the criteria we used. A good free theme must meet all five:" },
     {

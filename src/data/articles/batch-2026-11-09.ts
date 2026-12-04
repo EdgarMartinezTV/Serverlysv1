@@ -30,6 +30,7 @@ export const batch20261109: readonly Article[] = [
       "What a website migration service actually does, what drives the price, why many hosts move sites for free, and what to check before you accept a free migration.",
     category: "Hosting",
     published: "2026-11-09",
+    updated: "2026-12-04",
     body: [
       {
         type: "p",
@@ -38,6 +39,15 @@ export const batch20261109: readonly Article[] = [
       {
         type: "p",
         text: "This guide explains what a migration service actually does, what makes one cost more than another, and when \"free migration\" is a real offer rather than a sales line.",
+      },
+      { type: "h2", id: "how-much-does-it-cost-to-migrate-a-website", text: "How much does it cost to migrate a website?" },
+      {
+        type: "p",
+        text: "Often nothing: most hosting companies, including Serverlys, migrate a site for free when it can be copied as it is, meaning its files, database and email. You pay when the move becomes a project, such as rebuilding a site from a website builder, cleaning up malware or fixing a broken theme, and then the price depends on the hours the work takes.",
+      },
+      {
+        type: "p",
+        text: "So the first question is not the price but what kind of move yours is. The sections below show what a proper migration includes, what makes one take longer, and what to check before you accept a free one.",
       },
       { type: "h2", id: "what-is-included", text: "What a website migration service does" },
       {
