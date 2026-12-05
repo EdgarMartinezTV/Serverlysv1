@@ -66,7 +66,7 @@ function Choice({
       aria-pressed={selected}
       onClick={onClick}
       className={cn(
-        "flex min-h-14 w-full flex-col items-start justify-center rounded-xl px-4 py-3 text-left ring-1 transition-all",
+        "flex min-h-16 w-full flex-col items-start justify-center rounded-2xl px-5 py-3.5 duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] text-left ring-1 transition-all",
         selected
           ? "bg-white text-[#0b1530] ring-white"
           : "bg-white/[0.06] text-white ring-white/15 hover:bg-white/[0.1] hover:ring-white/30",
@@ -120,7 +120,7 @@ export function PlanFinder({ plans }: { plans: readonly FinderPlan[] }) {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -10 }}
               transition={{ type: "spring", stiffness: 280, damping: 26 }}
-              className="overflow-hidden rounded-[22px] bg-white p-7 text-[#0b1530] shadow-[0_30px_80px_-20px_rgb(0_0_255/0.55)]"
+              className="overflow-hidden rounded-[30px] bg-white p-8 ring-[6px] ring-white/[0.08] text-[#0b1530] shadow-[0_30px_80px_-20px_rgb(0_0_255/0.55)]"
             >
               <p className="text-[13px] font-semibold text-primary">Your best fit</p>
               <p className="mt-2 text-[34px] leading-none font-semibold tracking-[-0.03em]">{plan.name}</p>
@@ -132,7 +132,7 @@ export function PlanFinder({ plans }: { plans: readonly FinderPlan[] }) {
               <p className="mt-4 text-[15px] leading-[1.6] text-[#2b3442]">{reason(plan.id, a as Required<Answers>)}</p>
               <a
                 href={plan.href}
-                className="mt-6 flex h-12 items-center justify-center rounded-lg bg-primary text-[15px] font-semibold text-white transition-colors hover:bg-primary-hover"
+                className="mt-7 flex h-13 items-center justify-center rounded-full bg-primary text-[15px] font-semibold text-white transition-colors hover:bg-primary-hover"
               >
                 Start with {plan.name}
               </a>
