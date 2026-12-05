@@ -166,6 +166,31 @@ export const FAQS = [
       )}. Every plan includes a custom homepage, WordPress implementation, a web style guide, an SEO-friendly blog and analytics setup. Your final price is agreed in a written scope before work starts.`,
   },
   {
+    question: "What if I don’t like the design?",
+    answer:
+      "You see your custom homepage and web style guide before anything else is built, and your feedback goes into it before you approve it. If you cancel before we deliver your first design draft, we refund the package in full. After the first draft the package is not refundable, and everything delivered up to that point is yours to keep.",
+  },
+  {
+    question: "Do I own my website?",
+    answer:
+      "Yes. The designs, the content and the WordPress site belong to you. If you ever stop working with us, you keep everything you have paid for; we never withhold delivered work.",
+  },
+  {
+    question: "Is hosting included?",
+    answer:
+      "On Signature, yes: 12 months of Business Cloud hosting are included. Starter, Plus and Pro are design and build only, and the site can run on any of our hosting plans or on hosting you already have.",
+  },
+  {
+    question: "I already have a website. Will I lose my Google rankings?",
+    answer:
+      "We plan the move with you. Pages that already bring in visitors keep their address or get a permanent redirect to their new page, so the search value they have built moves across with them.",
+  },
+  {
+    question: "Can I talk to someone before I buy?",
+    answer:
+      "Yes. Call us or send your questions through the support form and we will answer before you commit to anything. Every project still starts with a written scope.",
+  },
+  {
     question: "What counts as a subpage?",
     answer:
       "Any page beyond the homepage, such as About, a service page, a service-area page or Contact. If you need more pages than your plan includes, the extra pages are priced in your written scope before any work starts.",
