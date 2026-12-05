@@ -1,7 +1,7 @@
 import { Container } from "@/components/ui/container";
 import { Button } from "@/components/ui/button";
 import { DealPlansTabs } from "@/components/home/deal-plans-tabs";
-import { BLACK_FRIDAY, blackFridayActive, formatPrice, orderUrl, planGroups, quote, type Plan, type PlanGroup, type TermKey } from "@/data/pricing";
+import { BLACK_FRIDAY, blackFridayActive, dealPct as dealPctFor, formatPrice, maxDealPct, orderUrl, planGroups, quote, type Plan, type PlanGroup, type TermKey } from "@/data/pricing";
 import { cn } from "@/lib/utils";
 import { t as tx, tc } from "@/i18n/t";
 import { lh } from "@/i18n/href";
@@ -32,14 +32,10 @@ import { lh } from "@/i18n/href";
 const TERM: TermKey = "triennially";
 const FREE_TLDS = ".com, .net, .org or .info";
 
-function dealPct(plan: Plan): number {
-  const q = quote(plan, TERM);
-  const perMonth = q.bf?.perMonth ?? q.perMonth;
-  return Math.round((1 - perMonth / q.monthlyRate) * 100);
-}
+const dealPct = (plan: Plan) => dealPctFor(plan, TERM);
 
 /** Highest saving on the page, for the hero/section badge ("up to 61% off"). */
-export const MAX_DEAL_PCT = Math.max(...planGroups.flatMap((g) => g.plans.map(dealPct)));
+export const MAX_DEAL_PCT = maxDealPct();
 
 function PlanCard({ group, plan }: { group: PlanGroup; plan: Plan }) {
   const q = quote(plan, TERM);

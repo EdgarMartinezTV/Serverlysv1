@@ -4,7 +4,8 @@ import { Band, Heading, Pill, Tick } from "../hosting/_components/band";
 import { Button } from "@/components/ui/button";
 import { FaqSection } from "@/components/sections/faq";
 import { FinalCta } from "@/components/sections/final-cta";
-import { PricingBand } from "@/components/home/pricing-band";
+import { DealPlans } from "@/components/home/deal-plans";
+import { BlackFridayProductHero } from "@/components/sections/black-friday-product-hero";
 import { JsonLd } from "@/components/ui/json-ld";
 import { ResponsibilityMock } from "@/components/product-ui/infra";
 import { UptimePanel } from "@/components/product-ui/panels";
@@ -173,6 +174,16 @@ export default function ManagedHostingPage() {
         />
       )}
 
+      {/* 2026-12-05: while the sale runs, the page opens on the deal (same hero as /cloud-hosting). */}
+      {BF ? (
+        <BlackFridayProductHero
+          id="managed-bf-hero"
+          groupId="cloud"
+          headline="Managed web hosting for small business"
+          bullets={["We patch, secure, monitor and back up the server", "Free restores when something goes wrong", "Free migration and a free AI website chat"]}
+          ctaHref="#plans"
+        />
+      ) : (
       <ProductHero
         eyebrow="Managed hosting"
         title="Managed web hosting for small business: we run the server"
@@ -192,6 +203,7 @@ export default function ManagedHostingPage() {
         secondary={{ label: "Ask what you need", href: billing.sales }}
         visual={<ResponsibilityMock />}
       />
+      )}
 
       {/* The axis: four tiers, each with its unmanaged and managed answer. */}
       <Band labelledBy="mh-axes-heading">
@@ -284,7 +296,7 @@ export default function ManagedHostingPage() {
       </Band>
 
       {/* What it costs: the managed cloud plans, rendered from the pricing data. */}
-      <PricingBand />
+      <DealPlans />
 
       {/* What we do, on a schedule. */}
       <Band tone="dark" labelledBy="mh-work-heading">

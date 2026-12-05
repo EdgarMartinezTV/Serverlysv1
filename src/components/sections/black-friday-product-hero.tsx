@@ -1,5 +1,6 @@
 import { Check, Grid, ShieldCheck } from "@/components/ref/kit";
-import { BLACK_FRIDAY, formatPrice, groupById, quote, type Plan } from "@/data/pricing";
+import { BLACK_FRIDAY, formatPrice, groupById, maxDealPct, quote, type Plan } from "@/data/pricing";
+import { DealCountdown } from "@/components/campaign/deal-countdown";
 import { GlossyPercent } from "@/components/home/glossy-percent";
 import { MotionToggle } from "./motion-toggle";
 import { t as tx } from "@/i18n/t";
@@ -20,6 +21,12 @@ import { lh } from "@/i18n/href";
  * the tag is Starter Cloud on 36 months, the struck figure that term's regular
  * per-month price, and the line under it says what is charged today and what
  * it renews at. No Trustpilot / ratings bar — none exist for Serverlys.
+ *
+ * 2026-12-05 (Edgar: "apply the same sale strategy to all the services pages"),
+ * the homepage deal grammar: "Up to N% off" (the plan grid's own best "% off",
+ * measured against the monthly price, which is the struck figure), the
+ * free-domain bonus line under the price, and the sale countdown, which only
+ * renders when the promotion has a real end date (BLACK_FRIDAY.ends).
  */
 
 const PCT = `${Math.round(BLACK_FRIDAY.pct * 100)}%`;
@@ -52,6 +59,7 @@ const BURST = (() => {
 export function BlackFridayProductHero({ id, groupId, headline, bullets, guarantee = "30-day money-back guarantee", ctaHref }: BlackFridayProductHeroProps) {
   const starter = groupById(groupId)?.plans.find((p) => p.tier === "starter") as Plan;
   const LONG = quote(starter, "triennially");
+  const upTo = `${maxDealPct(groupId)}%`;
   const headingId = `${id}-heading`;
   return (
     <section
@@ -67,7 +75,7 @@ export function BlackFridayProductHero({ id, groupId, headline, bullets, guarant
         <div className="grid items-center gap-12 lg:grid-cols-[1.2fr_0.8fr] lg:gap-8 xl:grid-cols-[1fr_1fr]">
           <div>
             <p className="font-display text-[clamp(2.5rem,1.6rem+3vw,3.5rem)] leading-[1.05] font-medium tracking-[-0.035em] text-brand-400">
-              {tx(PCT)}{tx(" off")}</p>
+              {tx(`Up to ${upTo} off`)}</p>
             <h1
               id={headingId}
               className="mt-1 max-w-[560px] font-display text-[clamp(2.5rem,1.6rem+3vw,3.5rem)] leading-[1.05] font-medium tracking-[-0.035em] text-white"
@@ -87,7 +95,7 @@ export function BlackFridayProductHero({ id, groupId, headline, bullets, guarant
               <span>{tx("From")}</span>
               <s className="text-white/80">
                 <span className="sr-only">{tx("regular price ")}</span>
-                {tx(formatPrice(LONG.perMonth))}
+                {tx(formatPrice(LONG.monthlyRate))}
               </s>
               {LONG.bf && (
                 <span className="relative inline-flex items-center rounded-r-lg rounded-l-md bg-error-fill py-1.5 pr-3 pl-5 font-semibold text-white [clip-path:polygon(10px_0,100%_0,100%_100%,10px_100%,0_50%)]">
@@ -96,6 +104,7 @@ export function BlackFridayProductHero({ id, groupId, headline, bullets, guarant
                   {tx(formatPrice(LONG.bf.perMonth))}{tx("/mo")}</span>
               )}
             </p>
+            <p className="mt-3 text-body font-semibold text-brand-300">{tx("+ Free domain for 1 year")}</p>
             {LONG.bf && (
               <p className="mt-2 max-w-[520px] text-small text-white/70">
                 {tx(starter.name)}{tx(" on 36 months: ")}{tx(formatPrice(LONG.bf.today))}{tx(" today (regular ")}{tx(formatPrice(LONG.today))}{tx("), renews at")}{" "}
@@ -107,20 +116,25 @@ export function BlackFridayProductHero({ id, groupId, headline, bullets, guarant
               href={lh(ctaHref)}
               className="mt-8 inline-flex h-12 min-w-[185px] items-center justify-center rounded-md bg-white px-8 text-body font-semibold text-fg transition-colors hover:bg-canvas-inset focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >{tx("Claim deal")}</a>
+            {BLACK_FRIDAY.ends && (
+              <div className="mt-8 flex justify-start [&>div]:items-start">
+                <DealCountdown endsAt={BLACK_FRIDAY.ends} />
+              </div>
+            )}
             <p className="mt-4 flex items-center gap-2 text-body text-white">
               <ShieldCheck className="size-4 shrink-0" />
               {tx(guarantee)}
             </p>
           </div>
 
-          <BurstArt targetId={tx(id)} />
+          <BurstArt targetId={tx(id)} sticker={`${upTo} off`} />
         </div>
       </Grid>
     </section>
   );
 }
 
-function BurstArt({ targetId }: { targetId: string }) {
+function BurstArt({ targetId, sticker }: { targetId: string; sticker: string }) {
   return (
     <div className="relative mx-auto aspect-square w-full max-w-[360px] sm:max-w-[480px] lg:max-w-[540px]">
       <div aria-hidden="true" className="absolute inset-0">
@@ -152,7 +166,7 @@ function BurstArt({ targetId }: { targetId: string }) {
 
         {/* Tilted sale sticker */}
         <span className="absolute right-[4%] bottom-[20%] -rotate-[12deg] rounded-full bg-error-fill px-5 py-2 font-display text-[clamp(1.25rem,0.9rem+1.2vw,1.75rem)] font-semibold tracking-[-0.02em] text-white shadow-[0_14px_30px_-12px_rgb(231_58_71/0.8)] animate-float-slow">
-          {tx(PCT)}{tx(" off")}</span>
+          {tx(sticker)}</span>
       </div>
 
       <div className="absolute right-0 bottom-0 sm:-right-4">

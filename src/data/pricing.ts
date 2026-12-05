@@ -358,8 +358,13 @@ export const TERMS: readonly { key: TermKey; months: number; label: string }[] =
   { key: "triennially", months: 36, label: "36 months" },
 ];
 
-/** The term the cards open on, and the one marked "Best value". */
-export const DEFAULT_TERM: TermKey = "annually";
+/**
+ * The term the cards open on, and the one marked "Best value".
+ * 2026-12-05: every plan grid opens on the LONGEST term, the way the reference
+ * opens on its longest (Edgar: "same sale strategy on all the services pages").
+ * WHMCS has no 48-month cycle, so that is 36.
+ */
+export const DEFAULT_TERM: TermKey = "triennially";
 export const BEST_TERM: TermKey = "triennially";
 
 /**
@@ -518,6 +523,24 @@ export function quote(plan: Plan, key: TermKey): TermQuote {
 export const lowestRate = Math.min(
   ...planGroups.flatMap((g) => g.plans.map((p) => p.monthly)),
 );
+
+/**
+ * The card's "% off": what this term costs per month (sale price while the sale
+ * runs) against the plan's own no-commitment monthly price. Both are real
+ * WHMCS prices; this is how the reference measures its own "% off". It is NOT
+ * the 37% promo figure, which is already inside the sale price.
+ */
+export function dealPct(plan: Plan, key: TermKey = "triennially"): number {
+  const q = quote(plan, key);
+  const perMonth = q.bf?.perMonth ?? q.perMonth;
+  return Math.max(0, Math.round((1 - perMonth / q.monthlyRate) * 100));
+}
+
+/** Highest saving on any plan (36 months), for "Up to N% off" copy. */
+export function maxDealPct(groupId?: string): number {
+  const groups = groupId ? planGroups.filter((g) => g.id === groupId) : planGroups;
+  return Math.max(...groups.flatMap((g) => g.plans.map((p) => dealPct(p))));
+}
 
 /** `lowestRate` with the Black Friday price applied while the sale runs (first month, monthly term). */
 export const lowestSaleRate = blackFridayActive() ? bfPrice(lowestRate) : lowestRate;

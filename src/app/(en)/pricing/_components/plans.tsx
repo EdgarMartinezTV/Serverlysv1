@@ -132,7 +132,6 @@ export function Plans({ tlds }: { tlds: readonly Tld[] }) {
                 <TermSelect />
               </div>
               <PlanGrid group={active} />
-              <IncludedEverywhere group={active} />
               <div className="mt-10 flex flex-col items-center gap-4 text-center">
                 <p className="text-micro text-fg-muted">{tx("Prices are per month for the term you pick, paid upfront. Every term renews at the same price.")}</p>
                 <a
@@ -162,50 +161,3 @@ function PlanGrid({ group }: { group: string }) {
   );
 }
 
-/**
- * The store's feature list, printed ONCE (it is identical on every tier) and
- * grouped so it reads as three short lists rather than thirteen lines. The
- * wording is the store's own, from data/pricing.ts — sorted here, not edited.
- */
-function IncludedEverywhere({ group }: { group: string }) {
-  const g = groupById(group);
-  if (!g) return null;
-  const all = g.plans[0].includes;
-  const buckets: Array<{ title: string; icon: "gauge" | "shield" | "wrench"; test: RegExp }> = [
-    { title: "Speed", icon: "gauge", test: /nvme|bandwidth|litespeed|cache|caching|cloudflare/i },
-    { title: "Security and backups", icon: "shield", test: /ssl|backup|money-back/i },
-    { title: "Tools and help", icon: "wrench", test: /./ },
-  ];
-  const used = new Set<string>();
-  const groups = buckets.map((b) => {
-    const items = all.filter((f) => !used.has(f) && b.test.test(f));
-    items.forEach((f) => used.add(f));
-    return { ...b, items };
-  });
-
-  return (
-    <div className="mt-6 rounded-2xl bg-canvas p-7 ring-1 ring-line sm:p-8">
-      <h3 className="text-h4 font-medium text-fg">{tx("Every plan includes")}</h3>
-      <div className="mt-6 grid gap-8 md:grid-cols-3">
-        {groups.map((b) => (
-          <div key={b.title}>
-            <p className="flex items-center gap-2 text-small font-semibold text-fg">
-              <span className="inline-flex size-7 items-center justify-center rounded-lg bg-brand-50 text-primary">
-                <NavIcon name={b.icon} className="h-4 w-4" />
-              </span>
-              {tx(b.title)}
-            </p>
-            <ul className="mt-4 flex flex-col gap-2.5">
-              {b.items.map((f) => (
-                <li key={f} className="flex items-start gap-2.5 text-small text-fg-secondary">
-                  <Check className="mt-0.5 size-4 shrink-0 text-success-fill" />
-                  {tx(f)}
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}

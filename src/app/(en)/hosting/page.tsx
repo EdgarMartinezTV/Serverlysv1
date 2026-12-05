@@ -5,12 +5,13 @@ import { ProductFit } from "@/components/sections/product-fit";
 import { Migration } from "@/components/sections/migration";
 import { FaqSection } from "@/components/sections/faq";
 import { FinalCta } from "@/components/sections/final-cta";
-import { PricingBand } from "@/components/home/pricing-band";
+import { DealPlans } from "@/components/home/deal-plans";
+import { BlackFridayProductHero } from "@/components/sections/black-friday-product-hero";
 import { JsonLd } from "@/components/ui/json-ld";
 import { HostingConsole } from "@/components/product-ui/live/hosting-console";
 import { HostingMock, DomainMock } from "@/components/product-ui/mocks";
 import { billing } from "@/data/company";
-import { groupById, formatPrice } from "@/data/pricing";
+import { blackFridayActive, groupById, formatPrice } from "@/data/pricing";
 import { faqsFor } from "@/data/faqs";
 import { pageMetadata, faqGraph, productGraph } from "@/lib/seo";
 import { PageBreadcrumbs } from "@/components/ui/page-breadcrumbs";
@@ -47,6 +48,16 @@ export default function HostingPage() {
       />
       <JsonLd data={faqGraph(faqs, "/hosting")} />
 
+      {/* 2026-12-05: while the sale runs, the page opens on the deal (same hero as /cloud-hosting). */}
+      {blackFridayActive() ? (
+        <BlackFridayProductHero
+          id="hosting-bf-hero"
+          groupId="cloud"
+          headline={tx("Web hosting for small business")}
+          bullets={tx(["Cloud, WordPress and WooCommerce plans on one fast stack", "Unlimited NVMe storage and daily backups", "Free migration and a free AI website chat"])}
+          ctaHref="#plans"
+        />
+      ) : (
       <ProductHero
         eyebrow={tx("Web hosting")}
         title={tx("Web hosting for small business, on one fast stack.")}
@@ -62,6 +73,7 @@ export default function HostingPage() {
         secondary={{ label: "Talk to an expert", href: billing.sales }}
         visual={<HostingConsole />}
       />
+      )}
 
       <ProductFit />
 
@@ -109,7 +121,7 @@ export default function HostingPage() {
         surface="light"
       />
 
-      <PricingBand />
+      <DealPlans />
       <Migration />
       <FaqSection items={tx(faqs)} />
       {/* This page owns an id="plans" section, so the closing CTA scrolls

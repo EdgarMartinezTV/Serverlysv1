@@ -2,13 +2,14 @@ import { PageBreadcrumbs } from "@/components/ui/page-breadcrumbs";
 import { JsonLd } from "@/components/ui/json-ld";
 import { Faqs } from "@/components/ref/faqs";
 import { Grid, ShieldCheck } from "@/components/ref/kit";
-import { BLACK_FRIDAY, blackFridayActive, lowestRate, lowestSaleRate, planGroups } from "@/data/pricing";
+import { BLACK_FRIDAY, blackFridayActive, lowestRate, lowestSaleRate, maxDealPct, planGroups } from "@/data/pricing";
 import { faqGraph, pageMetadata, productGraph } from "@/lib/seo";
 import { FAQS, FAQ_HEAD, HERO } from "./_content";
 import { Plans } from "./_components/plans";
 import { getTldPricing } from "@/lib/domains/pricing";
 import { Compare } from "./_components/compare";
 import { t as tx } from "@/i18n/t";
+import { DealCountdown } from "@/components/campaign/deal-countdown";
 
 /**
  * Plans & pricing.
@@ -123,6 +124,12 @@ export default async function PricingPage() {
           className="absolute inset-0 -z-10 bg-[radial-gradient(60%_70%_at_50%_120%,rgb(0_0_255/0.55)_0%,transparent_70%)]"
         />
         <Grid>
+          {/* 2026-12-05: the sale leads the page, as on the reference's pricing page. */}
+          {blackFridayActive() && (
+            <p className="mx-auto mb-5 w-fit rounded-full bg-white/10 px-4 py-1.5 text-center text-small font-semibold text-white ring-1 ring-white/20">
+              {tx(`Christmas Sale: up to ${maxDealPct()}% off + free domain for 1 year`)}
+            </p>
+          )}
           <h1
             id="pricing-heading"
             className="display-xl mx-auto max-w-[760px] text-center text-white"
@@ -144,6 +151,11 @@ export default async function PricingPage() {
               );
             })}
           </ul>
+          {BLACK_FRIDAY.ends && (
+            <div className="mt-8 flex justify-center">
+              <DealCountdown endsAt={BLACK_FRIDAY.ends} />
+            </div>
+          )}
         </Grid>
 
         <Plans tlds={tx(featured)} />

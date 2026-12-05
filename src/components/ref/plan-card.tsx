@@ -1,7 +1,7 @@
 "use client";
 
 import { cn } from "@/lib/utils";
-import { BLACK_FRIDAY, formatPrice, orderUrl, quote, type Plan, type PlanGroup } from "@/data/pricing";
+import { dealPct, formatPrice, orderUrl, quote, type Plan, type PlanGroup } from "@/data/pricing";
 import { Check } from "./kit";
 import { useTerm } from "./term";
 import { t as tx } from "@/i18n/t";
@@ -35,9 +35,9 @@ import { lh } from "@/i18n/href";
  * Cards in one row share their rows (CSS subgrid): the badge row, name, summary,
  * prices, CTA and everything after line up across the grid even when the
  * featured card's pills wrap to a second line. Callers put this on the <li>
- * wrapping each card; the card itself spans the same 13 rows.
+ * wrapping each card; the card itself spans the same 12 rows.
  */
-export const PLAN_CARD_ITEM = "row-span-13 grid grid-rows-subgrid gap-y-0";
+export const PLAN_CARD_ITEM = "row-span-12 grid grid-rows-subgrid gap-y-0";
 
 /**
  * 2026-10-26: priced for the term picked in the nearest <TermSelect> (Hostinger's
@@ -64,32 +64,32 @@ export function PlanCard({
   const { term } = useTerm();
   const q = quote(plan, term);
   const bf = q.bf;
-  const bfPct = `${Math.round(BLACK_FRIDAY.pct * 100)}% off`;
-  const pill = bf
-    ? featured ? `Most popular · Christmas Sale ${bfPct}` : `Christmas Sale · ${bfPct}`
-    : featured
-      ? q.savePct ? `Most popular · ${q.savePct}% off` : "Most popular"
-      : q.savePct ? `${q.savePct}% off` : "No commitment";
-  /* During Black Friday the struck figure is this term's regular per-month
-     price and the big one is the sale price; otherwise the monthly rate vs the
-     term rate, as before. */
-  const struck = bf ? q.perMonth : q.monthlyRate;
-  const showStruck = Boolean(bf) || Boolean(q.savePct);
+  /* 2026-12-05, the reference's card grammar (same as the homepage deal cards):
+     ONE "% off" figure, measured against the plan's no-commitment monthly
+     price, which is the figure struck through above the price. While the sale
+     runs the big price is the sale price, so the % includes the 37% promo. */
+  const pct = dealPct(plan, q.key);
+  const pill = featured ? (pct ? `Most popular · ${pct}% off` : "Most popular") : pct ? `${pct}% off` : "No commitment";
+  const struck = q.monthlyRate;
+  const showStruck = pct > 0;
   const big = bf ? bf.perMonth : q.perMonth;
 
-  const resources = [
+  /* EVERY line of the WHMCS product description (tblproducts.description):
+     the three per-tier specs, then the group's shared list in the store's own
+     order, plus the free first-year domain on the terms WHMCS gives it. */
+  const features = [
     plan.specs.sites,
     plan.specs.visits,
     `${plan.specs.memory} RAM`,
-    `${plan.specs.storage} storage`,
-    `${plan.specs.transfer} bandwidth`,
+    ...(q.freeDomain ? ["Free domain for 1 year"] : []),
+    ...plan.includes,
   ];
 
   return (
     <div
       data-convoai-target={`${group.id}-${plan.tier}`}
       className={cn(
-        "relative row-span-13 grid grid-rows-subgrid gap-y-0 overflow-hidden rounded-2xl p-6",
+        "relative row-span-12 grid grid-rows-subgrid gap-y-0 overflow-hidden rounded-2xl p-6",
         surface === "dark"
           ? featured
             ? "bg-[#2a2a2e] ring-1 ring-white/20"
@@ -145,6 +145,15 @@ export function PlanCard({
         </span>
         <span className={cn("text-body", dark ? "text-fg-on-dark-secondary" : "text-fg-secondary")}>{tx("/mo")}</span>
       </p>
+      {/* The bonus line under the price, where the reference puts "+3 months free". */}
+      <p
+        className={cn(
+          "relative mt-2 text-small font-semibold",
+          q.freeDomain ? (dark ? "text-primary-on-dark" : "text-success") : dark ? "text-fg-on-dark-muted" : "text-fg-muted",
+        )}
+      >
+        {q.freeDomain ? tx("+ Free domain for 1 year") : tx("Free domain on 12 months or longer")}
+      </p>
 
       <a
         href={lh(orderUrl(group, plan, q.key))}
@@ -168,21 +177,13 @@ export function PlanCard({
           : q.months === 1
             ? tx(`Today you pay ${formatPrice(q.today)}${q.setup ? `, including a one-off ${formatPrice(q.setup)} setup fee` : ""}. Renews at ${formatPrice(q.total)}/mo. Cancel anytime.`)
             : tx(`Today you pay ${formatPrice(q.today)} for ${q.months} months. Renews at the same price. Cancel anytime.`)}
-        <span className={cn("mt-1.5 flex items-center gap-1.5 font-medium", dark ? "text-white" : "text-fg")}>
-          {q.freeDomain ? (
-            <>
-              <Check className={cn("size-3.5 shrink-0", dark ? "text-primary-on-dark" : "text-success-fill")} />{tx("Free domain for the first year")}</>
-          ) : (
-            <span className={dark ? "text-fg-on-dark-muted" : "text-fg-muted"}>{tx("Free domain on 12 months or longer")}</span>
-          )}
-        </span>
       </p>
 
       <span aria-hidden className={cn("relative my-6 block h-px", dark ? "bg-white/12" : "bg-line")} />
 
-      <p className={cn("relative text-small font-semibold", dark ? "text-white" : "text-fg")}>{tx("Resources")}</p>
+      <p className={cn("relative text-small font-semibold", dark ? "text-white" : "text-fg")}>{tx("What's included")}</p>
       <ul className="relative mt-3 flex flex-col gap-2.5">
-        {resources.map((f) => (
+        {features.map((f) => (
           <li key={f} className={cn("flex items-start gap-2.5 text-small", dark ? "text-white" : "text-fg")}>
             <Check className={cn("mt-0.5 size-4 shrink-0", dark ? "text-primary-on-dark" : "text-success-fill")} />
             <span className="flex-1">{tx(f)}</span>
@@ -190,8 +191,6 @@ export function PlanCard({
         ))}
       </ul>
 
-      <p className={cn("relative mt-6 text-small font-semibold", dark ? "text-white" : "text-fg")}>{tx("Included")}</p>
-      <p className={cn("relative mt-2 text-small", dark ? "text-fg-on-dark-secondary" : "text-fg-secondary")}>{tx("Free SSL, daily backups, free migration and ConvoAI Essentials AI website chat, the same on every plan.")}</p>
 
       {why && (
         <div className="relative self-end pt-6">
