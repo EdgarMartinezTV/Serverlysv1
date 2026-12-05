@@ -30,7 +30,7 @@ export const medical: Industry = {
       { question: "Is the website HIPAA compliant?", answer: "The website's general contact form is labeled not to be used for health information. Intake that needs it goes through your portal or a HIPAA-compliant form from a vendor that signs a BAA with you. We set up that connection; Serverlys does not sign BAAs or claim HIPAA compliance itself." },
       { question: "Can we list on Zocdoc and still take bookings on our own site?", answer: "Yes. We can add a Zocdoc booking widget or link alongside your own scheduling, so patients who find you either way can book. Which one leads is your choice." },
       { question: "Do you write the medical content?", answer: "We structure each service page and can draft it from your notes, but anything medical needs a clinician's review. Nothing goes live without your approval, and we do not write outcome claims." },
-      { question: "How much does a medical practice website cost?", answer: "Custom design starts at $1,399 for Starter, $1,899 for Plus and $2,699 for Pro, as one-time project prices scoped in writing first. Multi-provider or multi-location practices usually fit Plus or Pro. Hosting is billed separately each month." },
+      { question: "How much does a medical practice website cost?", answer: "Custom design starts at $1,399 for Starter, $1,899 for Plus and $2,699 for Pro, as one-time project prices scoped in writing first. Multi-provider or multi-location practices usually fit Plus or Pro. Hosting is billed separately each month, except on the high-end Signature plan ($5,295.95), which includes an online store, payments, bookings and 12 months of hosting." },
     ],
   },
   es: {
@@ -60,7 +60,7 @@ export const medical: Industry = {
       { question: "¿El sitio web cumple con HIPAA?", answer: "El formulario de contacto general del sitio indica que no debe usarse para información de salud. Lo que sí la necesita pasa por su portal o por un formulario compatible con HIPAA de un proveedor que firma un BAA con usted. Nosotros hacemos esa conexión; Serverlys no firma BAA ni afirma cumplir con HIPAA por sí mismo." },
       { question: "¿Podemos estar en Zocdoc y también recibir citas en nuestro sitio?", answer: "Sí. Podemos añadir el widget o enlace de Zocdoc junto a su propio sistema de citas, para que el paciente reserve por donde lo haya encontrado. Cuál va primero lo decide usted." },
       { question: "¿Ustedes escriben el contenido médico?", answer: "Estructuramos cada página de servicio y podemos redactarla a partir de sus notas, pero todo lo médico necesita la revisión de un profesional. Nada se publica sin su aprobación y no escribimos promesas de resultados." },
-      { question: "¿Cuánto cuesta un sitio web para un consultorio médico?", answer: "El diseño a medida empieza en $1,399 con Starter, $1,899 con Plus y $2,699 con Pro, como precios únicos de proyecto acordados por escrito primero. Los consultorios con varios proveedores o sedes suelen necesitar Plus o Pro. El hosting se cobra aparte cada mes." },
+      { question: "¿Cuánto cuesta un sitio web para un consultorio médico?", answer: "El diseño a medida empieza en $1,399 con Starter, $1,899 con Plus y $2,699 con Pro, como precios únicos de proyecto acordados por escrito primero. Los consultorios con varios proveedores o sedes suelen necesitar Plus o Pro. El hosting se cobra aparte cada mes, excepto en el plan premium Signature ($5,295.95), que incluye tienda en línea, pagos, reservas y 12 meses de hosting." },
     ],
   },
 };

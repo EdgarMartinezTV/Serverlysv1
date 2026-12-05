@@ -24,7 +24,7 @@ export const salon: Industry = {
     faq: [
       { question: "Can my website use the booking system I already have?", answer: "Yes. We link or embed the booking system you already use, so appointments keep landing in the calendar your team works from. We do not move you to a new system unless you ask." },
       { question: "Can I update prices and photos myself?", answer: "Yes. The site is built on WordPress and we show you how to edit services, prices and the gallery. If you would rather not, site management plans cover changes for you." },
-      { question: "How much does a salon website cost?", answer: "Custom design starts at $1,399 for the Starter plan, $1,899 for Plus and $2,699 for Pro, as one-time project prices scoped in writing first. Hosting is billed separately each month." },
+      { question: "How much does a salon website cost?", answer: "Custom design starts at $1,399 for the Starter plan, $1,899 for Plus and $2,699 for Pro, as one-time project prices scoped in writing first. Hosting is billed separately each month, except on the high-end Signature plan ($5,295.95), which includes an online store, payments, bookings and 12 months of hosting." },
       { question: "How long does it take?", answer: "It depends on the plan and how quickly photos, prices and team details arrive, so we do not publish a number we would have to caveat. You get a timeline with your written scope, before you commit." },
       { question: "Will it work on phones?", answer: "Yes. Most salon clients book on a phone, so the site is designed for small screens first and tested on them before launch." },
     ],
@@ -50,7 +50,7 @@ export const salon: Industry = {
     faq: [
       { question: "¿Mi sitio puede usar el sistema de reservas que ya tengo?", answer: "Sí. Enlazamos o integramos el sistema de reservas que ya usa, para que las citas sigan llegando al calendario con el que trabaja su equipo. No le cambiamos de sistema a menos que lo pida." },
       { question: "¿Puedo actualizar precios y fotos yo mismo?", answer: "Sí. El sitio está hecho en WordPress y le enseñamos a editar servicios, precios y la galería. Si prefiere no hacerlo, los planes de mantenimiento incluyen los cambios." },
-      { question: "¿Cuánto cuesta un sitio web para un salón?", answer: "El diseño a medida empieza en $1,399 con el plan Starter, $1,899 con Plus y $2,699 con Pro, como precios únicos de proyecto acordados por escrito primero. El hosting se cobra aparte cada mes." },
+      { question: "¿Cuánto cuesta un sitio web para un salón?", answer: "El diseño a medida empieza en $1,399 con el plan Starter, $1,899 con Plus y $2,699 con Pro, como precios únicos de proyecto acordados por escrito primero. El hosting se cobra aparte cada mes, excepto en el plan premium Signature ($5,295.95), que incluye tienda en línea, pagos, reservas y 12 meses de hosting." },
       { question: "¿Cuánto tiempo tarda?", answer: "Depende del plan y de lo rápido que lleguen las fotos, los precios y los datos del equipo, así que no publicamos un número con letra pequeña. Recibe un calendario junto con el alcance por escrito, antes de comprometerse." },
       { question: "¿Funciona en celulares?", answer: "Sí. La mayoría de los clientes de un salón reservan desde el celular, así que el sitio se diseña primero para pantallas pequeñas y se prueba en ellas antes del lanzamiento." },
     ],

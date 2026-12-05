@@ -339,24 +339,25 @@ function Pricing({ copy }: { copy: CleaningCopy }) {
         <Label className="text-center">{p.label}</Label>
         <Heading id="cl-pricing-heading">{p.title}</Heading>
         <p className={cn("mx-auto mt-5 max-w-[680px] text-center text-[17px] leading-[1.6]", MUTED)}>{p.intro}</p>
-        <ul className="mt-14 grid gap-4 lg:grid-cols-3">
+        <ul className="mt-14 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
           {designPlans.map((plan, i) => {
-            const featured = plan.id === "plus";
+            /* "featured" = white-on-colour text: Plus (blue) and Signature (dark, high-end). */
+            const featured = plan.id === "plus" || plan.id === "signature";
             return (
               <Reveal
                 as="li"
                 key={plan.id}
                 delay={i * 80}
-                className={cn("flex flex-col rounded-[24px] p-7 sm:p-8", featured ? "bg-primary text-white" : "bg-[#f4f4f7] text-[#0b1530]")}
+                className={cn("flex flex-col rounded-[24px] p-7 sm:p-8", plan.id === "signature" ? "bg-[radial-gradient(120%_60%_at_50%_0%,rgb(0_0_255/0.45)_0%,transparent_60%),linear-gradient(180deg,#0b1530_0%,#040814_100%)] text-white" : featured ? "bg-primary text-white" : "bg-[#f4f4f7] text-[#0b1530]")}
               >
                 <h3 className="text-[22px] font-semibold text-current">{plan.name}</h3>
                 <p className={cn("mt-2 text-[14px] leading-[1.55]", featured ? "text-white/85" : "text-[#5b6472]")}>{p.fit[plan.id]}</p>
-                <p className="mt-6 flex items-baseline gap-2">
+                <p className="mt-6 flex flex-wrap items-baseline gap-x-2 gap-y-1">
                   <span className={cn("text-[13px] font-medium", featured ? "text-white/85" : "text-[#5b6472]")}>{p.from}</span>
                   <span className="tabular text-[42px] leading-none font-semibold tracking-[-0.03em]">{formatDesignPrice(plan.price)}</span>
                   <span className={cn("text-[13px] font-medium", featured ? "text-white/85" : "text-[#5b6472]")}>{p.oneTime}</span>
                 </p>
-                <p className={cn("mt-6 text-[13px] font-semibold", featured ? "text-white/85" : "text-[#5b6472]")}>{p.includesTitle}</p>
+                <p className={cn("mt-6 text-[13px] font-semibold", featured ? "text-white/85" : "text-[#5b6472]")}>{plan.features ? p.includesOwnTitle : p.includesTitle}</p>
                 <ul className="mt-3 flex flex-col gap-2.5">
                   {designFeatures(plan).map((feat) => (
                     <li key={feat} className="flex gap-2.5 text-[15px]">

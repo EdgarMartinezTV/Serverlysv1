@@ -47,7 +47,7 @@ export const metadata = pageMetadata({
   path: PATH,
 });
 
-const PLAN_ICON = { starter: "layout", plus: "growth", pro: "building" } as const;
+const PLAN_ICON = { starter: "layout", plus: "growth", pro: "building", signature: "rocket" } as const;
 
 /** Service schema with the three plan prices as an OfferCatalog. */
 function designServiceGraph() {
@@ -152,14 +152,22 @@ export default function WebsiteDesignPage() {
         id="design-plans-heading"
         title="Website design plans and pricing"
         footnote="Starting prices, one-time, plus tax. Every project is scoped in writing before any of it starts."
+        columns={4}
       >
+        {/* Four plans, 2026-12-05: Plus is the highlighted "Most popular" pick,
+            Signature the dark high-end card on the right that anchors the
+            price scale (data/design-plans.ts). */}
         {designPlans.map((p, i) => {
           const blue = p.id === "plus";
+          const dark = p.id === "signature";
+          const on = blue || dark;
           return (
             <PanelCard
               key={p.id}
               delay={i * 80}
               blue={blue}
+              dark={dark}
+              badge={p.badge}
               icon={PLAN_ICON[p.id]}
               name={p.name}
               summary={p.summary}
@@ -168,7 +176,7 @@ export default function WebsiteDesignPage() {
                   <p
                     className={cn(
                       "text-[13px] font-semibold",
-                      blue ? "text-white/85" : MUTED,
+                      on ? "text-white/85" : MUTED,
                     )}
                   >
                     Starting at
@@ -176,7 +184,7 @@ export default function WebsiteDesignPage() {
                   <p
                     className={cn(
                       "tabular mt-1 text-[40px] leading-none font-semibold tracking-[-0.03em]",
-                      blue ? "text-white" : INK,
+                      on ? "text-white" : INK,
                     )}
                   >
                     {formatDesignPrice(p.price)}

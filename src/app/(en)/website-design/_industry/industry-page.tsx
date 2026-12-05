@@ -31,7 +31,7 @@ const UI = {
     pages: "Pages we usually build",
     integrations: "Tools we connect",
     plans: "Plans and prices",
-    plansLede: "One-time project prices, scoped in writing before you commit. Hosting is billed separately.",
+    plansLede: "One-time project prices, scoped in writing before you commit. Hosting is billed separately, except on Signature, which includes 12 months.",
     choose: "Choose",
     talk: "Talk to us first",
     start: "Start your website",
@@ -45,7 +45,7 @@ const UI = {
     pages: "Páginas que solemos construir",
     integrations: "Herramientas que conectamos",
     plans: "Planes y precios",
-    plansLede: "Precios únicos de proyecto, acordados por escrito antes de comprometerse. El hosting se cobra aparte.",
+    plansLede: "Precios únicos de proyecto, acordados por escrito antes de comprometerse. El hosting se cobra aparte, excepto en Signature, que incluye 12 meses.",
     choose: "Elegir",
     talk: "Hablar con nosotros primero",
     start: "Empezar su sitio web",
@@ -215,7 +215,7 @@ export function IndustryPage({ industry, locale }: { industry: Industry; locale:
 
       <Band id="plans" labelledBy="ind-plans">
         <Heading id="ind-plans" title={ui.plans} lede={ui.plansLede} />
-        <ul className="mx-auto mt-12 grid max-w-[1080px] gap-4 md:grid-cols-3">
+        <ul className="mx-auto mt-12 grid max-w-[1280px] gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {designPlans.map((p) => (
             <li key={p.id} className="flex flex-col rounded-2xl bg-canvas p-6 ring-1 ring-line">
               <h3 className="text-body-lg font-semibold text-fg">{p.name}</h3>

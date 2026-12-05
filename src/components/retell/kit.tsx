@@ -592,6 +592,7 @@ export function Tick({ onBlue }: { onBlue?: boolean }) {
 /** One card in the grey pricing panel. `blue` is the reference's highlighted tier. */
 export function PanelCard({
   blue = false,
+  dark = false,
   icon,
   name,
   badge,
@@ -604,6 +605,8 @@ export function PanelCard({
   children,
 }: {
   blue?: boolean;
+  /** The high-end card: near-black with a blue glow, white text (2026-12-05). */
+  dark?: boolean;
   icon: IconName;
   name: string;
   badge?: string;
@@ -616,13 +619,18 @@ export function PanelCard({
   delay?: number;
   children?: React.ReactNode;
 }) {
+  const on = blue || dark;
   return (
     <Reveal
       as="article"
       delay={delay}
       className={cn(
         "flex flex-col rounded-[18px] p-7",
-        blue ? "bg-primary text-white" : "bg-transparent",
+        blue
+          ? "bg-primary text-white"
+          : dark
+            ? "bg-[radial-gradient(120%_60%_at_50%_0%,rgb(0_0_255/0.45)_0%,transparent_60%),linear-gradient(180deg,#0b1530_0%,#040814_100%)] text-white shadow-[0_24px_60px_-24px_rgb(4_8_20/0.6)]"
+            : "bg-transparent",
       )}
     >
       <span className="flex size-10 items-center justify-center rounded-lg bg-white text-primary shadow-sm">
@@ -631,7 +639,7 @@ export function PanelCard({
       <h3
         className={cn(
           "mt-7 flex flex-wrap items-center gap-2 text-[22px] font-semibold tracking-[-0.01em]",
-          blue ? "text-white" : INK,
+          on ? "text-white" : INK,
         )}
       >
         {tx(name)}
@@ -644,7 +652,7 @@ export function PanelCard({
       <p
         className={cn(
           "mt-2 min-h-12 text-[14px] leading-[1.55]",
-          blue ? "text-white/80" : MUTED,
+          on ? "text-white/80" : MUTED,
         )}
       >
         {tx(summary)}
@@ -654,7 +662,7 @@ export function PanelCard({
         href={lh(cta.href)}
         className={cn(
           "mt-6 flex h-11 items-center justify-center rounded-md text-[14px] font-semibold transition-colors",
-          blue
+          on
             ? "bg-white text-[#0b1530] hover:bg-white/90"
             : "bg-white text-[#0b1530] ring-1 ring-black/[0.08] hover:bg-[#f7f7f8]",
         )}
@@ -667,7 +675,7 @@ export function PanelCard({
             <p
               className={cn(
                 "mt-7 text-[13px] font-semibold",
-                blue ? "text-white" : INK,
+                on ? "text-white" : INK,
               )}
             >
               {tx(listTitle)}
@@ -679,10 +687,10 @@ export function PanelCard({
                 key={f}
                 className={cn(
                   "flex gap-3 text-[14px] leading-[1.5]",
-                  blue ? "text-white" : "text-[#2b3442]",
+                  on ? "text-white" : "text-[#2b3442]",
                 )}
               >
-                <Tick onBlue={blue} />
+                <Tick onBlue={on} />
                 {tx(f)}
               </li>
             ))}

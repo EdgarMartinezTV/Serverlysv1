@@ -194,12 +194,15 @@ export const en = {
     oneTime: "one-time",
     subpages: "{n} subpages",
     includesTitle: "Every plan includes",
+    /** Heading for a plan with its own list (the high-end Signature plan). */
+    includesOwnTitle: "What you get",
     /** Labels for the shared plan inclusions (data/design-plans.ts); English is the source. */
     includeLabels: {} as Record<string, string>,
     fit: {
       starter: "A good fit for a new or smaller cleaning business with a few core services.",
       plus: "A good fit for established companies with more services and service-area pages.",
       pro: "A good fit for commercial and multi-service companies with lots of pages.",
+      signature: "A good fit for multi-location or commercial companies that want online booking, payments and a store, done for them.",
     },
     order: "Order {plan}",
     consult: "Ask about {plan}",
