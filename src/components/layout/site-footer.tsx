@@ -62,7 +62,7 @@ export function SiteFooter() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="bg-[#f5f5f6] font-display text-fg">
+    <footer className="bg-[#f5f5f6] font-display text-[#18181a] [&_.text-fg]:text-[#18181a] [&_.footer-link]:text-[#18181a] [&_.footer-link:hover]:text-primary">
       <div className="mx-auto w-full max-w-mega px-5 sm:px-8 lg:px-20">
         {/* ── Index ───────────────────────────────────────────────────── */}
         <nav
@@ -164,13 +164,13 @@ export function SiteFooter() {
         </div>
 
         {/* ── Bottom line: copyright left, price note right (Hostinger) ── */}
-        <div className="flex flex-col justify-between gap-3 py-8 text-small text-fg lg:flex-row lg:items-start lg:gap-10 lg:pt-12">
+        <div className="flex flex-col justify-between gap-3 py-8 text-small leading-5 text-fg lg:flex-row lg:items-start lg:gap-10 lg:pt-12">
           <div className="max-w-[760px]">
             <p>
               © <CurrentYear buildYear={tx(year)} /> {tx(company.legalName)}{tx(" – web hosting, domains, business email and websites built to bring in work, all in one place. Domain registrations are subject to the policies of ICANN and the relevant registry.")}
             </p>
             {/* min-h-6: 24px tap targets (WCAG 2.5.8). */}
-            <p className="mt-2 flex flex-wrap items-center gap-x-4 text-fg-secondary">
+            <p className="mt-2 flex flex-wrap items-center gap-x-4">
               <a href={lh(company.phoneHref)} className="tabular inline-flex min-h-6 items-center transition-colors hover:text-primary">
                 {tx(company.phone)}
               </a>
