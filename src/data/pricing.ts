@@ -258,7 +258,17 @@ const COPY = {
   wordpress: {
     storage: "Unlimited NVMe",
     transfer: "Unmetered",
-    includes: INCLUDES,
+    /* WHMCS WordPress product descriptions (pids 13-16, read 2026-12-05) word
+       these three for WordPress, like the WooCommerce store does for stores. */
+    includes: INCLUDES.map((f) =>
+      f === "FREE Website Migration"
+        ? "FREE WordPress Migrator"
+        : f === "LiteSpeed Website Cache"
+          ? "LiteSpeed WordPress Cache"
+          : f === "Auto Website Updates"
+            ? "Auto WordPress Updates"
+            : f,
+    ),
   },
   ecommerce: {
     storage: "Unlimited NVMe",

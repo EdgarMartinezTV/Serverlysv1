@@ -3318,5 +3318,17 @@
 "Get the deal":"Obtener la oferta",
 "An AI teammate comes with every plan.":"Cada plan incluye un compañero de IA.",
 "Webmail, IMAP and secure SMTP that work on your phone, in Outlook and in Apple Mail. Plus a one-time {0} setup fee.":"Webmail, IMAP y SMTP seguro que funcionan en tu teléfono, en Outlook y en Apple Mail. Más una tarifa única de configuración de {0}.",
-"deal-badge|off":"dto."
+"deal-badge|off":"dto.",
+"{0} GB RAM":"{0} GB de RAM",
+"CloudFlare/Railgun":"CloudFlare/Railgun",
+"FREE Store Migrator":"Migración de tienda GRATIS",
+"FREE WordPress Migrator":"Migración de WordPress GRATIS",
+"LiteSpeed Store Cache":"Caché de tienda LiteSpeed",
+"LiteSpeed WordPress Cache":"Caché de WordPress LiteSpeed",
+"Auto Store Updates":"Actualizaciones automáticas de la tienda",
+"Auto WordPress Updates":"Actualizaciones automáticas de WordPress",
+"{0}-Day Money-Back Guarantee":"Garantía de devolución de {0} días",
+"~{0} monthly visits":"~{0} visitas al mes",
+"{0} website":"{0} sitio web",
+"{0} websites":"{0} sitios web"
 }

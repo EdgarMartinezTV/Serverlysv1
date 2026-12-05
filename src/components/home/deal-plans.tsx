@@ -48,16 +48,17 @@ function PlanCard({ group, plan }: { group: PlanGroup; plan: Plan }) {
   const today = sale?.today ?? q.today;
   const pct = dealPct(plan);
   const featured = plan.popular;
+  /* EVERY line of the WHMCS product description (tblproducts.description,
+     identical per group, read 2026-12-05): the three per-tier specs, then the
+     group's shared list from data/pricing.ts in the store's own order and
+     wording. Plus the free first-year domain, which WHMCS gives on this term
+     (freedomain) but does not list in the description. */
   const features = [
     plan.specs.sites,
     plan.specs.visits,
-    `${plan.specs.memory} memory`,
+    `${plan.specs.memory} RAM`,
     "Free domain for 1 year",
-    `${plan.specs.storage} storage`,
-    "Free daily backups",
-    "Free SSL certificate",
-    "Free website migration",
-    "ConvoAI AI website chat included",
+    ...plan.includes,
   ];
 
   return (
