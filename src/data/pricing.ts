@@ -438,12 +438,17 @@ export type TermQuote = {
  * date ("Christmas Sale", no "until …"). To end it: set the expiry on
  * promotion #8 in WHMCS AND put the same last day in `ends` below, then
  * redeploy — static pages decide "is the sale on" when they are BUILT.
+ *
+ * 2026-12-05 (Edgar wanted Hostinger's hero countdown): ends 2026-12-31, set
+ * in BOTH places (WHMCS promo #8 expirationdate + `ends` below), so the timer
+ * counts to a real deadline. A one-shot cron on the Easypanel host redeploys
+ * at 2027-01-01 00:05 ET so the built pages drop the sale when WHMCS does.
  */
 export const BLACK_FRIDAY: { code: string; pct: number; ends: string | null } = {
   code: "BLACKFRIDAY",
   pct: 0.37,
   /** Last day the code is valid (inclusive, store time); null = no end date. */
-  ends: null,
+  ends: "2026-12-31",
 };
 
 export function blackFridayActive(now: Date = new Date()): boolean {

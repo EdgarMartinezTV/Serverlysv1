@@ -6,6 +6,8 @@ import { Wordmark } from "./wordmark";
 import { CurrentYear } from "./current-year";
 import { SocialIcon } from "./social-icon";
 import { CookieSettingsLink } from "@/components/consent/cookie-settings-link";
+import { FooterColumn } from "./footer-column";
+import { PaymentMarks } from "./payment-marks";
 import { t as tx, tc } from "@/i18n/t";
 import { lh } from "@/i18n/href";
 
@@ -35,18 +37,15 @@ import { lh } from "@/i18n/href";
  * menu panel — the footer and the open menu are the two widest surfaces on the
  * site and they line up.
  *
- * WHAT THE REFERENCE HAS THAT THIS DOES NOT: a row of accepted payment-card
- * icons. Which cards Serverlys accepts is a fact held by WHMCS, not by this
- * repo, and drawing six card logos on a guess is a claim about the business.
- * Trust tiles occupy that slot until someone confirms the real list.
- *
  * 2026-10-13, Edgar: stripped back to the reference's restraint — no help
  * strip (ConvoAI lives in the header), plain social glyphs instead of circles,
  * no tagline, no Client login pill (the header's account icon covers it),
  * tighter ~30px link rhythm. Phone and email moved to the bottom line.
  *
- * NO mobile accordion: the columns stay open. Collapsing a footer hides the
- * site's own index behind taps for no real gain.
+ * 2026-12-05, Edgar: "exactly like Hostinger". Mobile now uses Hostinger's
+ * "+" accordion (footer-column.tsx; links stay in the DOM), card logos for the
+ * methods WHMCS really takes replaced the trust tiles (payment-marks.tsx), and
+ * the bottom line is copyright left + price note right.
  *
  * Unbuilt destinations render as text, not links, via `resolveNavTarget`.
  */
@@ -59,34 +58,6 @@ import { lh } from "@/i18n/href";
 const LINK = "footer-link";
 const UNDERLINE = "footer-link-line";
 
-const TRUST = [
-  { label: "Secure checkout", sub: "SSL on every page", icon: "lock" },
-  { label: "30-day money-back", sub: "On every hosting plan", icon: "shield" },
-  { label: "Free migration", sub: "Done by our team", icon: "move" },
-] as const;
-
-function TrustIcon({ name }: { name: (typeof TRUST)[number]["icon"] }) {
-  const p = {
-    fill: "none",
-    stroke: "currentColor",
-    strokeWidth: 1.7,
-    strokeLinecap: "round" as const,
-    strokeLinejoin: "round" as const,
-  };
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true" className="size-4">
-      {name === "lock" && <path d="M7 11V8a5 5 0 0 1 10 0v3M6 11h12v9H6z" {...p} />}
-      {name === "shield" && (
-        <path
-          d="M12 3 5 6v5c0 4.4 3 7.9 7 10 4-2.1 7-5.6 7-10V6l-7-3Zm-3 9 2 2 4-4.5"
-          {...p}
-        />
-      )}
-      {name === "move" && <path d="M4 8h13l-3-3M20 16H7l3 3" {...p} />}
-    </svg>
-  );
-}
-
 export function SiteFooter() {
   const year = new Date().getFullYear();
 
@@ -96,14 +67,11 @@ export function SiteFooter() {
         {/* ── Index ───────────────────────────────────────────────────── */}
         <nav
           aria-label={tx("Footer")}
-          className="grid grid-cols-2 gap-x-6 gap-y-10 pt-12 sm:grid-cols-3 lg:flex lg:justify-between lg:gap-x-11 lg:pt-16"
+          className="flex flex-col pt-6 lg:grid lg:grid-cols-4 lg:gap-x-8 lg:gap-y-12 lg:pt-16 xl:flex xl:flex-row xl:justify-between xl:gap-x-8"
         >
           {footerNav.map((col) => (
-            <div key={col.heading} className="min-w-0">
-              <h2 className="text-body font-semibold uppercase leading-6 text-fg">
-                {tx(col.heading)}
-              </h2>
-              <ul className="mt-2 flex flex-col">
+            <FooterColumn key={col.heading} heading={tx(col.heading)}>
+              <ul className="flex flex-col lg:mt-2 xl:whitespace-nowrap">
                 {col.links.map((link) => {
                   const target = resolveNavTarget(link.href);
                   const label = (
@@ -132,12 +100,12 @@ export function SiteFooter() {
                   );
                 })}
               </ul>
-            </div>
+            </FooterColumn>
           ))}
         </nav>
 
         {/* ── Brand row: logo + social, then trust + legal ───────────── */}
-        <div className="mt-16 flex flex-col gap-6">
+        <div className="mt-10 flex flex-col gap-6 lg:mt-16">
           {/* Wraps on the narrowest phones (320px): the wordmark plus five 44px
               tap targets is ~9px wider than the screen and scrolled the page. */}
           <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
@@ -161,22 +129,11 @@ export function SiteFooter() {
             </ul>
           </div>
 
-          <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-            {/* Trust tiles in the reference's payment-logo slot: claims the
-              site makes elsewhere, not card brands we have not confirmed. */}
-            <ul className="flex flex-wrap gap-2">
-              {TRUST.map((t) => (
-                <li
-                  key={t.label}
-                  className="flex h-12 shrink-0 items-center gap-2 rounded-md bg-white px-3 text-small font-semibold text-fg ring-1 ring-line"
-                >
-                  <span className="text-primary">
-                    <TrustIcon name={t.icon} />
-                  </span>
-                  {tx(t.label)}
-                </li>
-              ))}
-            </ul>
+          <div className="flex flex-col-reverse gap-6 lg:flex-row lg:items-center lg:justify-between">
+            {/* Hostinger's card row: the methods the WHMCS checkout really
+                takes (PayPal Advanced Card: Visa, Mastercard, Amex, Discover;
+                plus PayPal itself). Checked 2026-12-05 in tblpaymentgateways. */}
+            <PaymentMarks />
 
             <ul className="flex flex-wrap items-center gap-x-5 gap-y-0 lg:justify-end">
               {legalNav.map((link) => {
@@ -206,19 +163,23 @@ export function SiteFooter() {
           </div>
         </div>
 
-        {/* ── Bottom line ─────────────────────────────────────────────── */}
-        <div className="flex flex-col justify-between gap-3 py-8 text-small text-fg-secondary lg:flex-row lg:items-center">
-          <p>
-            © <CurrentYear buildYear={tx(year)} /> {tx(company.legalName)}{tx(". All rights reserved. Domain registrations are subject to the policies of ICANN and the relevant registry.")}</p>
-          {/* min-h-6: 24px tap targets (WCAG 2.5.8); both links sit alone on their line. */}
-          <p className="flex flex-wrap items-center gap-x-4 lg:shrink-0">
-            <a href={lh(company.phoneHref)} className="tabular inline-flex min-h-6 items-center transition-colors hover:text-primary">
-              {tx(company.phone)}
-            </a>
-            <a href={lh(`mailto:${company.email}`)} className="inline-flex min-h-6 items-center transition-colors hover:text-primary">
-              {tx(emailDisplay)}
-            </a>
-          </p>
+        {/* ── Bottom line: copyright left, price note right (Hostinger) ── */}
+        <div className="flex flex-col justify-between gap-3 py-8 text-small text-fg lg:flex-row lg:items-start lg:gap-10 lg:pt-12">
+          <div className="max-w-[760px]">
+            <p>
+              © <CurrentYear buildYear={tx(year)} /> {tx(company.legalName)}{tx(" – web hosting, domains, business email and websites built to bring in work, all in one place. Domain registrations are subject to the policies of ICANN and the relevant registry.")}
+            </p>
+            {/* min-h-6: 24px tap targets (WCAG 2.5.8). */}
+            <p className="mt-2 flex flex-wrap items-center gap-x-4 text-fg-secondary">
+              <a href={lh(company.phoneHref)} className="tabular inline-flex min-h-6 items-center transition-colors hover:text-primary">
+                {tx(company.phone)}
+              </a>
+              <a href={lh(`mailto:${company.email}`)} className="inline-flex min-h-6 items-center transition-colors hover:text-primary">
+                {tx(emailDisplay)}
+              </a>
+            </p>
+          </div>
+          <p className="lg:max-w-[190px] lg:shrink-0">{tx("Prices in USD, plus applicable tax.")}</p>
         </div>
       </div>
     </footer>

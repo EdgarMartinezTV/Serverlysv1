@@ -600,6 +600,9 @@ export const primaryNav: readonly NavItem[] = [
 /* ── Footer, social, announcement (unchanged consumers) ─────────────────── */
 
 export const footerNav: readonly NavColumn[] = [
+  /* 2026-12-05, Edgar: "the footer sections look exactly like Hostinger".
+     Same column set and order as hostinger.com (Hosting, Domain, Tools,
+     Information, Company, Support) plus our Services column, one-line links. */
   {
     heading: "Hosting",
     links: [
@@ -607,36 +610,24 @@ export const footerNav: readonly NavColumn[] = [
       { label: "Cloud hosting", href: "/cloud-hosting" },
       { label: "WordPress hosting", href: "/wordpress-hosting" },
       { label: "Ecommerce hosting", href: "/ecommerce-hosting" },
-      { label: "Business email", href: "/business-email" },
       { label: "Managed hosting", href: "/managed-hosting" },
+      { label: "Business email", href: "/business-email" },
+      { label: "Daily backups", href: "/daily-backups" },
       { label: "Shared hosting", href: "/shared-hosting", status: "soon" },
       { label: "VPS hosting", href: "/vps-hosting", status: "soon" },
       { label: "Dedicated servers", href: "/dedicated-servers", status: "soon" },
     ],
   },
   {
-    heading: "Domains",
+    heading: "Domain",
     links: [
-      { label: "Domain names", href: "/domain-name" },
-      { label: "Register a domain", href: "/register-domain" },
-      { label: "Transfer a domain", href: "/transfer-domain" },
+      { label: "Domain name search", href: "/domain-name" },
+      { label: "Buy a domain", href: "/register-domain" },
+      { label: "Domain transfer", href: "/transfer-domain" },
+      { label: "Domain extensions", href: "/tld" },
       { label: "WHOIS lookup", href: "/whois-lookup" },
       { label: "DNS propagation checker", href: "/dns-propagation-checker" },
-    ],
-  },
-  {
-    heading: "AI and automation",
-    links: [
-      { label: "ConvoAI", href: "https://convoai.cloud/", external: true },
-      { label: "CallFlow AI", href: "https://callflow.serverlys.com/", external: true },
-      { label: "Automations", href: "/automations" },
-      { label: "AI tools", href: "/ai-tools" },
-    ],
-  },
-  {
-    heading: "Tools",
-    links: [
-      { label: "Snaply for Chrome", href: "/snaply" },
+      { label: "Free SSL certificate", href: "/free-ssl" },
     ],
   },
   {
@@ -650,8 +641,31 @@ export const footerNav: readonly NavColumn[] = [
       { label: "Marketing", href: "/marketing" },
       { label: "Social media", href: "/social-media" },
       { label: "Site management", href: "/site-management" },
-      { label: "Migrations", href: "/migrations" },
       { label: "Business solutions", href: "/business-solutions" },
+    ],
+  },
+  {
+    heading: "Tools",
+    links: [
+      { label: "ConvoAI", href: "https://convoai.cloud/", external: true },
+      { label: "CallFlow AI", href: "https://callflow.serverlys.com/", external: true },
+      { label: "Automations", href: "/automations" },
+      { label: "AI tools", href: "/ai-tools" },
+      { label: "Snaply for Chrome", href: "/snaply" },
+      { label: "Migrate to Serverlys", href: "/migrations" },
+    ],
+  },
+  {
+    heading: "Information",
+    links: [
+      { label: "Pricing", href: "/pricing" },
+      { label: "Renewal prices compared", href: "/web-hosting-renewal-prices" },
+      { label: "Web hosting prices 2026", href: "/blog/web-hosting-cost-2026" },
+      { label: "Hosting comparison", href: "/hosting-alternatives" },
+      { label: "Hostinger alternative", href: "/hostinger-alternative" },
+      { label: "Bluehost alternative", href: "/bluehost-alternative" },
+      { label: "GoDaddy alternative", href: "/godaddy-alternative" },
+      { label: "Sitemap", href: "/sitemap" },
     ],
   },
   {
@@ -660,28 +674,17 @@ export const footerNav: readonly NavColumn[] = [
       { label: "About us", href: "/about" },
       { label: "Our process", href: "/our-process" },
       { label: "Blog", href: "/blog" },
-      /* "Legal information" was here until 2026-09-19. It moved to the legal
-         row below as the "All legal documents" gateway — having it in both
-         places meant the hub was linked twice from one footer, which is part
-         of what made that footer read as clutter. */
+      { label: "Legal information", href: "/legal-information" },
     ],
   },
   {
-    heading: "Resources",
+    heading: "Support",
     links: [
-      { label: "Pricing", href: "/pricing" },
-      { label: "Web hosting prices 2026", href: "/blog/web-hosting-cost-2026" },
-      { label: "Renewal prices compared", href: "/web-hosting-renewal-prices" },
-      { label: "All resources", href: "/resources" },
-      { label: "Tutorials", href: "/tutorials" },
-      { label: "Hosting comparison", href: "/hosting-alternatives" },
-      { label: "Hostinger alternative", href: "/hostinger-alternative" },
-      { label: "Bluehost alternative", href: "/bluehost-alternative" },
-      { label: "GoDaddy alternative", href: "/godaddy-alternative" },
-      { label: "FAQ", href: "/faq" },
       { label: "Support", href: "/support" },
+      { label: "Tutorials", href: "/tutorials" },
+      { label: "All resources", href: "/resources" },
+      { label: "FAQ", href: "/faq" },
       { label: "Report abuse", href: "/report-abuse" },
-      { label: "Sitemap", href: "/sitemap" },
     ],
   },
 ];
