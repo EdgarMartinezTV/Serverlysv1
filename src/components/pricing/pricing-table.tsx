@@ -4,6 +4,7 @@ import { useId, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { planGroups, formatPrice, orderUrl, type PlanGroup } from "@/data/pricing";
+import { FeatureIcon } from "@/components/ref/feature-icon";
 
 /**
  * The store sells one discounted monthly rate against one standard rate, and
@@ -242,22 +243,9 @@ function PlanGrid({ group, term }: { group: PlanGroup; term: Term }) {
                 {plan.includes.map((inc) => (
                   <li
                     key={inc}
-                    className="flex items-center gap-2 text-small text-fg-secondary"
+                    className="flex items-start gap-2 text-small leading-5 text-fg-secondary"
                   >
-                    <svg
-                      viewBox="0 0 16 16"
-                      aria-hidden="true"
-                      className="h-4 w-4 shrink-0 text-success-fill"
-                    >
-                      <path
-                        d="m3.5 8.5 3 3 6-7"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.75"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
+                    <FeatureIcon text={inc} className="size-5 shrink-0 text-success-fill" />
                     {inc}
                   </li>
                 ))}

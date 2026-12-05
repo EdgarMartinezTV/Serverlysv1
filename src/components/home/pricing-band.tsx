@@ -184,7 +184,7 @@ export function PricingBand() {
                     <ul className="flex flex-col gap-3">
                       {[plan.specs.sites, plan.specs.visits, `${plan.specs.memory} memory`, "Unlimited NVMe storage", "Free SSL and daily backups"].map((spec) => (
                         <li key={spec} className="flex items-center gap-2.5 text-small">
-                          <span aria-hidden="true" className={cn("icon-check", "h-4 w-4 shrink-0", featured ? "text-primary-on-dark" : "text-success-fill")} />
+                          <FeatureIcon text={spec} className={cn("size-5 shrink-0", featured ? "text-primary-on-dark" : "text-success-fill")} />
                           <span className={featured ? "text-white" : "text-fg"}>{tx(spec)}</span>
                         </li>
                       ))}

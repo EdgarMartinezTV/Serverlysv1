@@ -5,6 +5,7 @@ import { BLACK_FRIDAY, blackFridayActive, dealPct as dealPctFor, formatPrice, ma
 import { cn } from "@/lib/utils";
 import { t as tx, tc } from "@/i18n/t";
 import { lh } from "@/i18n/href";
+import { FeatureIcon } from "@/components/ref/feature-icon";
 
 /**
  * Homepage deal cards — the reference's sales grammar (2026-12-05, Edgar:
@@ -104,8 +105,8 @@ function PlanCard({ group, plan }: { group: PlanGroup; plan: Plan }) {
 
         <ul className="mt-6 flex flex-col gap-2.5 border-t border-line pt-6">
           {features.map((f) => (
-            <li key={f} className="flex items-start gap-2.5 text-small text-fg">
-              <span aria-hidden="true" className="icon-check mt-0.5 h-4 w-4 shrink-0 text-success-fill" />
+            <li key={f} className="flex items-start gap-2.5 text-small leading-5 text-fg">
+              <FeatureIcon text={f} className="size-5 shrink-0 text-success-fill" />
               {tx(f)}
             </li>
           ))}

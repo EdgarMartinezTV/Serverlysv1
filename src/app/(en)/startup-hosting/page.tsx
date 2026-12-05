@@ -13,6 +13,7 @@ import { breadcrumbTrail } from "@/data/routes";
 import { pageMetadata, faqGraph, productGraph } from "@/lib/seo";
 import type { Faq } from "@/data/faqs";
 import { billing } from "@/data/company";
+import { FeatureIcon } from "@/components/ref/feature-icon";
 import {
   BLACK_FRIDAY,
   blackFridayActive,
@@ -236,8 +237,8 @@ export default function StartupHostingPage() {
                 <p className="mt-2 text-small text-fg-secondary">{text}</p>
                 <ul className="mt-5 flex flex-col gap-2 text-small text-fg">
                   {[plan.specs.sites, plan.specs.visits, `${plan.specs.memory} RAM`, `${plan.specs.storage} storage`].map((s) => (
-                    <li key={s} className="flex items-center gap-2.5">
-                      <Tick />
+                    <li key={s} className="flex items-start gap-2.5 leading-5">
+                      <FeatureIcon text={s} className="size-5 shrink-0 text-success-fill" />
                       {s}
                     </li>
                   ))}

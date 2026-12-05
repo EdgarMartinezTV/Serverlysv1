@@ -31,7 +31,7 @@ const R: [RegExp, FeatureIconName][] = [
   /* ── hosting specs + WHMCS lines ─────────────────────────────────────── */
   [/^(\d+|unlimited)\s+(websites?|stores?|sites?)$/i, "sites"],
   [/monthly visits|visitors/i, "visits"],
-  [/\bRAM\b/i, "ram"],
+  [/\bRAM\b|\b\d+ ?GB memory\b/i, "ram"],
   [/^Unmetered Bandwidth|bandwidth/i, "bandwidth"],
   [/cloudflare|railgun/i, "cloud"],
   [/cpanel|control panel/i, "cpanel"],
