@@ -48,7 +48,7 @@ export function Pricing() {
       <Grid>
         <Headline
           id="cloud-pricing-heading"
-          title={tx("Choose the right cloud hosting plan")}
+          title={tx(PRICING_HEAD.title)}
           description={tx(PRICING_HEAD.description)}
           className="mb-10 xl:mb-12"
         />

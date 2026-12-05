@@ -1,5 +1,5 @@
 import { Check, CtaButton, Grid, ShieldCheck } from "@/components/ref/kit";
-import { BLACK_FRIDAY, blackFridayActive, formatPrice, lowestRate, lowestSaleRate } from "@/data/pricing";
+import { blackFridayActive, formatPrice, lowestRate, maxDealPct } from "@/data/pricing";
 import { BlackFridayProductHero } from "@/components/sections/black-friday-product-hero";
 import { HERO } from "../_content";
 import { MockPhoto } from "@/components/ui/mock-photo";
@@ -20,7 +20,7 @@ export function Hero() {
       <BlackFridayProductHero
         id="cloud-bf-hero"
         groupId="cloud"
-        headline={tx("Cloud hosting this Christmas")}
+        headline={tx(HERO.saleHeadline)}
         bullets={tx(HERO.bullets)}
         guarantee={tx(HERO.guarantee)}
         ctaHref="#pricing"
@@ -39,7 +39,8 @@ function StandardHero() {
         <div className="grid items-center gap-14 lg:grid-cols-[1fr_1.05fr]">
           <div>
             <span className="inline-flex rounded-md bg-brand-50 px-2.5 py-1 text-small font-medium text-primary">
-              {blackFridayActive() ? tx(`Christmas Sale: ${Math.round(BLACK_FRIDAY.pct * 100)}% off`) : tx("Up to 37% off managed cloud hosting")}
+              {/* Outside the sale the only saving is the longer term (real WHMCS prices). */}
+              {tx(`Save up to ${maxDealPct("cloud")}% with a 36-month plan`)}
             </span>
             <h1 id="cloud-hero-heading" className="display-lg mt-5 text-fg">
               {tx(HERO.title)}
@@ -54,10 +55,8 @@ function StandardHero() {
             </ul>
             <p className="mt-7 text-body text-fg">{tx("Starting at")}{" "}
               <span className="text-[22px] font-semibold tracking-[-0.02em]">
-                {tx(formatPrice(lowestSaleRate))}
-              </span>{tx("/mo")}{blackFridayActive() && (
-                <span className="block text-small text-fg-secondary">{tx("Christmas Sale first month. Then ")}{tx(formatPrice(lowestRate))}{tx("/mo.")}</span>
-              )}
+                {tx(formatPrice(lowestRate))}
+              </span>{tx("/mo")}
             </p>
             <div className="mt-5">
               <CtaButton href={lh("#pricing")}>{tx("View plans")}</CtaButton>

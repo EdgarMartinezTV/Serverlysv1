@@ -1,157 +1,65 @@
 import type { FaqItem } from "@/components/ref/faqs";
-import { blackFridayActive, formatPrice, groupById, saleMonthly } from "@/data/pricing";
+import { BLACK_FRIDAY, blackFridayActive, formatPrice, groupById, maxDealPct, quote } from "@/data/pricing";
 
 const CLOUD_PLANS = groupById("cloud")?.plans ?? [];
+const SALE = blackFridayActive();
+const UP_TO = `${maxDealPct("cloud")}%`;
+const PROMO = `${Math.round(BLACK_FRIDAY.pct * 100)}%`;
 
 /**
  * Cloud hosting page content.
  *
- * This page is a deliberate 1:1 rebuild of hostinger.com/cloud-hosting —
- * section order, grid, type scale and copy. Every string here was lifted from
- * that page verbatim at the owner's instruction, with the brand noun swapped
- * (Hostinger → Serverlys, hPanel → the Serverlys panel) and outbound links
- * repointed at our own routes.
- *
- * Kept in one file rather than inlined so the whole page's copy can be reviewed
- * and re-pointed in one place, and so the section components stay layout-only.
- *
- * Plans are NOT here — the "Personalize your plan" slider reads
- * `src/data/pricing.ts`, which is the source of truth for what we charge.
- *
- * ⚠ The three reviewer names in REVIEWS are PLACEHOLDERS. The quotes are real
- * Trustpilot reviews of Hostinger; attributing them to named people as reviews
- * of Serverlys would be fabricated proof. Replace `name` and `quote` with real
- * Serverlys reviews before this page goes anywhere near production — and
- * REVIEWS_HEAD's "5M+" with a number that is ours.
- *
- * The reference's two Trustpilot lines and its "Recommended by WordPress.org"
- * badge have already been removed on request; the star blocks on the review
- * cards are all that is left of that styling.
+ * Started as a 1:1 rebuild of hostinger.com/cloud-hosting. 2026-12-05 (Edgar:
+ * "ensure the cloud hosting has sale strategy wording and anything that
+ * doesn't belong there remove it or replace it") every claim that was the
+ * reference's rather than ours was removed or replaced: no dedicated IP, no
+ * "4x speed / 20x resources", no CDN "+40%", no 1-minute / 10-language
+ * priority support, no Node.js, no free email, no tags/client-access panel.
+ * What is left is what the WHMCS product description and the store sell:
+ * tblproducts pid 1, 4, 2, 5 and data/pricing.ts. Sale copy switches itself
+ * off when the Christmas Sale ends (blackFridayActive()).
  */
 
 export const HERO = {
-  /** The eyebrow is the h1 on the reference page; the big line is an h2. */
-  eyebrowPrefix: "Up to ",
-  eyebrowAccent: "71%",
-  eyebrowSuffix: " off managed cloud hosting",
   title: "Cloud hosting: power without the complexity",
+  /** The sale hero's headline (BlackFridayProductHero). */
+  saleHeadline: "Managed cloud hosting this Christmas",
+  /** Every line is on the WHMCS product description, or the plan's own price terms. */
   bullets: [
-    "Free domain and website migration",
-    "Get more resources as you grow",
-    "Dedicated IP for stronger security",
-    "24/7 customer support",
+    "Free domain for 1 year and free website migration",
+    "Unlimited NVMe storage on LiteSpeed servers",
+    "Free SSL and daily backups on every plan",
+    "AI website chat that answers your visitors 24/7",
   ],
-  cta: "Start now",
   guarantee: "30-day money-back guarantee",
 };
 
 export const PRICING_HEAD = {
-  title: "Personalize your plan",
-  description:
-    "Get started in complete confidence. Our 30-day money-back guarantee means it’s risk-free.",
+  title: SALE ? "Lock in your Christmas deal on cloud hosting" : "Choose the right cloud hosting plan",
+  description: SALE
+    ? `Up to ${UP_TO} off on 36 months, a free domain for 1 year and free migration. 30 days to change your mind.`
+    : "Get started in complete confidence. Our 30-day money-back guarantee means it’s risk-free.",
   cta: "Choose plan",
   compare: "View all features",
-  disclaimer:
-    "Prices are shown per month for the term you pick and are paid upfront for that term; every term renews at the same price. Taxes, and any setup fee shown on the plan, are added at checkout.",
-  /* Term framing reinstated 2026-10-26 with the term picker (see data/pricing.ts). */
+  disclaimer: SALE
+    ? `Prices are per month for the term you pick, paid upfront for that term. The Christmas Sale takes ${PROMO} off your first payment; renewals are at the regular price. Taxes are added at checkout.`
+    : "Prices are shown per month for the term you pick and are paid upfront for that term; every term renews at the same price. Taxes, and any setup fee shown on the plan, are added at checkout.",
 };
-
-export const WHAT_IS = {
-  title: "What is cloud hosting?",
-  description:
-    "Cloud hosting runs your website across a network of connected virtual servers instead of a single physical machine. If one server has an issue, another takes over — which means stronger uptime and scalability than shared hosting.",
-  cta: "Get started",
-  cards: [
-    {
-      icon: "bolt" as const,
-      title: "More power and flexibility",
-      description:
-        "20x more resources than traditional web hosting. Add capacity when traffic grows — no rebuild, no new server.",
-    },
-    {
-      icon: "shield" as const,
-      title: "Stable and secure",
-      description:
-        "Daily backups, a firewall and malware scanning, so busy days stay online and client data stays put.",
-    },
-    {
-      icon: "gear" as const,
-      title: "Fully managed",
-      description:
-        "Instant setup, an intuitive panel, and 24/7 support. The power of a VPS without running a server yourself.",
-    },
-  ],
-};
-
-export const COMPARISON = {
-  title: "Shared, cloud, or VPS: which one fits you?",
-  description:
-    "All three host your website. The difference is how much power and control you get.",
-  cards: [
-    {
-      panel: "performance" as const,
-      title: "Cloud hosting",
-      description:
-        "Best for growing sites and stores that need more speed and reliable performance. 4x speed, 20x resources, still fully managed, handles traffic spikes.",
-      link: { label: "View plans", href: "#pricing" },
-    },
-    {
-      panel: "status" as const,
-      title: "Shared hosting",
-      description:
-        "Best for your first website, blogs, and small business sites with steady traffic. Most affordable, fully managed, and ready with no setup.",
-      link: { label: "Explore shared hosting", href: "/shared-hosting" },
-    },
-    {
-      panel: "resources" as const,
-      title: "VPS hosting",
-      description:
-        "Best for projects that need full control and flexibility. Manage everything more easily with 1-click apps and an AI assistant.",
-      link: { label: "Explore VPS hosting", href: "/vps-hosting" },
-    },
-  ],
-};
-
-export const BENTO = {
-  title: "Everything you need to run a growing project",
-  cta: "Get started",
-  wordpress: {
-    title: "WordPress tools, built in",
-    description:
-      "One-click WordPress and WooCommerce, smart auto-updates with pre-update backups, a compatibility checker, and AI tools to write and troubleshoot.",
-  },
-  data: {
-    title: "Your data, protected",
-    description:
-      "Free SSL, WHOIS privacy, a malware scanner, and Cloudflare-protected nameservers — without extra plugins to babysit.",
-  },
-  fast: {
-    title: "Fast under real traffic",
-    description:
-      "PHP workers, CDN, LiteSpeed, ObjectCache, and NVMe SSD so stores and busy sites stay quick — plus a dedicated IP for mail and security.",
-  },
-  migration: {
-    title: "Free, done-for-you migration",
-    description:
-      "Send a request and we move as many sites as you need, usually in about 20 minutes. Your site stays online while we switch.",
-  },
-};
-
-/* REVIEWS / REVIEWS_HEAD removed 2026-10-03: they were placeholder names on
-   Hostinger's Trustpilot quotes under a "5M+" claim. The proof band now
-   states commitments instead (see _components/proof.tsx). */
 
 export const DASHBOARD = {
-  title: "Multiple projects. One easy dashboard",
+  badge: "Serverlys client area",
+  title: "All your sites in one account",
   description:
-    "Monitor site security, performance, and everything else that matters to you and your clients. Access and manage client accounts, collaborate on exciting projects, and get notified immediately if something goes wrong, so you can get everything back on track. Create custom tags to organize, search, and filter your website portfolio, all in one place.",
+    "Manage hosting, domains and invoices from your Serverlys client area, and open cPanel in one click for your files, databases and WordPress installs.",
+  cta: SALE ? "Claim deal" : "Choose your plan",
 };
 
 export const BANNER = {
-  title: "Hosting that grows with you",
-  description:
-    "Get the speed, security, and support your business needs to grow. Risk-free for 30 days.",
-  cta: "View plans",
+  title: SALE ? "Your Christmas deal is one click away" : "Your website is one step away",
+  description: SALE
+    ? `Up to ${UP_TO} off cloud hosting, a free domain for 1 year and free migration. If it is not right, tell us within 30 days for a refund.`
+    : "Try Serverlys cloud hosting risk-free. If it is not right, tell us within 30 days for a refund.",
+  cta: SALE ? "Claim deal" : "View plans",
 };
 
 export const FAQ_HEAD = {
@@ -160,18 +68,23 @@ export const FAQ_HEAD = {
     "Find answers to frequently asked questions about cloud web hosting services.",
 };
 
+/** "Starter Cloud: $3.12/mo on 36 months ($112.27 today), renews at $178.20" — real quote() figures. */
+const PRICE_LINES = CLOUD_PLANS.map((p) => {
+  const q = quote(p, "triennially");
+  return q.bf
+    ? `${p.name}: ${formatPrice(q.bf.perMonth)}/mo on 36 months (${formatPrice(q.bf.today)} today with the Christmas Sale), renews at ${formatPrice(q.total)}`
+    : `${p.name}: ${formatPrice(q.perMonth)}/mo on 36 months (${formatPrice(q.today)} today), renews at the same price`;
+});
+
+const SPEC_LINES = CLOUD_PLANS.map((p) => `${p.name}: ${p.specs.sites}, ${p.specs.visits}, ${p.specs.memory} RAM`);
+
 export const FAQS: FaqItem[] = [
   {
     q: "What is cloud hosting?",
     a: [
       {
         type: "p",
-        runs: [
-          { text: "Cloud hosting is", href: "/tutorials" },
-          {
-            text: " a faster, stronger, and more reliable alternative to shared hosting.",
-          },
-        ],
+        runs: [{ text: "Cloud hosting is a faster, more powerful step up from entry-level shared hosting." }],
       },
       {
         type: "p",
@@ -198,7 +111,7 @@ export const FAQS: FaqItem[] = [
         type: "p",
         runs: [
           {
-            text: "Whether you’re running an ecommerce store that sells hundreds of products, or a business site handling hundreds of thousands of visitors each month, cloud server hosting has the computing power to maintain high performance and uptime, while still being easy to use.",
+            text: "Whether you run an online store or a busy business site, cloud hosting gives you more memory and room for traffic than entry-level hosting, so pages stay fast as you grow, and it stays as easy to use as any hosting account.",
           },
         ],
       },
@@ -206,17 +119,7 @@ export const FAQS: FaqItem[] = [
         type: "p",
         runs: [
           {
-            text: "It’s also the right choice for web developers and agencies that manage multiple clients and projects simultaneously. In fact, cloud hosting plans are among those we offer in our ",
-          },
-          { text: "agency hosting", href: "/business-solutions" },
-          { text: " services." },
-        ],
-      },
-      {
-        type: "p",
-        runs: [
-          {
-            text: "With the Serverlys panel, you can access your clients’ accounts from your own, organize websites with custom tags, invite your team to collaborate on projects, and monitor everything that matters to you: site security, performance, and more.",
+            text: "It also suits web designers and agencies: Plus hosts up to 7 websites, and Turbo and Business host unlimited websites, all from one account.",
           },
         ],
       },
@@ -230,9 +133,9 @@ export const FAQS: FaqItem[] = [
         runs: [
           { text: "Migrating your website to Serverlys", href: "/migrations" },
           {
-            text: " is free and easy. Simply secure your cloud hosting plan, submit a migration request, and move as many websites as you want. Your website will still be online during the migration process, and we’ll help you prepare for DNS propagation to minimize downtime. If you’d like to see how it works, ",
+            text: " is free. Choose your cloud plan and send a migration request, and our team moves your sites, up to your plan’s website limit. We copy everything to staging first, your site stays online while we work, and DNS switches only when you say. ",
           },
-          { text: "see how migration works", href: "/migrations" },
+          { text: "See how migration works", href: "/migrations" },
           { text: "." },
         ],
       },
@@ -243,39 +146,21 @@ export const FAQS: FaqItem[] = [
     a: [
       {
         type: "p",
-        runs: [
-          {
-            text: "Depending on the size of your online project, you can buy one of the following cloud plans:",
-          },
-        ],
+        runs: [{ text: "Pick the plan that fits your project. These are the prices on a 36-month plan, the best value:" }],
       },
-      /* Re-pointed at our real plans, because these prices sit on the same
-         page as the slider — leaving the reference's would have the page
-         quoting two different price lists. Read from data/pricing.ts (2026-10-31)
-         so the Christmas Sale price and the regular one both come from the store data. */
-      {
-        type: "ul",
-        items: CLOUD_PLANS.map((p) =>
-          blackFridayActive()
-            ? `${p.name} – ${formatPrice(saleMonthly(p))} first month (Christmas Sale), then ${formatPrice(p.monthly)}/month`
-            : `${p.name} – ${formatPrice(p.monthly)}/month`,
-        ),
-      },
+      /* Read from data/pricing.ts quote(), so these match the plan cards above. */
+      { type: "ul", items: PRICE_LINES },
       {
         type: "p",
         runs: [
           {
-            text: "Every cloud hosting package includes a free domain, free SSL certificates, free domain-based emails, and 24/7 priority support. Plus, we offer a 30-day money-back guarantee so you can explore our services without risk.",
+            text: "Every cloud plan includes free SSL, daily backups, free migration, LiteSpeed caching, ConvoAI Essentials AI website chat and a 30-day money-back guarantee. Plans of 12 months or longer also include a free domain for the first year.",
           },
         ],
       },
       {
         type: "p",
-        runs: [
-          {
-            text: "If you already have a web hosting plan, upgrading to managed cloud hosting services only takes a few clicks via our user-friendly Serverlys panel. In case you get stuck, our Customer Success agents will be happy to help.",
-          },
-        ],
+        runs: [{ text: "Already a customer? You can upgrade to a bigger plan from your client area at any time." }],
       },
     ],
   },
@@ -298,20 +183,9 @@ export const FAQS: FaqItem[] = [
       {
         type: "p",
         runs: [
+          { text: "Entry-level shared hosting", href: "/shared-hosting" },
           {
-            text: "One notable difference is that cloud server hosting gives you 4x more speed and 20x more resources compared to ",
-          },
-          { text: "traditional web hosting", href: "/shared-hosting" },
-          {
-            text: ". As a result, your website will perform at its very best no matter how busy it gets.",
-          },
-        ],
-      },
-      {
-        type: "p",
-        runs: [
-          {
-            text: "Cloud website hosting also comes with a dedicated IP address, ensuring better protection against security breaches and improved email deliverability. Unlike a shared IP address in traditional web hosting, spam activities performed by other users won’t negatively impact your domain name and branding.",
+            text: " puts many sites on tightly limited resources. Our cloud plans give each account more memory (2 to 8 GB RAM), unlimited NVMe storage and LiteSpeed caching, so your site stays fast when traffic grows.",
           },
         ],
       },
@@ -334,22 +208,6 @@ export const FAQS: FaqItem[] = [
         runs: [
           {
             text: "Meanwhile, cloud hosting combines the power of a VPS and the simplicity of managed web hosting. It features a pre-built environment and an easy-to-use control panel, so you can enjoy a fast and secure website without dealing with the complexity of VPS hosting.",
-          },
-        ],
-      },
-      {
-        type: "p",
-        runs: [
-          {
-            text: "Our cloud hosting options also come with an integrated content delivery network (CDN). It automatically stores copies of your site’s content across a global network of servers, improving site performance by 40%.",
-          },
-        ],
-      },
-      {
-        type: "p",
-        runs: [
-          {
-            text: "With VPS hosting, your website data will be stored on a single physical server.",
           },
         ],
       },
@@ -401,41 +259,29 @@ export const FAQS: FaqItem[] = [
     ],
   },
   {
-    q: "What does expert priority support mean?",
+    q: "What support do I get?",
     a: [
       {
         type: "p",
         runs: [
           {
-            text: "With priority support, your questions will go straight to our cloud hosting experts, instead of the general Customer Success specialists. These technical agents know the ins and outs of cloud hosting, which means you’ll get more accurate answers, faster.",
+            text: "ConvoAI answers your questions on our website and in your client area 24/7, and hands you to our team when a person is the better answer. You can also open a support ticket from your client area at any time, in English or Spanish.",
           },
-        ],
-      },
-      {
-        type: "p",
-        runs: [
-          {
-            text: "Our priority support is available 24/7 via live chat, with a median response time of one minute for requests in English. Prefer to speak in your mother tongue? Don’t worry, ",
-          },
-          { text: "we support 10 other languages", href: "/support" },
-          { text: ", including Spanish, French, Portuguese, Chinese, and Arabic." },
         ],
       },
     ],
   },
   {
-    q: "What are the CPU, RAM, inode, and disk limits of Serverlys plans?",
+    q: "What resources does each cloud plan include?",
     a: [
+      { type: "p", runs: [{ text: "Each cloud plan has its own website, traffic and memory allowance:" }] },
+      { type: "ul", items: SPEC_LINES },
       {
         type: "p",
         runs: [
-          {
-            text: "To learn what resources our cloud hosting solutions provide, check out these ",
-          },
-          { text: "parameters and limits for hosting plans", href: "/support" },
-          {
-            text: ". You will find detailed information on the specific limits associated with each plan we offer, so you can make an informed choice based on your website’s needs.",
-          },
+          { text: "Storage is unlimited NVMe and bandwidth is unmetered on every plan, under fair use. See every plan side by side in the " },
+          { text: "full plan comparison", href: "/pricing#compare-heading" },
+          { text: "." },
         ],
       },
     ],
@@ -457,21 +303,6 @@ export const FAQS: FaqItem[] = [
           {
             text: "NVMe SSD storage is suitable for projects that require high-speed data access and stable performance, such as eCommerce stores, online course platforms, community forums, travel aggregator sites, and others.",
           },
-        ],
-      },
-    ],
-  },
-  {
-    q: "Can I run Node.js on your cloud server?",
-    a: [
-      {
-        type: "p",
-        runs: [
-          {
-            text: "Our Cloud and Shared Business Plan hosting plans support Node.js, so you can build and host Node.js applications directly on your existing plan. For advanced setups requiring full server access, check out ",
-          },
-          { text: "our VPS hosting plans", href: "/vps-hosting" },
-          { text: "." },
         ],
       },
     ],

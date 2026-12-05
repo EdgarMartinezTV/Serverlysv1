@@ -3,7 +3,7 @@ import { PageBreadcrumbs } from "@/components/ui/page-breadcrumbs";
 import { JsonLd } from "@/components/ui/json-ld";
 import { faqGraph, pageMetadata, productGraph } from "@/lib/seo";
 import { groupById } from "@/data/pricing";
-import { FAQS, FAQ_HEAD } from "./_content";
+import { BANNER, FAQS, FAQ_HEAD } from "./_content";
 import { Banner } from "./_components/banner";
 import { Dashboard } from "./_components/dashboard";
 import { Faqs } from "@/components/ref/faqs";
@@ -19,12 +19,9 @@ import { t as tx } from "@/i18n/t";
 /**
  * Cloud hosting.
  *
- * A deliberate 1:1 rebuild of hostinger.com/cloud-hosting: the same sections
- * in the same order, same grid, same type scale, same copy. The page owner
- * asked for a match rather than an interpretation, so the reference's
- * measurements are the spec — see _components/kit.tsx for the numbers and
- * _content.ts for the copy, including what still needs replacing before this
- * is shipped.
+ * Built on hostinger.com/cloud-hosting's sections, order, grid and type
+ * scale. The COPY is ours since 2026-12-05: sale wording while the Christmas
+ * Sale runs, and only claims the WHMCS products back (see _content.ts).
  *
  * Removed from the reference on request: the hero's Trustpilot +
  * WordPress.org proof row, the reviews band's Trustpilot line, the connector
@@ -123,7 +120,7 @@ export default function CloudHostingPage() {
           items={tx(FAQS)}
         />
       </div>
-      <Banner />
+      <Banner title={BANNER.title} body={BANNER.description} cta={BANNER.cta} />
       <PageBreadcrumbs trail={tx(breadcrumbTrail(PATH))} />
     </div>
   );

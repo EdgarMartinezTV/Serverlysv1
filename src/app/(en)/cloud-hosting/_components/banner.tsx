@@ -16,7 +16,8 @@ export function Banner({
   title = "Your website is one step away",
   body = "Try Serverlys cloud hosting risk-free. If it is not right, tell us within 30 days for a refund.",
   href = "#pricing",
-}: { title?: string; body?: string; href?: string } = {}) {
+  cta = BANNER.cta,
+}: { title?: string; body?: string; href?: string; cta?: string } = {}) {
   return (
     <section
       aria-labelledby="cloud-banner-heading"
@@ -47,7 +48,7 @@ export function Banner({
           </p>
           <div className="mt-6">
             <CtaButton href={lh(href)} tone="light">
-              {tx(BANNER.cta)}
+              {tx(cta)}
             </CtaButton>
           </div>
         </div>

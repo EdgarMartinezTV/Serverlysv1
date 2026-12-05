@@ -20,15 +20,15 @@ export function Dashboard() {
       <Grid>
         <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
           <div className="max-w-[520px]">
-            <span className="inline-flex rounded-md bg-brand-50 px-2.5 py-1 text-small font-medium text-primary">{tx("Serverlys panel")}</span>
+            <span className="inline-flex rounded-md bg-brand-50 px-2.5 py-1 text-small font-medium text-primary">{tx(DASHBOARD.badge)}</span>
             <h2 id="cloud-dash-heading" className="display-lg mt-5 text-fg">
               {tx(DASHBOARD.title)}
             </h2>
-            <p className="mt-5 text-body text-fg-secondary">{tx("See security, speed and backups for every site at a glance. Manage client accounts, get alerted the moment something breaks, and tag sites to keep a growing portfolio organised.")}</p>
+            <p className="mt-5 text-body text-fg-secondary">{tx(DASHBOARD.description)}</p>
             <Link
-              href={lh("/site-management")}
+              href={lh("#pricing")}
               className="mt-7 inline-flex h-11 items-center rounded-md px-6 text-body font-semibold text-primary ring-1 ring-inset ring-primary transition-colors duration-fast hover:bg-primary-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-            >{tx("See site management")}</Link>
+            >{tx(DASHBOARD.cta)}</Link>
           </div>
 
           <div
