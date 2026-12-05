@@ -11,6 +11,7 @@ import { Icon, type IconName } from "./icons";
 import { t as tx } from "@/i18n/t";
 import { lh } from "@/i18n/href";
 
+import { FeatureIcon } from "@/components/ref/feature-icon";
 /**
  * Service-page kit, built to the Retell AI receptionists page (2026-10-13)
  * and shared by every page rebuilt in that style (/seo,
@@ -690,7 +691,7 @@ export function PanelCard({
                   on ? "text-white" : "text-[#2b3442]",
                 )}
               >
-                <Tick onBlue={on} />
+                <FeatureIcon text={f} className={cn("mt-px size-5 shrink-0", on ? "text-white" : "text-primary")} />
                 {tx(f)}
               </li>
             ))}

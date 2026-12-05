@@ -14,6 +14,7 @@ import { Features } from "./features";
 import { ConsultationForm } from "./consultation-form";
 import { Track } from "./track";
 
+import { FeatureIcon } from "@/components/ref/feature-icon";
 /**
  * /cleaning-company-websites (+ /es) — the page for cleaning-company owners.
  *
@@ -361,7 +362,7 @@ function Pricing({ copy }: { copy: CleaningCopy }) {
                 <ul className="mt-3 flex flex-col gap-2.5">
                   {designFeatures(plan).map((feat) => (
                     <li key={feat} className="flex gap-2.5 text-[15px]">
-                      <Tick onBlue={featured} />
+                      <FeatureIcon text={feat} className={cn("mt-0.5 size-5 shrink-0", featured ? "text-white" : "text-primary")} />
                       {p.includeLabels[feat] ?? feat.replace(/^(\d+) subpages$/, (_m, n) => p.subpages.replace("{n}", n))}
                     </li>
                   ))}

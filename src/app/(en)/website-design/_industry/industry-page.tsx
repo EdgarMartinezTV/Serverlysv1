@@ -15,6 +15,7 @@ import { industryBySlug, industryPath } from "@/data/industries";
 import { photosFor } from "@/data/industries/photos";
 import type { Industry, Locale } from "@/data/industries/types";
 
+import { FeatureIcon } from "@/components/ref/feature-icon";
 /**
  * Shared renderer for /website-design/<slug> and /es/website-design/<slug>.
  *
@@ -222,8 +223,8 @@ export function IndustryPage({ industry, locale }: { industry: Industry; locale:
               <p className="mt-3 text-[2rem] font-semibold leading-none text-fg">{formatDesignPrice(p.price)}</p>
               <ul className="mt-6 flex flex-1 flex-col gap-2.5">
                 {designFeatures(p).map((f) => (
-                  <li key={f} className="flex items-center gap-2 text-small text-fg">
-                    <Tick />
+                  <li key={f} className="flex items-start gap-2 text-small leading-5 text-fg">
+                    <FeatureIcon text={f} className="size-5 shrink-0 text-primary" />
                     {f}
                   </li>
                 ))}

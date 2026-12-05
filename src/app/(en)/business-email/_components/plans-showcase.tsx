@@ -7,6 +7,7 @@ import { useReducedAfterMount } from "./use-reduced";
 import { t as tx } from "@/i18n/t";
 import { lh } from "@/i18n/href";
 
+import { FeatureIcon } from "@/components/ref/feature-icon";
 /**
  * The plans, at product-launch quality: a team-size slider that points at the
  * plan that fits, three cards with a capacity readout (one slot per mailbox,
@@ -289,28 +290,8 @@ function Card({
           "Webmail, IMAP, POP3 and SMTP",
           "Encrypted TLS connections",
         ].map((f) => (
-          <li key={f} className={cn("flex gap-2.5 text-small", dark ? "text-white/90" : "text-fg")}>
-            <span
-              className={cn(
-                "mt-0.5 flex size-[18px] shrink-0 items-center justify-center rounded-full",
-                dark
-                  ? "bg-gradient-to-br from-brand-400 to-primary text-white shadow-[0_0_12px_rgb(31_85_255/0.6)]"
-                  : "bg-brand-50 text-primary",
-              )}
-            >
-              <svg
-                viewBox="0 0 16 16"
-                className="size-3"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.4"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="m3.5 8.5 3 3 6-7" />
-              </svg>
-            </span>
+          <li key={f} className={cn("flex gap-2.5 text-small leading-5", dark ? "text-white/90" : "text-fg")}>
+            <FeatureIcon text={f} className={cn("size-5 shrink-0", dark ? "text-brand-300" : "text-primary")} />
             {tx(f)}
           </li>
         ))}

@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
 import { t as tx } from "@/i18n/t";
 import { lh } from "@/i18n/href";
 
+import { FeatureIcon } from "@/components/ref/feature-icon";
 /**
  * Pricing band.
  *
@@ -203,7 +204,7 @@ export function PricingBand() {
           <ul className="mt-5 grid gap-x-8 gap-y-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {shown[0].includes.map((inc) => (
               <li key={inc} className="flex items-center gap-2 text-small text-fg-secondary">
-                <span aria-hidden="true" className="icon-check h-4 w-4 shrink-0 text-success-fill" />
+                <FeatureIcon text={inc} className="size-5 shrink-0 text-success-fill" />
                 {tx(inc)}
               </li>
             ))}
