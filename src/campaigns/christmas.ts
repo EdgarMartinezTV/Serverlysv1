@@ -76,7 +76,7 @@ export const CHRISTMAS_SALE: Campaign = {
   // Straight to the deal cards under the hero (homepage owns id="plans").
   cta: { label: "Claim deal", href: "#plans" },
   ticker: {
-    items: ["Christmas Sale: {pct} off", ...STANDARD_TICKER],
+    items: ["Christmas Sale: {pct} off your first payment", "Free domain for 1 year with yearly plans", ...STANDARD_TICKER],
     summary: "Christmas Sale: {pct} off your first payment on hosting, email and ConvoAI Pro. 30-day money-back guarantee, free migration.",
   },
 };

@@ -32,7 +32,6 @@ import { lh } from "@/i18n/href";
 
 const STARTER = groupById("cloud")?.plans.find((p) => p.tier === "starter") as Plan;
 const LONG = quote(STARTER, "triennially");
-const MONTHLY = quote(STARTER, "monthly");
 const HERO_ID = "campaign-hero";
 
 export function CampaignHero({ campaign }: { campaign: ActiveCampaign }) {
@@ -72,7 +71,7 @@ export function CampaignHero({ campaign }: { campaign: ActiveCampaign }) {
             className="mb-5 inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-small font-semibold text-white ring-1 ring-white/25 backdrop-blur-sm transition-colors hover:bg-white/15 sm:mb-6"
           >
             <span aria-hidden="true" className="icon-check h-4 w-4 text-brand-200" />
-            {tx("Free domain for 1 year with yearly plans")}
+            <span><span className="text-white">{tx("Free domain for 1 year")}</span>{" "}<span className="font-normal text-fg-on-dark-secondary">{tx("included with yearly plans")}</span></span>
           </a>
           <h1
             className={`font-display font-semibold leading-[0.95] tracking-[-0.05em] text-white ${cold ? "[text-shadow:0_2px_30px_rgb(95_139_255/0.35)]" : ""} ${
@@ -113,13 +112,16 @@ export function CampaignHero({ campaign }: { campaign: ActiveCampaign }) {
             )}
           </p>
 
-          <p className="mt-7 text-body-lg font-medium text-white sm:mt-9">{tx("Launch and grow your business, from")}{" "}
-            <span className="font-semibold">{tx(formatPrice(LONG.bf?.perMonth ?? LONG.perMonth))}{tx("/mo")}</span>
-            {tx(" + free domain")}</p>
-          <p className="mt-1.5 max-w-[620px] text-small text-fg-on-dark-secondary">{tx("Starter Cloud on 36 months: ")}{tx(formatPrice(LONG.bf?.today ?? LONG.today))}{tx(" today (regular")}{" "}
-            {tx(formatPrice(LONG.today))}{tx("), renews at ")}{tx(formatPrice(LONG.total))}{tx(". Or monthly:")}{" "}
-            {tx(formatPrice(MONTHLY.bf?.today ?? MONTHLY.today))}{tx(" first month incl. setup, then")}{" "}
-            {tx(formatPrice(MONTHLY.total))}{tx("/mo. ")}{tx(promoPct)}{tx(" off applies to your first payment.")}</p>
+          {/* HERO COPY = the reference's selling grammar (2026-12-05, Edgar: "a
+              wow impression"): one outcome line, one price line with bonuses
+              stacked on it, nothing else. Term, renewal and monthly option are
+              NOT dropped — they sit on every card directly below (DealPlans)
+              and in the footnote at the bottom of this hero. */}
+          <p className="mt-7 max-w-[760px] text-balance text-[clamp(1.125rem,0.95rem+0.6vw,1.5rem)] font-medium leading-snug text-white sm:mt-9">{tx("Launch your website and let AI win you customers, day and night.")}</p>
+          <p className="mt-3 text-body-lg text-fg-on-dark-secondary">{tx("from")}{" "}
+            <span className="font-display text-[clamp(1.75rem,1.3rem+1.4vw,2.5rem)] font-bold tracking-[-0.03em] text-white">{tx(formatPrice(LONG.bf?.perMonth ?? LONG.perMonth))}</span>
+            <span className="font-semibold text-white">{tx("/mo*")}</span>{" "}
+            <span className="mt-1 block font-semibold text-brand-200 sm:mt-0 sm:inline">{tx("+ free domain + AI chat included")}</span></p>
 
           {/* Countdown ONLY to the promotion's real last day (BLACK_FRIDAY.ends).
               While the offer is open-ended there is no deadline, so no timer. */}
@@ -144,13 +146,14 @@ export function CampaignHero({ campaign }: { campaign: ActiveCampaign }) {
               actually keeps (Edgar, 2026-12-05). Never put ratings here
               without real reviews — see check:reviews. */}
           <ul className="mt-8 flex max-w-3xl flex-wrap items-center justify-center gap-x-6 gap-y-2 border-t border-white/15 pt-6 text-small text-fg-on-dark-secondary">
-            {["Free website migration", "Renewal price shown upfront", "Free daily backups", "LiteSpeed + NVMe", "AI website chat included"].map((c) => (
+            {["Free migration by our team", "Free SSL + daily backups", "LiteSpeed speed on NVMe", "AI chat that answers 24/7", "Renewal price shown upfront"].map((c) => (
               <li key={c} className="flex items-center gap-1.5">
                 <span aria-hidden="true" className="icon-check h-4 w-4 text-brand-200" />
                 {tx(c)}
               </li>
             ))}
           </ul>
+          <p className="mt-5 max-w-2xl text-micro text-fg-on-dark-muted">{tx(`*Starter Cloud on a 36-month plan: ${formatPrice(LONG.bf?.today ?? LONG.today)} today with ${promoPct} off your first payment. Renewal prices are on every plan below.`)}</p>
         </div>
 
       </Container>
