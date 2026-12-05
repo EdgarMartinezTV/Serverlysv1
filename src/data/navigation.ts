@@ -319,18 +319,7 @@ const PRODUCT_CATEGORIES: readonly MegaCategory[] = [
             icon: "layout",
             description: "Sites built to convert.",
           },
-          {
-            label: "Restaurant websites",
-            href: "/restaurant-websites",
-            icon: "cart",
-            description: "Menus, ordering and reservations.",
-          },
-          {
-            label: "Cleaning company websites",
-            href: "/cleaning-company-websites",
-            icon: "sparkles",
-            description: "Quote requests, booking and local SEO.",
-          },
+          // Restaurant + cleaning websites live in the footer only (Edgar, 2026-12-05).
           {
             label: "Custom development",
             href: "/website-development",
