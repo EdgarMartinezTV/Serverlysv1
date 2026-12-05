@@ -86,7 +86,7 @@ export const designPlans: readonly DesignPlan[] = [
       "ConvoAI AI chat trained on your business",
       "12 months of Business Cloud hosting included",
       "Dedicated project manager",
-      "3 rounds of revisions",
+      "Unlimited revisions",
       "30 days of post-launch support",
       "WordPress training session",
     ],
