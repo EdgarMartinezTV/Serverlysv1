@@ -1,3 +1,5 @@
+import { SaleBar } from "@/components/campaign/sale-bar";
+import { DealPlans } from "@/components/home/deal-plans";
 import Link from "next/link";
 import { Container } from "@/components/ui/container";
 import { Band, Heading, Pill, Stage, Tick } from "../hosting/_components/band";
@@ -349,6 +351,9 @@ export default function SquarespaceAlternativePage() {
         </Container>
       </section>
 
+      {/* Christmas Sale band under the hero (renders nothing when the sale ends). */}
+      <SaleBar href="#plans" />
+
       {/* The comparison. */}
       <Band tone="subtle" labelledBy="sqx-table-heading">
         <Heading
@@ -537,8 +542,10 @@ export default function SquarespaceAlternativePage() {
         </div>
       </Band>
 
+      {/* The deal cards (all 12 plans), as on the homepage; owns id="plans". */}
+      <DealPlans />
       <FaqSection items={FAQS} />
-      <FinalCta plansHref="/website-design" />
+      <FinalCta plansHref="#plans" />
       <PageBreadcrumbs trail={breadcrumbTrail(PATH)} />
     </>
   );

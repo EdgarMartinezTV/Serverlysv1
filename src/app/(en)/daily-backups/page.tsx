@@ -1,3 +1,4 @@
+import { SaleBar } from "@/components/campaign/sale-bar";
 import { JsonLd } from "@/components/ui/json-ld";
 import { Faqs } from "@/components/ref/faqs";
 import { PageBreadcrumbs } from "@/components/ui/page-breadcrumbs";
@@ -37,6 +38,8 @@ export default function DailyBackupsPage() {
     <div className="font-display [&_h1]:text-wrap [&_h2]:text-wrap [&_h3]:text-wrap [&_p]:text-wrap">
       <JsonLd data={faqGraph(FAQ_TEXT, PATH)} />
       <Hero />
+      {/* Christmas Sale band (renders nothing when the sale ends). */}
+      <SaleBar href="#plans" />
       <Plans />
       <Difference />
       <Reasons />

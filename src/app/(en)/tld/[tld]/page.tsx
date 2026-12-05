@@ -1,3 +1,4 @@
+import { SaleBar } from "@/components/campaign/sale-bar";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Band, Heading, Pill, Tick } from "../../hosting/_components/band";
@@ -286,6 +287,9 @@ export default async function TldPage(props: PageProps<"/tld/[tld]">) {
           </div>
         </div>
       </Band>
+
+      {/* Free domain with yearly hosting (nothing renders after the sale). */}
+      <SaleBar kind="domain" />
 
       <Band labelledBy="tld-price-heading">
         <div className="grid gap-12 lg:grid-cols-2 lg:gap-20">

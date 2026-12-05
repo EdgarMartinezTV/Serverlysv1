@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { billing, company } from "@/data/company";
+import { blackFridayActive, maxDealPct } from "@/data/pricing";
 import { t as tx } from "@/i18n/t";
 import { lh } from "@/i18n/href";
 
@@ -32,16 +33,21 @@ import { lh } from "@/i18n/href";
  * the flat two-button row. Same props, same links.
  */
 export function FinalCta({ plansHref = "/#plans" }: { plansHref?: string } = {}) {
+  /* 2026-12-05: while the Christmas Sale runs, the closing beat sells the deal
+     (the reference closes every product page on its offer). Same links. */
+  const sale = blackFridayActive();
   return (
     <section aria-labelledby="final-cta-heading" className="relative isolate overflow-hidden bg-primary">
       <div aria-hidden="true" className="absolute inset-y-0 right-0 -z-10 w-[60%] bg-white/[0.06] [clip-path:polygon(30%_0,100%_0,100%_100%,0_100%)]" />
       <div aria-hidden="true" className="absolute inset-y-0 right-0 -z-10 w-[35%] bg-white/[0.05] [clip-path:polygon(45%_0,100%_0,100%_100%,0_100%)]" />
       <div className="mx-auto w-full max-w-[1280px] px-5 py-16 sm:px-8 lg:px-10 lg:py-24">
         <div className="max-w-[620px]">
-          <h2 id="final-cta-heading" className="display-lg text-white">{tx("A plan that still makes sense in year two")}</h2>
-          <p className="mt-5 max-w-[480px] text-body-lg text-white/85">{tx("Free migration, free SSL and daily backups on every plan, with a 30-day money-back guarantee.")}</p>
+          <h2 id="final-cta-heading" className="display-lg text-white">{sale ? tx("Your Christmas deal is waiting") : tx("A plan that still makes sense in year two")}</h2>
+          <p className="mt-5 max-w-[480px] text-body-lg text-white/85">{sale
+              ? tx(`Up to ${maxDealPct()}% off hosting, a free domain for 1 year and free migration, with a 30-day money-back guarantee.`)
+              : tx("Free migration, free SSL and daily backups on every plan, with a 30-day money-back guarantee.")}</p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-            <Button href={lh(plansHref)} variant="inverse" size="lg">{tx("Compare plans")}</Button>
+            <Button href={lh(plansHref)} variant="inverse" size="lg">{sale ? tx("Claim deal") : tx("Compare plans")}</Button>
             <Button href={lh(billing.sales)} variant="onBrand" size="lg">{tx("Talk to an expert")}</Button>
           </div>
           <p className="mt-8 text-small text-white/80">{tx("Prefer the phone?")}{" "}

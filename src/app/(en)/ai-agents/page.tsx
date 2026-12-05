@@ -1,3 +1,4 @@
+import { SaleBar } from "@/components/campaign/sale-bar";
 import { ProductHero } from "@/components/sections/product-hero";
 import { ShowcaseSplit } from "@/components/sections/showcase-split";
 import { FeatureGrid } from "@/components/sections/feature-grid";
@@ -111,6 +112,13 @@ export default function AiAgentsPage() {
         primary={{ label: "See plans", href: "#plans" }}
         secondary={{ label: "Talk to us", href: billing.sales }}
         visual={<ChatMock />}
+      />
+
+      {/* ConvoAI Pro is in the Christmas Sale (WHMCS promo #8); nothing renders after it ends. */}
+      <SaleBar
+        title={`ConvoAI Pro: ${Math.round(BLACK_FRIDAY.pct * 100)}% off your first month`}
+        sub={`${formatAgentPrice(bfPrice(convoPro.monthly ?? 0))} for the first month, then ${PRO}/month. Website chat, WhatsApp and email answered by AI, with hand-off to your team.`}
+        href={billing.order("convoai", "convoai-pro")}
       />
 
       <FeatureGrid

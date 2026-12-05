@@ -1,3 +1,4 @@
+import { SaleBar } from "@/components/campaign/sale-bar";
 import Link from "next/link";
 import { ProductHero } from "@/components/sections/product-hero";
 import { Band, Heading, Pill, Tick } from "../hosting/_components/band";
@@ -205,6 +206,8 @@ export default function SharedHostingPage() {
         secondary={{ label: "Cloud hosting, available now", href: "/cloud-hosting" }}
         visual={<SharedLimitsMock />}
       />
+      {/* Not on sale yet itself, so the band sells the cloud deal (nothing renders after the sale). */}
+      <SaleBar />
 
       <section aria-labelledby="sh-status-heading" className="bg-canvas pt-16 lg:pt-24">
         <Container width="wide">

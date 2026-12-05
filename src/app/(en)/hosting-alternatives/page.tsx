@@ -1,3 +1,5 @@
+import { SaleBar } from "@/components/campaign/sale-bar";
+import { DealPlans } from "@/components/home/deal-plans";
 import Link from "next/link";
 import { Container } from "@/components/ui/container";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
@@ -205,6 +207,9 @@ export default function HostingAlternativesPage() {
         </Container>
       </section>
 
+      {/* Christmas Sale band under the hero (renders nothing when the sale ends). */}
+      <SaleBar href="#plans" />
+
       {/* The matrix. A real table, scrollable inside its own container. */}
       <Band tone="subtle" labelledBy="ha-matrix-heading">
         <Heading
@@ -344,8 +349,10 @@ export default function HostingAlternativesPage() {
         </ul>
       </Band>
 
+      {/* The deal cards (all 12 plans), as on the homepage; owns id="plans". */}
+      <DealPlans />
       <FaqSection items={FAQS} />
-      <FinalCta />
+      <FinalCta plansHref="#plans" />
       <PageBreadcrumbs trail={[
           { name: "Home", path: "/" },
           { name: "Resources", path: "/resources" },

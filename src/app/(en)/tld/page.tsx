@@ -1,3 +1,4 @@
+import { SaleBar } from "@/components/campaign/sale-bar";
 import Link from "next/link";
 import { Band } from "../hosting/_components/band";
 import { Button } from "@/components/ui/button";
@@ -46,6 +47,9 @@ export default async function TldIndexPage() {
           </div>
         </div>
       </Band>
+
+      {/* Free domain with yearly hosting (nothing renders after the sale). */}
+      <SaleBar kind="domain" />
 
       <Band labelledBy="tld-index-list">
         <h2 id="tld-index-list" className="sr-only">

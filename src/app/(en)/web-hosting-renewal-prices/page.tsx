@@ -1,3 +1,5 @@
+import { SaleBar } from "@/components/campaign/sale-bar";
+import { DealPlans } from "@/components/home/deal-plans";
 import Link from "next/link";
 import { Container } from "@/components/ui/container";
 import { Band, Heading, Pill, Stage, Tick } from "../hosting/_components/band";
@@ -275,6 +277,9 @@ export default function RenewalPricesPage() {
         </Container>
       </section>
 
+      {/* Christmas Sale band under the hero (renders nothing when the sale ends). */}
+      <SaleBar href="#plans" />
+
       {/* What a renewal price is. */}
       <Band labelledBy="rp-what-heading">
         <div className="grid gap-12 lg:grid-cols-2 lg:gap-20">
@@ -491,8 +496,10 @@ export default function RenewalPricesPage() {
         </p>
       </Band>
 
+      {/* The deal cards (all 12 plans), as on the homepage; owns id="plans". */}
+      <DealPlans />
       <FaqSection items={FAQS} />
-      <FinalCta plansHref="/pricing" />
+      <FinalCta plansHref="#plans" />
       <PageBreadcrumbs trail={breadcrumbTrail(PATH)} />
     </>
   );

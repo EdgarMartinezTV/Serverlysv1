@@ -1,3 +1,4 @@
+import { SaleBar } from "@/components/campaign/sale-bar";
 import { JsonLd } from "@/components/ui/json-ld";
 import { DomainHero, Explainers, Manage, Popular, Reasons, Steps, TldTable } from "../domain-name/_components/domain-ui";
 import { Faqs } from "@/components/ref/faqs";
@@ -66,6 +67,8 @@ export default async function RegisterDomainPage() {
       <JsonLd data={faqGraph(faqs, "/register-domain")} />
 
       <DomainHero copy={tx(HERO)} tlds={tx(featured)} tool={<DomainSearchApp tlds={tx(featured)} catalog={tx(all)} mode="hero" />} />
+      {/* Free domain with yearly hosting, sold the reference's way (nothing renders after the sale). */}
+      <SaleBar kind="domain" />
       <Reasons copy={tx(REASONS)} />
       <Popular tlds={tx(featured)} />
       <Manage />

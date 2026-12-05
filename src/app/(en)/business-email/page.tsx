@@ -1,3 +1,4 @@
+import { SaleBar } from "@/components/campaign/sale-bar";
 import { BLACK_FRIDAY, bfPrice, blackFridayActive } from "@/data/pricing";
 import Link from "next/link";
 import { JsonLd } from "@/components/ui/json-ld";
@@ -183,6 +184,13 @@ export default function BusinessEmailPage() {
           </div>
         </div>
       </section>
+
+      {/* Business email is in the Christmas Sale (WHMCS promo #8); nothing renders after it ends. */}
+      <SaleBar
+        title={`${Math.round(BLACK_FRIDAY.pct * 100)}% off your first month of business email`}
+        sub={`From ${money(bfPrice(PLANS[0].price))} for the first month, then ${money(PLANS[0].price)}/mo. The ${money(SETUP_FEE)} setup fee is ${money(bfPrice(SETUP_FEE))} too.`}
+        href={plansHref}
+      />
 
       {/* ── Stats band (rolling digits) ─────────────────────────────────── */}
       <section aria-label={tx("Business email at a glance")} className="bg-canvas-abyss">

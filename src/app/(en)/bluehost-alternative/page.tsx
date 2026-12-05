@@ -1,3 +1,5 @@
+import { SaleBar } from "@/components/campaign/sale-bar";
+import { DealPlans } from "@/components/home/deal-plans";
 import Link from "next/link";
 import { BLUEHOST, BLUEHOST_TERM, BLUEHOST_SHARED } from "@/data/competitor-pricing";
 import { Container } from "@/components/ui/container";
@@ -350,6 +352,9 @@ export default function BluehostAlternativePage() {
         </Container>
       </section>
 
+      {/* Christmas Sale band under the hero (renders nothing when the sale ends). */}
+      <SaleBar href="#plans" />
+
       {/* The comparison. */}
       <Band tone="subtle" labelledBy="bx-table-heading">
         <Heading
@@ -545,8 +550,10 @@ export default function BluehostAlternativePage() {
         </div>
       </Band>
 
+      {/* The deal cards (all 12 plans), as on the homepage; owns id="plans". */}
+      <DealPlans />
       <FaqSection items={FAQS} />
-      <FinalCta plansHref="/pricing" />
+      <FinalCta plansHref="#plans" />
       <PageBreadcrumbs trail={breadcrumbTrail(PATH)} />
     </>
   );
