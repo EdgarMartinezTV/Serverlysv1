@@ -2,7 +2,7 @@ import { AssistantMark } from "@/components/assistant/assistant-mark";
 import { MockPhoto } from "@/components/ui/mock-photo";
 import { CtaButton } from "@/components/ref/kit";
 import { t as tx } from "@/i18n/t";
-import { lh } from "@/i18n/href";
+import { blackFridayActive } from "@/data/pricing";
 
 /**
  * The closing banner — layout from the reference's `h-banner-with-image`.
@@ -72,11 +72,15 @@ export function ImaginedCta() {
       />
       <div className="mx-auto grid w-full max-w-[1280px] items-center gap-12 px-5 py-16 sm:px-8 lg:grid-cols-2 lg:px-10 lg:py-24">
         <div>
+          {/* Closing deal CTA (reference: campaign kicker + "Get the deal" back to the plans). */}
+          {blackFridayActive() && (
+            <p className="mb-4 text-small font-semibold uppercase tracking-[0.2em] text-white/75">{tx("Christmas Sale")}</p>
+          )}
           <h2 id="imagined-heading" className="display-lg text-white">{tx("Pick a plan.")}<span className="block">{tx("We move your site free.")}</span>
           </h2>
-          <p className="mt-5 max-w-[380px] text-body text-white/85">{tx("30-day money-back guarantee. Free migration. The renewal price shown before you buy.")}</p>
+          <p className="mt-5 max-w-[400px] text-body text-white/85">{tx("30-day money-back guarantee. Free domain for 1 year with yearly plans. We migrate your existing site for free.")}</p>
           <div className="mt-10">
-            <CtaButton href={lh("/pricing")} tone="light">{tx("Choose a plan")}</CtaButton>
+            <CtaButton href="#plans" tone="light">{blackFridayActive() ? tx("Get the deal") : tx("Choose a plan")}</CtaButton>
           </div>
         </div>
 

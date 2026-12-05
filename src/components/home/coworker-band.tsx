@@ -62,7 +62,7 @@ export function CoworkerBand() {
       />
       <Grid>
         <div className="grid gap-8 lg:grid-cols-2 lg:items-end">
-          <h2 id="coworker-heading" className="display-md max-w-[460px] text-white">{tx("Your AI co-worker. Free with every plan.")}</h2>
+          <h2 id="coworker-heading" className="display-md max-w-[460px] text-white">{tx("An AI teammate comes with every plan.")}</h2>
           <div className="lg:justify-self-end lg:max-w-[400px]">
             <p className="text-body text-fg-on-dark-secondary">{tx("ConvoAI answers your customers day and night, and hands anything it should not attempt to a person with the full transcript.")}</p>
             <Link

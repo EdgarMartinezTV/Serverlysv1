@@ -1,6 +1,8 @@
 import { Container } from "@/components/ui/container";
 import { Button } from "@/components/ui/button";
 import { CampaignDecor } from "@/components/campaign/campaign-decor";
+import { DealCountdown } from "@/components/campaign/deal-countdown";
+import { MAX_DEAL_PCT } from "@/components/home/deal-plans";
 import { Snowfall } from "@/components/campaign/snowfall";
 import type { ActiveCampaign } from "@/campaigns/types";
 import { groupById, formatPrice, quote, type Plan } from "@/data/pricing";
@@ -34,7 +36,11 @@ const MONTHLY = quote(STARTER, "monthly");
 const HERO_ID = "campaign-hero";
 
 export function CampaignHero({ campaign }: { campaign: ActiveCampaign }) {
-  const pct = `${Math.round(campaign.discountPct * 100)}%`;
+  /* Headline % = the biggest saving on the deal cards (36-month sale price vs
+     paying monthly), the way the reference headlines its own "up to 85%".
+     The promo's own 37% is named in the fine print below. */
+  const promoPct = `${Math.round(campaign.discountPct * 100)}%`;
+  const pct = `${MAX_DEAL_PCT}%`;
   const effect = campaign.effect;
   const cold = campaign.theme !== "classic";
   return (
@@ -59,9 +65,15 @@ export function CampaignHero({ campaign }: { campaign: ActiveCampaign }) {
 
       <Container width="wide" className="relative pb-48 pt-36 sm:pb-60 sm:pt-44 lg:pb-52">
         <div className="mx-auto flex max-w-4xl flex-col items-center text-center">
-          {campaign.eyebrow && (
-            <p className="mb-4 text-[0.8125rem] font-semibold uppercase tracking-[0.32em] text-brand-200 sm:mb-5 sm:text-small">{tx(campaign.eyebrow)}</p>
-          )}
+          {/* Bonus pill above the headline (reference: "Free domain for 1 year
+              included with yearly plans"). Real: tblproducts.freedomain. */}
+          <a
+            href="#plans"
+            className="mb-5 inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-small font-semibold text-white ring-1 ring-white/25 backdrop-blur-sm transition-colors hover:bg-white/15 sm:mb-6"
+          >
+            <span aria-hidden="true" className="icon-check h-4 w-4 text-brand-200" />
+            {tx("Free domain for 1 year with yearly plans")}
+          </a>
           <h1
             className={`font-display font-semibold leading-[0.95] tracking-[-0.05em] text-white ${cold ? "[text-shadow:0_2px_30px_rgb(95_139_255/0.35)]" : ""} ${
               campaign.name.length > 12 ? "text-[clamp(3.1rem,1.2rem+6.6vw,7.5rem)]" : "text-[clamp(3.5rem,1.6rem+7.4vw,8.25rem)]"
@@ -101,12 +113,21 @@ export function CampaignHero({ campaign }: { campaign: ActiveCampaign }) {
             )}
           </p>
 
-          <p className="mt-7 text-body-lg font-medium text-white sm:mt-9">{tx("Hosting, email and ConvoAI Pro. Get online from")}{" "}
-            {tx(formatPrice(LONG.bf?.perMonth ?? LONG.perMonth))}{tx("/mo.")}</p>
+          <p className="mt-7 text-body-lg font-medium text-white sm:mt-9">{tx("Launch and grow your business, from")}{" "}
+            <span className="font-semibold">{tx(formatPrice(LONG.bf?.perMonth ?? LONG.perMonth))}{tx("/mo")}</span>
+            {tx(" + free domain")}</p>
           <p className="mt-1.5 max-w-[620px] text-small text-fg-on-dark-secondary">{tx("Starter Cloud on 36 months: ")}{tx(formatPrice(LONG.bf?.today ?? LONG.today))}{tx(" today (regular")}{" "}
             {tx(formatPrice(LONG.today))}{tx("), renews at ")}{tx(formatPrice(LONG.total))}{tx(". Or monthly:")}{" "}
             {tx(formatPrice(MONTHLY.bf?.today ?? MONTHLY.today))}{tx(" first month incl. setup, then")}{" "}
-            {tx(formatPrice(MONTHLY.total))}{tx("/mo. ")}{tx(pct)}{tx(" off applies to your first payment.")}</p>
+            {tx(formatPrice(MONTHLY.total))}{tx("/mo. ")}{tx(promoPct)}{tx(" off applies to your first payment.")}</p>
+
+          {/* Countdown ONLY to the promotion's real last day (BLACK_FRIDAY.ends).
+              While the offer is open-ended there is no deadline, so no timer. */}
+          {campaign.endsAt && (
+            <div className="mt-7">
+              <DealCountdown endsAt={campaign.endsAt} />
+            </div>
+          )}
 
           <div className="mt-8">
             <Button href={lh(campaign.cta.href)} variant="inverse" size="lg">{tx(campaign.cta.label)}</Button>
@@ -117,6 +138,19 @@ export function CampaignHero({ campaign }: { campaign: ActiveCampaign }) {
               <path d="M8 1.5 2.75 3.5v4c0 3.2 2.2 5.6 5.25 7 3.05-1.4 5.25-3.8 5.25-7v-4L8 1.5Z" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" />
               <path d="m5.75 8.1 1.6 1.6 2.9-3.2" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
             </svg>{tx("30-day money-back guarantee")}</p>
+
+          {/* Proof strip (reference: press logos). Serverlys has no press or
+              review base to show, so the strip carries commitments the store
+              actually keeps (Edgar, 2026-12-05). Never put ratings here
+              without real reviews — see check:reviews. */}
+          <ul className="mt-8 flex max-w-3xl flex-wrap items-center justify-center gap-x-6 gap-y-2 border-t border-white/15 pt-6 text-small text-fg-on-dark-secondary">
+            {["Free website migration", "Renewal price shown upfront", "Free daily backups", "LiteSpeed + NVMe", "AI website chat included"].map((c) => (
+              <li key={c} className="flex items-center gap-1.5">
+                <span aria-hidden="true" className="icon-check h-4 w-4 text-brand-200" />
+                {tx(c)}
+              </li>
+            ))}
+          </ul>
         </div>
 
       </Container>

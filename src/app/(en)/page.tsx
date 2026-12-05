@@ -8,9 +8,9 @@ import { StageGrow } from "@/components/home/stage-grow";
 import { StageManage } from "@/components/home/stage-manage";
 import { ServicesRail } from "@/components/home/services-rail";
 import { SetupsGrid } from "@/components/home/setups-grid";
-import { PricingBand } from "@/components/home/pricing-band";
+import { DealPlans } from "@/components/home/deal-plans";
+import { MoreDeals } from "@/components/home/more-deals";
 import { BriefBand } from "@/components/home/brief-band";
-import { PromoBento } from "@/components/home/promo-bento";
 import { CoworkerBand } from "@/components/home/coworker-band";
 import { ImaginedCta } from "@/components/home/imagined-cta";
 import { Migration } from "@/components/sections/migration";
@@ -133,8 +133,14 @@ export default function HomePage() {
           send that goes somewhere. It briefly got replaced here with a
           chips-only version, which was strictly worse and broke the coverage
           in test-home. */}
-      <PromoBento />
+      {/* 2026-12-05 (Edgar: sell "exactly the same way" as hostinger.com's
+          homepage): hero → deal cards → plan matcher → more deals → tools →
+          AI → services → showcase → migration → FAQ → closing deal CTA.
+          The plans moved from 14th to 2nd; PromoBento's "both prices" claim
+          now lives on every card (regular, today, renewal). */}
+      <DealPlans />
       <BriefBand />
+      <MoreDeals />
 
       <Section spacing="tight" labelledBy="stages-heading">
         <Reveal>
@@ -167,7 +173,6 @@ export default function HomePage() {
       <ServicesRail />
       <SetupsGrid />
       <CoworkerBand />
-      <PricingBand />
       <Migration />
       <FaqSection items={tx(faqs)} />
       <ImaginedCta />
