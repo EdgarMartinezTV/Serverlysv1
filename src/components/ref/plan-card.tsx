@@ -2,7 +2,7 @@
 
 import { cn } from "@/lib/utils";
 import { dealPct, formatPrice, orderUrl, quote, type Plan, type PlanGroup } from "@/data/pricing";
-import { Check } from "./kit";
+import { FeatureIcon } from "./feature-icon";
 import { useTerm } from "./term";
 import { t as tx } from "@/i18n/t";
 import { lh } from "@/i18n/href";
@@ -184,8 +184,8 @@ export function PlanCard({
       <p className={cn("relative text-small font-semibold", dark ? "text-white" : "text-fg")}>{tx("What's included")}</p>
       <ul className="relative mt-3 flex flex-col gap-2.5">
         {features.map((f) => (
-          <li key={f} className={cn("flex items-start gap-2.5 text-small", dark ? "text-white" : "text-fg")}>
-            <Check className={cn("mt-0.5 size-4 shrink-0", dark ? "text-primary-on-dark" : "text-success-fill")} />
+          <li key={f} className={cn("flex items-start gap-2.5 text-small leading-5", dark ? "text-white" : "text-fg")}>
+            <FeatureIcon text={f} className={cn("size-5 shrink-0", dark ? "text-primary-on-dark" : "text-success-fill")} />
             <span className="flex-1">{tx(f)}</span>
           </li>
         ))}
