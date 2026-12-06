@@ -1,363 +1,380 @@
+import Image from "next/image";
+import Link from "next/link";
 import { SaleBar } from "@/components/campaign/sale-bar";
 import { DealPlans } from "@/components/home/deal-plans";
-import Link from "next/link";
-import { Container } from "@/components/ui/container";
-import { Breadcrumbs } from "@/components/ui/breadcrumbs";
-import { Band, Heading, Pill, Stage, Tick } from "../hosting/_components/band";
-import { Button } from "@/components/ui/button";
-import { FaqSection } from "@/components/sections/faq";
-import { FinalCta } from "@/components/sections/final-cta";
-import { JsonLd } from "@/components/ui/json-ld";
-import { pageMetadata, faqGraph } from "@/lib/seo";
-import type { Faq } from "@/data/faqs";
-import { billing } from "@/data/company";
 import { PageBreadcrumbs } from "@/components/ui/page-breadcrumbs";
+import { pageMetadata } from "@/lib/seo";
+import { cn } from "@/lib/utils";
+import { RivalTabs } from "./_components/rival-tabs";
+import * as Hostinger from "../hostinger-alternative/_compare";
+import * as GoDaddy from "../godaddy-alternative/_compare";
+import * as Bluehost from "../bluehost-alternative/_compare";
+import * as SiteGround from "../siteground-alternative/_compare";
+import * as Namecheap from "../namecheap-alternative/_compare";
+import * as Wix from "../wix-alternative/_compare";
+import * as Squarespace from "../squarespace-alternative/_compare";
 
 const PATH = "/hosting-alternatives";
 
 export const metadata = pageMetadata({
-  title: "Hosting Comparison — how the four tiers differ",
+  title: "Hosting Alternatives: Serverlys vs Hostinger, GoDaddy & More",
   description:
-    "Shared, cloud, VPS and dedicated compared on the things that decide the choice, plus the questions to ask any hosting company before you pay.",
+    "Serverlys compared head to head with Hostinger, GoDaddy, Bluehost, SiteGround, Namecheap, Wix and Squarespace: prices, renewals, migration, backups and support, with dated, sourced figures.",
   path: PATH,
 });
 
 /**
- * Hosting comparison.
+ * /hosting-alternatives — rebuilt 2026-12-06 to the structure of
+ * hostinger.com/compare/hostinger-vs-godaddy (Edgar: "exactly like this"):
  *
- * DELIBERATELY NOT a competitor teardown. Pages that name rivals and score
- * them out of ten are marketing dressed as research: the author picks the
- * criteria, and the author always wins. It would also require us to publish
- * claims about other companies' current products that we cannot verify and
- * that go stale within a quarter.
+ *   dark centred hero → 3 feature cards → head-to-head table with the
+ *   highlighted own column → (testimonial) → quote cards → plans →
+ *   dark money-back band → "other providers" pills.
  *
- * What is useful and honest is comparing the TYPES of hosting on the axes that
- * actually decide the purchase, and then handing over the questions that let
- * someone evaluate any provider — including us — for themselves.
- *
- * The exceptions are the named comparison pages in COMPARISONS below
- * (Hostinger, Bluehost and GoDaddy, then SiteGround, Namecheap, Wix and
- * Squarespace, all 2026-10-26). Each is built to the rules in its own header:
- * dated, sourced figures only, and the rival wins the rows it wins. Wix and
- * Squarespace are website builders, so those two compare a builder with a
- * designed site on our hosting rather than host with host.
+ * Differences, on purpose:
+ * - Hostinger's page is one rival; this hub switches between all seven named
+ *   comparisons (RivalTabs). Every row comes from that rival page's own
+ *   `_compare.tsx`, so the figures, source dates and wording are the ones
+ *   already published there — never retyped here.
+ * - No testimonial and no "industry leaders" quotes: we have no reviews to
+ *   show (scripts/check-reviews.mjs). The quote-card band carries the six
+ *   questions to ask any host, each with our own answer.
+ * - No rival logos, colours or wordmarks (rule 4 on every rival page): rival
+ *   columns are headed with the plain name.
+ * - No uptime percentage anywhere (unverified; see data/navigation.ts).
  */
 
-/** Named comparison pages, listed in the "Comparing a specific company?" band. */
-const COMPARISONS = [
-  { href: "/hostinger-alternative", name: "Hostinger", kind: "Host" },
-  { href: "/bluehost-alternative", name: "Bluehost", kind: "Host" },
-  { href: "/godaddy-alternative", name: "GoDaddy", kind: "Host and registrar" },
-  { href: "/siteground-alternative", name: "SiteGround", kind: "Host" },
-  { href: "/namecheap-alternative", name: "Namecheap", kind: "Host and registrar" },
-  { href: "/wix-alternative", name: "Wix", kind: "Website builder" },
-  { href: "/squarespace-alternative", name: "Squarespace", kind: "Website builder" },
+const RIVALS = [
+  { slug: "hostinger", name: "Hostinger", href: "/hostinger-alternative", date: Hostinger.SOURCE_LABEL, rows: Hostinger.ROWS.map((r) => ({ label: r.label, us: r.serverlys, them: r.hostinger })) },
+  { slug: "godaddy", name: "GoDaddy", href: "/godaddy-alternative", date: GoDaddy.SOURCE_LABEL, rows: GoDaddy.ROWS.map((r) => ({ label: r.label, us: r.serverlys, them: r.godaddy })) },
+  { slug: "bluehost", name: "Bluehost", href: "/bluehost-alternative", date: Bluehost.SOURCE_LABEL, rows: Bluehost.ROWS.map((r) => ({ label: r.label, us: r.serverlys, them: r.bluehost })) },
+  { slug: "siteground", name: "SiteGround", href: "/siteground-alternative", date: SiteGround.SOURCE_LABEL, rows: SiteGround.ROWS.map((r) => ({ label: r.label, us: r.serverlys, them: r.siteground })) },
+  { slug: "namecheap", name: "Namecheap", href: "/namecheap-alternative", date: Namecheap.SOURCE_LABEL, rows: Namecheap.ROWS.map((r) => ({ label: r.label, us: r.serverlys, them: r.namecheap })) },
+  { slug: "wix", name: "Wix", href: "/wix-alternative", date: Wix.SOURCE_LABEL, rows: Wix.ROWS.map((r) => ({ label: r.label, us: r.serverlys, them: r.wix })) },
+  { slug: "squarespace", name: "Squarespace", href: "/squarespace-alternative", date: Squarespace.SOURCE_LABEL, rows: Squarespace.ROWS.map((r) => ({ label: r.label, us: r.serverlys, them: r.squarespace })) },
 ] as const;
-const AXES = [
+
+const H2 = "font-display text-[32px] leading-[40px] font-normal tracking-[-0.02em] text-[#18181a] sm:text-[48px] sm:leading-[56px]";
+const LEDE = "mx-auto mt-4 max-w-[720px] text-[16px] leading-6 text-[#36344d]";
+const BTN =
+  "inline-flex h-12 items-center justify-center rounded-[10px] bg-primary px-[52px] text-[16px] font-semibold text-white transition-colors hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
+
+function Wrap({ children, className }: { children: React.ReactNode; className?: string }) {
+  return <div className={cn("mx-auto w-full max-w-[1280px] px-4 sm:px-8 lg:px-20", className)}>{children}</div>;
+}
+
+const Ico = ({ d }: { d: React.ReactNode }) => (
+  <span aria-hidden="true" className="inline-flex size-10 items-center justify-center rounded-lg bg-[#e5e8ff] text-primary">
+    <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      {d}
+    </svg>
+  </span>
+);
+
+const FEATURES = [
   {
-    axis: "What you share",
-    shared: "CPU and memory with other sites",
-    cloud: "A resource pool, allocated dynamically",
-    vps: "Nothing — a guaranteed slice",
-    dedicated: "Nothing — the whole machine",
+    title: "24/7 human support",
+    body: "One queue and one team on every plan, with no priority tier to buy. Ask our AI assistant, read the beginner tutorials, or reach a person any time.",
+    icon: <path d="M4 13v-1a8 8 0 0 1 16 0v1M4 13a2 2 0 0 0 2 2h1v-5H6a2 2 0 0 0-2 2Zm16 0a2 2 0 0 1-2 2h-1v-5h1a2 2 0 0 1 2 2Zm-3 2v1a3 3 0 0 1-3 3h-2" />,
   },
   {
-    axis: "System access",
-    shared: "Control panel only",
-    cloud: "Control panel only",
-    vps: "Full root",
-    dedicated: "Full root",
+    title: "Free migration, done for you",
+    body: "We move your site ourselves: staged first, checked, and DNS switched only when you approve. No tool to figure out, no downtime to plan around.",
+    icon: <path d="M4 7h13l-3-3M20 17H7l3 3" />,
   },
   {
-    axis: "Behaviour under a spike",
-    shared: "Slows, and can hit a limit",
-    cloud: "Absorbs it from the pool",
-    vps: "Fixed ceiling — resize to change it",
-    dedicated: "Fixed ceiling — add hardware",
-  },
-  {
-    axis: "Who patches it",
-    shared: "Us, always",
-    cloud: "Us, always",
-    vps: "You, or us if managed",
-    dedicated: "You, or us if managed",
-  },
-  {
-    axis: "Scaling",
-    shared: "Upgrade the plan",
-    cloud: "Elastic within the tier",
-    vps: "Resize, prorated",
-    dedicated: "Provision another machine",
-  },
-  {
-    axis: "Best when",
-    shared: "Traffic is modest and predictable",
-    cloud: "Downtime costs money",
-    vps: "The app needs system control",
-    dedicated: "Load is heavy and constant",
+    title: "Backups and security included",
+    body: "Daily backups on every plan with free restores we run for you, free SSL issued and renewed, a firewall and scheduled malware scanning.",
+    icon: <path d="M12 3 5 6v5c0 4.4 3 8.3 7 9.5 4-1.2 7-5.1 7-9.5V6Zm-3 9 2 2 4-4" />,
   },
 ] as const;
 
 const QUESTIONS = [
-  {
-    q: "What is the renewal rate for this exact plan?",
-    why: "The introductory price is promotional. The renewal rate is what you pay from then on, and it is the number that decides the comparison.",
-  },
-  {
-    q: "What does it cost to restore a backup?",
-    why: "A backup you must pay to use is an insurance policy with an excess, sold at the worst possible moment.",
-  },
-  {
-    q: "Is migration included, and who does it?",
-    why: "'Free migration tool' and 'we migrate it for you' are very different products with the same label.",
-  },
-  {
-    q: "What happens when I hit a resource limit?",
-    why: "Ask specifically: throttled, suspended, or billed. All three exist in this industry and only one is survivable mid-campaign.",
-  },
-  {
-    q: "Can I get my files and database out?",
-    why: "Ask before you need it. The answer tells you how the relationship ends, which tells you how it will be conducted.",
-  },
-  {
-    q: "Is support a person, and is it included at my tier?",
-    why: "Priority queues mean there is a slow queue. Find out which one you bought.",
-  },
+  { q: "What is the renewal rate for this exact plan?", a: "Shown next to the introductory price on every plan, before checkout." },
+  { q: "What does it cost to restore a backup?", a: "Nothing. Pick any daily restore point and we run it for you." },
+  { q: "Is migration included, and who does it?", a: "Included, and we do it: staged first, DNS only when you approve." },
+  { q: "What happens when I hit a resource limit?", a: "Your limits are in your control panel, so you see the headroom first." },
+  { q: "Can I get my files and database out?", a: "Yes. They are yours. Ask and you get them." },
+  { q: "Is support a person, and is it included at my tier?", a: "Yes, on every plan. There is no priority tier to buy." },
 ] as const;
 
-const FAQS: readonly Faq[] = [
-  {
-    question: "Why does this page not compare Serverlys to named competitors?",
-    answer:
-      "Because we would be choosing the criteria and grading ourselves, which is advertising rather than comparison. The questions further down this page let you compare anyone, including us, on facts you can check yourself. The named comparisons we do publish, such as our Hostinger, Bluehost, GoDaddy, SiteGround, Namecheap, Wix and Squarespace alternative pages, follow fixed rules: every competitor figure is dated and linked to its source, and the competitor wins the rows it wins.",
-    scopes: [PATH],
-  },
-  {
-    question: "Is more expensive hosting faster?",
-    answer:
-      "Not reliably. Beyond a certain point the bottleneck moves to your site — oversized images, uncached database queries, too much JavaScript — and no amount of extra CPU fixes that. Measure where the time actually goes before you buy a bigger plan.",
-    scopes: [PATH],
-  },
-  {
-    question: "How do I know when I have outgrown my plan?",
-    answer:
-      "Response times climbing at your daily traffic peak, resource limits you have started checking, or the point where an hour of downtime costs more than a year of the upgrade. That last one is the real test — the others are symptoms.",
-    scopes: [PATH],
-  },
-];
+const QuoteMark = () => (
+  <svg aria-hidden="true" viewBox="0 0 32 24" className="h-6 w-8 text-primary" fill="currentColor">
+    <path d="M0 24V14C0 6.3 4 1.6 11.4 0l1.4 3.4C8.6 4.8 6.8 7.4 6.6 11H12v13Zm18 0V14c0-7.7 4-12.4 11.4-14l1.4 3.4C26.6 4.8 24.8 7.4 24.6 11H30v13Z" />
+  </svg>
+);
+
+/** Head-to-head table for one rival, Serverlys column highlighted like the reference. */
+function CompareTable({ rival }: { rival: (typeof RIVALS)[number] }) {
+  const last = rival.rows.length - 1;
+  const hl = "border-x-2 border-primary bg-[#f4f5ff]";
+  return (
+    <>
+      <div className="-mx-4 mt-10 overflow-x-auto px-4 pb-2 sm:mx-0 sm:px-0">
+        <table className="mx-auto w-full min-w-[720px] max-w-[1128px] border-separate border-spacing-0 text-left text-[16px] leading-6">
+          <caption className="sr-only">Serverlys and {rival.name} compared</caption>
+          <colgroup>
+            <col className="w-[32%]" />
+            <col className="w-[34%]" />
+            <col className="w-[34%]" />
+          </colgroup>
+          <thead>
+            <tr>
+              <td />
+              <th scope="col" className={cn(hl, "rounded-t-2xl border-t-2 px-6 py-10 sm:px-10")}>
+                <Image src="/brand/logo.webp" alt="Serverlys" width={180} height={40} className="h-10 w-auto" />
+              </th>
+              <th scope="col" className="px-6 py-10 text-[22px] font-semibold tracking-[-0.01em] text-[#18181a] sm:px-10">
+                {rival.name}
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {rival.rows.map((row, i) => {
+              const edge = cn("border-b border-[#dadce0]", i === 0 && "border-t");
+              return (
+                <tr key={row.label}>
+                  <th
+                    scope="row"
+                    className={cn(
+                      edge,
+                      "border-l px-6 py-6 align-middle font-semibold text-[#18181a] sm:px-10",
+                      i === 0 && "rounded-tl-2xl",
+                      i === last && "rounded-bl-2xl",
+                    )}
+                  >
+                    {row.label}
+                  </th>
+                  <td className={cn(hl, "border-b border-b-[#dadce0] px-6 py-6 align-middle text-[#18181a] sm:px-10", i === 0 && "border-t border-t-[#dadce0]")}>
+                    {row.us}
+                  </td>
+                  <td
+                    className={cn(
+                      edge,
+                      "border-r px-6 py-6 align-middle text-[#36344d] sm:px-10",
+                      i === 0 && "rounded-tr-2xl",
+                      i === last && "rounded-br-2xl",
+                    )}
+                  >
+                    {row.them}
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+          <tfoot>
+            <tr>
+              <td />
+              <td className={cn(hl, "rounded-b-2xl border-b-2 px-6 pt-8 pb-10 sm:px-10")}>
+                <a href="#plans" className={cn(BTN, "w-full px-6")}>
+                  Get Serverlys
+                </a>
+              </td>
+              <td />
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+      <p className="mx-auto mt-8 max-w-[940px] text-center text-[14px] leading-5 text-[#6d7081]">
+        *{rival.name} figures were read off {rival.name}&rsquo;s own website on {rival.date}; Serverlys prices are live.
+        Every source is linked on our{" "}
+        <Link href={rival.href} className="font-semibold text-primary underline-offset-2 hover:underline">
+          {rival.name} alternative
+        </Link>{" "}
+        page, which also lists where {rival.name} is the better choice.
+      </p>
+    </>
+  );
+}
+
+/** "30-day money-back guarantee" seal, drawn (the reference uses a badge image). */
+function GuaranteeSeal() {
+  return (
+    <svg viewBox="0 0 300 300" role="img" aria-label="30-day money-back guarantee" className="h-auto w-full max-w-[304px]">
+      <defs>
+        <path id="seal-top" d="M 45 150 A 105 105 0 0 1 255 150" />
+        <path id="seal-bottom" d="M 40 150 A 110 110 0 0 0 260 150" />
+      </defs>
+      <circle cx="150" cy="150" r="150" fill="#0000ff" />
+      <circle cx="150" cy="150" r="138" fill="none" stroke="rgb(255 255 255 / 0.18)" strokeWidth="2" />
+      <text fill="#fff" fontSize="27" fontWeight="600" letterSpacing="3" textAnchor="middle" className="font-display">
+        <textPath href="#seal-top" startOffset="50%">MONEY-BACK</textPath>
+      </text>
+      <text fill="#fff" fontSize="27" fontWeight="600" letterSpacing="3" textAnchor="middle" className="font-display">
+        <textPath href="#seal-bottom" startOffset="50%" dominantBaseline="hanging">GUARANTEE</textPath>
+      </text>
+      <circle cx="30" cy="150" r="6" fill="#fff" />
+      <circle cx="270" cy="150" r="6" fill="#fff" />
+      <text x="150" y="172" fill="#fff" fontSize="96" fontWeight="700" textAnchor="middle" className="font-display" letterSpacing="-2">
+        30
+      </text>
+      <text x="150" y="212" fill="#fff" fontSize="30" fontWeight="500" textAnchor="middle" className="font-display" letterSpacing="2">
+        DAY
+      </text>
+    </svg>
+  );
+}
+
+const Arrow = () => (
+  <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M7 17 17 7M8 7h9v9" />
+  </svg>
+);
 
 export default function HostingAlternativesPage() {
   return (
     <>
-      <JsonLd data={faqGraph(FAQS, "/hosting-alternatives")} />
-
-      {/* Hero: light, copy left, a coded tier picker right (2026-10-03). */}
-      <section className="relative isolate overflow-hidden bg-canvas">
-        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(55%_60%_at_80%_10%,rgb(0_0_255/0.06)_0%,transparent_70%)]" />
-        <Container width="wide" className="pb-16 pt-6 sm:pb-20 lg:pb-24 lg:pt-10">
-          <Breadcrumbs
-            trail={[
-              { name: "Home", href: "/" },
-              { name: "Resources", href: "/resources" },
-              { name: "Hosting comparison" },
-            ]}
-            tone="light"
-          />
-          <div className="mt-10 grid items-center gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-14">
-            <div>
-              <Pill>Hosting comparison</Pill>
-              <h1 className="display-lg mt-5 text-fg">How the tiers differ, and how to judge a host</h1>
-              <p className="mt-5 max-w-xl text-body-lg text-fg-secondary">
-                No scores out of ten. Just the axes that decide which kind of hosting you need, the six
-                questions that tell you what any provider is selling, and dated comparisons with named rivals.
-              </p>
-              <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-                <Button href="#ha-matrix-heading" size="lg">Compare the four types</Button>
-                <Button href="#ha-questions-heading" variant="outline" size="lg">See the six questions</Button>
-              </div>
-            </div>
-            <Stage>
-              <div aria-hidden="true" className="rounded-2xl bg-white p-5 sm:p-6">
-                <p className="text-small font-semibold text-fg">Which tier fits harbourgoods.com?</p>
-                <p className="mt-1 text-micro text-fg-muted">WooCommerce · ~40,000 visits a month · traffic spikes on launches</p>
-                <ul className="mt-5 flex flex-col gap-2.5">
-                  {(
-                    [
-                      ["Shared", "Throttles during spikes", 38, false],
-                      ["Cloud", "Absorbs the launch-day spike", 92, true],
-                      ["VPS", "Works, but someone has to run it", 64, false],
-                      ["Dedicated", "More machine than this needs", 41, false],
-                    ] as const
-                  ).map(([tier, why, fit, best]) => (
-                    <li key={tier} className={`rounded-xl p-3.5 ${best ? "bg-brand-50 ring-2 ring-primary" : "bg-canvas-secondary"}`}>
-                      <div className="flex items-center justify-between gap-3">
-                        <span className="text-small font-semibold text-fg">{tier}</span>
-                        {best ? <Pill>Best fit</Pill> : <span className="text-micro text-fg-muted">{fit}% fit</span>}
-                      </div>
-                      <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white">
-                        <span style={{ width: `${fit}%` }} className={`block h-full rounded-full ${best ? "bg-primary" : "bg-brand-200"}`} />
-                      </div>
-                      <p className="mt-1.5 text-micro text-fg-secondary">{why}</p>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </Stage>
-          </div>
-        </Container>
+      {/* 1. Hero — dark, centred, one button (reference: 424px band). */}
+      <section aria-labelledby="ha-hero-heading" className="font-display bg-canvas-dark px-4 py-16 text-center text-white sm:py-[88px]">
+        <h1
+          id="ha-hero-heading"
+          className="mx-auto max-w-[760px] font-display text-[40px] text-white leading-[48px] font-normal tracking-[-0.03em] md:text-[56px] md:leading-[64px]"
+        >
+          Serverlys vs other web hosts: Honest comparison
+        </h1>
+        <p className="mx-auto mt-6 max-w-[720px] text-[16px] leading-6 text-white/80">
+          Choosing between Serverlys and Hostinger, GoDaddy, Bluehost or another host? We&rsquo;ve put the features
+          that matter side by side, with dated, sourced figures, so you can make an informed choice with confidence.
+        </p>
+        <a href="#compare" className={cn(BTN, "mt-9")}>
+          See comparison
+        </a>
       </section>
 
       {/* Christmas Sale band under the hero (renders nothing when the sale ends). */}
       <SaleBar href="#plans" />
 
-      {/* The matrix. A real table, scrollable inside its own container. */}
-      <Band tone="subtle" labelledBy="ha-matrix-heading">
-        <Heading
-          id="ha-matrix-heading"
-          title="Compared on what actually matters"
-          lede="Not on storage numbers. On isolation, access, and what happens when things get busy."
-        />
-        <div className="mt-12 overflow-x-auto rounded-3xl bg-canvas ring-1 ring-line">
-          <table className="w-full min-w-[52rem] border-collapse text-left">
-            <caption className="sr-only">
-              Shared, cloud, VPS and dedicated hosting compared across six axes
-            </caption>
-            <thead>
-              <tr className="border-b border-line">
-                <th scope="col" className="px-6 py-5">
-                  <span className="sr-only">Axis</span>
-                </th>
-                {(
-                  [
-                    ["Shared", "/shared-hosting", false],
-                    ["Cloud", "/cloud-hosting", true],
-                    ["VPS", "/vps-hosting", false],
-                    ["Dedicated", "/dedicated-servers", false],
-                  ] as const
-                ).map(([label, href, live]) => (
-                  <th key={label} scope="col" className={`px-6 py-5 ${live ? "bg-brand-50" : ""}`}>
-                    <Link
-                      href={href}
-                      className="inline-flex min-h-6 items-center text-body-lg font-semibold text-fg hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-                    >
-                      {label}
-                    </Link>
-                    <span className="mt-1 block">
-                      <Pill tone={live ? "success" : "warning"}>{live ? "Available now" : "Soon"}</Pill>
-                    </span>
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-line-subtle">
-              {AXES.map((row) => (
-                <tr key={row.axis}>
-                  <th scope="row" className="px-6 py-4 align-top text-small font-semibold text-fg">
-                    {row.axis}
-                  </th>
-                  <td className="px-6 py-4 align-top text-small text-fg-secondary">{row.shared}</td>
-                  <td className="bg-brand-50/60 px-6 py-4 align-top text-small text-fg">{row.cloud}</td>
-                  <td className="px-6 py-4 align-top text-small text-fg-secondary">{row.vps}</td>
-                  <td className="px-6 py-4 align-top text-small text-fg-secondary">{row.dedicated}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <p className="mt-6 text-center text-small text-fg-secondary">
-          Managed and unmanaged is a separate axis from all of this. See{" "}
-          <Link href="/managed-hosting" className="font-semibold text-primary hover:text-primary-hover">
-            managed hosting
-          </Link>
-          .
-        </p>
-      </Band>
+      {/* 2. Three feature cards. */}
+      <section aria-labelledby="ha-tools-heading" className="font-display bg-white py-16 sm:py-20">
+        <Wrap>
+          <div className="text-center">
+            <h2 id="ha-tools-heading" className={cn(H2, "mx-auto max-w-[640px]")}>
+              Get all the tools and support to grow your website
+            </h2>
+            <p className={LEDE}>
+              Serverlys pairs 24/7 support with migration, backups and security that are done for you, so your site
+              keeps working while you run the business.
+            </p>
+          </div>
+          <ul className="mt-12 grid gap-4 md:grid-cols-3">
+            {FEATURES.map((f) => (
+              <li key={f.title} className="rounded-2xl border border-[#e3e5ff] bg-[#f4f5ff] p-6">
+                <Ico d={f.icon} />
+                <h3 className="mt-6 text-[20px] leading-7 text-[#18181a]">{f.title}</h3>
+                <p className="mt-2 text-[16px] leading-6 text-[#36344d]">{f.body}</p>
+              </li>
+            ))}
+          </ul>
+        </Wrap>
+      </section>
 
-      {/* The questions. The portable part of the page. */}
-      <Band tone="dark" labelledBy="ha-questions-heading">
-        <Heading
-          id="ha-questions-heading"
-          dark
-          title="Six questions worth asking before you pay"
-          lede="Ask us these too. A provider that cannot answer all six in one reply has told you something."
-        />
-        <ol className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {QUESTIONS.map((item, i) => (
-            <li key={item.q} className="rounded-2xl bg-white/[0.06] p-6 ring-1 ring-white/10">
-              <span className="inline-flex size-8 items-center justify-center rounded-full bg-primary text-small font-semibold text-white">
-                {i + 1}
-              </span>
-              <h3 className="mt-5 text-body-lg font-medium text-white">{item.q}</h3>
-              <p className="mt-2 text-small text-fg-on-dark-secondary">{item.why}</p>
-            </li>
-          ))}
-        </ol>
-      </Band>
+      {/* 3. Head-to-head table, one rival at a time. */}
+      <section id="compare" aria-labelledby="ha-compare-heading" className="font-display scroll-mt-24 bg-white pt-10 pb-16 sm:pb-24">
+        <Wrap>
+          <div className="text-center">
+            <h2 id="ha-compare-heading" className={H2}>
+              Head-to-head comparison
+            </h2>
+            <p className={LEDE}>
+              Let the features, pricing and perks do the talking. Pick a host, check the comparison table and find
+              the provider that fits you.
+            </p>
+          </div>
+          <RivalTabs rivals={RIVALS.map(({ slug, name }) => ({ slug, name }))}>
+            {RIVALS.map((r) => (
+              <CompareTable key={r.slug} rival={r} />
+            ))}
+          </RivalTabs>
+        </Wrap>
+      </section>
 
-      {/* Our own answers, since we just told you to ask. */}
-      <Band labelledBy="ha-answers-heading">
-        <Heading
-          id="ha-answers-heading"
-          title="Since we told you to ask"
-          lede="It would be poor form to publish that list and not answer it ourselves."
-        />
-        <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {[
-            ["Renewal rate", "Published next to the introductory rate on every plan, before checkout."],
-            ["Backup restores", "Free. Any daily restore point, and we do it for you."],
-            ["Migration", "Free, and we do it: staged first, DNS only when you approve."],
-            ["Resource limits", "Shown in your control panel, so you see headroom rather than discover a ceiling."],
-            ["Getting your data out", "Your files and database are yours. Ask and you get them."],
-            ["Support", "One queue, one team, every plan. There is no priority tier to buy."],
-          ].map(([t, d]) => (
-            <li key={t} className="rounded-2xl bg-canvas-secondary p-6">
-              <span className="flex items-center gap-2.5">
-                <Tick />
-                <span className="text-body-lg font-semibold text-fg">{t}</span>
-              </span>
-              <p className="mt-3 text-small text-fg-secondary">{d}</p>
-            </li>
-          ))}
-        </ul>
-        <div className="mt-10 flex flex-wrap justify-center gap-3">
-          <Button href="/pricing">See the prices and renewals</Button>
-          <Button href={billing.sales} variant="outline">
-            Ask us anything on that list
-          </Button>
-        </div>
-      </Band>
+      {/* 4. Quote cards. The reference quotes reviewers; we have none, so the
+          cards carry the six questions to ask any host, with our answer. */}
+      <section aria-labelledby="ha-questions-heading" className="font-display bg-white pb-16 sm:pb-24">
+        <Wrap>
+          <div className="text-center">
+            <h2 id="ha-questions-heading" className={cn(H2, "mx-auto max-w-[680px]")}>
+              Six questions to ask any host before you pay
+            </h2>
+            <p className={LEDE}>
+              Don&rsquo;t just take our word for it. Ask every provider these, including us. Here are our answers.
+            </p>
+          </div>
+          <ul className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {QUESTIONS.map((item) => (
+              <li key={item.q} className="flex flex-col rounded-3xl bg-[#f4f4f5] p-6">
+                <QuoteMark />
+                <h3 className="mt-5 text-[16px] leading-6 text-[#18181a]">{item.q}</h3>
+                <p className="mt-auto pt-8 text-[14px] leading-5">
+                  <span className="block font-semibold tracking-[0.06em] text-[#18181a] uppercase">Serverlys</span>
+                  <span className="mt-1 block text-[#36344d]">{item.a}</span>
+                </p>
+              </li>
+            ))}
+          </ul>
+        </Wrap>
+      </section>
 
-      {/* Named comparisons, each written to the rules in its own header. */}
-      <Band tone="subtle" labelledBy="ha-named-heading">
-        <Heading
-          id="ha-named-heading"
-          title="Comparing a specific company?"
-          lede="Each page uses figures read off the company's own site on a stated date, and says where they are the better choice."
-        />
-        <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {COMPARISONS.map((c) => (
-            <li key={c.href}>
-              <Link
-                href={c.href}
-                className="flex h-full flex-col rounded-2xl bg-canvas p-6 ring-1 ring-line transition-colors hover:ring-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-              >
-                <span className="text-micro text-fg-muted">{c.kind}</span>
-                <span className="mt-2 text-body-lg font-semibold text-fg">{c.name} alternative</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </Band>
-
-      {/* The deal cards (all 12 plans), as on the homepage; owns id="plans". */}
+      {/* 5. Plans (owns id="plans"). */}
       <DealPlans />
-      <FaqSection items={FAQS} />
-      <FinalCta plansHref="#plans" />
-      <PageBreadcrumbs trail={[
+
+      {/* 6. Money-back band. */}
+      <section aria-labelledby="ha-refund-heading" className="font-display bg-canvas-dark py-16 text-white sm:py-[120px]">
+        <Wrap className="grid items-center gap-12 md:grid-cols-2">
+          <div className="flex justify-center">
+            <GuaranteeSeal />
+          </div>
+          <div>
+            <h2 id="ha-refund-heading" className={cn(H2, "text-white")}>
+              Easy, risk-free start
+            </h2>
+            <p className="mt-5 max-w-[560px] text-[16px] leading-6 text-white/70">
+              We know that buying your first hosting plan or changing hosting providers can be daunting. That&rsquo;s
+              why every hosting plan has a 30-day money-back guarantee, so you can try Serverlys without worry. No
+              reason needed, and no retention script.
+              <br />
+              For the full terms and conditions, read our{" "}
+              <Link href="/refund-policy" className="text-white underline underline-offset-2 hover:text-white/90">
+                Refund Policy
+              </Link>
+              .
+            </p>
+            <a href="#plans" className={cn(BTN, "mt-8")}>
+              Get started
+            </a>
+          </div>
+        </Wrap>
+      </section>
+
+      {/* 7. Other providers. */}
+      <section aria-labelledby="ha-others-heading" className="font-display bg-white py-16 sm:py-20">
+        <Wrap>
+          <h2 id="ha-others-heading" className={cn(H2, "mx-auto max-w-[640px] text-center")}>
+            What about other web hosting providers?
+          </h2>
+          <ul className="mx-auto mt-12 flex max-w-[1040px] flex-wrap justify-center gap-6">
+            {RIVALS.map((r) => (
+              <li key={r.slug}>
+                <Link
+                  href={r.href}
+                  className="inline-flex h-[50px] items-center gap-6 rounded-xl border border-[#dadce0] bg-[#f4f4f5] px-3 text-[16px] font-semibold text-[#18181a] transition-colors hover:border-primary hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                >
+                  Serverlys vs {r.name}
+                  <Arrow />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Wrap>
+      </section>
+
+      <PageBreadcrumbs
+        trail={[
           { name: "Home", path: "/" },
           { name: "Resources", path: "/resources" },
-          { name: "Hosting comparison", path: PATH },
-        ]} />
+          { name: "Hosting alternatives", path: PATH },
+        ]}
+      />
     </>
   );
 }

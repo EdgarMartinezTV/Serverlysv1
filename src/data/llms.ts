@@ -224,7 +224,7 @@ export const LLMS_SUMMARIES: Record<string, string> = {
   "/startup-hosting":
     "Managed cloud hosting for startups: which plan fits each stage, the full bill including renewal price, unmetered bandwidth, free migration and the honest limits for SaaS apps.",
   "/hosting-alternatives":
-    "Shared, cloud, VPS and dedicated compared on the things that decide the choice, plus the questions to ask any hosting company before you pay.",
+    "Serverlys compared head to head with Hostinger, GoDaddy, Bluehost, SiteGround, Namecheap, Wix and Squarespace on price, renewal, migration, backups and support, with dated, sourced figures, plus six questions to ask any host before you pay.",
   "/web-hosting-renewal-prices":
     "Web hosting renewal prices compared: the entry plan's advertised price, the term it requires and what it renews at, for Serverlys and five large hosts, with dated, sourced competitor figures and the real cost over one and three years.",
   "/hostinger-alternative":

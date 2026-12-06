@@ -531,7 +531,7 @@ const RESOURCE_CATEGORIES: readonly MegaCategory[] = [
             label: "Hosting comparison",
             href: "/hosting-alternatives",
             icon: "chart",
-            description: "How the tiers differ.",
+            description: "Serverlys vs other hosts.",
           },
           {
             label: "FAQ",

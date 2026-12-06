@@ -242,8 +242,8 @@ const PAGES: Record<string, OgCard> = {
   },
   "/hosting-alternatives": {
     eyebrow: "Comparison",
-    title: "How the tiers differ, and how to judge a host.",
-    detail: "No scores out of ten. Six questions that work on anyone.",
+    title: "Serverlys vs other web hosts, head to head.",
+    detail: "Hostinger, GoDaddy, Bluehost and more. Dated, sourced figures.",
   },
   "/web-hosting-renewal-prices": {
     eyebrow: "Hosting prices",
