@@ -43,153 +43,161 @@ const Shield = ({ className }: { className?: string }) => (
   </svg>
 );
 
-/* ── 1. Hero ────────────────────────────────────────────────────────────── */
+/* ── 1. Hero ─────────────────────────────────────────────────────────────
+ * Laid out on hostinger.com/vps-hosting's hero (2026-12-05, Edgar's ask):
+ * black band with side glows, centred 56/64 h1 with a coloured lead, lede,
+ * price row, 48px white button, guarantee line, then three dark cards whose
+ * top is product art. Glows in the logo blue, not Hostinger purple. No
+ * strike-through price: the design plans are not discounted (by choice).
+ */
 
 const HERO_CHANNELS: BrandSlug[] = ["google", "googlemaps", "facebook", "instagram"];
 
+const HERO_CARDS = [
+  { title: "A homepage built around your business", body: "Designed from scratch around the call, booking or quote that pays the bills. Never a template." },
+  { title: "You approve the design first", body: "See your homepage and style guide before anything is built. Full refund until that first draft." },
+  { title: "Made to bring in enquiries", body: "Tap-to-call, short quote forms and pages Google can read, so new customers reach you." },
+] as const;
+
 export function Hero({ from }: { from: string }) {
   return (
-    <section
-      id="design-hero"
-      aria-labelledby="design-hero-heading"
-      className="relative overflow-hidden bg-[linear-gradient(180deg,#0b0b12_0%,#0b0b12_38%,#1d2436_62%,#7b93b5_86%,#eef1f8_100%)] pt-14 text-white sm:pt-20"
-    >
-      <Wrap className="relative text-center">
-        <h1
-          id="design-hero-heading"
-          className="mx-auto max-w-[900px] font-display text-[40px] leading-[1.12] font-normal tracking-[-0.025em] text-white sm:text-[56px] sm:leading-[64px]"
-        >
+    <section id="design-hero" aria-labelledby="design-hero-heading" className="relative isolate overflow-hidden bg-black px-4 pt-14 pb-14 text-white md:px-10 xl:pt-[83px] xl:pb-20">
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(38%_42%_at_0%_52%,rgb(0_0_255/0.55),transparent_70%),radial-gradient(38%_42%_at_100%_52%,rgb(0_0_255/0.55),transparent_70%),radial-gradient(60%_30%_at_50%_0%,rgb(0_0_255/0.18),transparent_70%)]" />
+
+      <div className="mx-auto flex max-w-[1206px] flex-col items-center text-center">
+        <h1 id="design-hero-heading" className="max-w-[760px] font-display text-[40px] leading-[48px] font-normal tracking-[-0.03em] text-white md:text-[56px] md:leading-[64px]">
           <span className="text-[#8c9eff]">Custom website design</span> that brings in the work
         </h1>
-        <p className="mx-auto mt-5 max-w-[560px] text-[16px] leading-[1.6] text-white/85 sm:text-[18px]">
+        <p className="mt-6 max-w-[680px] text-[16px] leading-6 text-white/75">
           Designed around the call, the booking or the quote that pays your bills. Built on WordPress, measured from launch day.
         </p>
-        <p className="mt-8 flex items-center justify-center gap-2 text-[17px] font-semibold">
+        <p className="mt-6 flex items-center gap-3 text-[16px] leading-6">
           From
-          <span className="rounded-lg bg-primary px-3 py-1.5 text-[18px] font-bold text-white">{from}</span>
-          <span className="text-white/70">one-time</span>
+          <span className="inline-flex h-10 items-center rounded-lg bg-primary px-4 text-[18px] font-semibold tabular-nums">{from}</span>
+          <span className="text-white/75">one-time</span>
         </p>
         <a
           href="#plans"
-          className="mx-auto mt-7 flex h-12 w-full max-w-[184px] items-center justify-center rounded-[10px] bg-white text-[16px] font-bold text-[#18181a] transition-colors hover:bg-[#eef1ff]"
+          className="mt-8 flex h-12 w-full items-center justify-center rounded-[10px] bg-white px-14 text-[16px] font-semibold text-[#18181a] transition-colors hover:bg-[#eef1ff] sm:w-auto"
         >
           See plans
         </a>
-        <p className="mt-5 flex items-center justify-center gap-2 text-[16px] font-semibold">
-          <Shield className="text-white" />
+        <p className="mt-4 flex items-center gap-2 text-[14px] leading-5 text-white/75">
+          <Shield className="size-4" />
           Full refund until your first design draft
         </p>
-      </Wrap>
 
-      {/* product mockup */}
-      <div className="relative mx-auto mt-14 w-full max-w-[1120px] px-5 sm:px-8">
-        <div className="relative mx-auto w-full max-w-[800px]">
-          <div aria-hidden="true" className="overflow-hidden rounded-t-[14px] bg-white shadow-[0_-20px_80px_-20px_rgb(0_0_0/0.6)] ring-1 ring-white/20">
-            <div className="flex items-center gap-2 border-b border-black/[0.06] bg-[#f6f7f9] px-4 py-2.5">
-              <span className="flex gap-1.5">
-                <span className="size-2.5 rounded-full bg-[#ff5f57]" />
-                <span className="size-2.5 rounded-full bg-[#febc2e]" />
-                <span className="size-2.5 rounded-full bg-[#28c840]" />
-              </span>
-              <span className="mx-auto flex items-center gap-1.5 rounded-md bg-white px-3 py-1 text-[11px] text-[#5f6368] ring-1 ring-black/[0.06]">
-                <svg viewBox="0 0 16 16" className="size-3 text-emerald-600" fill="currentColor"><path d="M8 1a4 4 0 0 0-4 4v2H3v8h10V7h-1V5a4 4 0 0 0-4-4Zm-2 6V5a2 2 0 1 1 4 0v2Z" /></svg>
-                ridgelineroofing.com
-              </span>
-              <span className="text-[10px] font-semibold text-[#8a93a3]">Example design</span>
-            </div>
-            <div className="relative aspect-[16/8.4]">
-              <Image src="/industries/roofing/hero.webp" alt="" fill priority sizes="(min-width: 860px) 800px, 92vw" className="object-cover object-[50%_40%]" />
-              <div className="absolute inset-0 bg-[linear-gradient(90deg,rgb(18_12_8/0.9)_0%,rgb(18_12_8/0.6)_50%,rgb(18_12_8/0.1)_100%)]" />
-              <div className="relative flex h-full flex-col p-5 text-left text-white sm:p-7">
-                <div className="flex items-center justify-between text-[11px]">
-                  <span className="flex items-center gap-1.5 font-bold">
-                    <span className="grid size-5 place-items-center rounded-[5px] bg-[#c2410c]">
-                      <svg viewBox="0 0 16 16" className="size-3" fill="#fff"><path d="M8 2 1 8h2v6h4v-4h2v4h4V8h2Z" /></svg>
-                    </span>
-                    Ridgeline Roofing
-                  </span>
-                  <span className="hidden gap-4 text-white/75 sm:flex">
-                    <span>Roof repair</span>
-                    <span>Replacement</span>
-                    <span>Service areas</span>
-                  </span>
-                  <span className="rounded-full bg-[#c2410c] px-3 py-1.5 font-semibold">(555) 014-2290</span>
-                </div>
-                <div className="mt-auto max-w-[58%]">
-                  <p className="text-[10px] font-semibold tracking-[0.14em] text-[#fdba74] uppercase">Roof repair · Free inspections</p>
-                  <p className="mt-2 text-[24px] leading-[1.05] font-semibold tracking-[-0.02em] sm:text-[34px]">Leaks fixed right, the first time.</p>
-                  <div className="mt-4 flex flex-wrap gap-2 text-[11px] font-semibold">
-                    <span className="rounded-md bg-[#c2410c] px-3.5 py-2">Call for a free quote</span>
-                    <span className="rounded-md bg-white/15 px-3.5 py-2 ring-1 ring-white/30">Get a quote online</span>
-                  </div>
-                </div>
+        <ul className="mt-10 grid w-full gap-6 text-left md:grid-cols-3">
+          {HERO_CARDS.map((c, i) => (
+            <li key={c.title} className="overflow-hidden rounded-2xl bg-white/[0.05]">
+              <div aria-hidden="true" className="relative h-[217px] overflow-hidden">
+                {i === 0 ? <SiteArt /> : i === 1 ? <ApproveArt /> : <LeadArt />}
               </div>
-            </div>
-          </div>
-
-          {/* floating: enquiry card (left) */}
-          <div aria-hidden="true" className="absolute top-28 -left-40 hidden w-[230px] rounded-2xl bg-white p-4 text-left text-[#18181a] shadow-[0_24px_60px_-16px_rgb(0_0_0/0.45)] lg:block">
-            <p className="flex items-center gap-1.5 text-[11px] font-semibold text-emerald-600">
-              <span className="size-1.5 rounded-full bg-emerald-500" />
-              New quote request
-            </p>
-            <p className="mt-1.5 text-[14px] font-semibold">Roof leak over the kitchen</p>
-            <p className="text-[12px] text-[#5b6472]">From the homepage form</p>
-            <div className="mt-3 flex gap-1.5">
-              <span className="rounded-md bg-[#f2f3f6] px-2 py-1 text-[10.5px] font-semibold">Call back</span>
-              <span className="rounded-md bg-[#f2f3f6] px-2 py-1 text-[10.5px] font-semibold">Send quote</span>
-            </div>
-          </div>
-
-          {/* floating: channel tiles with connector (right) */}
-          <div aria-hidden="true" className="absolute top-6 -right-28 hidden lg:block">
-            <div className="grid grid-cols-2 gap-2.5">
-              {HERO_CHANNELS.map((s, n) => (
-                <span
-                  key={s}
-                  className={cn(
-                    "grid size-[60px] place-items-center rounded-2xl bg-white/95 shadow-[0_12px_30px_-10px_rgb(0_0_0/0.5)] ring-1 ring-black/5",
-                    n % 2 === 0 && "translate-y-6",
-                  )}
-                >
-                  <BrandIcon slug={s} className="size-7" />
-                </span>
-              ))}
-            </div>
-            <svg viewBox="0 0 80 160" className="ml-10 h-40 w-20 text-white/70" fill="none" stroke="currentColor" strokeWidth="1.5">
-              <path d="M40 0v120a20 20 0 0 1-20 20H0" />
-            </svg>
-          </div>
-
-          {/* floating: phone (bottom right) */}
-          <div aria-hidden="true" className="absolute right-[-16px] bottom-0 hidden w-[170px] rounded-t-[26px] bg-[#18181a] p-1.5 pb-0 shadow-[0_30px_60px_-20px_rgb(0_0_0/0.6)] sm:block">
-            <div className="overflow-hidden rounded-t-[21px] bg-white">
-              <div className="relative h-[140px]">
-                <Image src="/industries/roofing/photo-1.webp" alt="" fill sizes="170px" className="object-cover" />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
-                <p className="absolute right-2.5 bottom-2 left-2.5 text-left text-[12px] leading-tight font-semibold text-white">Roof leaks fixed right.</p>
+              <div className="px-6 pb-6">
+                <h2 className="font-display text-[20px] leading-7 font-normal text-white">{c.title}</h2>
+                <p className="mt-2 text-[16px] leading-6 text-white/75">{c.body}</p>
               </div>
-              <div className="space-y-1.5 p-2.5 pb-4">
-                <span className="block rounded-md bg-[#c2410c] py-1.5 text-center text-[10px] font-semibold text-white">Call now</span>
-                <span className="block rounded-md py-1.5 text-center text-[10px] font-semibold text-[#18181a] ring-1 ring-black/10">Free quote</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+            </li>
+          ))}
+        </ul>
 
-      {/* bottom strip (Hostinger: Trustpilot line — we show plain facts) */}
-      <div className="relative bg-[#eef1f8] py-8 text-[#18181a]">
-        <ul className="mx-auto flex max-w-[900px] flex-wrap items-center justify-center gap-x-8 gap-y-3 px-5 text-[15px] font-semibold">
-          {["Fixed price, agreed in writing", "You approve the design first", "Everything we deliver is yours"].map((t) => (
+        <ul className="mt-10 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-[14px] leading-6 text-white/75">
+          {["Fixed price, agreed in writing", "Everything we deliver is yours", "Hosting and support by the same team"].map((t) => (
             <li key={t} className="flex items-center gap-2">
-              <Check className="text-[#00b090]" />
+              <Check className="size-4 text-[#4ade80]" />
               {t}
             </li>
           ))}
         </ul>
       </div>
     </section>
+  );
+}
+
+const PANEL = "rounded-[10px] bg-[#1c1c20] ring-1 ring-white/10";
+
+/** Card 1: a browser window showing an example homepage. */
+function SiteArt() {
+  return (
+    <div className="absolute inset-x-8 top-9">
+      <div className={cn(PANEL, "overflow-hidden")}>
+        <div className="flex items-center gap-1 px-3 py-2">
+          <span className="size-1.5 rounded-full bg-white/30" />
+          <span className="size-1.5 rounded-full bg-white/30" />
+          <span className="size-1.5 rounded-full bg-white/30" />
+          <span className="ml-3 rounded bg-white/10 px-2 py-0.5 text-[8px] text-white/60">ridgelineroofing.com</span>
+        </div>
+        <div className="relative h-[132px]">
+          <Image src="/industries/roofing/hero.webp" alt="" fill sizes="(min-width: 768px) 330px, 90vw" className="object-cover object-[50%_40%]" />
+          <div className="absolute inset-0 bg-[linear-gradient(90deg,rgb(18_12_8/0.9),rgb(18_12_8/0.15))]" />
+          <div className="absolute inset-0 flex flex-col justify-end p-3.5">
+            <p className="text-[7px] font-semibold tracking-[0.14em] text-[#fdba74] uppercase">Roof repair · Free inspections</p>
+            <p className="mt-1 max-w-[60%] text-[15px] leading-[1.05] font-semibold">Leaks fixed right, the first time.</p>
+            <span className="mt-2 w-max rounded bg-[#c2410c] px-2 py-1 text-[7px] font-semibold">Call for a free quote</span>
+          </div>
+        </div>
+      </div>
+      <span className="absolute -top-4 -right-2 rounded-lg bg-[#0b0b0d] px-2.5 py-1.5 text-[10px] font-semibold text-white ring-1 ring-primary">Example design</span>
+    </div>
+  );
+}
+
+/** Card 2: a design draft waiting for the client's yes. */
+function ApproveArt() {
+  const rows = [
+    ["Homepage design", "Draft 1"],
+    ["Web style guide", "Draft 1"],
+    ["Your feedback", "2 notes"],
+  ];
+  return (
+    <div className="absolute inset-x-12 top-12">
+      <div className={cn(PANEL, "p-4")}>
+        <p className="flex items-center gap-2 text-[11px] font-semibold">
+          Design review
+          <span className="rounded-full bg-[#16a34a]/25 px-2 py-0.5 text-[8px] text-[#4ade80]">Ready</span>
+        </p>
+        {rows.map(([a, b], i) => (
+          <div key={a} className="mt-3 flex items-center justify-between text-[9px] text-white/55" style={{ opacity: 1 - i * 0.2 }}>
+            <span>{a}</span>
+            <span>{b}</span>
+            <span className="rounded border border-white/20 px-2 py-0.5 text-[8px]">View</span>
+          </div>
+        ))}
+      </div>
+      <span className="absolute -top-5 -right-3 flex items-center gap-1.5 rounded-[10px] bg-primary px-3 py-2.5 text-[11px] font-semibold shadow-[0_10px_30px_-8px_rgb(0_0_255/0.7)]">
+        <Check className="size-4" />
+        Approve
+      </span>
+    </div>
+  );
+}
+
+/** Card 3: where enquiries come from, and the one that just arrived. */
+function LeadArt() {
+  return (
+    <div className="absolute inset-x-10 top-10">
+      <div className="flex justify-center gap-2.5">
+        {HERO_CHANNELS.map((s) => (
+          <span key={s} className="grid size-11 place-items-center rounded-xl bg-white">
+            <BrandIcon slug={s} className="size-5" />
+          </span>
+        ))}
+      </div>
+      <div className={cn(PANEL, "mt-4 p-3.5")}>
+        <p className="flex items-center gap-1.5 text-[9px] font-semibold text-[#4ade80]">
+          <span className="size-1.5 rounded-full bg-[#4ade80]" />
+          New quote request
+        </p>
+        <p className="mt-1 text-[12px] font-semibold">Roof leak over the kitchen</p>
+        <p className="text-[9px] text-white/55">From the homepage form · 2 min ago</p>
+      </div>
+      <span className="absolute right-0 -bottom-6 flex items-center gap-2 rounded-[10px] bg-[#0b0b0d] py-2 pr-2 pl-3 text-[10px] ring-1 ring-primary">
+        Call back now
+        <span className="grid size-5 place-items-center rounded-md bg-primary">
+          <svg viewBox="0 0 16 16" className="size-3" fill="none" stroke="#fff" strokeWidth="1.6" strokeLinecap="round"><path d="m6 4 4 4-4 4" /></svg>
+        </span>
+      </span>
+    </div>
   );
 }
 

@@ -9,6 +9,7 @@ import {
   isActivePath,
   type MegaCategory,
   type MegaItem,
+  type MegaPromo,
 } from "@/data/navigation";
 import { resolveNavTarget } from "@/data/nav-target";
 import { billing } from "@/data/company";
@@ -94,12 +95,13 @@ export function MobileNav({
     const previous = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     // The chat launcher floats over the bottom-right corner, where the
-    // sheet's "My account" sits; hide it while the menu is open.
-    const chat = document.getElementById("convoai-widget-host");
-    chat?.style.setProperty("visibility", "hidden");
+    // sheet's "My account" sits; hide it while the menu is open. A class +
+    // CSS rule (globals.css), not an inline style: the widget often mounts
+    // AFTER the menu opens, and an element looked up here would be missed.
+    document.documentElement.classList.add("mobile-nav-open");
     return () => {
       document.body.style.overflow = previous;
-      chat?.style.removeProperty("visibility");
+      document.documentElement.classList.remove("mobile-nav-open");
     };
   }, [open]);
 
@@ -283,6 +285,7 @@ export function MobileNav({
                     </ul>
                   </section>
                 ))}
+                {screen.promo && <MobilePromo promo={screen.promo} />}
               </>
             )}
           </div>
@@ -333,18 +336,12 @@ export function MobileNav({
           "inline-flex h-11 w-11 items-center justify-center rounded-lg transition-colors duration-fast lg:hidden",
           "focus-visible:outline-2 focus-visible:outline-offset-2",
           overlay
-            ? "text-fg-on-dark-secondary hover:bg-white/10 hover:text-white focus-visible:outline-white"
-            : "text-fg-secondary hover:bg-canvas-inset hover:text-fg focus-visible:outline-primary",
+            ? "text-white hover:bg-white/10 focus-visible:outline-white"
+            : "text-[#18181a] hover:bg-canvas-inset focus-visible:outline-primary",
         )}
       >
-        <svg viewBox="0 0 20 20" aria-hidden="true" className="h-5 w-5">
-          <path
-            d="M3 6h14M3 10h14M3 14h14"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.75"
-            strokeLinecap="round"
-          />
+        <svg viewBox="0 0 24 24" aria-hidden="true" className="h-6 w-6">
+          <path d="M3.5 6h17M3.5 12h17M3.5 18h17" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
         </svg>
       </button>
 
@@ -358,12 +355,12 @@ export function MobileNav({
  * "sec::<menu label>" for a whole menu (Solutions, Resources) on one screen,
  * each of its categories becoming a group as on hostinger.com.
  */
-function findScreen(key: string): { title: string; groups: ReadonlyArray<{ heading: string; items: readonly MegaItem[] }> } | null {
+function findScreen(key: string): { title: string; groups: ReadonlyArray<{ heading: string; items: readonly MegaItem[] }>; promo?: MegaPromo } | null {
   const [kind, id] = key.split("::");
   if (kind === "cat") {
     const products = primaryNav.find((i) => i.label === "Products");
     const c = products?.categories?.find((x) => x.id === id);
-    return c ? { title: c.label, groups: c.groups } : null;
+    return c ? { title: c.label, groups: c.groups, promo: c.promo } : null;
   }
   const item = primaryNav.find((i) => i.label === id);
   if (!item?.categories) return null;
@@ -433,5 +430,31 @@ function MobileItem({ item, pathname }: { item: MegaItem; pathname: string }) {
     <Link href={lh(target.href)} aria-current={active ? "page" : undefined}>
       {tx(inner)}
     </Link>
+  );
+}
+
+/**
+ * hostinger.com closes each product screen with a dark offer card: small
+ * uppercase label, an 18/26 line, a 14/20 line and a white button. Ours
+ * carries the same category promo the desktop mega menu shows.
+ */
+function MobilePromo({ promo }: { promo: MegaPromo }) {
+  const target = resolveNavTarget(promo.cta.href);
+  const cls = "mt-5 flex h-12 items-center justify-center rounded-[10px] bg-white text-[14px] font-semibold text-[#18181a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
+  return (
+    <div className="mt-8 rounded-2xl bg-[linear-gradient(160deg,#0b0b12,#141a3a_60%,#0000b8)] p-5 text-white">
+      <p className="text-[12px] leading-4 font-semibold tracking-[0.04em] uppercase">{tx(promo.eyebrow)}</p>
+      <p className="mt-5 text-[18px] leading-[26px] tracking-[-0.005em]">{tx(promo.title)}</p>
+      <p className="mt-1 text-[14px] leading-5 text-white/75">{tx(promo.body)}</p>
+      {promo.cta.external ? (
+        <a href={lh(promo.cta.href)} target="_blank" rel="noopener noreferrer" className={cls}>
+          {tx(promo.cta.label)}
+        </a>
+      ) : (
+        <Link href={lh(target.href)} className={cls}>
+          {tx(promo.cta.label)}
+        </Link>
+      )}
+    </div>
   );
 }

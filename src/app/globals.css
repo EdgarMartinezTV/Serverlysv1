@@ -1887,3 +1887,8 @@ input[type="range"],
     linear-gradient(180deg, #0a2275 0%, #061551 100%);
   box-shadow: inset 0 -1px 0 rgb(160 190 255 / 0.35), inset 0 1px 0 rgb(255 255 255 / 0.12);
 }
+
+/* Mobile menu open: the chat launcher would sit on "My account" (mobile-nav.tsx). */
+html.mobile-nav-open #convoai-widget-host {
+  visibility: hidden !important;
+}

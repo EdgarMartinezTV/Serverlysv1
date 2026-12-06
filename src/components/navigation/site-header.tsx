@@ -383,6 +383,9 @@ export function SiteHeader() {
           </nav>
 
           <div className="z-20 ml-auto flex items-center gap-1 sm:gap-1.5">
+            <span className="sm:hidden">
+              <AssistantOpenButton onDark={dark} label="Ask AI" />
+            </span>
             <span className="hidden sm:block">
               {/*
                 Was "Get started" linking straight to the cloud-hosting store.
