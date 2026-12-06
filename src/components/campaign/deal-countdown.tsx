@@ -46,7 +46,20 @@ function split(ms: number) {
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
-export function DealCountdown({ endsAt, tone = "dark", label = "Sale ends in" }: { endsAt: string; tone?: Tone; label?: string }) {
+export function DealCountdown({
+  endsAt,
+  tone = "dark",
+  label = "Sale ends in",
+  variant = "boxes",
+}: {
+  endsAt: string;
+  tone?: Tone;
+  label?: string;
+  /** "tiles" = hostinger.com homepage timer (2026-12-06): small translucent
+   * digit tiles, ":" between, unit under each, no visible label (kept for
+   * screen readers). Same real deadline as "boxes". */
+  variant?: "boxes" | "tiles";
+}) {
   const deadline = endOfStoreDay(endsAt);
   const [left, setLeft] = useState<number | null>(null);
 
@@ -66,6 +79,35 @@ export function DealCountdown({ endsAt, tone = "dark", label = "Sale ends in" }:
     [t ? pad(t.s) : "--", tx("seconds")],
   ];
   const dark = tone === "dark";
+
+  if (variant === "tiles") {
+    return (
+      <div role="timer" aria-live="off" className="flex justify-center">
+        <span className="sr-only">{tx(label)}</span>
+        <ol className="flex items-start gap-2">
+          {units.map(([value, unit], i) => (
+            <li key={unit} className="flex items-start gap-2">
+              {i > 0 && (
+                <span aria-hidden="true" className={`pt-1 font-display text-[20px] leading-7 font-semibold ${dark ? "text-white/75" : "text-fg-muted"}`}>
+                  :
+                </span>
+              )}
+              <span className="flex min-w-12 flex-col items-center gap-0.5">
+                <span
+                  className={`tabular rounded-xl px-1.5 py-1 text-center font-display text-[20px] leading-7 font-semibold ${
+                    dark ? "bg-white/5 text-[#f8f9fa]" : "bg-fg/5 text-fg"
+                  }`}
+                >
+                  {value}
+                </span>
+                <span className={`text-[12px] leading-4 ${dark ? "text-white/75" : "text-fg-muted"}`}>{unit}</span>
+              </span>
+            </li>
+          ))}
+        </ol>
+      </div>
+    );
+  }
 
   return (
     <div className="flex flex-col items-center gap-2" role="timer" aria-live="off">

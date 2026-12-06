@@ -126,12 +126,12 @@ export function CampaignHero({ campaign }: { campaign: ActiveCampaign }) {
           {/* Countdown ONLY to the promotion's real last day (BLACK_FRIDAY.ends).
               While the offer is open-ended there is no deadline, so no timer. */}
           {campaign.endsAt && (
-            <div className="mt-7">
-              <DealCountdown endsAt={campaign.endsAt} />
+            <div className="mt-6">
+              <DealCountdown endsAt={campaign.endsAt} variant="tiles" />
             </div>
           )}
 
-          <div className="mt-8">
+          <div className={campaign.endsAt ? "mt-6" : "mt-8"}>
             <Button href={lh(campaign.cta.href)} variant="inverse" size="lg">{tx(campaign.cta.label)}</Button>
           </div>
 
