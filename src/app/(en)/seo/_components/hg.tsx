@@ -98,7 +98,7 @@ export function Hero({ from }: { from: string }) {
 const PANEL = "rounded-[10px] bg-[#1c1c20] ring-1 ring-white/10";
 
 /** Card 1: a search results page with the client's site on it. */
-function SerpArt() {
+export function SerpArt() {
   return (
     <div className="absolute inset-x-8 top-9">
       <div className={cn(PANEL, "p-3.5")}>
@@ -121,7 +121,7 @@ function SerpArt() {
 }
 
 /** Card 2: a map pack with the client's listing first. */
-function MapArt() {
+export function MapArt() {
   const rows = [
     ["Harbor Plumbing", "Open · Call"],
     ["Another plumber", "Open"],
@@ -152,7 +152,7 @@ function MapArt() {
 }
 
 /** Card 3: the monthly report. */
-function ReportArt() {
+export function ReportArt() {
   const bars = [30, 38, 34, 46, 52, 61, 70];
   return (
     <div className="absolute inset-x-10 top-10">
@@ -279,12 +279,12 @@ function PlanCard({ p }: { p: SeoPlan }) {
   );
 }
 
-export function Pricing() {
+export function Pricing({ title = "SEO packages and pricing, billed monthly" }: { title?: string }) {
   return (
     <section id="plans" aria-labelledby="seo-plans-heading" className="scroll-mt-40 bg-[#eef1f8] pb-24 lg:pb-32">
       <Wrap>
         <h2 id="seo-plans-heading" className={cn(H2, "mx-auto max-w-[680px] pt-10 text-center")}>
-          SEO packages and pricing, billed monthly
+          {title}
         </h2>
         <ul className="mt-10 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-[16px] text-[#36344d]">
           <li className="flex items-center gap-2">
@@ -376,7 +376,7 @@ export function Channels() {
 
 /* ── 5. Line tabs + dark cards ─────────────────────────────────────────── */
 
-type MiniCard = { title: string; body: string; chips?: string[]; logos?: BrandSlug[] };
+export type MiniCard = { title: string; body: string; chips?: string[]; logos?: BrandSlug[] };
 
 const STAGES: { tab: string; cards: MiniCard[] }[] = [
   {
@@ -408,7 +408,7 @@ const STAGES: { tab: string; cards: MiniCard[] }[] = [
   },
 ];
 
-function Mini({ c }: { c: MiniCard }) {
+export function Mini({ c }: { c: MiniCard }) {
   return (
     <div className="flex min-h-[320px] flex-col overflow-hidden rounded-[24px] bg-[linear-gradient(180deg,#0b0b12_0%,#1d2436_70%,#3c4d6b_100%)] p-6 text-white">
       <h3 className="text-[20px] font-bold text-white">{c.title}</h3>
