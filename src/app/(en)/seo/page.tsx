@@ -2,20 +2,9 @@ import { JsonLd } from "@/components/ui/json-ld";
 import { faqsFor } from "@/data/faqs";
 import { formatSeoPrice, seoFromPrice, seoOrderUrl, seoPlans } from "@/data/seo-plans";
 import { canonical, pageMetadata, faqGraph, serviceGraph } from "@/lib/seo";
-import {
-  Faqs,
-  Features,
-  Hero,
-  HowItWorks,
-  NavyBand,
-  PhotoCta,
-  Promises,
-  Related,
-  ToolsMarquee,
-  UseCases,
-} from "@/components/retell/kit";
-import { SeoPlansPanel } from "@/components/retell/seo-plans-panel";
-import { GROUPS, PROMISES, RELATED, STEPS, TOOLS, USES } from "./_content";
+import { SectionNav } from "../website-design/_components/hg-client";
+import { StickyCta } from "../website-design/_components/sticky-cta";
+import { Channels, Faq, FinalCta, Handles, Hero, Included, More, OneTeam, Pricing, Steps } from "./_components/hg";
 import { PageBreadcrumbs } from "@/components/ui/page-breadcrumbs";
 import { breadcrumbTrail } from "@/data/routes";
 
@@ -70,87 +59,47 @@ function seoServiceGraph() {
   };
 }
 
-/** Layout: components/retell/kit.tsx. Copy: ./_content.tsx. */
+/**
+ * /seo — rebuilt 2026-12-06 to the same structure as /website-design and
+ * /website-development (hostinger.com/ecommerce sections, hostinger.com/vps-hosting
+ * hero); sections in ./_components/hg.tsx. Before that: the Retell-style kit
+ * page (git history). Plans: data/seo-plans.ts. FAQs: faqsFor("/seo").
+ */
 export default function SeoPage() {
   const faqs = faqsFor(PATH);
+  const from = formatSeoPrice(seoFromPrice);
   return (
     <>
       <JsonLd data={seoServiceGraph()} />
       <JsonLd data={faqGraph(faqs, PATH)} />
-      <Hero
-        id="seo-hero-heading"
-        title="SEO Services That Get You Found on Google"
-        photo={{
-          src: "/mock/seo-hero.jpg",
-          alt: "A small business owner in an apron smiling at his phone behind his shop counter",
-        }}
-        photoClassName="object-[58%_30%] lg:object-[40%_30%]"
-        kicker={[`From ${formatSeoPrice(seoFromPrice)}/mo`, "Billed monthly"]}
-        lede="Rank for the searches your customers already make. We fix your site, optimize your Google Business Profile, publish content and build links, then report what it earned every month."
-        cta={{ label: "See SEO plans", href: "#plans" }}
-        badgeCaption="Every plan"
-        badges={[
-          { label: "Local SEO", icon: "pin" },
-          { label: "Technical SEO", icon: "scan" },
-          { label: "Link building", icon: "link" },
-          { label: "Reporting", icon: "report" },
-        ]}
-      />
-      <HowItWorks
-        id="seo-how-heading"
-        title="From audit to rankings, on the site you already have."
-        steps={STEPS}
-      />
-      <UseCases
-        id="seo-uses-heading"
-        label="What we handle"
-        title="What your SEO plan handles from month one"
-        items={USES}
-      />
-      <NavyBand
-        id="seo-navy-heading"
-        kicker="Built for small businesses, not agency dashboards"
-        title="SEO, hosting and your website, under one roof"
-        body="Serverlys hosts websites, builds them and ranks them, so the team doing your SEO can fix the server, the code and the content without a three-way handoff."
-        aside={`[White-hat only] and [billed monthly]. Plans start at [${formatSeoPrice(seoFromPrice)}/mo].`}
-        cta={{ label: "See SEO plans", href: "#plans" }}
-      />
-      <Promises
-        id="seo-promise-heading"
-        intro="SEO is full of promises nobody can keep. These are the ones we can keep, on every plan."
-        items={PROMISES}
-      />
-      <Features
-        id="seo-features-heading"
-        title="Why small businesses choose Serverlys for SEO"
-        groups={GROUPS}
-        tabPrefix="SEO"
-      />
-      <ToolsMarquee
-        id="seo-tools-heading"
-        title="The tools and platforms we work in"
-        cta={{ label: "See what’s included", href: "#plans" }}
-        rows={TOOLS}
-      />
-      <SeoPlansPanel
-        id="seo-plans-heading"
-        title="SEO packages and pricing, billed monthly"
-      />
-      <Faqs id="seo-faq-heading" items={faqs} />
-      <Related id="seo-related-heading" items={RELATED} />
-      <PhotoCta
-        id="seo-cta-heading"
-        photo={{
-          src: "/mock/seo-cta.jpg",
-          alt: "A café owner checking orders on a tablet at her counter",
-          position: "70% 40%",
-        }}
-        thumb="/mock/seo-local.jpg"
-        title="Get found by the customers already searching for you"
-        body={`Start with an audit of where you stand. Plans from ${formatSeoPrice(seoFromPrice)}/mo.`}
-        primary={{ label: "See SEO plans", href: "#plans" }}
-      />
+
+      <Hero from={from} />
+
+      <div className="relative bg-[#eef1f8]">
+        <SectionNav
+          items={[
+            { id: "plans", label: "Pricing" },
+            { id: "channels", label: "Where you rank" },
+            { id: "included", label: "Every month" },
+            { id: "handles", label: "What we handle" },
+            { id: "how", label: "How it works" },
+            { id: "faq", label: "FAQ" },
+          ]}
+        />
+        <Pricing />
+        <Channels />
+        <Included />
+        <Handles />
+        <div className="bg-white pt-24 lg:pt-32">
+          <More />
+          <OneTeam />
+          <Steps />
+          <Faq items={faqs} />
+        </div>
+        <FinalCta />
+      </div>
       <PageBreadcrumbs trail={breadcrumbTrail(PATH)} />
+      <StickyCta from={from} label="SEO services" price={`From ${from}/mo`} heroId="seo-hero" />
     </>
   );
 }
