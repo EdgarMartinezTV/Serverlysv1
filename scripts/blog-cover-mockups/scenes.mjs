@@ -318,7 +318,7 @@ export const SCENES = {
       <div class="card" style="margin-top:14px;border-color:#1f55ff;box-shadow:0 0 0 3px #e0eaff"><div class="lab">QUESTION</div><div style="font-size:21px;font-weight:700;margin:4px 0 12px">Do you offer same-day service?</div><div class="lab">ANSWER</div><div class="md" style="line-height:1.5;margin-top:4px">Yes, for calls before 11 am, Monday to Friday. After that we book the next morning. Emergency leaks: call (555) 010-2040.</div></div>
       ${["What areas do you cover?", "Do you give free estimates?", "Are you licensed and insured?"].map((q) => `<div class="row between" style="padding:15px 0;border-bottom:1px solid #eef1f6;font-size:18px"><span>${q}</span><span class="pill ok">Live</span></div>`).join("")}
     </div></div>`, "left:64px;top:84px;width:780px;height:760px")}
-    ${float(`<div class="lab" style="margin-bottom:10px">PREVIEW</div><div style="display:flex;flex-direction:column;gap:10px"><div class="bubble me">Can someone come today?</div><div class="bubble bot">Yes, if you book before 11 am. Want me to check a time for you?</div></div>`, "right:40px;top:470px;width:340px")}`],
+    ${float(`<div class="lab" style="margin-bottom:10px">PREVIEW</div><div style="display:flex;flex-direction:column;gap:10px"><div class="bubble me">Can someone come today?</div><div class="bubble bot">Yes, if you book before 11 am. Want me to check a time for you?</div></div>`, "right:40px;top:545px;width:340px")}`],
   "year-end-website-checklist": ["d", `
     ${appwin("Year-end check · yourbrand.com", `<div class="app">${wpSide("Tools")}<div class="main gray">
       <div class="row between"><h1 class="h">Before 2027</h1><span class="pill warn">8 of 12 done</span></div>
@@ -377,6 +377,13 @@ export const SCENES = {
       ${[["Entry processes", "20 / 20", 148, 1], ["CPU", "100%", 61, 1], ["Physical memory", "41%", 0, 0], ["I/O", "12%", 0, 0], ["Processes", "38%", 0, 0]].map(([l, u, f, bad]) => `<tr><td style="font-size:16px;${bad ? "font-weight:700" : ""}">${l}</td><td class="mono" style="font-size:15px;${bad ? "color:#dc2626;font-weight:700" : ""}">${u}</td><td>${bad ? `<span class="pill bad">${f}</span>` : `<span class="muted sm">0</span>`}</td></tr>`).join("")}</table>
     </div>`, MAIN)}
     ${float(`<div class="lab">Fixes applied</div>${[["Page cache on"], ["Bad bots blocked"], ["Real cron, every 15 min"]].map(([m]) => `<div class="row" style="gap:10px;padding:10px 0;border-bottom:1px solid #eef1f6;font-size:18px">${TICK}<span>${m}</span></div>`).join("")}<div class="row sm" style="gap:8px;margin-top:12px">${TICK}<span>Site loads again: 200 OK</span></div>`, "right:40px;top:300px;width:340px")}`],
+  "why-your-brand-name-matters": ["c", `
+    ${appwin("Brand name shortlist", `<div class="main" style="padding:30px 36px">
+      <h1 class="h">Name shortlist</h1><div class="muted sm" style="margin-bottom:20px">Radio test, trademark, domain and handles</div>
+      <table class="t"><tr><th>Name</th><th>Radio test</th><th>Trademark</th><th>.com</th></tr>
+      ${[["Brightpath Cleaning", "ok", "Passed", "ok", "Clear", "ok", "Free"], ["Kleen Kwik", "bad", "Misspelled", "ok", "Clear", "warn", "Premium"], ["Sparkle Pro", "ok", "Passed", "bad", "Conflict", "bad", "Taken"], ["Bayside Clean Co.", "ok", "Passed", "ok", "Clear", "warn", "Hyphen"]].map(([n, a, al, b, bl, c, cl]) => `<tr><td style="font-size:17px;font-weight:700">${n}</td><td><span class="pill ${a}">${al}</span></td><td><span class="pill ${b}">${bl}</span></td><td><span class="pill ${c}">${cl}</span></td></tr>`).join("")}</table>
+    </div>`, MAIN)}
+    ${float(`<div class="lab">Chosen name</div><div style="font-size:26px;font-weight:800;letter-spacing:-.5px;margin:6px 0 12px">Brightpath</div>${[["Easy to say and spell"], ["brightpath.com is free"], ["Handles available"]].map(([m]) => `<div class="row" style="gap:10px;padding:10px 0;border-bottom:1px solid #eef1f6;font-size:18px">${TICK}<span>${m}</span></div>`).join("")}`, "right:40px;top:545px;width:340px")}`],
 };
 
 export const render = (slug) => {
