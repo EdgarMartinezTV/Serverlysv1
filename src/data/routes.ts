@@ -210,6 +210,16 @@ export const routes: readonly RouteMeta[] = [
     parents: ["/"],
   },
   {
+    path: "/web-design-miami",
+    name: "Miami web design",
+    group: "commercial",
+    built: true,
+    indexable: true,
+    priority: 0.8,
+    changeFrequency: "monthly",
+    parents: ["/", "/website-design"],
+  },
+  {
     path: "/restaurant-websites",
     name: "Restaurant websites",
     group: "commercial",

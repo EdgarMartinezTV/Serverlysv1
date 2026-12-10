@@ -59,17 +59,28 @@ const HERO_CARDS = [
   { title: "Made to bring in enquiries", body: "Tap-to-call, short quote forms and pages Google can read, so new customers reach you." },
 ] as const;
 
-export function Hero({ from }: { from: string }) {
+export function Hero({
+  from,
+  lead = "Custom website design",
+  rest = "that brings in the work",
+  lede = "Designed around the call, the booking or the quote that pays your bills. Built on WordPress, measured from launch day.",
+}: {
+  from: string;
+  /** Blue first part of the h1 (the search phrase). */
+  lead?: string;
+  rest?: string;
+  lede?: string;
+}) {
   return (
     <section id="design-hero" aria-labelledby="design-hero-heading" className="relative isolate overflow-hidden bg-black px-4 pt-14 pb-14 text-white md:px-10 xl:pt-[83px] xl:pb-20">
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(38%_42%_at_0%_52%,rgb(0_0_255/0.55),transparent_70%),radial-gradient(38%_42%_at_100%_52%,rgb(0_0_255/0.55),transparent_70%),radial-gradient(60%_30%_at_50%_0%,rgb(0_0_255/0.18),transparent_70%)]" />
 
       <div className="mx-auto flex max-w-[1206px] flex-col items-center text-center">
         <h1 id="design-hero-heading" className="max-w-[760px] font-display text-[40px] leading-[48px] font-normal tracking-[-0.03em] text-white md:text-[56px] md:leading-[64px]">
-          <span className="text-[#8c9eff]">Custom website design</span> that brings in the work
+          <span className="text-[#8c9eff]">{lead}</span> {rest}
         </h1>
         <p className="mt-6 max-w-[680px] text-[16px] leading-6 text-white/75">
-          Designed around the call, the booking or the quote that pays your bills. Built on WordPress, measured from launch day.
+          {lede}
         </p>
         <p className="mt-6 flex items-center gap-3 text-[16px] leading-6">
           From
@@ -701,15 +712,23 @@ export function Steps() {
 
 /* ── 10. FAQ ────────────────────────────────────────────────────────────── */
 
-export function Faq({ items }: { items: readonly { question: string; answer: string }[] }) {
+export function Faq({
+  items,
+  title = "Website design FAQs",
+  lede = "Answers to what business owners ask us most before they hire a web designer.",
+}: {
+  items: readonly { question: string; answer: string }[];
+  title?: string;
+  lede?: string;
+}) {
   return (
     <section id="faq" aria-labelledby="design-faq-heading" className="scroll-mt-40 bg-white pb-24 lg:pb-32">
       <div className="mx-auto max-w-[960px] px-5 sm:px-8">
         <h2 id="design-faq-heading" className={cn(H2, "text-center")}>
-          Website design FAQs
+          {title}
         </h2>
         <p className={cn("mx-auto mt-5 max-w-[640px] text-center text-[18px]", BODY)}>
-          Answers to what business owners ask us most before they hire a web designer.
+          {lede}
         </p>
         <div className="mt-10">
           <Accordion size="md" items={items.map((f) => ({ title: f.question, body: f.answer }))} />
@@ -721,7 +740,7 @@ export function Faq({ items }: { items: readonly { question: string; answer: str
 
 /* ── 11. Final CTA ──────────────────────────────────────────────────────── */
 
-export function FinalCta() {
+export function FinalCta({ title = "Your next customer is already searching." }: { title?: string }) {
   return (
     <section aria-labelledby="design-cta-heading" className="relative overflow-hidden bg-[linear-gradient(115deg,#0b0b12_0%,#141a28_45%,#4d6787_100%)] py-24 text-white lg:py-32">
       <div aria-hidden="true" className="absolute inset-y-0 right-0 hidden w-[55%] md:block">
@@ -733,7 +752,7 @@ export function FinalCta() {
           id="design-cta-heading"
           className="max-w-[560px] font-display text-[48px] leading-[1.05] font-normal tracking-[-0.035em] text-white sm:text-[72px] sm:leading-[80px]"
         >
-          Your next customer is already searching.
+          {title}
         </h2>
         <div className="mt-10 flex flex-wrap gap-3">
           <a href="#plans" className="inline-flex h-12 items-center justify-center rounded-[10px] bg-white px-8 text-[16px] font-bold text-[#18181a] transition-colors hover:bg-[#eef1ff]">

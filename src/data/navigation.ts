@@ -634,6 +634,7 @@ export const footerNav: readonly NavColumn[] = [
     heading: "Services",
     links: [
       { label: "Web design", href: "/website-design" },
+      { label: "Miami web design", href: "/web-design-miami" },
       { label: "Restaurant websites", href: "/restaurant-websites" },
       { label: "Cleaning company websites", href: "/cleaning-company-websites" },
       { label: "Custom development", href: "/website-development" },

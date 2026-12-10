@@ -82,6 +82,11 @@ const PAGES: Record<string, OgCard> = {
     title: "A site built to be found and to convert.",
     detail: "Designed around what your customers actually came to do.",
   },
+  "/web-design-miami": {
+    eyebrow: "Miami web design",
+    title: "Websites for Miami businesses, in English and Spanish.",
+    detail: "Custom design, built on WordPress by a Miami team. Fixed prices.",
+  },
   "/restaurant-websites": {
     eyebrow: "Restaurant websites",
     title: "Restaurant websites that fill tables.",
