@@ -73,13 +73,19 @@ export function CampaignHero({ campaign }: { campaign: ActiveCampaign }) {
             <span aria-hidden="true" className="icon-check h-4 w-4 text-brand-200" />
             <span><span className="text-white">{tx("Free domain for 1 year")}</span>{" "}<span className="font-normal text-fg-on-dark-secondary">{tx("included with yearly plans")}</span></span>
           </a>
-          <h1
-            className={`font-display font-semibold leading-[0.95] tracking-[-0.05em] text-white ${cold ? "[text-shadow:0_2px_30px_rgb(95_139_255/0.35)]" : ""} ${
-              campaign.name.length > 12 ? "text-[clamp(3.1rem,1.2rem+6.6vw,7.5rem)]" : "text-[clamp(3.5rem,1.6rem+7.4vw,8.25rem)]"
-            }`}
+          {/* ⚠ SEO (2026-12-11, Edgar): the page's ONLY h1 says what Serverlys
+              sells. It used to be the campaign name ("Christmas Sale"), which
+              told search engines the homepage was about a sale. The campaign
+              name is now a smaller banner line below — never make it the h1. */}
+          <h1 className="max-w-[17ch] text-balance font-display text-[clamp(2.25rem,1.3rem+3.6vw,4.75rem)] font-semibold leading-[1.02] tracking-[-0.04em] text-white sm:max-w-none">
+            {tx("Fast, affordable web hosting, domains and AI chat for small businesses")}
+          </h1>
+
+          <p
+            className={`mt-8 font-display text-[clamp(1.75rem,1.1rem+2.4vw,3.25rem)] font-semibold leading-none tracking-[-0.04em] text-white sm:mt-10 ${cold ? "[text-shadow:0_2px_30px_rgb(95_139_255/0.35)]" : ""}`}
           >
             {tx(campaign.name)}
-          </h1>
+          </p>
 
           {/* Sale badge: slab with the "UP TO" seal biting into its left
               edge. Cold themes: frosted crystal with a slow shimmer. Classic:
@@ -88,7 +94,7 @@ export function CampaignHero({ campaign }: { campaign: ActiveCampaign }) {
             <span className="sr-only">{tx("Up to")} {tx(pct)}{tx(" OFF")}</span>
             <span
               aria-hidden="true"
-              className="absolute -left-[0.7em] top-1/2 z-10 flex size-[clamp(4.25rem,2.6rem+4vw,6.5rem)] -translate-y-1/2 -rotate-[18deg] items-center justify-center text-[clamp(1rem,0.6rem+1vw,1.5rem)]"
+              className="absolute -left-[0.7em] top-1/2 z-10 flex size-[clamp(3.5rem,2.2rem+3vw,5rem)] -translate-y-1/2 -rotate-[18deg] items-center justify-center text-[clamp(0.85rem,0.55rem+0.7vw,1.15rem)]"
             >
               <Seal cold={cold} />
               {/* "Up to" rather than the end date (Edgar, 2026-12-04). Narrow box so
@@ -98,7 +104,7 @@ export function CampaignHero({ campaign }: { campaign: ActiveCampaign }) {
             {cold ? (
               <span
                 aria-hidden="true"
-                className="ice-banner relative rounded-[clamp(0.75rem,0.4rem+0.8vw,1.25rem)] py-[0.06em] pl-[1.45em] pr-[0.3em] font-display text-[clamp(2.75rem,1.2rem+5.2vw,6rem)] font-bold leading-[1.05] tracking-[-0.04em] text-white sm:pl-[1.15em]"
+                className="ice-banner relative rounded-[clamp(0.75rem,0.4rem+0.8vw,1.25rem)] py-[0.06em] pl-[1.45em] pr-[0.3em] font-display text-[clamp(2.25rem,1rem+3.8vw,4.5rem)] font-bold leading-[1.05] tracking-[-0.04em] text-white sm:pl-[1.15em]"
               >
                 <span className="ice-shimmer" />
                 <span className="relative">{tx(pct)}{tx(" OFF")}</span>
@@ -106,7 +112,7 @@ export function CampaignHero({ campaign }: { campaign: ActiveCampaign }) {
             ) : (
               <span
                 aria-hidden="true"
-                className="rounded-[clamp(0.75rem,0.4rem+0.8vw,1.25rem)] bg-error-fill py-[0.06em] pl-[1.45em] pr-[0.3em] font-display text-[clamp(2.75rem,1.2rem+5.2vw,6rem)] font-bold leading-[1.05] tracking-[-0.04em] text-white shadow-[0_18px_40px_-16px_rgb(231_58_71/0.7)] sm:pl-[1.15em]"
+                className="rounded-[clamp(0.75rem,0.4rem+0.8vw,1.25rem)] bg-error-fill py-[0.06em] pl-[1.45em] pr-[0.3em] font-display text-[clamp(2.25rem,1rem+3.8vw,4.5rem)] font-bold leading-[1.05] tracking-[-0.04em] text-white shadow-[0_18px_40px_-16px_rgb(231_58_71/0.7)] sm:pl-[1.15em]"
               >
                 {tx(pct)}{tx(" OFF")}</span>
             )}
