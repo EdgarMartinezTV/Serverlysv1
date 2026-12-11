@@ -49,6 +49,11 @@ import { batch20261210GettingStarted } from "./batch-2026-12-10-getting-started"
 import { batch20261210Security } from "./batch-2026-12-10-security";
 import { batch20261210Wordpress } from "./batch-2026-12-10-wordpress";
 import { batch20261210Ecommerce } from "./batch-2026-12-10-ecommerce";
+import { batch20261211Nxdomain } from "./batch-2026-12-11-nxdomain";
+import { batch20261211Reached } from "./batch-2026-12-11-reached";
+import { batch20261211Upload } from "./batch-2026-12-11-upload";
+import { batch20261211Selfhost } from "./batch-2026-12-11-selfhost";
+import { batch20261211Inbound } from "./batch-2026-12-11-inbound";
 
 export type { Article, ArticleCategory, Block };
 
@@ -73,7 +78,7 @@ export type { Article, ArticleCategory, Block };
  * head of this list as its lead article, and "whatever happened to be first in
  * the file" is not an editorial decision.
  */
-export const articles: readonly Article[] = [...originalArticles, ...batch20261025, ...batch20261029, ...batch20261109, ...batch20261112, ...batch20261114, ...batch20261115, ...batch20261116, ...batch20261120, ...batch20261121, ...batch20261122, ...batch20261123, ...batch20261123b, ...batch20261124, ...batch20261124b, ...batch20261125, ...batch20261125b, ...batch20261129, ...batch20261130, ...batch20261201, ...batch20261201b, ...batch20261202, ...batch20261204, ...batch20261204b, ...batch20261207, ...batch20261207Hosting, ...batch20261207Domains, ...batch20261207Performance, ...batch20261207Ai, ...batch20261207GettingStarted, ...batch20261207Security, ...batch20261207Wordpress, ...batch20261207Ecommerce, ...batch20261208Hosting, ...batch20261208Domains, ...batch20261208Performance, ...batch20261208Ai, ...batch20261208GettingStarted, ...batch20261208Security, ...batch20261208Wordpress, ...batch20261208Ecommerce, ...batch20261210Hosting, ...batch20261210Domains, ...batch20261210Performance, ...batch20261210Ai, ...batch20261210GettingStarted, ...batch20261210Security, ...batch20261210Wordpress, ...batch20261210Ecommerce, ...legacyArticles].sort(
+export const articles: readonly Article[] = [...originalArticles, ...batch20261025, ...batch20261029, ...batch20261109, ...batch20261112, ...batch20261114, ...batch20261115, ...batch20261116, ...batch20261120, ...batch20261121, ...batch20261122, ...batch20261123, ...batch20261123b, ...batch20261124, ...batch20261124b, ...batch20261125, ...batch20261125b, ...batch20261129, ...batch20261130, ...batch20261201, ...batch20261201b, ...batch20261202, ...batch20261204, ...batch20261204b, ...batch20261207, ...batch20261207Hosting, ...batch20261207Domains, ...batch20261207Performance, ...batch20261207Ai, ...batch20261207GettingStarted, ...batch20261207Security, ...batch20261207Wordpress, ...batch20261207Ecommerce, ...batch20261208Hosting, ...batch20261208Domains, ...batch20261208Performance, ...batch20261208Ai, ...batch20261208GettingStarted, ...batch20261208Security, ...batch20261208Wordpress, ...batch20261208Ecommerce, ...batch20261210Hosting, ...batch20261210Domains, ...batch20261210Performance, ...batch20261210Ai, ...batch20261210GettingStarted, ...batch20261210Security, ...batch20261210Wordpress, ...batch20261210Ecommerce, ...batch20261211Nxdomain, ...batch20261211Reached, ...batch20261211Upload, ...batch20261211Selfhost, ...batch20261211Inbound, ...legacyArticles].sort(
   (a, b) => b.published.localeCompare(a.published),
 );
 

@@ -45,6 +45,15 @@ function InlineLink({ href, children }: { href: string; children: ReactNode }) {
   const className =
     "py-[3px] font-medium text-primary underline decoration-primary/30 underline-offset-2 transition-colors hover:decoration-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
 
+  // Same-page anchors (#section): plain link, same tab.
+  if (href.startsWith("#")) {
+    return (
+      <a href={href} className={className}>
+        {children}
+      </a>
+    );
+  }
+
   if (isInternal) {
     return (
       <Link href={href} className={className}>

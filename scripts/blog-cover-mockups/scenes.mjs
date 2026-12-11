@@ -370,6 +370,47 @@ export const SCENES = {
       ${[["brightsmiledental.com", "ok", "Available"], ["brightsmiledental.net", "ok", "Available"], ["bright-smile-dental.com", "warn", "Hyphens"], ["brightsmile4dental.com", "warn", "Number"], ["brightsmile.com", "bad", "Taken"]].map(([d, c, l]) => `<tr><td class="mono" style="font-size:17px">${d}</td><td><span class="pill ${c}">${l}</span></td></tr>`).join("")}</table>
     </div>`, MAIN)}
     ${float(`<div class="lab">Before you buy</div>${[["Passes the radio test", 1], ["No trademark conflict", 1], ["Clean history", 1], ["Fair renewal price", 1], ["Registered in your name", 1]].map(([m, ok]) => `<div class="row" style="gap:10px;padding:10px 0;border-bottom:1px solid #eef1f6;font-size:18px">${ok ? TICK : X}<span>${ok ? m : "No " + m.toLowerCase()}</span></div>`).join("")}`, "right:40px;top:300px;width:340px")}`],
+  "dns-probe-finished-nxdomain": ["c", `
+    ${browser("www.lantanaflowers.com", `<div class="main" style="padding:70px 64px">
+      <div style="width:56px;height:56px;border-radius:12px;background:#f1f5f9;margin-bottom:28px"></div>
+      <h1 class="h" style="font-size:34px">This site can't be reached</h1>
+      <div class="md" style="margin-top:14px;color:#334155">Check if there is a typo in <b>www.lantanaflowers.com</b>.</div>
+      <div class="muted md" style="margin-top:22px">Try:</div>
+      ${["Checking the connection", "Checking the proxy, firewall, and DNS configuration"].map((t) => `<div class="muted md" style="margin:8px 0 0 18px">• ${t}</div>`).join("")}
+      <div class="mono muted" style="margin-top:28px;font-size:14px;letter-spacing:.04em">DNS_PROBE_FINISHED_NXDOMAIN</div>
+      <div class="row" style="margin-top:34px"><span class="btn">Reload</span></div>
+    </div>`, MAIN)}
+    ${float(`<div class="lab">DNS check · lantanaflowers.com</div>${[["lantanaflowers.com", "A", "203.0.113.25", 1], ["www.lantanaflowers.com", "—", "No record", 0]].map(([n, t, v, ok]) => `<div class="row between" style="gap:10px;padding:11px 0;border-bottom:1px solid #eef1f6;font-size:16px"><span class="mono">${n}</span><span class="pill ${ok ? "ok" : "bad"}">${t === "—" ? v : `${t} ${v}`}</span></div>`).join("")}<div class="row" style="gap:10px;padding:12px 0 0;font-size:17px">${TICK}<span>Added CNAME www → lantanaflowers.com.</span></div>`, "right:40px;top:470px;width:400px")}`],
+  "this-site-cant-be-reached": ["c", `
+    ${browser("harborbakery.com", `<div style="height:100%;display:flex;flex-direction:column;justify-content:center;background:#fff;padding:40px 70px">
+      <svg width="64" height="64" viewBox="0 0 24 24" fill="none" style="margin-bottom:24px"><rect x="3" y="4" width="18" height="16" rx="2" stroke="#5f6368" stroke-width="1.6"/><path d="M8.5 10.5h.01M15.5 10.5h.01" stroke="#5f6368" stroke-width="2.4" stroke-linecap="round"/><path d="M8.5 16c1.8-1.6 5.2-1.6 7 0" stroke="#5f6368" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <div style="font-size:32px;font-weight:600;color:#202124;margin-bottom:14px">This site can’t be reached</div>
+      <div style="font-size:18px;color:#5f6368;margin-bottom:16px"><b style="color:#202124">harborbakery.com</b> refused to connect.</div>
+      <div style="font-size:17px;color:#5f6368;line-height:1.7">Try:<br>· Checking the connection<br>· Checking the proxy and the firewall</div>
+      <div class="mono" style="font-size:15px;color:#5f6368;margin-top:18px">ERR_CONNECTION_REFUSED</div>
+      <div class="row" style="gap:12px;margin-top:26px"><span class="btn">Reload</span><span class="btn ghost">Details</span></div></div>`, "left:48px;top:84px;width:820px;height:620px")}
+    ${float(`<div class="lab">Fixed</div>${[["A record → 203.0.113.25"], ["Office IP unblocked"], ["SSL active on port 443"]].map(([m]) => `<div class="row" style="gap:10px;padding:10px 0;border-bottom:1px solid #eef1f6;font-size:18px">${TICK}<span>${m}</span></div>`).join("")}<div class="row sm" style="gap:8px;margin-top:12px">${TICK}<span>harborbakery.com loads again</span></div>`, "right:40px;top:420px;width:360px")}`],
+  "upload-max-filesize-exceeded": ["c", `
+    ${appwin("cPanel · Select PHP Version · Options", `<div class="app">${cpSide("Software")}<div class="main" style="padding:26px 30px">
+      <div class="row between" style="margin-bottom:16px"><div><h1 class="h">PHP options</h1><div class="muted sm">tidewaterflorist.com · PHP 8.3</div></div><span class="pill ok" style="font-size:16px;padding:8px 14px">Saved</span></div>
+      <table class="t"><tr><th>Option</th><th>Was</th><th>Now</th></tr>
+      ${[["upload_max_filesize", "2M", "128M"], ["post_max_size", "8M", "128M"], ["memory_limit", "128M", "256M"], ["max_execution_time", "30", "300"], ["max_input_time", "60", "300"]].map(([o, w, n]) => `<tr><td class="mono" style="font-size:15px;font-weight:700">${o}</td><td class="mono muted" style="font-size:15px;text-decoration:line-through">${w}</td><td><div class="sel" style="width:150px"><span class="mono">${n}</span><span class="muted">▾</span></div></td></tr>`).join("")}</table>
+    </div></div>`, MAIN)}
+    ${float(`<div class="lab">Media › Add New Media File</div><div style="font-size:15px;color:#b91c1c;padding:8px 0 10px;border-bottom:1px solid #eef1f6">${X} <span style="margin-left:6px">spring-catalog.pdf exceeds the maximum upload size for this site.</span></div>${[["Maximum upload file size: 128 MB."], ["Site Health shows 128M"], ["info.php deleted"]].map(([m]) => `<div class="row" style="gap:10px;padding:10px 0;border-bottom:1px solid #eef1f6;font-size:18px">${TICK}<span>${m}</span></div>`).join("")}`, "right:40px;top:470px;width:360px")}`],
+  "can-i-host-my-own-website": ["c", `
+    ${appwin("Home router · Advanced · Port Forwarding", `<div class="main" style="padding:26px 30px">
+      <div class="row between" style="margin-bottom:16px"><div><h1 class="h">Port forwarding</h1><div class="muted sm">WAN IP 203.0.113.47 · DDNS harborbakes.ddns.example</div></div><span class="pill ok" style="font-size:16px;padding:8px 14px">Public IP</span></div>
+      <table class="t"><tr><th>Service</th><th>External port</th><th>Forward to</th><th>Status</th></tr>
+      ${[["HTTP", "80", "192.168.1.50:80", "ok", "On"], ["HTTPS", "443", "192.168.1.50:443", "ok", "On"], ["SSH", "22", "192.168.1.50:22", "bad", "Never expose"], ["NAS admin", "5001", "192.168.1.20:5001", "bad", "Never expose"]].map(([s, e, f, c, l]) => `<tr><td style="font-size:16px;font-weight:700">${s}</td><td class="mono" style="font-size:15px">${e}</td><td class="mono" style="font-size:15px">${f}</td><td><span class="pill ${c}">${l}</span></td></tr>`).join("")}</table>
+    </div>`, MAIN)}
+    ${float(`<div class="lab">Self-hosting checklist</div>${[[1, "Always-on machine"], [1, "Let's Encrypt SSL"], [1, "Dynamic DNS"], [0, "Email from a home IP"]].map(([ok, m]) => `<div class="row" style="gap:10px;padding:10px 0;border-bottom:1px solid #eef1f6;font-size:18px">${ok ? TICK : X}<span>${m}</span></div>`).join("")}<div class="row sm" style="gap:8px;margin-top:12px">${TICK}<span>harborbakes.example loads: 200 OK</span></div>`, "right:40px;top:300px;width:340px")}`],
+  "not-receiving-emails": ["c", `
+    ${appwin("cPanel · Email · Track Delivery", `<div class="app">${cpSide("Email")}<div class="main" style="padding:26px 30px">
+      <div class="row between" style="margin-bottom:16px"><div><h1 class="h">Track Delivery</h1><div class="muted sm">Recipient: info@harborbakery.com · last 24 hours</div></div><span class="pill warn" style="font-size:16px;padding:8px 14px">1 redirected</span></div>
+      <table class="t"><tr><th>Time</th><th>From</th><th>Result</th></tr>
+      ${[["09:12", "orders@tablelinens.example", "ok", "Delivered"], ["09:47", "maria.l@example.com", "warn", "Forwarded → old@"], ["10:05", "test1@gmail.com", "ok", "Delivered"], ["10:31", "quotes@cateringco.example", "bad", "Spam: discarded"], ["11:02", "james.p@example.net", "ok", "Delivered"]].map(([t, f, c, l]) => `<tr><td class="mono muted" style="font-size:15px">${t}</td><td class="mono" style="font-size:15px">${f}</td><td><span class="pill ${c}">${l}</span></td></tr>`).join("")}</table>
+    </div></div>`, MAIN)}
+    ${float(`<div class="lab">Found the missing mail</div>${[["Old forwarder removed"], ["Spam auto-delete off"], ["iPhone fetch: every 15 min"]].map(([m]) => `<div class="row" style="gap:10px;padding:10px 0;border-bottom:1px solid #eef1f6;font-size:18px">${TICK}<span>${m}</span></div>`).join("")}<div class="row sm" style="gap:8px;margin-top:12px">${TICK}<span>Test email arrived</span></div>`, "right:40px;top:440px;width:340px")}`],
   "503-service-unavailable-error": ["c", `
     ${appwin("cPanel · Resource Usage", `<div class="main" style="padding:26px 30px">
       <div class="row between" style="margin-bottom:16px"><div><h1 class="h">503 Service Unavailable</h1><div class="muted sm">The server is temporarily busy, try again later!</div></div><span class="pill bad" style="font-size:16px;padding:8px 14px">503</span></div>
