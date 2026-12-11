@@ -50,11 +50,11 @@ export function ImpressionStage() {
             <motion.span
               key={w}
               {...reveal(i + 1)}
-              className="mr-[0.24em] inline-block"
+              className="inline-block"
             >
               {tx(w)}
             </motion.span>
-          ))}
+          )).flatMap((el) => [el, " "] /* real spaces: margins alone made crawlers + screen readers read one word */)}
           <motion.span {...reveal(4)} className="inline-block">
             <motion.span
               className="inline-block bg-[linear-gradient(110deg,var(--color-primary)_20%,var(--color-brand-400)_40%,#22d3ee_55%,var(--color-primary)_80%)] bg-[length:250%_100%] bg-clip-text pb-[0.08em] text-transparent"

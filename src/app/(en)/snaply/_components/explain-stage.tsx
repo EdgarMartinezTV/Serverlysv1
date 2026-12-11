@@ -45,10 +45,10 @@ export function ExplainStage() {
         </motion.div>
         <h2 id="explain" className="mt-6 text-center font-display text-[42px] font-normal leading-[1.02] tracking-[-0.035em] text-fg sm:text-[64px] lg:text-[80px]">
           {WORDS.map((w, i) => (
-            <motion.span key={w} {...reveal(i + 1)} className="mr-[0.24em] inline-block">
+            <motion.span key={w} {...reveal(i + 1)} className="inline-block">
               {tc("snaply", w)}
             </motion.span>
-          ))}
+          )).flatMap((el) => [el, " "] /* real spaces: margins alone made crawlers + screen readers read one word */)}
           <motion.span {...reveal(4)} className="inline-block">
             <motion.span
               className="inline-block bg-[linear-gradient(110deg,var(--color-primary)_20%,var(--color-brand-400)_40%,#22d3ee_55%,var(--color-primary)_80%)] bg-[length:250%_100%] bg-clip-text pb-[0.08em] text-transparent"
