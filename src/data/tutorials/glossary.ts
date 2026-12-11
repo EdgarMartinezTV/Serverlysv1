@@ -227,6 +227,38 @@ export const GLOSSARY = {
     term: "Private / incognito window",
     def: "A browser window that ignores what you have saved and cached. Useful for seeing your site the way a first-time visitor does. Open one with Ctrl+Shift+N (Windows) or Cmd+Shift+N (Mac) in Chrome.",
   },
+  webmail: {
+    term: "Webmail",
+    def: "A way to read and send your email in a web browser, with nothing to install. On Serverlys you open it from cPanel or at yourdomain.com/webmail, and sign in with the full email address and its password.",
+  },
+  "email-app": {
+    term: "Email app",
+    def: "A program for reading email, such as Outlook, Apple Mail, Thunderbird or the Mail app on your phone. You tell it your address, password and server details once, and it keeps your mailbox in sync.",
+  },
+  imap: {
+    term: "IMAP",
+    def: "The usual way an email app reads your mailbox. The email stays on the server, so your phone, laptop and webmail all show the same messages and folders.",
+  },
+  smtp: {
+    term: "SMTP",
+    def: "The way an email app sends email. Your app hands the message to your mail server over SMTP, and that server delivers it.",
+  },
+  autoresponder: {
+    term: "Autoresponder",
+    def: "An automatic reply sent to anyone who emails an address, for example \"I am away until Monday\". The original email is still delivered as normal.",
+  },
+  "zip-file": {
+    term: "ZIP file",
+    def: "One file that holds many files and folders packed together, ending in .zip. Uploading one ZIP and unpacking it on the server is much faster than uploading hundreds of files one by one.",
+  },
+  "db-user": {
+    term: "Database user",
+    def: "A username and password that is allowed into a database. A website stores these in its settings so it can read and save its content. On Serverlys both the database and the user names start with your account prefix, like username_.",
+  },
+  "wp-cron": {
+    term: "WP-Cron",
+    def: "WordPress's built-in to-do list for scheduled jobs: publishing scheduled posts, sending emails, running backups. It only runs when someone visits the site, so on a quiet site jobs run late.",
+  },
 } as const;
 
 export type GlossaryKey = keyof typeof GLOSSARY;

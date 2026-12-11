@@ -484,4 +484,151 @@ export const emailTutorials: readonly Tutorial[] = [
     products: ["/business-email", "/domain-name"],
     related: ["email-deliverability", "connect-google-workspace-or-microsoft-365", "set-up-dkim"],
   },
+  {
+    slug: "create-an-email-account",
+    published: "2026-12-10",
+    title: "Create a business email address and add it to your phone",
+    summary:
+      "Make an inbox like you@yourdomain.com in cPanel, read it in your browser, and add it to Outlook, Apple Mail or your phone.",
+    category: "Email",
+    minutes: 15,
+    intro:
+      "An address on your own domain, like hello@yourbusiness.com, looks far more trustworthy than a free Gmail or Hotmail address. Every Serverlys hosting plan can create these inboxes. This guide makes one, shows you where to read it in your web browser, and then adds it to the email app on your phone or computer, so new mail turns up next to everything else.",
+    terms: ["mailbox", "cpanel", "domain", "webmail", "email-app", "imap", "smtp", "ssl", "mx"],
+    done:
+      "You can send an email from your new address to a friend's address and they receive it, and when they reply, the reply shows up both in webmail and in the email app on your phone or computer.",
+    before: [
+      "Access to cPanel. The \"Log in to your Serverlys control panel\" tutorial shows how to open it.",
+      "Your domain pointing at your Serverlys hosting, so email for it arrives here. If you use Google Workspace or Microsoft 365 for email instead, create addresses there, not in cPanel.",
+      "A password manager, or somewhere safe to write the new password down. You will type it again when you set up your phone.",
+    ],
+    steps: [
+      {
+        title: "Open Email Accounts",
+        detail:
+          "Open cPanel, find the Email section and click Email Accounts. This page lists every inbox on your hosting, with how much space each one uses.",
+        where: ["cPanel", "Email", "Email Accounts"],
+        check: "You see a list of email accounts (it may be empty, or show one default account) and a Create button.",
+      },
+      {
+        title: "Create the address",
+        detail:
+          "Click Create. If you have more than one domain, pick the right one first. In Username, type the part before the @, for example hello or your first name. Choose a password: the Generate button makes a strong one, and you can copy it with the button next to it. Leave the storage space as it is unless you know you need a limit. Then click Create at the bottom of the form.",
+        where: ["cPanel", "Email", "Email Accounts", "Create"],
+        check: "You are back on the list and a green message confirms the account was created. The full address, such as hello@yourdomain.com, is in the list.",
+      },
+      {
+        title: "Open it in webmail and send a test",
+        detail:
+          "Next to the new account, click Check Email. Your inbox opens in a new tab in your browser. This is webmail: you can use it from any computer, with nothing installed. Send a short email to a personal address you own, such as your Gmail, and reply to it from there.",
+        where: ["cPanel", "Email", "Email Accounts", "Check Email"],
+        check: "The test email arrives in your personal inbox, and your reply appears in the webmail inbox within a minute or two.",
+      },
+      {
+        title: "Remember the quick way back to webmail",
+        detail:
+          "You do not have to go through cPanel each time. Open yourdomain.com/webmail in any browser (with your own domain in place of yourdomain.com) and sign in with the full email address and its password.",
+        code: "https://yourdomain.com/webmail",
+        check: "The webmail sign-in page opens and accepts your full email address and password.",
+      },
+      {
+        title: "Find your settings for an email app",
+        detail:
+          "Back on the Email Accounts list, click Connect Devices next to the account. The page shows the exact settings your email app needs. Use the ones marked as secure SSL/TLS, which are recommended. They are usually the ones shown below, with your own domain in place of yourdomain.com. If the page shows something different, the page is right: copy what it says.",
+        where: ["cPanel", "Email", "Email Accounts", "Connect Devices"],
+        code:
+          "Username:         hello@yourdomain.com  (the full address)\nPassword:         the email account's password\nIncoming server:  mail.yourdomain.com   IMAP, port 993, SSL/TLS\nOutgoing server:  mail.yourdomain.com   SMTP, port 465, SSL/TLS\nOutgoing server needs a password: yes, the same username and password",
+        check: "You have the username, incoming server, outgoing server and the two port numbers written down or open in another tab.",
+      },
+      {
+        title: "Add the account to your phone or computer",
+        detail:
+          "On an iPhone: Settings, then Apps, then Mail, then Mail Accounts, then Add Account, then Other, then Add Mail Account. In Outlook or the Gmail app: add an account and choose Other, IMAP or Personal (IMAP) rather than Google or Microsoft. Type your name, the full email address and the password. If the app cannot find the settings on its own, it asks for them: choose IMAP, and copy the servers and ports from the previous step. The wording of these menus changes a little between app versions, but IMAP and the server names are always asked for somewhere.",
+        check: "The app finishes without an error and shows your inbox, including the test emails from earlier.",
+      },
+      {
+        title: "Send one email from the app",
+        detail:
+          "Write a new email from the app on your phone or computer to your personal address. This proves the outgoing (SMTP) settings work as well as the incoming ones. Then open webmail: because IMAP keeps mail on the server, the email you just sent is in the Sent folder there too.",
+        check: "The email arrives at your personal address, and it is listed in Sent both in the app and in webmail.",
+      },
+    ],
+    gotcha:
+      "Typing only the first part of the address (hello) as the username. Your email app and webmail both need the full address, hello@yourdomain.com, as the username, or the password is refused even though it is correct.",
+    products: ["/business-email", "/hosting"],
+    related: ["set-up-email-forwarding", "email-deliverability", "set-up-an-autoresponder"],
+  },
+  {
+    slug: "set-up-an-autoresponder",
+    published: "2026-12-10",
+    title: "Set up an automatic reply (out-of-office) for your email",
+    summary:
+      "Send an automatic reply to anyone who emails you while you are away or busy, with a start and end date so you never forget to turn it off.",
+    category: "Email",
+    minutes: 10,
+    intro:
+      "An automatic reply lets people know their email arrived and when they will hear back, for example during a holiday or over a weekend. You write the message once in cPanel, choose when it starts and stops, and the server answers for you. Your emails are still delivered to your inbox as normal, so you miss nothing.",
+    terms: ["autoresponder", "mailbox", "cpanel", "webmail", "email-forwarder"],
+    done:
+      "When you email the address from another account during the dates you set, you receive the automatic reply within a minute or two, and the original email is waiting in the inbox.",
+    before: [
+      "Access to cPanel. The \"Log in to your Serverlys control panel\" tutorial shows how to open it.",
+      "An email address on your hosting, made in Email Accounts. The \"Create a business email address\" tutorial shows how.",
+      "The dates you will be away, and the name and address of anyone who can help while you are gone.",
+    ],
+    steps: [
+      {
+        title: "Open Autoresponders",
+        detail:
+          "Open cPanel, find the Email section and click Autoresponders. If you have several domains, the page lists autoresponders per domain: pick yours from the menu at the top of the list.",
+        where: ["cPanel", "Email", "Autoresponders"],
+        check: "You see the Autoresponders page with an Add Autoresponder button.",
+      },
+      {
+        title: "Start a new autoresponder",
+        detail:
+          "Click Add Autoresponder. Leave Character Set as it is. Interval is how many hours to wait before replying to the same person again: 24 means someone who emails you five times in a day gets one automatic reply, not five. 24 is a good choice.",
+        where: ["cPanel", "Email", "Autoresponders", "Add Autoresponder"],
+        check: "A form opens with boxes for Interval, Email, From, Subject and Body.",
+      },
+      {
+        title: "Choose the address and write the reply",
+        detail:
+          "In Email, type the part before the @ (for example hello) and choose your domain. In From, type your name or your business name, as people will see it. Write a short Subject such as \"Out of office until Monday 6 January\". In Body, say when you are back and who to contact if it is urgent. Leave the HTML option unticked so the reply is plain text, which every email app shows correctly. Keep it short and do not include anything private, because the reply goes to everyone who writes, including strangers and spam.",
+        code:
+          "Subject: Out of office until Monday 6 January\n\nHello,\n\nThanks for your email. I am away until Monday 6 January and will reply when I am back.\n\nIf it is urgent, please contact Maria at maria@yourdomain.com.\n\nBest regards,\nYour name",
+        check: "The Email, From, Subject and Body boxes are filled in with your own details.",
+      },
+      {
+        title: "Set when it starts and stops",
+        detail:
+          "Under Start, choose Immediately or pick a date and time. Under Stop, choose a custom date and time: the day you are back. Setting a stop date means you cannot forget to switch it off, and nobody keeps getting \"I am away\" replies weeks later.",
+        check: "Start shows now or your leaving date, and Stop shows the date you are back.",
+      },
+      {
+        title: "Save it",
+        detail:
+          "Click Create at the bottom of the form.",
+        where: ["cPanel", "Email", "Autoresponders", "Add Autoresponder", "Create"],
+        check: "A message confirms the autoresponder was created, and the address appears in the list of current autoresponders.",
+      },
+      {
+        title: "Test it from a different address",
+        detail:
+          "From a personal address that is not the one with the autoresponder, send an email to it. Many mail servers do not send automatic replies to mailing lists, to bulk email or to addresses that look automatic, so always test with an ordinary personal address.",
+        check: "Within a minute or two your personal address receives the automatic reply, and your test email is in the inbox in webmail.",
+      },
+      {
+        title: "Edit or remove it early if plans change",
+        detail:
+          "If you come back early, open Autoresponders again. Each one in the list has Edit and Delete. Delete stops it immediately; your emails are not affected.",
+        where: ["cPanel", "Email", "Autoresponders", "Delete"],
+        check: "The address is gone from the list of current autoresponders.",
+      },
+    ],
+    gotcha:
+      "Setting an autoresponder on an address that only forwards to Gmail or Outlook and has no mailbox, then testing from that same Gmail account. Use an address with a real mailbox, and always test from a different personal account, or the reply looks like it never arrived.",
+    products: ["/business-email"],
+    related: ["create-an-email-account", "set-up-email-forwarding", "email-deliverability"],
+  },
 ];

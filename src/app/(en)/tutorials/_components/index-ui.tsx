@@ -160,6 +160,11 @@ const LABEL: Record<string, string> = {
   "set-up-subdomain": "shop.yourbrand.com",
   "set-up-email-forwarding": "you@ → inbox",
   "transfer-a-domain": "EPP code",
+  "create-an-email-account": "hello@yourdomain.com",
+  "upload-website-files": "public_html/index.html",
+  "create-a-database": "username_shop",
+  "set-up-an-autoresponder": "Out of office",
+  "replace-wp-cron-with-a-real-cron-job": "*/15 * * * *",
 };
 
 const BG: Record<Tutorial["category"], string> = {

@@ -41,6 +41,11 @@ const ORDER = [
   "set-up-subdomain",
   "set-up-email-forwarding",
   "transfer-a-domain",
+  "create-an-email-account",
+  "upload-website-files",
+  "create-a-database",
+  "set-up-an-autoresponder",
+  "replace-wp-cron-with-a-real-cron-job",
 ];
 
 const all = [

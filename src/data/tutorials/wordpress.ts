@@ -357,4 +357,73 @@ export const wordpressTutorials: readonly Tutorial[] = [
     products: ["/wordpress-hosting", "/migrations"],
     related: ["move-wordpress-to-a-new-host", "install-ssl-certificate-wordpress", "restore-a-backup"],
   },
+  {
+    slug: "replace-wp-cron-with-a-real-cron-job",
+    published: "2026-12-10",
+    title: "Make WordPress scheduled tasks run on time with cron",
+    summary:
+      "Stop missed scheduled posts and late emails: let the server run WordPress's scheduled jobs every 15 minutes.",
+    category: "WordPress",
+    minutes: 15,
+    intro:
+      "WordPress has a to-do list of jobs to run at set times: publishing a post you scheduled, sending order emails, running backups. But it only checks that list when someone visits your site. On a quiet site, a post scheduled for 9:00 can appear at noon, and on a busy one the checking adds work to every page view. The fix is to switch off the visitor-triggered check and have the server run it on a fixed timetable instead, like replacing a doorbell-activated alarm clock with a real one.",
+    terms: ["wp-cron", "cron", "wordpress", "wp-config", "cpanel", "file-manager", "public-html", "wp-admin", "plugin"],
+    done:
+      "A post you schedule for a few minutes ahead is published within 15 minutes of that time, without anyone visiting the site, and the Cron Jobs page in cPanel lists your new job.",
+    before: [
+      "Access to cPanel. The \"Log in to your Serverlys control panel\" tutorial shows how to open it.",
+      "Access to your WordPress dashboard at yourdomain.com/wp-admin, to test the result.",
+      "A recent backup. You will edit wp-config.php, and a typing mistake in that file takes the site offline until it is fixed. The \"Restore a backup\" tutorial shows where your daily backups are.",
+    ],
+    steps: [
+      {
+        title: "Set up the server's job first",
+        detail:
+          "Do this step before switching anything off, so there is never a gap. Open cPanel, find the Advanced section and click Cron Jobs. Under Cron Email, type an address you read and click Update Email: the server writes there only if the job fails, because the command below sends normal output nowhere.",
+        where: ["cPanel", "Advanced", "Cron Jobs"],
+        shot: { id: "cron-jobs", caption: "Advanced → Cron Jobs. Cron Email at the top, then Add New Cron Job with Common Settings, the five timing boxes and the Command box." },
+        check: "The Cron Jobs page shows your address as the current cron email.",
+      },
+      {
+        title: "Add a job that runs every 15 minutes",
+        detail:
+          "Under Add New Cron Job, open the Common Settings menu and choose Twice Per Hour, then change the Minute box to */15 so it runs four times an hour. (*/15 means every 15 minutes.) In Command, paste the line below with your own domain in place of yourdomain.com. It asks your site to run its due jobs, the same thing a visitor would trigger, and throws away the reply. Click Add New Cron Job.",
+        where: ["cPanel", "Advanced", "Cron Jobs", "Add New Cron Job"],
+        code: "wget -q -O /dev/null \"https://yourdomain.com/wp-cron.php?doing_wp_cron\" >/dev/null 2>&1",
+        check: "The job appears under Current Cron Jobs with */15 in the Minute column and * in the other four.",
+      },
+      {
+        title: "Open wp-config.php",
+        detail:
+          "Now tell WordPress to stop checking on every visit. In cPanel, open File Manager, go into public_html (or the folder your WordPress lives in), right-click wp-config.php and choose Edit. If a box asks about the character encoding, click Edit again.",
+        where: ["cPanel", "Files", "File Manager", "public_html", "wp-config.php", "Edit"],
+        check: "The file opens in an editor and you can see lines starting with define( such as define( 'DB_NAME', ...",
+      },
+      {
+        title: "Add one line to switch off the visitor check",
+        detail:
+          "Find the line that says /* That's all, stop editing! Happy publishing. */ (on older sites it may say Happy blogging). Put your cursor on the empty line just above it and paste the line below. It must go above that comment, or WordPress reads it too late. Copy it exactly, including the semicolon. Then click Save Changes at the top right.",
+        where: ["cPanel", "Files", "File Manager", "public_html", "wp-config.php", "Edit", "Save Changes"],
+        code: "define( 'DISABLE_WP_CRON', true );",
+        check: "A message confirms the file was saved. Open your site in a new tab: it loads as normal. If it shows an error instead, edit the file again and check the line for a missing quote or semicolon.",
+      },
+      {
+        title: "Test with a scheduled post",
+        detail:
+          "In the WordPress dashboard, start a new draft post with any title. In the publish settings, change Publish from Immediately to a time about five minutes from now, and click Schedule. Do not visit the site in the meantime. Wait 20 minutes, then check the post list.",
+        where: ["WordPress dashboard", "Posts", "Add New Post", "Publish", "Schedule"],
+        check: "The post's status has changed from Scheduled to Published. Delete the test post afterwards.",
+      },
+      {
+        title: "Undo it if you ever need to",
+        detail:
+          "If you move hosts or want WordPress's own behaviour back, do both halves: delete the DISABLE_WP_CRON line from wp-config.php, and delete the job on the Cron Jobs page. Removing only the cron job leaves your scheduled tasks with nothing running them.",
+        where: ["cPanel", "Advanced", "Cron Jobs", "Delete"],
+      },
+    ],
+    gotcha:
+      "Adding the DISABLE_WP_CRON line and forgetting the cron job, or moving the site to another host and leaving the line behind. Nothing breaks visibly: scheduled posts, backup plugins and shop emails just quietly stop running.",
+    products: ["/wordpress-hosting", "/site-management"],
+    related: ["wordpress-automatic-backups", "wordpress-fast-on-day-one", "create-a-database"],
+  },
 ];
