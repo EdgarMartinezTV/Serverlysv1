@@ -1,7 +1,6 @@
 import { Container } from "@/components/ui/container";
 import { Button } from "@/components/ui/button";
 import { CampaignDecor } from "@/components/campaign/campaign-decor";
-import { DealCountdown } from "@/components/campaign/deal-countdown";
 import { MAX_DEAL_PCT } from "@/components/home/deal-plans";
 import { Snowfall } from "@/components/campaign/snowfall";
 import type { ActiveCampaign } from "@/campaigns/types";
@@ -64,25 +63,19 @@ export function CampaignHero({ campaign }: { campaign: ActiveCampaign }) {
 
       <Container width="wide" className="relative pb-48 pt-36 sm:pb-60 sm:pt-44 lg:pb-52">
         <div className="mx-auto flex max-w-4xl flex-col items-center text-center">
-          {/* Bonus pill above the headline (reference: "Free domain for 1 year
-              included with yearly plans"). Real: tblproducts.freedomain. */}
-          <a
-            href="#plans"
-            className="mb-5 inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-small font-semibold text-white ring-1 ring-white/25 backdrop-blur-sm transition-colors hover:bg-white/15 sm:mb-6"
-          >
-            <span aria-hidden="true" className="icon-check h-4 w-4 text-brand-200" />
-            <span><span className="text-white">{tx("Free domain for 1 year")}</span>{" "}<span className="font-normal text-fg-on-dark-secondary">{tx("included with yearly plans")}</span></span>
-          </a>
-          {/* ⚠ SEO (2026-12-11, Edgar): the page's ONLY h1 says what Serverlys
-              sells. It used to be the campaign name ("Christmas Sale"), which
-              told search engines the homepage was about a sale. The campaign
-              name is now a smaller banner line below — never make it the h1. */}
-          <h1 className="max-w-[17ch] text-balance font-display text-[clamp(2.25rem,1.3rem+3.6vw,4.75rem)] font-semibold leading-[1.02] tracking-[-0.04em] text-white sm:max-w-none">
-            {tx("Fast, affordable web hosting, domains and AI chat for small businesses")}
-          </h1>
-
+          {/* 2026-12-11 (Edgar: "the hero section text exactly like theirs"):
+              hostinger.com's hero is five things — sale title, "UP TO N% OFF",
+              one line with the from-price, "Claim deal", the guarantee. The
+              free-domain pill, second selling line, countdown and proof strip
+              were removed to match.
+              ⚠ SEO: the big sale title is a <p>, NOT the h1 (Edgar chose this
+              2026-12-11). The h1 is the one-line sentence under the badge,
+              which says what Serverlys sells. Never make the campaign name
+              the h1. */}
           <p
-            className={`mt-8 font-display text-[clamp(1.75rem,1.1rem+2.4vw,3.25rem)] font-semibold leading-none tracking-[-0.04em] text-white sm:mt-10 ${cold ? "[text-shadow:0_2px_30px_rgb(95_139_255/0.35)]" : ""}`}
+            className={`font-display font-semibold leading-[0.95] tracking-[-0.05em] text-white ${cold ? "[text-shadow:0_2px_30px_rgb(95_139_255/0.35)]" : ""} ${
+              campaign.name.length > 12 ? "text-[clamp(3.1rem,1.2rem+6.6vw,7.5rem)]" : "text-[clamp(3.5rem,1.6rem+7.4vw,8.25rem)]"
+            }`}
           >
             {tx(campaign.name)}
           </p>
@@ -94,7 +87,7 @@ export function CampaignHero({ campaign }: { campaign: ActiveCampaign }) {
             <span className="sr-only">{tx("Up to")} {tx(pct)}{tx(" OFF")}</span>
             <span
               aria-hidden="true"
-              className="absolute -left-[0.7em] top-1/2 z-10 flex size-[clamp(3.5rem,2.2rem+3vw,5rem)] -translate-y-1/2 -rotate-[18deg] items-center justify-center text-[clamp(0.85rem,0.55rem+0.7vw,1.15rem)]"
+              className="absolute -left-[0.7em] top-1/2 z-10 flex size-[clamp(4.25rem,2.6rem+4vw,6.5rem)] -translate-y-1/2 -rotate-[18deg] items-center justify-center text-[clamp(1rem,0.6rem+1vw,1.5rem)]"
             >
               <Seal cold={cold} />
               {/* "Up to" rather than the end date (Edgar, 2026-12-04). Narrow box so
@@ -104,7 +97,7 @@ export function CampaignHero({ campaign }: { campaign: ActiveCampaign }) {
             {cold ? (
               <span
                 aria-hidden="true"
-                className="ice-banner relative rounded-[clamp(0.75rem,0.4rem+0.8vw,1.25rem)] py-[0.06em] pl-[1.45em] pr-[0.3em] font-display text-[clamp(2.25rem,1rem+3.8vw,4.5rem)] font-bold leading-[1.05] tracking-[-0.04em] text-white sm:pl-[1.15em]"
+                className="ice-banner relative rounded-[clamp(0.75rem,0.4rem+0.8vw,1.25rem)] py-[0.06em] pl-[1.45em] pr-[0.3em] font-display text-[clamp(2.75rem,1.2rem+5.2vw,6rem)] font-bold leading-[1.05] tracking-[-0.04em] text-white sm:pl-[1.15em]"
               >
                 <span className="ice-shimmer" />
                 <span className="relative">{tx(pct)}{tx(" OFF")}</span>
@@ -112,32 +105,18 @@ export function CampaignHero({ campaign }: { campaign: ActiveCampaign }) {
             ) : (
               <span
                 aria-hidden="true"
-                className="rounded-[clamp(0.75rem,0.4rem+0.8vw,1.25rem)] bg-error-fill py-[0.06em] pl-[1.45em] pr-[0.3em] font-display text-[clamp(2.25rem,1rem+3.8vw,4.5rem)] font-bold leading-[1.05] tracking-[-0.04em] text-white shadow-[0_18px_40px_-16px_rgb(231_58_71/0.7)] sm:pl-[1.15em]"
+                className="rounded-[clamp(0.75rem,0.4rem+0.8vw,1.25rem)] bg-error-fill py-[0.06em] pl-[1.45em] pr-[0.3em] font-display text-[clamp(2.75rem,1.2rem+5.2vw,6rem)] font-bold leading-[1.05] tracking-[-0.04em] text-white shadow-[0_18px_40px_-16px_rgb(231_58_71/0.7)] sm:pl-[1.15em]"
               >
                 {tx(pct)}{tx(" OFF")}</span>
             )}
           </p>
 
-          {/* HERO COPY = the reference's selling grammar (2026-12-05, Edgar: "a
-              wow impression"): one outcome line, one price line with bonuses
-              stacked on it, nothing else. Term, renewal and monthly option are
-              NOT dropped — they sit on every card directly below (DealPlans)
-              and in the footnote at the bottom of this hero. */}
-          <p className="mt-7 max-w-[760px] text-balance text-[clamp(1.125rem,0.95rem+0.6vw,1.5rem)] font-medium leading-snug text-white sm:mt-9">{tx("Launch your website and let AI win you customers, day and night.")}</p>
-          <p className="mt-3 text-body-lg text-fg-on-dark-secondary">{tx("from")}{" "}
-            <span className="font-display text-[clamp(1.75rem,1.3rem+1.4vw,2.5rem)] font-bold tracking-[-0.03em] text-white">{tx(formatPrice(LONG.bf?.perMonth ?? LONG.perMonth))}</span>
-            <span className="font-semibold text-white">{tx("/mo*")}</span>{" "}
-            <span className="mt-1 block font-semibold text-brand-200 sm:mt-0 sm:inline">{tx("+ free domain + AI chat included")}</span></p>
+          <h1 className="mt-7 max-w-[760px] text-balance text-[clamp(1.0625rem,0.95rem+0.45vw,1.375rem)] lg:max-w-none lg:[text-wrap:nowrap] font-medium leading-snug text-white sm:mt-9">
+            {tx("Launch and grow your business with one AI-powered platform, from")}{" "}
+            {tx(formatPrice(LONG.bf?.perMonth ?? LONG.perMonth))}{tx("/mo.*")}
+          </h1>
 
-          {/* Countdown ONLY to the promotion's real last day (BLACK_FRIDAY.ends).
-              While the offer is open-ended there is no deadline, so no timer. */}
-          {campaign.endsAt && (
-            <div className="mt-6">
-              <DealCountdown endsAt={campaign.endsAt} variant="tiles" />
-            </div>
-          )}
-
-          <div className={campaign.endsAt ? "mt-6" : "mt-8"}>
+          <div className="mt-8">
             <Button href={lh(campaign.cta.href)} variant="inverse" size="lg">{tx(campaign.cta.label)}</Button>
           </div>
 
@@ -147,18 +126,6 @@ export function CampaignHero({ campaign }: { campaign: ActiveCampaign }) {
               <path d="m5.75 8.1 1.6 1.6 2.9-3.2" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
             </svg>{tx("30-day money-back guarantee")}</p>
 
-          {/* Proof strip (reference: press logos). Serverlys has no press or
-              review base to show, so the strip carries commitments the store
-              actually keeps (Edgar, 2026-12-05). Never put ratings here
-              without real reviews — see check:reviews. */}
-          <ul className="mt-8 flex max-w-3xl flex-wrap items-center justify-center gap-x-6 gap-y-2 border-t border-white/15 pt-6 text-small text-fg-on-dark-secondary">
-            {["Free migration by our team", "Free SSL + daily backups", "LiteSpeed speed on NVMe", "AI chat that answers 24/7", "Renewal price shown upfront"].map((c) => (
-              <li key={c} className="flex items-center gap-1.5">
-                <span aria-hidden="true" className="icon-check h-4 w-4 text-brand-200" />
-                {tx(c)}
-              </li>
-            ))}
-          </ul>
           <p className="mt-5 max-w-2xl text-micro text-fg-on-dark-muted">{tx(`*Starter Cloud on a 36-month plan: ${formatPrice(LONG.bf?.today ?? LONG.today)} today with ${promoPct} off your first payment. Renewal prices are on every plan below.`)}</p>
         </div>
 
