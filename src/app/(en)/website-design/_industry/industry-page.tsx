@@ -237,7 +237,7 @@ export function IndustryPage({ industry, locale }: { industry: Industry; locale:
         </ul>
       </Band>
 
-      <FaqSection items={faqs} />
+      <FaqSection items={faqs} title="Website design FAQs" />
 
       {related.length > 0 && (
         <Band tone="subtle" labelledBy="ind-related">

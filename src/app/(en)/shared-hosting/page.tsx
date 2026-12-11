@@ -188,8 +188,8 @@ export default function SharedHostingPage() {
       />
 
       <ProductHero
-        eyebrow="Shared hosting · coming soon"
-        title="The entry tier, described honestly"
+        eyebrow="Coming soon"
+        title="Shared hosting"
         lede="Shared hosting is the right answer more often than the industry admits, and the wrong answer in a few specific cases. It is not on sale yet: here are both cases, what the plan will include, and what to use in the meantime."
         breadcrumb={[
           { name: "Home", href: "/" },
@@ -449,7 +449,7 @@ export default function SharedHostingPage() {
         </ol>
       </Band>
 
-      <FaqSection items={FAQS} />
+      <FaqSection items={FAQS} title="Shared hosting FAQs" />
 
       <Container className="pb-20">
         <div className="flex flex-col items-start justify-between gap-6 rounded-2xl bg-[linear-gradient(90deg,var(--color-brand-950)_0%,var(--color-brand-700)_55%,var(--color-brand-500)_100%)] p-8 sm:flex-row sm:items-center sm:p-10">

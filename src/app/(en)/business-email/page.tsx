@@ -217,25 +217,7 @@ export default function BusinessEmailPage() {
         </div>
       </section>
 
-      {/* ── Make the right impression (dark) ───────────────────────────── */}
-      <section aria-labelledby="impression" className="bg-canvas">
-        <ImpressionStage />
-      </section>
-
-      {/* ── Feature tabs (dark) ─────────────────────────────────────────── */}
-      <section
-        aria-labelledby="features-title"
-        className="relative isolate overflow-hidden bg-[#030a1f]"
-      >
-        <div
-          aria-hidden="true"
-          className="absolute left-1/2 top-0 -z-10 h-[70%] w-[min(1400px,140vw)] -translate-x-1/2 bg-[radial-gradient(50%_55%_at_50%_0%,rgb(31_85_255/0.4),transparent_75%)]"
-        />
-        <div className="mx-auto max-w-[1280px] px-5 py-24 sm:px-8 lg:px-10 lg:py-32">
-          <FeatureShowcase cta={{ label: "Choose plan", href: plansHref }} />
-        </div>
-      </section>
-
+      {/* 2026-12-11: plans moved up to right after the hero, as on hostinger.com/business-email. */}
       {/* ── Plans ─────────────────────────────────────────────────────── */}
       <section
         id="plans"
@@ -272,6 +254,25 @@ export default function BusinessEmailPage() {
           />
           <IncludedPanel />
           <p className="mt-6 text-center text-caption text-fg-muted">{tx("Prices in USD, billed monthly. The setup fee is charged once, on the first invoice.")}</p>
+        </div>
+      </section>
+
+      {/* ── Make the right impression (dark) ───────────────────────────── */}
+      <section aria-labelledby="impression" className="bg-canvas">
+        <ImpressionStage />
+      </section>
+
+      {/* ── Feature tabs (dark) ─────────────────────────────────────────── */}
+      <section
+        aria-labelledby="features-title"
+        className="relative isolate overflow-hidden bg-[#030a1f]"
+      >
+        <div
+          aria-hidden="true"
+          className="absolute left-1/2 top-0 -z-10 h-[70%] w-[min(1400px,140vw)] -translate-x-1/2 bg-[radial-gradient(50%_55%_at_50%_0%,rgb(31_85_255/0.4),transparent_75%)]"
+        />
+        <div className="mx-auto max-w-[1280px] px-5 py-24 sm:px-8 lg:px-10 lg:py-32">
+          <FeatureShowcase cta={{ label: "Choose plan", href: plansHref }} />
         </div>
       </section>
 
@@ -413,7 +414,7 @@ export default function BusinessEmailPage() {
         </div>
       </section>
 
-      <EmailFaq items={tx(FAQS)} supportEmail={tx(company.email)} />
+      <EmailFaq items={tx(FAQS)} supportEmail={tx(company.email)} heading={["Questions about ", "business email"]} />
 
       {/* ── Start today ────────────────────────────────────────────────── */}
       <section

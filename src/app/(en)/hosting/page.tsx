@@ -1,7 +1,5 @@
 import { ProductHero } from "@/components/sections/product-hero";
 import { ShowcaseSplit } from "@/components/sections/showcase-split";
-import { FeatureGrid } from "@/components/sections/feature-grid";
-import { ProductFit } from "@/components/sections/product-fit";
 import { Migration } from "@/components/sections/migration";
 import { FaqSection } from "@/components/sections/faq";
 import { FinalCta } from "@/components/sections/final-cta";
@@ -9,7 +7,11 @@ import { DealPlans } from "@/components/home/deal-plans";
 import { BlackFridayProductHero } from "@/components/sections/black-friday-product-hero";
 import { JsonLd } from "@/components/ui/json-ld";
 import { HostingConsole } from "@/components/product-ui/live/hosting-console";
-import { HostingMock, DomainMock } from "@/components/product-ui/mocks";
+import { HostingMock } from "@/components/product-ui/mocks";
+import { Launch } from "../cloud-hosting/_components/launch";
+import { Performance } from "../cloud-hosting/_components/performance";
+import { Security } from "../cloud-hosting/_components/security";
+import { Proof } from "../cloud-hosting/_components/proof";
 import { billing } from "@/data/company";
 import { blackFridayActive, groupById, formatPrice } from "@/data/pricing";
 import { faqsFor } from "@/data/faqs";
@@ -75,7 +77,16 @@ export default function HostingPage() {
       />
       )}
 
-      <ProductFit />
+      {/* 2026-12-11: section ORDER follows hostinger.com/web-hosting —
+          plans → launch or switch (build options) → migration → speed →
+          security → panel → guarantees + AI assistant → FAQ → closing CTA.
+          The speed / security / launch / proof bands are the /cloud-hosting
+          ones (same WHMCS-backed claims), retitled for web hosting. */}
+      <DealPlans />
+      <Launch />
+      <Migration />
+      <Performance title="Fast web hosting for growing websites" />
+      <Security title="Web hosting that keeps your site safe from day one" />
 
       <ShowcaseSplit
         id="panel"
@@ -94,36 +105,8 @@ export default function HostingPage() {
         bleed
       />
 
-      <FeatureGrid
-        eyebrow={tx("Included")}
-        title={tx("The things some hosts charge extra for")}
-        lede={tx("Tiers differ by resources, not by whether the cache works.")}
-        surface="light"
-        columns={3}
-        items={[
-          { label: "Free migration", detail: "Site, database and email moved to staging before DNS changes.", icon: "compass" },
-          { label: "Daily backups", detail: "Taken nightly and kept ready. Restores cost nothing.", icon: "shield" },
-          { label: "Free SSL", detail: "Issued and renewed automatically, on every domain.", icon: "shield" },
-          { label: "LiteSpeed cache", detail: "Configured at server level before you arrive.", icon: "bolt" },
-          { label: "NVMe storage", detail: "Unlimited, not a tiered allowance.", icon: "server" },
-          { label: "Unmetered transfer", detail: "No per-gigabyte overage when traffic spikes.", icon: "gauge" },
-        ]}
-      />
-
-      <ShowcaseSplit
-        id="domains"
-        eyebrow={tx("Domains")}
-        title={tx("The name is part of the plan")}
-        body={tx("Annual plans include a free domain for the first year, and WHOIS privacy is free on everything we register. DNS management is included rather than sold separately.")}
-        cta={{ label: "Search domains", href: "/register-domain" }}
-        visual={<DomainMock />}
-        side="left"
-        surface="light"
-      />
-
-      <DealPlans />
-      <Migration />
-      <FaqSection items={tx(faqs)} />
+      <Proof />
+      <FaqSection items={tx(faqs)} title="Web hosting FAQs" />
       {/* This page owns an id="plans" section, so the closing CTA scrolls
           there rather than leaving for the homepage. */}
       <FinalCta plansHref="#plans" />

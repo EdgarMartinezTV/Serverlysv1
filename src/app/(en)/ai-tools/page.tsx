@@ -208,7 +208,7 @@ export default function AiToolsPage() {
         </div>
       </Section>
 
-      <FaqSection items={FAQS} />
+      <FaqSection items={FAQS} title="AI tools FAQs" />
       <FinalCta />
       <PageBreadcrumbs trail={[
           { name: "Home", path: "/" },

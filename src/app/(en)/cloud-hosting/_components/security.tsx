@@ -30,7 +30,8 @@ const ITEMS = [
   },
 ] as const;
 
-export function Security() {
+/** `title` lets /hosting reuse the band with its own product name (2026-12-11). */
+export function Security({ title = "Cloud hosting that keeps your site safe from day one" }: { title?: string } = {}) {
   return (
     <section
       id="security"
@@ -40,7 +41,7 @@ export function Security() {
       <Grid>
         <Headline
           id="cloud-sec-heading"
-          title={tx("Cloud hosting that keeps your site safe from day one")}
+          title={tx(title)}
           description={tx("Built-in protection on every plan, no extra setup, no extra cost.")}
           className="mb-10 xl:mb-12"
         />

@@ -503,7 +503,7 @@ export default async function TldPage(props: PageProps<"/tld/[tld]">) {
         </Band>
       )}
 
-      <FaqSection items={faqs} />
+      <FaqSection items={faqs} title="Domain extension FAQs" />
       <FinalCta />
       <PageBreadcrumbs trail={breadcrumbTrail(path)} />
     </>

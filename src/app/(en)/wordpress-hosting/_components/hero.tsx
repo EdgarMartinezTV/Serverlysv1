@@ -17,7 +17,7 @@ export function Hero() {
       <BlackFridayProductHero
         id="wp-bf-hero"
         groupId="wordpress"
-        headline={tx("WordPress hosting this Christmas")}
+        headline={tx("Managed WordPress hosting")}
         bullets={[
           "WordPress installed and LiteSpeed-tuned, zero setup",
           "Updates applied with a backup taken first",

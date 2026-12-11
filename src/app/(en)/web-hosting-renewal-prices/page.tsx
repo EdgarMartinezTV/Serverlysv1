@@ -498,7 +498,7 @@ export default function RenewalPricesPage() {
 
       {/* The deal cards (all 12 plans), as on the homepage; owns id="plans". */}
       <DealPlans />
-      <FaqSection items={FAQS} />
+      <FaqSection items={FAQS} title="Renewal price FAQs" />
       <FinalCta plansHref="#plans" />
       <PageBreadcrumbs trail={breadcrumbTrail(PATH)} />
     </>

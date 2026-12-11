@@ -92,10 +92,10 @@ function Story() {
             "text-[64px] leading-none tracking-[-0.03em] sm:text-[88px] lg:text-[104px]",
             INK,
           )}
-        >{tx("Our Story")}</h1>
+        >{tx("About Serverlys")}</h1>
         <div className="mt-20 grid items-start gap-12 lg:mt-28 lg:grid-cols-2 lg:gap-16">
           <div>
-            <Eyebrow>{tx("About Us")}</Eyebrow>
+            <Eyebrow>{tx("Our story")}</Eyebrow>
             <p
               className={cn(
                 "mt-6 max-w-[460px] text-[32px] leading-[1.15] tracking-[-0.02em] lg:text-[38px]",
@@ -209,7 +209,7 @@ function Manifesto() {
             serif.className,
             "mt-8 text-center text-[56px] leading-[1.02] tracking-[-0.035em] text-[#3a3a3a] sm:text-[88px] lg:text-[128px]",
           )}
-        >{tx("Year Two")}<br />{tx("Shouldn’t Be")}<br />
+        >{tx("Year Two")}{" "}<br />{tx("Shouldn’t Be")}{" "}<br />
           <span className="lg:pr-[30%]">{tx("a Surprise.")}</span>
         </h2>
         <p className="mt-10 max-w-[300px] text-[16px] leading-[1.55] text-[#2f3238] lg:-mt-36 lg:ml-auto">{tx("The hosting, website and growth team for small businesses, built so nobody opens a renewal bill and wonders what happened.")}</p>
@@ -303,7 +303,7 @@ function Journey() {
           <h2
             id="about-journey-heading"
             className={cn("mt-5 text-[32px] tracking-[-0.02em] lg:text-[40px]", INK)}
-          >{tx("Our Journey")}</h2>
+          >{tx("Our history")}</h2>
           <ol className="relative mt-16">
             <span
               aria-hidden="true"
@@ -411,8 +411,8 @@ function Standard() {
             "mt-8 text-[56px] leading-[1.02] tracking-[-0.035em] text-[#3a3a3a] sm:text-[88px] lg:text-[120px]",
           )}
         >
-          <span className="block lg:pl-[4%]">{tx("The Promise")}</span>
-          <span className="block text-right">{tx("Behind the")}</span>
+          <span className="block lg:pl-[4%]">{tx("The Promise")}</span>{" "}
+          <span className="block text-right">{tx("Behind the")}</span>{" "}
           <span className="block">{tx("Work.")}</span>
         </h2>
         <div className="mt-8 text-[16px] leading-[1.55] text-[#2f3238] lg:-mt-28 lg:ml-auto lg:max-w-[300px]">
@@ -470,9 +470,13 @@ const STRIP = [
 function PhotoStrip() {
   return (
     <section
-      aria-label={tx("The businesses we build for")}
+      aria-labelledby="about-used-heading"
       className="bg-white pb-24 lg:pb-32"
     >
+      <h2
+        id="about-used-heading"
+        className={cn("px-5 pb-10 pt-4 text-center text-[32px] tracking-[-0.02em] lg:text-[40px]", INK)}
+      >{tx("What Serverlys is used for")}</h2>
       <div
         aria-hidden="true"
         className="relative mx-auto hidden h-[360px] max-w-[1400px] md:block"
@@ -579,7 +583,7 @@ function Products() {
                   "mt-5 text-[32px] tracking-[-0.02em] lg:text-[40px]",
                   INK,
                 )}
-              >{tx("Everything a Small Business Runs On")}</h2>
+              >{tx("What Serverlys does")}</h2>
             </div>
             <p className="max-w-[360px] text-[15px] leading-[1.55] text-[#2f3238] lg:justify-self-end lg:pt-12">{tx("Twelve products, one account, one bill. Starting prices are read live from the same plan data as each product’s own page.")}</p>
           </div>
@@ -690,14 +694,16 @@ export default function AboutPage() {
           PATH,
         )}
       />
+      {/* 2026-12-11: order follows hostinger.com/about — what we do → what it
+          is used for → history → mission + promises → contact → FAQ. */}
       <Story />
+      <Products />
+      <PhotoStrip />
+      <Journey />
       <Mission />
+      <Standard />
       <Manifesto />
       <DarkBand />
-      <Journey />
-      <Standard />
-      <PhotoStrip />
-      <Products />
       <TalkToUs />
       <Faqs id="about-faq-heading" items={tx(FAQS)} />
       <PhotoCta

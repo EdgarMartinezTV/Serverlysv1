@@ -129,7 +129,7 @@ export function BriefBand() {
           <h2
             id="brief-heading"
             className="display-lg mt-6 text-fg"
-          >{tx("Tell us your idea.")}<span className="block bg-[linear-gradient(90deg,var(--color-brand-900),var(--color-brand-600)_45%,var(--color-brand-500))] bg-clip-text pb-1 text-transparent">{tx("ConvoAI tells you what it takes.")}</span>
+          >{tx("Tell us your idea.")}{" "}<span className="block bg-[linear-gradient(90deg,var(--color-brand-900),var(--color-brand-600)_45%,var(--color-brand-500))] bg-clip-text pb-1 text-transparent">{tx("ConvoAI tells you what it takes.")}</span>
           </h2>
 
           <form

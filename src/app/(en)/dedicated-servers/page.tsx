@@ -242,7 +242,7 @@ export default function DedicatedServersPage() {
         </div>
       </Band>
 
-      <FaqSection items={FAQS} />
+      <FaqSection items={FAQS} title="Dedicated server FAQs" />
       <FinalCta />
       <PageBreadcrumbs trail={breadcrumbTrail(PATH)} />
     </>

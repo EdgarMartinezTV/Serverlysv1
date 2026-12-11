@@ -396,7 +396,7 @@ export default function GoDaddyAlternativePage() {
 
       {/* The deal cards (all 12 plans), as on the homepage; owns id="plans". */}
       <DealPlans />
-      <FaqSection items={FAQS} />
+      <FaqSection items={FAQS} title="GoDaddy alternative FAQs" />
       <FinalCta plansHref="#plans" />
       <PageBreadcrumbs trail={breadcrumbTrail(PATH)} />
     </>

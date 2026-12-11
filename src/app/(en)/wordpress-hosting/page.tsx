@@ -79,7 +79,7 @@ export default function WordPressHostingPage() {
         <FreeMigration />
         <Proof />
         <div id="faq" className="scroll-mt-14">
-          <FaqSection items={tx(faqs)} />
+          <FaqSection items={tx(faqs)} title="Managed WordPress hosting FAQs" />
         </div>
       </div>
       <Banner

@@ -11,6 +11,7 @@ import { Hero } from "./_components/hero";
 import { Pricing } from "./_components/pricing";
 import { PillNav } from "@/components/sections/pill-nav";
 import { Launch } from "./_components/launch";
+import { Explainer } from "./_components/explainer";
 import { Performance } from "./_components/performance";
 import { Security } from "./_components/security";
 import { Proof } from "./_components/proof";
@@ -107,6 +108,8 @@ export default function CloudHostingPage() {
       <div>
         <PillNav items={tx(NAV)} />
         <Pricing />
+        {/* 2026-12-11: reference order — plans, then what-is + shared/cloud/VPS. */}
+        <Explainer />
         <Launch />
         <Performance />
         <Security />

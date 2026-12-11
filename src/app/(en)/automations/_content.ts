@@ -39,7 +39,7 @@ export const HERO = {
   eyebrowPrefix: "Automations for ",
   eyebrowAccent: "everyday",
   eyebrowSuffix: " business admin",
-  title: "The daily work, done without anyone remembering to do it",
+  title: "Business automation",
   bullets: [
     "Enquiries, bookings and forms handled the moment they arrive",
     "The same steps every time, whoever is busy",

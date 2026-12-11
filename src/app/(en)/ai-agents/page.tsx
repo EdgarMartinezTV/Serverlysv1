@@ -99,8 +99,8 @@ export default function AiAgentsPage() {
       <JsonLd data={faqGraph(faqs, PATH)} />
 
       <ProductHero
-        eyebrow={tx("AI agents")}
-        title={tx("The enquiry that arrives at 2am")}
+        eyebrow={tx("Chat and phone, day and night")}
+        title={tx("AI agents for small business")}
         lede={tx("Most enquiries are routine and most arrive when nobody is there. Serverlys agents answer them in the moment — in the chat on your website, on WhatsApp, by email and on the phone — capture what matters, and escalate the ones that need you.")}
         breadcrumb={[{ name: "Home", href: "/" }, { name: "AI agents" }]}
         specs={[
@@ -352,7 +352,7 @@ export default function AiAgentsPage() {
         surface="light"
       />
 
-      <FaqSection items={tx(faqs)} surface="subtle" />
+      <FaqSection items={tx(faqs)} surface="subtle" title="AI agent FAQs" />
       <FinalCta />
       <PageBreadcrumbs trail={[{ name: "Home", path: "/" }, { name: "AI agents", path: PATH }]} />
     </>

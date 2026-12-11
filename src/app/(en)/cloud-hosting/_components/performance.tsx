@@ -2,7 +2,8 @@ import { Check, Grid, Headline } from "@/components/ref/kit";
 import { t as tx } from "@/i18n/t";
 
 /** "Fast cloud hosting for growing websites" — two lit cards, coded metrics. */
-export function Performance() {
+/** `title` lets /hosting reuse the band with its own product name (2026-12-11). */
+export function Performance({ title = "Fast cloud hosting for growing websites" }: { title?: string } = {}) {
   return (
     <section
       id="performance"
@@ -12,7 +13,7 @@ export function Performance() {
       <Grid>
         <Headline
           id="cloud-perf-heading"
-          title={tx("Fast cloud hosting for growing websites")}
+          title={tx(title)}
           className="mb-10 xl:mb-12"
         />
         <div className="grid gap-4 lg:grid-cols-2">

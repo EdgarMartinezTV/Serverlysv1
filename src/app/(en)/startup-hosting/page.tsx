@@ -157,7 +157,7 @@ export default function StartupHostingPage() {
         <BlackFridayProductHero
           id="startup-bf-hero"
           groupId="cloud"
-          headline="Cloud hosting for startups this Christmas"
+          headline="Cloud hosting for startups"
           bullets={["No DevOps hire: we run the server", "Unmetered bandwidth, renewal price shown up front", "Free migration from any host"]}
           ctaHref="#plans"
         />
@@ -383,7 +383,7 @@ export default function StartupHostingPage() {
         </p>
       </Band>
 
-      <FaqSection items={FAQS} />
+      <FaqSection items={FAQS} title="Startup hosting FAQs" />
       <FinalCta />
       <PageBreadcrumbs trail={breadcrumbTrail(PATH)} />
     </>

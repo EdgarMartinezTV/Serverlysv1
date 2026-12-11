@@ -23,7 +23,7 @@ const PROMO = `${Math.round(BLACK_FRIDAY.pct * 100)}%`;
 export const HERO = {
   title: "Cloud hosting: power without the complexity",
   /** The sale hero's headline (BlackFridayProductHero). */
-  saleHeadline: "Managed cloud hosting this Christmas",
+  saleHeadline: "Managed cloud hosting",
   /** Every line is on the WHMCS product description, or the plan's own price terms. */
   bullets: [
     "Free domain for 1 year and free website migration",

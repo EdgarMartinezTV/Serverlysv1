@@ -76,7 +76,7 @@ export function ImaginedCta() {
           {blackFridayActive() && (
             <p className="mb-4 text-small font-semibold uppercase tracking-[0.2em] text-white/75">{tx("Christmas Sale")}</p>
           )}
-          <h2 id="imagined-heading" className="display-lg text-white">{tx("Pick a plan.")}<span className="block">{tx("We move your site free.")}</span>
+          <h2 id="imagined-heading" className="display-lg text-white">{tx("Pick a plan.")}{" "}<span className="block">{tx("We move your site free.")}</span>
           </h2>
           <p className="mt-5 max-w-[400px] text-body text-white/85">{tx("30-day money-back guarantee. Free domain for 1 year with yearly plans. We migrate your existing site for free.")}</p>
           <div className="mt-10">

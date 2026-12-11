@@ -174,7 +174,7 @@ export default function HomePage() {
       <SetupsGrid />
       <CoworkerBand />
       <Migration />
-      <FaqSection items={tx(faqs)} />
+      <FaqSection items={tx(faqs)} title="Serverlys FAQs" />
       <ImaginedCta />
     </>
   );

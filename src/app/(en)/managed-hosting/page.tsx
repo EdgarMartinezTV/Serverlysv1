@@ -474,7 +474,7 @@ export default function ManagedHostingPage() {
         </p>
       </Band>
 
-      <FaqSection items={FAQS} />
+      <FaqSection items={FAQS} title="Managed hosting FAQs" />
       <FinalCta />
       <PageBreadcrumbs trail={breadcrumbTrail(PATH)} />
     </>

@@ -39,12 +39,14 @@ export function Hero() {
     <section aria-labelledby="wm-hero-heading" className="relative isolate -mt-18 overflow-hidden bg-black">
       <Grid className="grid items-center gap-10 pt-28 pb-14 md:pt-32 xl:min-h-[730px] xl:grid-cols-[1fr_minmax(0,600px)] xl:gap-16 xl:pt-32 xl:pb-16">
         <div className="flex flex-col items-start">
+          {/* SEO (2026-12-11): the sale line sits ABOVE the h1, not in it — the
+              h1 names the service, the way the reference's does. */}
+          {BF && (
+            <p className="text-[36px] leading-[44px] font-normal tracking-[-0.03em] text-brand-400 md:text-[48px] md:leading-[56px]">{tx(`Up to ${BF_PCT} off`)}</p>
+          )}
           <h1 id="wm-hero-heading" className="max-w-[600px] text-[36px] leading-[44px] font-normal tracking-[-0.03em] text-white md:text-[48px] md:leading-[56px]">
             {BF ? (
-              <>
-                <span className="block text-brand-400">{tx(`Up to ${BF_PCT} off`)}</span>
-                {tx(HERO.bfTitle)}
-              </>
+              tx(HERO.bfTitle)
             ) : (
               <>
                 <span className="text-brand-400">{tx(HERO.accent)}</span> {tx(HERO.title)}
