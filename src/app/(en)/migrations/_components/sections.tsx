@@ -130,7 +130,7 @@ function HeroArt({ className }: { className?: string }) {
         <rect x="160" y="80" width="48" height="6" rx="3" fill="#c7d2fe" />
         <circle cx="124" cy="75" r="13" fill="#0000ff" />
         <path d="M118 75h11m-4-4l4 4-4 4" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-        <text x="16" y="140" fontSize="13" fontWeight="600" fontFamily="inherit" fill="#0b1220">Migration in progress</text>
+        <text x="16" y="140" fontSize="13" fontWeight="600" fontFamily="inherit" fill="#0b1220">{tx("Migration in progress")}</text>
         <text x="232" y="140" textAnchor="end" fontSize="12" fontFamily="inherit" fill="#5b6478">76%</text>
         <rect x="16" y="152" width="216" height="8" rx="4" fill="#e6ebff" />
         <rect x="16" y="152" width="164" height="8" rx="4" fill="#0000ff" />

@@ -197,6 +197,18 @@ const nextConfig: NextConfig = {
        * without blocking the social crawlers that render previews.
        */
       { source: "/og/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex" }] },
+      /*
+       * The Easypanel service hostname (webhosting-serverlys.rf90qw.easypanel.host)
+       * serves a full copy of the site straight from Traefik. Canonicals already
+       * point at serverlys.com, but the mirror was still "index, follow" (SEO
+       * audit 2026-12-13). Production is unaffected: the edge proxy forwards
+       * Host: serverlys.com to this app.
+       */
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: ".*\\.easypanel\\.host" }],
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
       { source: "/brand/:path*", headers: [publicAssetCache] },
       { source: "/mock/:path*", headers: [publicAssetCache] },
       { source: "/Hosting-images/:path*", headers: [publicAssetCache] },
