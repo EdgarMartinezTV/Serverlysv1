@@ -71,7 +71,7 @@ export type Tutorial = {
   slug: string;
   title: string;
   summary: string;
-  category: "Getting started" | "Domains & DNS" | "Email" | "WordPress" | "Security" | "Recovery";
+  category: "Getting started" | "Domains & DNS" | "Email" | "WordPress" | "Security" | "Recovery" | "Servers & VPS";
   minutes: number;
   /** First published on serverlys.com (ISO date), from the repo history. */
   published: string;

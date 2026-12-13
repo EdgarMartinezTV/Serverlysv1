@@ -259,6 +259,70 @@ export const GLOSSARY = {
     term: "WP-Cron",
     def: "WordPress's built-in to-do list for scheduled jobs: publishing scheduled posts, sending emails, running backups. It only runs when someone visits the site, so on a quiet site jobs run late.",
   },
+  vps: {
+    term: "VPS (virtual private server)",
+    def: "Your own private slice of a powerful server, with its own operating system that only you control. Unlike regular hosting, nothing is set up for you: you install, update and secure everything yourself.",
+  },
+  ubuntu: {
+    term: "Ubuntu",
+    def: "A free, widely used version of Linux, the operating system most servers run. \"LTS\" versions (long-term support), such as 24.04, get security updates for years, which is what you want on a server.",
+  },
+  terminal: {
+    term: "Terminal",
+    def: "A window where you type commands instead of clicking. On a Mac it is the Terminal app; on Windows, PowerShell or Windows Terminal. Press Enter after each command.",
+  },
+  ssh: {
+    term: "SSH",
+    def: "A secure way to open a terminal on a server from your own computer. You type ssh, a username and the server's IP address, and every command you type after that runs on the server.",
+  },
+  "ssh-key": {
+    term: "SSH key",
+    def: "A pair of matching files that replaces typing a password when you log in over SSH. The private half stays on your computer and must never be shared; the public half is copied to the server.",
+  },
+  sudo: {
+    term: "sudo",
+    def: "A word you put in front of a command to run it with administrator rights on Linux. It asks for your password the first time, so only trusted users can change the system.",
+  },
+  firewall: {
+    term: "Firewall",
+    def: "A filter that decides which kinds of connections can reach a server. On Ubuntu the simple one is called UFW: you allow only what you need, such as SSH and web traffic, and everything else is blocked.",
+  },
+  port: {
+    term: "Port",
+    def: "A numbered door on a server that a particular kind of traffic uses. Websites use port 80 (http) and 443 (https), SSH uses port 22, and n8n listens on port 5678 inside its container.",
+  },
+  docker: {
+    term: "Docker",
+    def: "Software that runs applications in sealed packages called containers, so an app brings everything it needs with it and installs the same way on any server.",
+  },
+  container: {
+    term: "Container",
+    def: "One running app packaged by Docker, kept separate from the rest of the server. Deleting and recreating a container is normal; anything worth keeping has to live in a volume.",
+  },
+  "docker-volume": {
+    term: "Docker volume",
+    def: "A storage area Docker keeps outside the container, so data survives when the container is updated or recreated. For n8n it holds the database, settings and the key that unlocks your saved credentials.",
+  },
+  "docker-compose": {
+    term: "Docker Compose",
+    def: "A way to describe several containers and how they connect in one file, usually compose.yaml, then start or stop them all with a single command.",
+  },
+  "env-file": {
+    term: ".env file",
+    def: "A small text file of settings written as NAME=value, one per line. Docker Compose reads it and fills those values into compose.yaml, so your domain and email live in one place.",
+  },
+  "reverse-proxy": {
+    term: "Reverse proxy",
+    def: "A program that sits in front of an app, receives visitors on ports 80 and 443, handles the https certificate and passes the traffic to the app behind it. Traefik and Caddy are common ones.",
+  },
+  n8n: {
+    term: "n8n",
+    def: "An open-source tool for building automations by connecting apps in a visual workflow editor: when this happens in one app, do that in another. You can use n8n's own cloud or run it on your own server.",
+  },
+  webhook: {
+    term: "Webhook",
+    def: "A web address that waits for another app to send it data. When a form is submitted or a payment comes in, that app calls the address and your workflow starts.",
+  },
 } as const;
 
 export type GlossaryKey = keyof typeof GLOSSARY;

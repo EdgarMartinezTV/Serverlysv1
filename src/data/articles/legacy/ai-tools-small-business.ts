@@ -1,126 +1,263 @@
 import type { Article } from "../types";
 
+/**
+ * Rewritten 2026-12-13 (batch 5 of the 30-article program). Slug kept: it is
+ * an indexed legacy URL. Every third-party price below was read from the
+ * vendor's own pricing page on 2026-12-13 and is stated "as of December 2026"
+ * with the page linked. Exceptions, worded accordingly in the text:
+ *   - Canva's pricing page refused automated access, so no Canva price is
+ *     quoted (free plan only, which is not in doubt).
+ *   - Fireflies' prices come from its own help guide, not the pricing page.
+ *   - Make's paid price was ambiguous on the page, so only the free tier is quoted.
+ * Promotional/intro prices are not quoted; regular list prices are.
+ * Training/data-use statements are only made where the vendor's pricing page
+ * says so (ChatGPT Business, Claude Team, Google Workspace, Fireflies).
+ * ConvoAI facts: src/data/ai-agent-plans.ts (Essentials $0 with hosting, never
+ * "Free"; Pro $49/mo or $468/yr). It is disclosed as our product.
+ */
 export const article: Article = {
   slug: "ai-tools-small-business",
-  title: "AI Tools for Small Business Websites: What Actually Helps",
-  description: "Discover the best AI tools for small business websites in 2026. From chatbots and content generation to customer service automation",
+  title: "Best AI Tools for Small Businesses",
+  seoTitle: "Best AI Tools for Small Businesses in 2027: Prices & Picks",
+  description:
+    "The best AI tools for small businesses for 2027, by job: writing, website chat, meeting notes, design, bookkeeping, automation and websites, with prices.",
   category: "AI",
   published: "2026-05-30",
+  updated: "2026-12-13",
   body: [
-    { type: "p", text: "In 2024, AI tools were a novelty for small businesses. By 2026, they're a necessity. The businesses adopting AI aren't replacing their teams — they're multiplying their capacity. A single person with the right AI tools can handle customer support that used to require three people, produce content that used to take a full week, and analyze data that used to require an analytics consultant." },
-    { type: "p", text: "But the AI tool landscape is overwhelming. There are hundreds of options, most overpromise, and many aren't worth the subscription fee. This guide cuts through the noise and focuses on AI tools that deliver measurable value for small business websites." },
-    { type: "h2", id: "ai-chatbots-247-customer-support-without-the-salary", text: "AI Chatbots: 24/7 Customer Support Without the Salary" },
-    { type: "p", text: "AI chatbots have transformed from frustrating keyword-matching systems to genuinely helpful conversational assistants. Modern chatbots powered by large language models can understand context, handle complex questions, and provide accurate answers drawn from your specific business information." },
-    { type: "h3", text: "What AI Chatbots Can Do in 2026" },
     {
-      type: "ul",
-      items: [
-        "**Answer product and service questions** instantly using your website content, FAQs, and documentation",
-        "**Qualify leads** by asking relevant questions and routing high-intent visitors to your sales team",
-        "**Handle appointment booking** by integrating with your calendar system",
-        "**Process simple support requests** like order status checks, password resets, and return initiations",
-        "**Collect feedback** through natural conversation rather than boring surveys",
-        "**Provide multilingual support** without hiring multilingual staff",
-      ],
+      type: "p",
+      text: "There are thousands of AI tools, and most small businesses need about three. The useful question is not \"which AI is best?\" but \"which job is eating my week, and is there a tool that does that job well enough to trust?\" Writing first drafts, answering the same customer questions, taking meeting notes, making social graphics, categorizing transactions and moving data between apps are the jobs where AI reliably saves time today.",
     },
-    { type: "h3", text: "Chatbot Platform Comparison" },
     {
-      type: "table",
-      head: ["Platform", "Monthly Cost", "Best For", "Key Feature"],
-      rows: [
-        ["Tidio", "$0 – $39", "Small ecommerce stores", "Live chat + AI hybrid"],
-        ["Intercom Fin", "$39+", "SaaS and tech companies", "Advanced AI resolution"],
-        ["Drift", "$50+", "B2B lead generation", "Revenue-focused conversations"],
-        ["ChatBot.com", "$52", "Custom conversation flows", "Visual bot builder"],
-        ["ConvoAI", "$29+", "All business types", "Train on your website content"],
-      ],
+      type: "p",
+      text: "This guide picks one to three well-established tools for each of those jobs, with the free tier and starting price as listed on each vendor's pricing page **as of December 2026**, an honest limitation for each, and the privacy points to check before you paste in customer data. Prices change often, so every tool links to its pricing page. One disclosure up front: ConvoAI, listed under customer service chat, is Serverlys' own product.",
     },
     {
       type: "callout",
-      title: "Serverlys Tip",
-      text: "If you want a chatbot without stitching one together yourself, [ConvoAI](https://convoai.cloud/) is the Serverlys AI chatbot: trained on your own site, it answers customers around the clock, captures the lead and hands the rest to a person. For calls rather than chat, see the [AI agents](/ai-agents) page.",
+      title: "The short version",
+      text: "Start with one general assistant (ChatGPT, Claude or Gemini) for writing and thinking, then add a tool for whichever job costs you the most hours: a website chat agent if customers ask the same questions, a meeting note-taker if you live on calls, an automation tool if you copy data between apps. Use free tiers to test before paying. Choose business or team plans when staff will enter customer data, because those plans typically do not train on your content by default. Always review what AI produces before it reaches a customer.",
     },
-    { type: "h2", id: "ai-content-creation-write-better-faster", text: "AI Content Creation: Write Better, Faster" },
-    { type: "p", text: "Content creation is the most time-consuming marketing task for small businesses. AI doesn't replace good writing, but it dramatically accelerates the process. Here's how smart businesses use AI for content without sacrificing quality." },
-    { type: "h3", text: "Where AI Excels at Content" },
-    {
-      type: "ul",
-      items: [
-        "**First drafts:** AI can generate a solid first draft of a blog post, product description, or email in minutes. You then edit, add your expertise, and make it human.",
-        "**Product descriptions:** Writing 200 unique product descriptions manually takes weeks. AI can generate drafts that you refine in a fraction of the time.",
-        "**Email subject lines:** AI tools can generate 20 variations of a subject line in seconds. Test the best ones.",
-        "**Social media posts:** Repurpose blog content into social posts, generate caption ideas, and adapt tone for different platforms.",
-        "**Meta descriptions:** Generate SEO-optimized meta descriptions for every page on your site.",
-      ],
-    },
-    { type: "h3", text: "Where AI Needs Human Oversight" },
-    {
-      type: "ul",
-      items: [
-        "**Brand voice:** AI can mimic tone, but your unique perspective and personality need to come from you.",
-        "**Factual accuracy:** Always verify statistics, claims, and technical information. AI can confidently state incorrect information.",
-        "**Strategy:** AI can write content, but it can't determine what content your audience needs. Strategy is human work.",
-        "**Legal and compliance content:** Terms of service, privacy policies, and disclaimers should be reviewed by professionals, not generated by AI alone.",
-      ],
-    },
-    { type: "h3", text: "Content AI Tool Comparison" },
+    { type: "h2", id: "at-a-glance", text: "The best AI tools for small businesses at a glance" },
     {
       type: "table",
-      head: ["Tool", "Monthly Cost", "Best For"],
+      head: ["Job", "Tools", "Free tier?", "Starting paid price (Dec 2026)"],
       rows: [
-        ["Claude", "$20 (Pro)", "Long-form content, analysis, coding"],
-        ["ChatGPT Plus", "$20", "General content, brainstorming"],
-        ["Jasper", "$49", "Marketing copy, brand voice"],
-        ["Copy.ai", "$36", "Sales copy, social media"],
-        ["SurferSEO", "$89", "SEO-optimized blog content"],
+        ["Writing and general help", "ChatGPT, Claude, Gemini in Google Workspace", "ChatGPT and Claude: yes", "$20/mo (ChatGPT Plus, Claude Pro); Workspace from $7/user/mo"],
+        ["Customer service chat", "ConvoAI (ours), Tidio, Intercom Fin", "ConvoAI Essentials $0 with Serverlys hosting; Tidio: yes", "ConvoAI Pro $49/mo; Tidio Starter $33/mo; Fin $0.99 per outcome plus seats"],
+        ["Meetings and notes", "Otter.ai, Fireflies.ai", "Yes", "Otter Pro $16.99/mo monthly; Fireflies Pro $18/mo monthly"],
+        ["Design", "Canva, Adobe Express", "Yes", "Adobe Express Premium $9.99/mo"],
+        ["Bookkeeping", "QuickBooks Online, Xero", "Varies", "QuickBooks Simple Start $38/mo; Xero Early $27/mo"],
+        ["Automation", "Zapier, Make", "Yes", "Zapier Professional $29.99/mo monthly"],
+        ["Coding and websites", "GitHub Copilot, Lovable", "Yes", "Copilot Pro $10/mo; Lovable Pro $25/mo"],
       ],
     },
-    { type: "h2", id: "ai-for-customer-service-automation", text: "AI for Customer Service Automation" },
-    { type: "p", text: "Beyond chatbots, AI can automate many customer service workflows that eat up hours every week:" },
-    { type: "h3", text: "Email Response Automation" },
-    { type: "p", text: "Tools like Help Scout and Freshdesk now include AI features that draft email responses based on your previous replies. The AI learns your tone and how you handle common situations, then suggests complete responses that you review and send with one click. Most businesses report saving 2-3 hours per day on email support." },
-    { type: "h3", text: "Review Response Generation" },
-    { type: "p", text: "Responding to every Google, Yelp, and Facebook review is important for [local SEO](/blog/local-seo-guide) but tedious. AI tools can draft personalized responses to reviews that you review and post. This turns a 30-minute daily task into a 5-minute one." },
-    { type: "h3", text: "Ticket Classification and Routing" },
-    { type: "p", text: "AI can automatically categorize incoming support tickets (billing, technical, shipping) and route them to the right team member. This eliminates the manual sorting that wastes time and causes delays." },
-    { type: "h2", id: "ai-for-website-optimization", text: "AI for Website Optimization" },
-    { type: "p", text: "Several AI tools can directly improve your website's performance:" },
+    { type: "h2", id: "writing", text: "Writing and general assistants" },
+    {
+      type: "p",
+      text: "A general AI assistant is the most versatile tool on this list: drafting emails, product descriptions and blog outlines, rewriting a policy in plain English, summarizing a long document, brainstorming offers, or explaining a spreadsheet formula. Pick one and learn it well rather than paying for all three.",
+    },
+    { type: "h3", text: "ChatGPT" },
+    {
+      type: "p",
+      text: "OpenAI's assistant has a free plan with usage limits, **Plus at $20 a month**, and a **Business plan (formerly Team) at $25 per user per month billed monthly or $20 billed annually**, according to [OpenAI's business pricing](https://openai.com/business/chatgpt-pricing/) and [ChatGPT pricing](https://chatgpt.com/pricing) pages. OpenAI says Business plans do not train on your business data by default; on personal plans you can turn model training off in settings. Limitation: the free and Plus tiers have usage caps that heavy users hit, and like every assistant it can state wrong facts confidently.",
+    },
+    { type: "h3", text: "Claude" },
+    {
+      type: "p",
+      text: "Anthropic's Claude has a free plan, **Pro at $20 a month (or $17 a month billed annually)**, and a **Team plan from $25 per seat per month, or $20 billed annually**, per [Claude's pricing page](https://claude.com/pricing). It is strong at long documents and careful writing. Anthropic lists Team plans as not training on your content by default; on Free and Pro, you choose in your privacy settings. Limitation: usage limits reset on a schedule and are not published as exact numbers, so heavy days can run out.",
+    },
+    { type: "h3", text: "Gemini in Google Workspace" },
+    {
+      type: "p",
+      text: "If your business already runs on Gmail and Google Drive, Gemini comes inside Workspace. [Google's pricing page](https://workspace.google.com/pricing) lists **Business Starter at $7 per user per month**, which includes Gemini in Gmail and the Gemini app; Gemini inside Docs, Sheets, Slides, Drive and Meet needs a higher plan. Google states that your company data is not used to train its models. Limitation: the most useful in-document features are not in the cheapest plan.",
+    },
+    {
+      type: "p",
+      text: "For writing your website's pages specifically, see our guide to [using AI to write website content](/blog/use-ai-to-write-website-content) without it sounding generic.",
+    },
+    { type: "h2", id: "customer-service-chat", text: "Customer service chat for your website" },
+    {
+      type: "p",
+      text: "For most small businesses, a website chat agent is the AI tool with the most direct effect on revenue: it answers the questions that would otherwise wait for a callback, at the moment someone is deciding whether to buy, and it captures the contact details of people who would otherwise leave. Our guide on [building an AI customer service agent](/blog/build-an-ai-customer-service-agent) covers how to set one up well, and [AI chatbot vs live chat](/blog/ai-chatbot-vs-live-chat) covers when you still want a human.",
+    },
+    { type: "h3", text: "ConvoAI (our product)" },
+    {
+      type: "p",
+      text: "ConvoAI is the AI chat agent Serverlys makes, so weigh this entry accordingly. It runs in the messenger on your website, answers from the content you give it, adds visitors to a built-in CRM and hands the conversation to a person instantly when needed. **ConvoAI Essentials is $0 and included with every Serverlys hosting plan** (1 AI agent, 65 AI replies every 2 weeks, hallucination prevention, quick answers and human handoff). **ConvoAI Pro is $49 a month or $468 a year** and adds unlimited AI replies, the same agent on WhatsApp and email, a knowledge base that answers from your documents, appointment booking, automation workflows and an API. Limitation: the Essentials reply allowance suits a small site; busier sites need Pro. Details are on our [AI agents](/ai-agents) page.",
+    },
+    {
+      type: "image",
+      src: "/blog/plans/ai-agent-plans.webp",
+      alt: "Serverlys AI agent plan cards: ConvoAI Essentials at $0 a month included with every Serverlys hosting plan, ConvoAI Pro at $49 a month or $468 a year, ConvoAI Enterprise with custom pricing, and CallFlow voice, usage-based and quoted.",
+      w: 1408,
+      h: 1760,
+      caption:
+        "Serverlys AI agent plans as shown on [serverlys.com/ai-agents](/ai-agents), December 2026. Prices in USD; check the page for current pricing.",
+      href: "/ai-agents",
+    },
+    { type: "h3", text: "Tidio with Lyro AI" },
+    {
+      type: "p",
+      text: "Tidio combines live chat with its Lyro AI agent and is popular with small online stores. [Tidio's pricing](https://www.tidio.com/pricing/) lists a free plan with 50 human-handled conversations a month and a one-time allowance of 50 Lyro AI conversations, and **Starter with Lyro at $33 a month**, which includes 50 conversations a month shared between AI and humans. Limitation: conversation quotas are small on the entry plans, so check what your monthly volume would cost.",
+    },
+    { type: "h3", text: "Intercom Fin" },
+    {
+      type: "p",
+      text: "Intercom's Fin AI agent is aimed at businesses with a real support operation. [Intercom's pricing](https://www.intercom.com/pricing) lists Fin at **$0.99 per outcome** (charged at most once per conversation) on top of helpdesk seats, with the Essential seat listed at $29 per seat per month billed annually; there is a 14-day trial. Limitation: per-outcome pricing scales with volume, which makes monthly costs harder to predict for a small budget.",
+    },
+    { type: "h2", id: "meetings-and-notes", text: "Meetings and notes" },
+    {
+      type: "p",
+      text: "If you spend hours on sales calls, client meetings or team calls, an AI note-taker records, transcribes and summarizes them with action items, so you can listen instead of typing. Always tell participants a call is being recorded and transcribed; in some places consent from everyone on the call is a legal requirement.",
+    },
+    { type: "h3", text: "Otter.ai" },
+    {
+      type: "p",
+      text: "[Otter's pricing](https://otter.ai/pricing) lists a free plan with 300 minutes a month, capped at 30 minutes per conversation, and **Pro at $16.99 a month billed monthly (or $8.33 a month billed annually)**. Limitation: the 30-minute cap on the free plan cuts most real meetings short, so treat it as a trial.",
+    },
+    { type: "h3", text: "Fireflies.ai" },
+    {
+      type: "p",
+      text: "Fireflies joins your calls on the major meeting platforms and produces searchable transcripts and summaries. Its own help guide lists **Pro at $18 per user per month billed monthly, or $10 billed annually**, and the [pricing page](https://fireflies.ai/pricing) shows a free plan. Fireflies states it does not use your meeting data to train AI models. Limitation: free-plan limits are not spelled out on the pricing page, so check them in the app.",
+    },
+    { type: "h2", id: "design", text: "Design and social graphics" },
+    {
+      type: "p",
+      text: "AI design tools turn a rough idea into a social post, flyer, menu or presentation in minutes, resize it for every platform, and remove backgrounds from product photos. They are best for everyday marketing graphics, not for your logo or brand identity.",
+    },
+    { type: "h3", text: "Canva" },
+    {
+      type: "p",
+      text: "Canva's free plan covers templates and basic design, and its paid plans add the Magic Studio AI tools, brand kits and more storage. Canva's pricing page could not be checked for this update, so see [Canva's pricing](https://www.canva.com/pricing/) for current plan prices. Limitation: templates are used by millions of businesses, so customize them enough that your posts look like you.",
+    },
+    { type: "h3", text: "Adobe Express" },
+    {
+      type: "p",
+      text: "[Adobe Express](https://www.adobe.com/express/pricing) has a free plan with daily generative AI allowances and **Premium at $9.99 a month** with 250 generative credits a month. Adobe says its Firefly models are trained on licensed and public-domain content, which matters if you worry about using AI images commercially. Limitation: heavy AI image use runs through the monthly credit allowance.",
+    },
+    {
+      type: "p",
+      text: "One caution for any business website: real photos of your work, team and premises build more trust than AI-generated images. Our guide to [website photos with your phone](/blog/website-photos-with-your-phone) shows how to take good ones.",
+    },
+    { type: "h2", id: "bookkeeping", text: "Bookkeeping and finance" },
+    {
+      type: "p",
+      text: "Accounting software increasingly uses AI to categorize bank transactions, match receipts, chase invoices and answer questions about your numbers. The AI is a helper inside software you need anyway; your accountant still signs off on tax.",
+    },
+    { type: "h3", text: "QuickBooks Online" },
+    {
+      type: "p",
+      text: "[QuickBooks pricing](https://quickbooks.intuit.com/pricing/) lists **Simple Start at $38 a month** at its regular price (introductory discounts are common). Intuit's AI features are branded Intuit Intelligence, and several are labelled beta. Limitation: AI categorization still needs a monthly review; wrong categories become wrong tax numbers.",
+    },
+    { type: "h3", text: "Xero" },
+    {
+      type: "p",
+      text: "[Xero's US pricing](https://www.xero.com/us/pricing-plans/) lists the **Early plan at $27 a month**, limited to 20 invoices and 5 bills a month, and promotes JAX as its AI finance assistant. Limitation: the Early plan's invoice and bill caps are tight for an active business, and the pricing page does not spell out which plans include each AI feature.",
+    },
+    { type: "h2", id: "automation", text: "Automation" },
+    {
+      type: "p",
+      text: "Automation tools connect the apps you already use: a new form submission becomes a CRM contact, a Slack alert and a follow-up email; a new order updates a spreadsheet. Both tools below now include AI steps that can classify, summarize or draft text inside a workflow. Our guide to [automating your business with AI](/blog/automate-your-business-with-ai) shows which workflows to start with.",
+    },
+    { type: "h3", text: "Zapier" },
+    {
+      type: "p",
+      text: "[Zapier's pricing](https://zapier.com/pricing) lists a free plan with 100 tasks a month and two-step workflows, and **Professional at $29.99 a month billed monthly ($19.99 billed annually)** for 750 tasks. Limitation: costs rise with task volume, so a busy workflow can move you up a tier quickly.",
+    },
+    { type: "h3", text: "Make" },
+    {
+      type: "p",
+      text: "[Make](https://www.make.com/en/pricing) is a visual automation builder that suits more complex, branching workflows. Its free plan includes 1,000 credits a month and two active scenarios; paid plans are listed on the pricing page. Limitation: the visual builder is powerful but has a steeper learning curve than Zapier.",
+    },
+    {
+      type: "p",
+      text: "If you would rather own the automation platform, n8n can be self-hosted; our tutorial on [self-hosting n8n on a VPS](/tutorials/self-host-n8n-on-a-vps) walks through it. If you want automations built for you, see our [automations](/automations) service.",
+    },
+    { type: "h2", id: "coding-and-websites", text: "Coding and websites" },
+    {
+      type: "p",
+      text: "AI coding tools let a non-developer build a simple tool or page and let a developer work faster. They are impressive, but what they produce still has to be hosted, secured and maintained.",
+    },
+    { type: "h3", text: "GitHub Copilot" },
+    {
+      type: "p",
+      text: "[GitHub Copilot](https://github.com/features/copilot/plans) has a free plan with 2,000 code completions a month and limited chat, and **Pro at $10 a month**. It is the right pick if you or someone on your team already writes code. Limitation: it speeds up developers; it does not replace knowing what the code does.",
+    },
+    { type: "h3", text: "Lovable" },
+    {
+      type: "p",
+      text: "[Lovable](https://lovable.dev/pricing) builds web apps and sites from a chat description. It has a free plan with 5 credits a day (up to 30 a month) and **Pro at $25 a month** with 100 credits. Limitation: getting from a good demo to a secure, fast, maintainable business website takes more than prompts. Our guide to [putting an AI-built website online](/blog/put-your-ai-built-website-online) covers the hosting side.",
+    },
+    { type: "h2", id: "privacy", text: "Privacy: what to check before you paste in customer data" },
     {
       type: "ul",
       items: [
-        "**AI-powered A/B testing:** Tools like Optimizely and VWO use AI to automatically allocate traffic to winning variations, reaching statistical significance faster.",
-        "**Personalization engines:** AI can show different content, offers, or product recommendations to different visitors based on their behavior and demographics.",
-        "**Image optimization:** AI tools automatically compress, resize, and format images for optimal web performance without visible quality loss.",
-        "**SEO content optimization:** Tools like Clearscope and SurferSEO use AI to analyze top-ranking content and recommend improvements to your pages.",
+        "**Training on your data.** Check whether the plan uses your inputs to train models. Business and team plans from the major assistants say they do not by default; on personal plans, look for the setting and turn it off if you handle client information.",
+        "**What you share.** Do not paste card numbers, passwords, health information or anything covered by a confidentiality agreement into a general AI tool. Remove names when you only need help with the wording.",
+        "**Accounts, not personal logins.** Use a business plan with an admin, so you can remove access when someone leaves and keep the history.",
+        "**Retention and deletion.** Check how long conversations and files are kept, and whether you can delete them.",
+        "**Recording consent.** Meeting note-takers record people. Tell participants, and follow the consent laws where you and they are.",
+        "**Your own customers' expectations.** If an AI chat agent talks to your customers, say so in the chat and in your privacy policy, and give them a way to reach a person.",
       ],
     },
-    { type: "quote", text: "The businesses getting the most value from AI aren't trying to replace humans. They're using AI to handle the repetitive 80% so their team can focus on the creative, strategic, relationship-driven 20% that actually differentiates their business." },
-    { type: "h2", id: "how-to-get-started-with-ai-without-overwhelm", text: "How to Get Started with AI (Without Overwhelm)" },
+    { type: "h2", id: "how-to-choose", text: "How to choose (and not waste money)" },
     {
       type: "ol",
       items: [
-        "**Start with one tool.** Don't subscribe to five AI services at once. Pick the one that addresses your biggest time sink and master it.",
-        "**Begin with low-stakes tasks.** Use AI for social media captions before using it for sales proposals. Build confidence and understanding gradually.",
-        "**Always review AI output.** Never publish, send, or deploy AI-generated content without human review. AI is an assistant, not an autopilot.",
-        "**Track time savings.** Measure how much time AI saves you weekly. If a $20/month tool saves 5 hours/month and your time is worth $50/hour, that's a 12x ROI.",
-        "**Train AI on your business.** The more context you give AI tools (your brand voice, your FAQ, your customer personas), the better the output.",
+        "**List the three tasks that take you the most hours each week.** Pick a tool for the biggest one only.",
+        "**Test on the free tier with real work** for two weeks before paying.",
+        "**Measure the time saved.** If a tool does not save noticeably more time than it costs, cancel it.",
+        "**Pay monthly first.** Switch to annual billing only once a tool has proved itself.",
+        "**Give it context.** Your services, prices, tone of voice and common questions make every tool's output better.",
+        "**Keep a human in the loop.** Review anything that reaches a customer, a tax form or your website.",
       ],
     },
     {
-      type: "callout",
-      title: "Serverlys Tip",
-      text: "AI tools need a fast, reliable website to work effectively. Chatbots, personalization engines, and optimization tools all add scripts to your site. Make sure your [hosting infrastructure](/cloud-hosting) can handle the additional load without slowing down your pages.",
+      type: "p",
+      text: "For a broader look at where AI is genuinely helping small firms, and where it is not yet, read [how AI is helping small businesses](/blog/how-ai-is-helping-small-businesses).",
     },
-    { type: "h2", id: "frequently-asked-questions", text: "Frequently Asked Questions" },
-    { type: "h3", text: "Will AI replace my need for a website?" },
-    { type: "p", text: "No. AI enhances your website, it doesn't replace it. Your website is still your digital storefront, your brand's home, and the destination for all your marketing. AI tools make your website work harder by automating customer interactions, optimizing content, and personalizing experiences." },
+    { type: "h2", id: "common-mistakes", text: "Common mistakes" },
+    {
+      type: "ul",
+      items: [
+        "**Subscribing to five tools at once** and using none of them well.",
+        "**Publishing AI drafts unedited.** Readers and customers notice generic, error-prone copy.",
+        "**Letting an AI agent answer without a handoff.** Customers need a route to a person when the question is unusual or they are upset.",
+        "**Pasting sensitive data into personal plans** that may train on it.",
+        "**Forgetting renewals.** Introductory prices end; check the regular price before you commit.",
+      ],
+    },
+    { type: "h2", id: "faq", text: "Frequently asked questions" },
+    { type: "h3", text: "What is the best free AI tool for a small business?" },
+    {
+      type: "p",
+      text: "A general assistant such as ChatGPT or Claude on its free plan covers the widest range of tasks, from drafting emails to summarizing documents. If customers ask the same questions on your website, a chat agent with a free or included tier is the next most useful free tool.",
+    },
     { type: "h3", text: "How much should a small business spend on AI tools?" },
-    { type: "p", text: "Start with $20–$50/month. One AI content tool ($20) and one chatbot ($0–$30) covers most small business needs. Scale up as you see ROI. Avoid committing to annual plans until you've used a tool for at least 2 months and confirmed it delivers value." },
+    {
+      type: "p",
+      text: "Many small businesses get most of the value from one paid assistant at around $20 a month plus one specialist tool for their biggest time sink. Start on free tiers, pay monthly, and keep only the tools that save clearly more time than they cost.",
+    },
+    { type: "h3", text: "Is it safe to put customer information into AI tools?" },
+    {
+      type: "p",
+      text: "It depends on the plan and the data. Use business or team plans that state they do not train on your data by default, avoid pasting payment, password or health details, and check retention settings. When in doubt, remove names and identifying details before asking for help.",
+    },
     { type: "h3", text: "Is AI-generated content bad for SEO?" },
-    { type: "p", text: "Google's official position is that they evaluate content quality regardless of how it's produced. High-quality, helpful content ranks well whether written by humans or AI. Low-quality, spammy content fails regardless. The key is using AI as a tool to create genuinely helpful content, not to mass-produce thin pages." },
-    { type: "h3", text: "Do AI chatbots annoy website visitors?" },
-    { type: "p", text: "Poorly implemented chatbots annoy visitors. Well-implemented ones increase satisfaction and [conversion rates](/blog/conversion-rate-optimization). The rules: don't auto-open the chat, don't use aggressive pop-ups, make it easy to close, and ensure the bot provides genuinely helpful answers rather than looping customers through menus." },
-    { type: "h3", text: "What's the most impactful AI tool for a small business website?" },
-    { type: "p", text: "An AI chatbot. It directly impacts conversion rates by answering questions at the moment of highest purchase intent, operates 24/7, and reduces the support burden on your team. Start there, then expand to content and optimization tools." },
+    {
+      type: "p",
+      text: "Google says it rewards helpful content however it is produced, and that using automation mainly to manipulate rankings breaks its spam policies. AI-assisted pages that add real expertise, accurate facts and your own experience can rank; mass-produced, unedited pages generally do not.",
+    },
+    { type: "h3", text: "Which AI tool has the biggest impact on a small business website?" },
+    {
+      type: "p",
+      text: "For most businesses, a website chat agent, because it answers visitors at the moment they are deciding and captures leads outside business hours. It works best when you give it accurate answers about your services and prices and a clear handoff to a person.",
+    },
+    { type: "h2", id: "next-step", text: "Start with your website" },
+    {
+      type: "p",
+      text: "Most AI tools on this list either send people to your website or work on it. If you host with Serverlys, ConvoAI Essentials is already included with your plan, so you can add an AI chat agent to your site at no extra cost. See the [AI agents](/ai-agents) page for the plans, or [hosting](/hosting) to get started.",
+    },
   ],
 };

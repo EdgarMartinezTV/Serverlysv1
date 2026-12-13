@@ -53,3 +53,8 @@ Serverlys and rendered to 1200x800 WebP q80 with headless Chromium. All
 business names, domains, numbers and people in them are fictional. Photos
 inside some mockups are the Unsplash-licensed images already in
 public/industries (credited in public/industries/CREDITS.md).
+
+Coded product mockups, NOT AI-generated (2026-12-13), 16 covers:
+shared-hosting-vs-vps how-to-choose-a-domain-name how-to-get-a-free-domain-name how-to-create-a-wordpress-website small-business-website-examples best-products-to-sell-online profitable-business-ideas start-a-business-with-500-dollars how-to-start-a-cleaning-business how-to-rank-on-google how-to-get-backlinks get-leads-without-angi-or-homeadvisor facebook-ads-for-small-business get-your-first-100-customers build-an-ai-customer-service-agent automate-your-business-with-ai
+Same method as the 2026-11-25 set (scripts/blog-cover-mockups, scenes-b1..b6.mjs);
+fictional businesses, domains and figures; photos from public/industries only.

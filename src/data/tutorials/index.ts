@@ -10,6 +10,7 @@ import { emailTutorials } from "./email";
 import { wordpressTutorials } from "./wordpress";
 import { securityTutorials } from "./security";
 import { recoveryTutorials } from "./recovery";
+import { serverTutorials } from "./servers";
 
 export * from "./types";
 export { GLOSSARY, type GlossaryKey } from "./glossary";
@@ -46,6 +47,7 @@ const ORDER = [
   "create-a-database",
   "set-up-an-autoresponder",
   "replace-wp-cron-with-a-real-cron-job",
+  "self-host-n8n-on-a-vps",
 ];
 
 const all = [
@@ -55,6 +57,7 @@ const all = [
   ...wordpressTutorials,
   ...securityTutorials,
   ...recoveryTutorials,
+  ...serverTutorials,
 ];
 
 export const tutorials: readonly Tutorial[] = [...all].sort(

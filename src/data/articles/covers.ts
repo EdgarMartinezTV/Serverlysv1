@@ -4,6 +4,22 @@
  * A new article without one falls back to the coded category thumbnail.
  */
 export const COVERS: ReadonlySet<string> = new Set([
+  "shared-hosting-vs-vps",
+  "how-to-choose-a-domain-name",
+  "how-to-get-a-free-domain-name",
+  "how-to-create-a-wordpress-website",
+  "small-business-website-examples",
+  "best-products-to-sell-online",
+  "profitable-business-ideas",
+  "start-a-business-with-500-dollars",
+  "how-to-start-a-cleaning-business",
+  "how-to-rank-on-google",
+  "how-to-get-backlinks",
+  "get-leads-without-angi-or-homeadvisor",
+  "facebook-ads-for-small-business",
+  "get-your-first-100-customers",
+  "build-an-ai-customer-service-agent",
+  "automate-your-business-with-ai",
   "wordpress-7-1-3-update-and-wordpress-7-2",
   "get-your-products-into-chatgpt-shopping",
   "put-your-ai-built-website-online",

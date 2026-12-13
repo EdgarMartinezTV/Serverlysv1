@@ -25,6 +25,7 @@ const DOT: Record<Tutorial["category"], string> = {
   WordPress: "bg-[#00b090]",
   Security: "bg-[#d63163]",
   Recovery: "bg-[#8c5cff]",
+  "Servers & VPS": "bg-[#0ea5e9]",
 };
 
 export function formatDate(iso: string): string {
@@ -165,6 +166,7 @@ const LABEL: Record<string, string> = {
   "create-a-database": "username_shop",
   "set-up-an-autoresponder": "Out of office",
   "replace-wp-cron-with-a-real-cron-job": "*/15 * * * *",
+  "self-host-n8n-on-a-vps": "docker compose up -d",
 };
 
 const BG: Record<Tutorial["category"], string> = {
@@ -174,6 +176,7 @@ const BG: Record<Tutorial["category"], string> = {
   WordPress: "bg-brand-950",
   Security: "bg-[#1f3dff]",
   Recovery: "bg-brand-900",
+  "Servers & VPS": "bg-brand-950",
 };
 
 function Thumb({ t }: { t: Tutorial }) {
@@ -257,6 +260,19 @@ function Motif({ category }: { category: Tutorial["category"] }) {
           <path d="M180 60v26l18 12" />
           <path d="M128 64l8 14 14-8" />
           <path d="M136 78a48 48 0 0 1 8-18" />
+        </g>
+      );
+    case "Servers & VPS":
+      return (
+        <g {...s}>
+          <rect x="124" y="40" width="112" height="28" rx="5" />
+          <rect x="124" y="74" width="112" height="28" rx="5" />
+          <rect x="124" y="108" width="112" height="28" rx="5" />
+          <circle cx="140" cy="54" r="3" fill="white" />
+          <circle cx="140" cy="88" r="3" fill="white" />
+          <circle cx="140" cy="122" r="3" fill="white" />
+          <path d="M184 54h38M184 88h38M184 122h38" />
+          <path d="M248 60l14 12-14 12" />
         </g>
       );
   }

@@ -43,6 +43,8 @@ const TONE: Record<string, string> = {
   "Getting started": "from-brand-300 to-brand-600",
   Ecommerce: "from-brand-500 to-brand-800",
   AI: "from-brand-600 to-brand-900",
+  Marketing: "from-brand-400 to-brand-800",
+  Business: "from-brand-300 to-brand-700",
   default: "from-brand-400 to-brand-700",
 };
 

@@ -25,7 +25,15 @@ export type Block =
   /** A code block. `lang` is a label only — no syntax highlighter is shipped. */
   | { type: "code"; code: string; lang?: string }
   /** A pulled-out statement. Not a testimonial — see the editorial rules above. */
-  | { type: "quote"; text: string };
+  | { type: "quote"; text: string }
+  /**
+   * A real screenshot or diagram from /public. `w`/`h` are the file's pixel
+   * size (reserves space, no layout shift). Plan screenshots live in
+   * /blog/plans/ and are captured from serverlys.com with the seasonal sale
+   * off; the caption says when. `href` makes the image a link (e.g. to the
+   * plan page it shows).
+   */
+  | { type: "image"; src: string; alt: string; w: number; h: number; caption?: string; href?: string };
 
 export type ArticleCategory =
   | "Hosting"
@@ -35,7 +43,9 @@ export type ArticleCategory =
   | "Getting started"
   | "Security"
   | "WordPress"
-  | "Ecommerce";
+  | "Ecommerce"
+  | "Marketing"
+  | "Business";
 
 export type Article = {
   slug: string;

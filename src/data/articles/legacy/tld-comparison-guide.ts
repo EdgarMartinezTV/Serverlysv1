@@ -1,195 +1,245 @@
 import type { Article } from "../types";
 
+/*
+ * Rewritten 2026-12-13 (slug kept): retargeted from ".com vs .io vs .co vs
+ * .store" to ".com vs .net vs .co", with .io/.store/.ai and others kept as a
+ * secondary section.
+ *
+ * Sources:
+ *  - Registry facts: IANA root zone database pages for .com, .net (generic,
+ *    VeriSign) and .co (country-code, MinTIC; redelegated to .CO Internet SAS
+ *    2009-11-24 report, transferred to MinTIC 2020-09-04).
+ *  - SEO: Google Search Central "Managing multi-regional and multilingual
+ *    sites" lists .co, .io, .ai, .me and .tv among the ccTLDs Google treats as
+ *    generic; Google Search Central blog 2015-07-21 on new gTLDs.
+ *  - Wholesale prices: Domain Name Wire (2026-04-23 .com to $10.97 from
+ *    Nov 1 2026; 2026-08-27 .net to $12.00 from Mar 1 2027).
+ *  - Serverlys prices: data/tld-catalog.ts / data/tlds.ts and the screenshot
+ *    /blog/plans/domain-prices.webp. .co, .ai, .app and .dev are NOT in those
+ *    files or the screenshot; their prices were read from the live WHMCS feed
+ *    (serverlys.com/feeds/domainpricing.php) on 2026-12-13 and are labelled
+ *    with that date. /tld/co does not exist, so it is not linked.
+ *  - WHOIS privacy free on every domain: data/faqs.ts.
+ */
 export const article: Article = {
   slug: "tld-comparison-guide",
-  title: ".com vs .io vs .co vs .store: Which TLD Should You Pick?",
-  description: "Compare .com, .io, .co, .store, .net, and other domain extensions. Learn which TLD fits your business, how extensions affect trust, pricing, and SEO in 2026.",
+  title: ".com vs. .net vs. .co: which domain extension is better?",
+  seoTitle: ".com vs .net vs .co: Which Domain Extension Is Better?",
+  description:
+    ".com vs .net vs .co compared: history, what Google actually does with each, typo risk, real prices, and when .io, .store or another extension makes sense.",
   category: "Domains",
   published: "2026-07-12",
+  updated: "2026-12-13",
   body: [
-    { type: "p", text: "When you register a domain name, the extension you choose — the part after the dot — sends an instant signal about your business. A .com feels established. A .io feels technical. A .store feels commercial. And a random .xyz can feel... questionable. These perceptions matter more than most people realize, because they influence click-through rates, brand recall, and customer trust." },
-    { type: "p", text: "This guide breaks down the most popular domain extensions, compares them head-to-head on the factors that actually matter, and helps you pick the right one for your specific situation." },
-    { type: "h2", id: "understanding-tlds-a-quick-primer", text: "Understanding TLDs: A Quick Primer" },
-    { type: "p", text: "TLD stands for Top-Level Domain — it's the last segment of a domain name. TLDs fall into several categories:" },
     {
-      type: "ul",
-      items: [
-        "**Generic TLDs (gTLDs):** .com, .net, .org, .info — the originals that have been around since the 1980s",
-        "**New gTLDs:** .store, .tech, .online, .app, .dev — introduced starting in 2014 to expand the namespace",
-        "**Country-code TLDs (ccTLDs):** .uk, .de, .ca, .au — assigned to specific countries",
-        "**Repurposed ccTLDs:** .io (British Indian Ocean Territory), .co (Colombia), .ai (Anguilla) — country codes adopted globally for branding purposes",
-      ],
+      type: "p",
+      text: "If the .com of your business name is taken, the next two extensions most people consider are .net and .co. All three work technically, all three can rank in Google, and none of them will make or break a business on its own. The differences are in what people remember, what they type by habit, and what you pay every year.",
     },
-    { type: "p", text: "ICANN (the Internet Corporation for Assigned Names and Numbers) manages the TLD system. As of 2026, there are over 1,500 TLDs available, though the vast majority of websites still use a handful of dominant extensions." },
-    { type: "h2", id: "the-big-comparison-tld-by-tld", text: "The Big Comparison: TLD by TLD" },
-    { type: "h3", text: ".com — The Default Standard" },
-    { type: "p", text: ".com is the most recognized domain extension in the world, accounting for roughly 47% of all registered domains. It was originally intended for commercial entities but has become the universal default for any type of website." },
-    { type: "p", text: "**Pros:**" },
     {
-      type: "ul",
-      items: [
-        "Highest user trust and recognition globally",
-        "People default to typing .com when guessing URLs",
-        "Universally accepted by all email providers and platforms",
-        "Strong resale value if you ever sell the domain",
-      ],
+      type: "p",
+      text: "This guide compares the three on the things that matter in practice: where each came from, how Google treats them, typo risk, trust and price. It ends with when a different extension, such as .io or .store, is the better choice.",
     },
-    { type: "p", text: "**Cons:**" },
-    {
-      type: "ul",
-      items: [
-        "Most desirable names are taken or expensive on the aftermarket",
-        "Renewal prices have been increasing (typically $10-15/year)",
-        "May require compromising on your ideal name to get the .com",
-      ],
-    },
-    { type: "p", text: "**Best for:** Any business that serves a global or US audience. If the .com version of your brand name is available, get it." },
-    { type: "h3", text: ".io — The Tech Startup Favorite" },
-    { type: "p", text: ".io is technically the country-code TLD for the British Indian Ocean Territory, but it has been adopted by the tech industry because \"IO\" stands for input/output in computing. It has become the default extension for SaaS products, developer tools, and tech startups." },
-    { type: "p", text: "**Pros:**" },
-    {
-      type: "ul",
-      items: [
-        "Instantly signals \"tech\" or \"startup\" to savvy audiences",
-        "Shorter, memorable names are more available than .com",
-        "Strong recognition in developer and startup communities",
-        "Treated as a generic TLD by Google (no geographic targeting)",
-      ],
-    },
-    { type: "p", text: "**Cons:**" },
-    {
-      type: "ul",
-      items: [
-        "Higher registration cost ($30-50/year typically)",
-        "Less recognized by general consumers outside of tech",
-        "Ethical concerns about the British Indian Ocean Territory displacement",
-        "Some corporate IT filters may block lesser-known TLDs",
-      ],
-    },
-    { type: "p", text: "**Best for:** Tech startups, SaaS products, developer tools, API services, and businesses targeting technical audiences." },
-    { type: "h3", text: ".co — The Startup Alternative" },
-    { type: "p", text: ".co is Colombia's country-code TLD but has been successfully marketed globally as an abbreviation for \"company\" or \"corporation.\" Companies like Twitter (t.co), Google (g.co), and Amazon (a.co) have used .co for URL shortening and branding." },
-    { type: "p", text: "**Pros:**" },
-    {
-      type: "ul",
-      items: [
-        "Short and clean — only two characters",
-        "Good availability for desirable names",
-        "Backed by major brands that have legitimized it",
-        "Affordable pricing ($15-25/year)",
-      ],
-    },
-    { type: "p", text: "**Cons:**" },
-    {
-      type: "ul",
-      items: [
-        "Users frequently mistype it as .com, sending traffic to competitors",
-        "Less trust than .com among older demographics",
-        "Can be confused with Colombia-specific businesses",
-      ],
-    },
-    { type: "p", text: "**Best for:** Startups, creative agencies, and businesses that want a short domain when the .com is taken." },
-    { type: "h3", text: ".store — The E-commerce Signal" },
-    { type: "p", text: ".store was launched in 2016 specifically for online retail and e-commerce businesses. It immediately communicates that a website sells products." },
-    { type: "p", text: "**Pros:**" },
-    {
-      type: "ul",
-      items: [
-        "Clear commercial intent — visitors know what to expect",
-        "Excellent name availability for product and brand keywords",
-        "Affordable registration and renewal ($15-20/year)",
-        "Strong fit for DTC brands and online shops",
-      ],
-    },
-    { type: "p", text: "**Cons:**" },
-    {
-      type: "ul",
-      items: [
-        "Limited recognition outside e-commerce contexts",
-        "Doesn't work well for service businesses, blogs, or portfolios",
-        "Newer TLD with less established trust history",
-      ],
-    },
-    { type: "p", text: "**Best for:** E-commerce stores, DTC brands, product-focused businesses, and online marketplaces." },
-    { type: "h2", id: "head-to-head-comparison-table", text: "Head-to-Head Comparison Table" },
-    {
-      type: "table",
-      head: ["Factor", ".com", ".io", ".co", ".store"],
-      rows: [
-        ["Registration Cost", "$10-15/yr", "$30-50/yr", "$15-25/yr", "$15-20/yr"],
-        ["Name Availability", "Low", "Moderate", "Moderate", "High"],
-        ["User Trust", "Highest", "High (tech)", "Moderate", "Moderate"],
-        ["SEO Impact", "Indirect positive", "Neutral", "Neutral", "Neutral"],
-        ["Email Trust", "Highest", "Good", "Good", "Moderate"],
-        ["Memorability", "Highest", "High", "Moderate (typo risk)", "High"],
-        ["Resale Value", "Highest", "Moderate", "Low-Moderate", "Low"],
-      ],
-    },
-    { type: "h2", id: "other-tlds-worth-considering", text: "Other TLDs Worth Considering" },
-    { type: "h3", text: ".net — The Original Alternative" },
-    { type: "p", text: ".net was designed for network infrastructure companies but has become a general-purpose alternative to .com. It carries decent trust and recognition, but it's often perceived as \"we couldn't get the .com.\" Registration runs $10-15/year, and it works well for tech companies, ISPs, and networking businesses." },
-    { type: "h3", text: ".org — The Credibility Builder" },
-    { type: "p", text: ".org is associated with non-profit organizations, educational projects, and open-source communities. Using .org for a for-profit business can feel misleading, but for legitimate non-profits and community projects, it adds instant credibility. Pricing is similar to .com at $10-15/year." },
-    { type: "h3", text: ".dev & .app — Google's Tech TLDs" },
-    { type: "p", text: "Both .dev and .app are owned by Google and require HTTPS by default (they're on the HSTS preload list). This built-in security requirement makes them popular with developers. .dev is ideal for developer portfolios, documentation sites, and development tools. .app works for mobile applications and web apps. Both run $12-20/year." },
-    { type: "h3", text: ".ai — The AI Boom Extension" },
-    { type: "p", text: ".ai is Anguilla's country-code TLD that has exploded in popularity alongside the artificial intelligence industry. Companies like stability.ai, character.ai, and perplexity.ai have made it the de facto extension for AI companies. The downside: registration costs are steep at $50-100/year, and Anguilla earns significant revenue from the AI boom." },
-    { type: "h3", text: ".tech — The Broad Technology Play" },
-    { type: "p", text: ".tech offers a wider positioning than .io or .dev, working for any technology-related business. It has been adopted by some notable brands and events. Registration is affordable at $10-15/year, but recognition among general consumers remains limited." },
     {
       type: "callout",
-      title: "Serverlys Tip",
-      text: "Not sure which extension to choose? Start by searching for your brand name across multiple TLDs. Our [domain search tool](/register-domain) shows availability and pricing for all major extensions at once, so you can compare before committing.",
+      title: "The short version",
+      text: ".com is the better choice for almost every business, because it is the extension people assume and type by default. .net is a reasonable second choice and costs about the same. .co is short and brandable, but it is a Colombian country code that people often mistype as .com, and it costs more than twice as much per year at Serverlys. Google treats all three as generic, so none has a built-in ranking advantage. If you choose .net or .co, try to own the .com too.",
     },
-    { type: "h2", id: "how-to-choose-the-right-extension-for-your-business", text: "How to Choose the Right Extension for Your Business" },
-    { type: "h3", text: "Step 1: Define Your Audience" },
-    { type: "p", text: "Your audience determines which TLD builds the most trust. A B2B SaaS company selling to developers can confidently use .io. A local bakery selling to families in suburban neighborhoods should stick with .com. An AI startup pitching to investors might benefit from .ai. Match the extension to the audience's expectations." },
-    { type: "h3", text: "Step 2: Check .com Availability First" },
-    { type: "p", text: "Always start with .com. If your exact brand name is available as a .com, register it immediately — even if you plan to use a different extension as your primary domain. Owning the .com protects your brand and prevents competitors or squatters from capturing the traffic people naturally send to [yourbrand].com." },
-    { type: "h3", text: "Step 3: Consider the Typo Factor" },
-    { type: "p", text: "Some extensions are more prone to user error than others. .co is frequently mistyped as .com. .net and .org are sometimes confused. Unique extensions like .store, .io, or .tech are less prone to typos because they're distinctive enough that users type them intentionally." },
-    { type: "h3", text: "Step 4: Calculate Total Cost of Ownership" },
-    { type: "p", text: "Registration price is just the beginning. Factor in renewal costs (which are often higher than first-year pricing), WHOIS privacy fees (if not included), and the cost of registering defensive domains to protect your brand across multiple TLDs." },
-    { type: "h3", text: "Step 5: Test Brand Perception" },
-    { type: "p", text: "Before finalizing, say your full domain out loud to five people who represent your target audience. Ask them to write it down from memory. If they consistently misspell it, add the wrong extension, or look confused, reconsider your choice." },
-    { type: "h2", id: "the-multi-domain-strategy", text: "The Multi-Domain Strategy" },
-    { type: "p", text: "Many successful businesses register their brand name across multiple TLDs as a defensive measure. Here's a practical approach:" },
+    { type: "h2", id: "at-a-glance", text: ".com vs .net vs .co at a glance" },
+    {
+      type: "table",
+      head: ["", ".com", ".net", ".co"],
+      rows: [
+        ["Type", "Generic (gTLD)", "Generic (gTLD)", "Country code (ccTLD) for Colombia"],
+        ["Introduced", "1985", "1985", "Delegated 1991; open worldwide since 2010"],
+        ["Registry", "Verisign", "Verisign", "Colombia's Ministry of ICT (MinTIC)"],
+        ["Who can register", "Anyone", "Anyone", "Anyone, no residency requirement"],
+        ["Google treats it as", "Generic", "Generic", "Generic (listed by Google as a generic ccTLD)"],
+        ["Typo risk", "Lowest: it is the default", "Moderate: people may type .com", "Highest: one letter short of .com"],
+        ["Serverlys first year / renewal", "$17.95 / $20.95", "$18.95 / $23.95", "$42.95 / $51.95"],
+        ["Best for", "Almost any business", "Tech, network and IT firms, or when .com is taken", "Start-ups and short brand names when .com is taken"],
+      ],
+    },
+    { type: "h2", id: "dot-com", text: ".com: the default" },
+    {
+      type: "p",
+      text: ".com was one of the original generic top-level domains, set out in [RFC 920](https://www.rfc-editor.org/rfc/rfc920) in 1984 and put into use in 1985. It was meant for commercial organizations, but it has long been open to anyone for any purpose. The [IANA root zone record](https://www.iana.org/domains/root/db/com.html) lists Verisign as its registry operator.",
+    },
+    {
+      type: "p",
+      text: "Its advantage is habit. When people hear a business name, they assume .com; when they type an address from memory, they reach for .com; email autocompletes and phone keyboards suggest it. That makes a .com the easiest domain to pass on by word of mouth. The downside is availability: short dictionary .com names are almost all registered, so new businesses often need two words or a qualifier.",
+    },
+    {
+      type: "ul",
+      items: [
+        "**Choose .com if** a clear, short version of your name is available, even with an extra word such as hearthbakery.com.",
+        "**Watch for** aftermarket prices on taken names, and the renewal price, which moves with Verisign's wholesale fee (raised from $10.26 to $10.97 a year on November 1, 2026, per [Domain Name Wire](https://domainnamewire.com/2026/04/23/breaking-verisign-raising-wholesale-com-prices/)).",
+      ],
+    },
+    { type: "h2", id: "dot-net", text: ".net: the original alternative" },
+    {
+      type: "p",
+      text: ".net was created alongside .com in 1985 for organizations involved in networking, such as internet providers. Like .com it is now open to anyone and is run by Verisign ([IANA record](https://www.iana.org/domains/root/db/net.html)). It is familiar to almost everyone, so it rarely looks odd, but it can read as \"the .com was taken\".",
+    },
+    {
+      type: "p",
+      text: "Its typo risk is moderate: some visitors will type .com out of habit and land on whoever owns it. Before choosing .net, look at what is on the .com of the same name. If it is a competitor or anything you would not want customers to see, pick a different name instead.",
+    },
+    {
+      type: "ul",
+      items: [
+        "**Choose .net if** you are an IT, hosting, network or software business, or the .com is parked or unused and you can live with the overlap.",
+        "**Watch for** the scheduled price change: Verisign announced a .net wholesale increase from $10.91 to $12.00 a year, effective March 1, 2027 ([Domain Name Wire](https://domainnamewire.com/2026/08/27/verisign-announces-net-price-increase/)), so expect registrar renewal prices to follow.",
+      ],
+    },
+    { type: "h2", id: "dot-co", text: ".co: the short, brandable country code" },
+    {
+      type: "p",
+      text: ".co is the country-code top-level domain for Colombia. It was delegated in 1991, opened to registrants worldwide in July 2010 and marketed as short for \"company\". The [IANA record](https://www.iana.org/domains/root/db/co.html) now lists Colombia's Ministry of Information and Communications Technologies as its manager. Anyone can register one; you do not need a presence in Colombia.",
+    },
+    {
+      type: "p",
+      text: "Its appeal is that more short names are available than on .com, and it still reads like a business. Its weakness is that it is exactly one letter short of .com. People who hear \"hearth dot co\" may type hearth.com, and email addresses at .co are easy to mis-send to .com, which can leak messages to whoever owns that domain. It also costs noticeably more than .com or .net every year.",
+    },
+    {
+      type: "ul",
+      items: [
+        "**Choose .co if** you have a short brand that is unavailable on .com, your audience is used to start-up names, and you can register or redirect the matching .com.",
+        "**Watch for** email typos (tell people \"dot c-o, no m\"), and price: at Serverlys a .co is $42.95 for the first year and $51.95 a year after, based on our live price list on 13 December 2026.",
+      ],
+    },
+    { type: "h2", id: "seo", text: "Does the extension affect SEO?" },
+    {
+      type: "p",
+      text: "Not directly. Google's documentation on [managing multi-regional sites](https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites) says it treats any top-level domain in the root zone as generic unless it is a country code, and it lists a set of country codes it also treats as generic because they are widely used that way. That list includes .co, as well as .io, .ai, .me and .tv. So .com, .net and .co are all handled as generic: none is tied to a country and none ranks better because of its ending.",
+    },
+    {
+      type: "p",
+      text: "For newer extensions, Google said in 2015 that its systems treat them like other generic domains and that **keywords in a top-level domain give no advantage or disadvantage** in search ([Google Search Central blog](https://developers.google.com/search/blog/2015/07/googles-handling-of-new-top-level)). True country codes are different: a domain like .ca or .de tells Google the site is aimed at that country, which helps there and limits reach elsewhere.",
+    },
+    {
+      type: "p",
+      text: "Where the extension can matter indirectly is behaviour: people are more likely to remember, type and click a domain that looks familiar. That is a branding effect, not a ranking rule. Our guide to [domain names and SEO](/blog/domain-name-seo) covers what does influence rankings.",
+    },
+    { type: "h2", id: "typo-risk", text: "Typo risk and lost traffic" },
+    {
+      type: "p",
+      text: "Typo risk is the most practical difference between the three. Every time someone types your address or email from memory, there is a chance they reach for the default. In order of risk:",
+    },
     {
       type: "ol",
       items: [
-        "**Primary domain:** Your main website lives here. Usually .com, but could be .io, .co, or another TLD that fits your brand.",
-        "**Defensive registrations:** Register the .com, .net, and .org versions of your brand name to prevent competitors from using them. Redirect these to your primary domain.",
-        "**Country-specific domains:** If you operate in specific countries, consider registering relevant ccTLDs (.uk, .de, .ca) for local SEO benefits.",
-        "**Common misspellings:** If your brand name is commonly misspelled, register those variations and redirect them.",
+        "**.co**: the ending is a prefix of .com, so a single extra keystroke sends visitors and email elsewhere.",
+        "**.net**: a different word, so fewer accidental slips, but habit still pulls people to .com.",
+        "**.com**: lowest risk, because it is what people type anyway.",
       ],
     },
-    { type: "quote", text: "The domain extension is part of your brand identity. Choosing the right TLD isn't just a technical decision — it's a branding decision that affects how every customer, partner, and investor perceives your business." },
-    { type: "h2", id: "tld-trends-to-watch-in-2026", text: "TLD Trends to Watch in 2026" },
-    { type: "p", text: "The domain landscape continues to evolve. Here are the trends shaping TLD choices this year:" },
+    {
+      type: "p",
+      text: "You can reduce the risk by registering the .com (and any common misspelling) and [redirecting it to your main domain](/blog/redirect-one-domain-to-another), by saying the full address clearly in ads and on the phone, and by printing it rather than relying on people to remember it.",
+    },
+    { type: "h2", id: "prices", text: "What each extension costs at Serverlys" },
+    {
+      type: "p",
+      text: "Serverlys lists both the first-year price and the renewal price for every extension, and WHOIS privacy is free on every domain we register. .com and .net are among the cheapest to keep; .co, .io and .store cost several times more each year.",
+    },
+    {
+      type: "image",
+      src: "/blog/plans/domain-prices.webp",
+      alt: "Serverlys domain extension price table with first-year and renewal prices, including .com $17.95 renewing at $20.95/yr, .net $18.95 at $23.95/yr, .org $19.95 at $24.95/yr, .io $80.95 at $95.95/yr and .store $75.95 at $75.95/yr.",
+      w: 1408,
+      h: 2271,
+      caption: "Serverlys domain prices as shown on [serverlys.com/domain-name](/domain-name), December 2026. Prices in USD; check the page for current pricing.",
+      href: "/domain-name",
+    },
+    {
+      type: "table",
+      head: ["Extension", "First year", "Renews at", "Note"],
+      rows: [
+        [".com", "$17.95", "$20.95/yr", "See [.com domains](/tld/com)"],
+        [".net", "$18.95", "$23.95/yr", "See [.net domains](/tld/net)"],
+        [".co", "$42.95", "$51.95/yr", "Live price list, 13 December 2026"],
+        [".org", "$19.95", "$24.95/yr", "Non-profits and communities"],
+        [".io", "$80.95", "$95.95/yr", "See [.io domains](/tld/io)"],
+        [".store", "$75.95", "$75.95/yr", "See [.store domains](/tld/store)"],
+      ],
+    },
+    {
+      type: "p",
+      text: "The full list of extensions is on the [domain extensions page](/tld). Prices on this page are standard registration prices; premium names are priced by the registry and labelled before checkout.",
+    },
+    { type: "h2", id: "other-extensions", text: "Other extensions worth considering: .io, .store, .ai and more" },
+    {
+      type: "p",
+      text: "If none of the big three fits, a purpose-specific extension can be clearer than a compromised .com. The same rules apply: Google treats them as generic, so pick for your audience and budget, not for SEO.",
+    },
+    {
+      type: "table",
+      head: ["Extension", "What it signals", "Serverlys first year / renewal", "Consider it for"],
+      rows: [
+        [".io", "Tech and software (a British Indian Ocean Territory country code Google treats as generic)", "$80.95 / $95.95", "Developer tools, SaaS, games"],
+        [".ai", "Artificial intelligence (Anguilla's country code, treated as generic)", "$279.90 for the two-year minimum term (live price list, 13 Dec 2026)", "AI products, if the budget allows"],
+        [".store / .shop", "Retail and ecommerce", "$75.95 / $75.95 and $49.95 / $59.95", "Online shops, a store next to a main brand site"],
+        [".org", "Non-profit, community, open source", "$19.95 / $24.95", "Charities, associations, projects"],
+        [".app / .dev", "Apps and developers; both require HTTPS", "$23.95 / $28.95 and $20.95 / $24.95 (live price list, 13 Dec 2026)", "App landing pages, developer portfolios"],
+        [".us / .eu", "A specific country or region, with eligibility rules", "$11.95 / $14.95 and $11.95 / $15.95", "Businesses serving only that market"],
+      ],
+    },
+    {
+      type: "p",
+      text: "Country codes that carry eligibility rules, such as .us (a US connection) or .eu (residents and organizations in the EU and EEA), are worth reading up on before you buy; each [extension page](/tld) lists its rules.",
+    },
+    { type: "h2", id: "how-to-choose", text: "How to choose between .com, .net and .co" },
+    {
+      type: "ol",
+      items: [
+        "**Search the .com first.** If a clear version of your name is available, take it, even if you also register another extension.",
+        "**If the .com is taken, look at what is on it.** A competitor, an active business or anything unsavoury is a reason to change the name, not just the extension.",
+        "**Weigh audience against typo risk.** General consumers and older audiences default to .com hardest; tech audiences are comfortable with .co and .io.",
+        "**Compare renewal prices over five years,** not the first-year price.",
+        "**Check trademarks and social handles** for the name itself; our guide to [how to choose a domain name](/blog/how-to-choose-a-domain-name) walks through those steps.",
+      ],
+    },
+    { type: "h2", id: "common-mistakes", text: "Common mistakes" },
     {
       type: "ul",
       items: [
-        "**.ai dominance:** With AI companies raising billions in funding, .ai has become a premium TLD with rising registration costs and increasing mainstream recognition.",
-        "**Industry-specific TLDs gaining traction:** Extensions like .health, .law, .finance, and .realty are being adopted by regulated industries to signal professional credibility.",
-        "**New gTLD trust is improving:** As more legitimate businesses use newer TLDs, the stigma around non-.com extensions is gradually fading, especially among younger demographics.",
-        "**.com prices are rising:** Verisign has been allowed to increase .com prices annually, making alternative TLDs more cost-competitive over time.",
+        "**Choosing .co without owning the .com,** then losing visitors and email to whoever holds it.",
+        "**Picking an extension for an SEO boost** that does not exist.",
+        "**Ignoring the renewal price** of a premium-priced extension you will pay every year.",
+        "**Using a true country code abroad,** such as .ca for a business selling worldwide, and being treated as local to that country.",
+        "**Registering defensively in a designer's account** instead of your own; see [keep control of your domain](/blog/keep-control-of-your-domain).",
       ],
     },
+    { type: "h2", id: "faq", text: "Frequently asked questions" },
+    { type: "h3", text: "Is .com better than .net?" },
     {
-      type: "callout",
-      title: "Ready to secure your domain?",
-      text: "Search for available domain names across all major extensions with Serverlys. We include free [WHOIS privacy](/blog/whois-privacy-protection) and DNS management with every domain registration. [Search domains now](/register-domain).",
+      type: "p",
+      text: "For most businesses, yes, because .com is what people assume and type by default. .net works well and costs about the same, but some visitors will type .com instead, so check who owns the .com of your name first.",
     },
-    { type: "h2", id: "frequently-asked-questions", text: "Frequently Asked Questions" },
+    { type: "h3", text: "Is .co good for SEO?" },
+    {
+      type: "p",
+      text: "It is neutral. Although .co is Colombia's country code, Google lists it among the country codes it treats as generic, so it is not tied to Colombia and ranks like any other generic domain.",
+    },
     { type: "h3", text: "Does Google rank .com domains higher than other extensions?" },
-    { type: "p", text: "No. Google has confirmed that all generic TLDs are treated equally in search rankings. The indirect advantage of .com comes from higher user trust and click-through rates, not from algorithmic preference. Read more in our [domain name SEO guide](/blog/domain-name-seo)." },
-    { type: "h3", text: "Should I change my domain from .io to .com if I can get the .com?" },
-    { type: "p", text: "It depends on your business stage. If you're early and haven't built significant SEO authority, switching to .com is relatively painless. If you have established backlinks, brand recognition, and rankings on .io, the migration risk may outweigh the benefit. At minimum, register the .com and redirect it to your .io domain." },
-    { type: "h3", text: "Are new TLDs like .store and .tech trustworthy?" },
-    { type: "p", text: "Trustworthiness is built by the site, not the TLD. A well-designed, professional site on .store is more trustworthy than a sketchy site on .com. That said, newer TLDs have been disproportionately used by spammers in the past, which has hurt their reputation with some security filters." },
-    { type: "h3", text: "Can I use a country-code TLD if I'm not in that country?" },
-    { type: "p", text: "For most ccTLDs like .io, .co, and .ai, there are no residency requirements. However, some country-code TLDs (like .us, .ca, and .eu) do have geographic restrictions. Always check the registration requirements before purchasing." },
-    { type: "h3", text: "How many domain extensions should I register for my brand?" },
-    { type: "p", text: "At minimum, register your brand name on .com plus whatever extension you use as your primary domain. If budget allows, add .net and .org as defensive registrations. For most small businesses, 2-4 domains is sufficient. Only larger brands need comprehensive TLD coverage." },
+    {
+      type: "p",
+      text: "No. Google treats generic extensions alike and has said keywords in a top-level domain give no advantage. Any edge .com has comes from people remembering and trusting it, not from the ranking system.",
+    },
+    { type: "h3", text: "Should I buy .com, .net and .co for my brand?" },
+    {
+      type: "p",
+      text: "Owning your main domain plus the .com, if your main one is not .com, covers most of the risk. Extra extensions are optional defensive registrations; redirect them all to one primary domain.",
+    },
+    { type: "h3", text: "Can anyone register a .co domain?" },
+    {
+      type: "p",
+      text: "Yes. Second-level .co domains have been open to registrants worldwide since 2010, with no requirement to live or trade in Colombia.",
+    },
+    { type: "h2", id: "next-steps", text: "Find your domain" },
+    {
+      type: "p",
+      text: "Search your name across extensions at [serverlys.com/domain-name](/domain-name) and compare first-year and renewal prices on the [domain extensions page](/tld). If the .com you wanted is taken, our guide to [checking whether a domain name is good](/blog/how-to-check-if-a-domain-name-is-good) helps you decide whether an alternative is worth it.",
+    },
   ],
 };

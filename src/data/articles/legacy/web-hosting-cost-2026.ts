@@ -1,220 +1,277 @@
 import type { Article } from "../types";
-import {
-  BLUEHOST,
-  BLUEHOST_TERM,
-  COMPETITOR_SOURCE_LABEL,
-  GD_HOSTING,
-  GD_HOSTING_TERM,
-  HOSTINGER,
-  NC_HOSTING,
-  SG_HOSTING,
-  SG_TERM_MONTHS,
-} from "@/data/competitor-pricing";
-import { formatPrice, groupById, monthlyLine, quote } from "@/data/pricing";
+import { formatPrice, groupById, quote } from "@/data/pricing";
 
 /*
  * Revised 2026-11-13 for the queries Search Console shows this post ranking
  * 15–30 for: "hosting price(s)", "hosting pricing", "web hosting cost",
- * "web hosting cost per year", "web hosting renewal prices". The named-host
- * table reads competitor-pricing.ts (dated, sourced, nothing estimated) and
- * the Serverlys row reads pricing.ts, so neither can drift from the site.
+ * "web hosting cost per year", "web hosting renewal prices".
+ *
+ * Rewritten 2026-12-13 as "How much does web hosting cost in 2027?" (slug
+ * kept). Third-party prices were read on each provider's own page on
+ * 2026-12-13 and are printed with that date and a link; they are hardcoded
+ * here rather than read from competitor-pricing.ts, whose figures are dated
+ * 2026-10-26 and several of which have since changed. Anything about 2027 is
+ * labelled as an expectation unless it was announced (the .net increase).
+ * Serverlys rows read pricing.ts through quote(), which carries no sale price,
+ * so nothing here mentions the seasonal sale.
  */
-const STARTER = groupById("cloud")?.plans[0];
-const OURS_ANNUAL = STARTER ? quote(STARTER, "annually").total : 0;
-const perYear = (monthly: number) => formatPrice(Math.round(monthly * 12 * 100) / 100);
-const [hPremium] = HOSTINGER;
-const [bStarter] = BLUEHOST;
-const [sgStartUp] = SG_HOSTING;
-const [ncStellar] = NC_HOSTING;
-const [gdEconomy] = GD_HOSTING;
+const CLOUD = groupById("cloud")?.plans ?? [];
+const term36 = (i: number) => (CLOUD[i] ? quote(CLOUD[i], "triennially") : null);
+const term12 = (i: number) => (CLOUD[i] ? quote(CLOUD[i], "annually") : null);
+const serverlysRows: string[][] = CLOUD.map((plan, i) => {
+  const t36 = term36(i);
+  const t12 = term12(i);
+  return [
+    plan.name,
+    t36 ? `${formatPrice(t36.perMonth)}/mo (${formatPrice(t36.total)} for 36 months)` : "—",
+    t12 ? `${formatPrice(t12.total)} a year` : "—",
+    `${formatPrice(plan.monthly)}/mo${plan.setupFee ? ` + ${formatPrice(plan.setupFee)} setup` : ""}`,
+    "Same price as the term you chose",
+  ];
+});
 
 export const article: Article = {
   slug: "web-hosting-cost-2026",
-  title: "How Much Does Web Hosting Cost? 2026 Prices and Renewal Rates",
-  seoTitle: "Web Hosting Cost & Prices 2026 (With Renewal Rates)",
-  description: "Most websites pay $5–$25/month ($60–$300/year) for hosting in 2026. Real intro vs renewal prices from Hostinger, Bluehost, SiteGround and GoDaddy, plus the hidden fees.",
+  title: "How much does web hosting cost in 2027?",
+  seoTitle: "Web Hosting Cost in 2027: Prices, Renewals & Hidden Fees",
+  description:
+    "What web hosting really costs going into 2027: intro vs renewal prices by hosting type, sourced December 2026 list prices, and the hidden fees to budget for.",
   category: "Hosting",
   published: "2026-06-20",
-  updated: "2026-12-04",
+  updated: "2026-12-13",
   body: [
-    { type: "p", text: "Web hosting pricing is deliberately confusing. Providers advertise introductory rates that look affordable, then raise the price at renewal. They sell \"unlimited\" plans that have limits buried in their terms of service. They offer low base prices but charge extra for features that should be standard — like SSL certificates, backups, and email." },
-    { type: "p", text: `This guide gives you the price ranges for every type of hosting, then the real advertised and renewal prices of five of the biggest hosts, read off their own pricing pages on ${COMPETITOR_SOURCE_LABEL}. Use it to work out what hosting will actually cost you per year — not just in the first month.` },
+    {
+      type: "p",
+      text: "Most small business websites pay between roughly **$5 and $25 a month** for hosting once introductory discounts run out, which is about $60 to $300 a year. The advertised price is often much lower, because it depends on paying for several years upfront, and the bill can be higher once you add a domain, email and anything the plan leaves out.",
+    },
+    {
+      type: "p",
+      text: "This guide gives you current price ranges for each type of hosting, real list prices from well-known hosts read on **13 December 2026**, the hidden costs that inflate the bill, and what we expect for 2027, clearly separated from what is already known.",
+    },
+    {
+      type: "callout",
+      title: "The short version",
+      text: "Shared hosting is advertised from about $2 to $4.25 a month on long prepaid terms but renews at about $11 to $18 a month at the hosts we checked. Small unmanaged VPS servers start around $4 to $6.50 a month, managed WordPress specialists from about $28 to $30 a month on annual billing, and managed dedicated servers from about $160 a month. Budget for the renewal price, a domain at $15 to $25 a year, and email if your plan does not include it. Nothing about 2027 prices is certain yet; the one announced change is a .net wholesale increase on March 1, 2027.",
+    },
     { type: "h2", id: "the-quick-answer", text: "How much does web hosting cost?" },
-    { type: "p", text: "Most websites should budget **$5–$25/month ($60–$300/year)** for quality hosting in 2026. That gets you cloud hosting with NVMe storage, free SSL, daily backups, and decent support. Anything below $3/month is almost always an introductory price that renews much higher. Anything above $50/month is unnecessary unless you have high-traffic or enterprise requirements." },
+    {
+      type: "p",
+      text: "The honest answer depends on two things: the type of hosting and whether you are looking at the first term or the renewal. These ranges come from the providers' own pricing pages on 13 December 2026 (sources in the next section) and assume one website:",
+    },
     {
       type: "table",
-      head: ["Hosting type", "Typical price per month", "Typical cost per year", "Best for"],
+      head: ["Hosting type", "Advertised from", "Regular or renewal price", "Typical cost per year at renewal", "Best for"],
       rows: [
-        ["Shared hosting", "$2–$15", "$24–$180 (more after renewal)", "Brochure sites, blogs"],
-        ["Cloud hosting", "$3–$30", "$36–$360", "Most small businesses"],
-        ["Managed WordPress", "$5–$60", "$60–$720", "WordPress sites you don't want to maintain"],
-        ["VPS hosting", "$10–$100", "$120–$1,200", "Custom apps, developers"],
-        ["Dedicated server", "$80–$500+", "$960–$6,000+", "Very high traffic, compliance"],
+        ["Shared hosting", "$1.99–$4.24/mo (12–48 month prepay)", "$10.99–$17.99/mo", "$130–$220", "Brochure sites, blogs"],
+        ["Cloud hosting (managed, cPanel)", "$4.95–$7.99/mo", "$7.95–$25.99/mo", "$59–$312", "Most small businesses"],
+        ["Managed WordPress (specialist)", "$28–$30/mo billed annually", "$35/mo billed monthly", "$336–$420", "Busy WordPress sites you do not want to maintain"],
+        ["Unmanaged VPS", "$4–$6.49/mo", "$6–$48/mo for common sizes", "$70–$580", "Developers, custom apps"],
+        ["Managed dedicated server", "From $163.25/mo", "Same", "From about $1,960", "Very high traffic, compliance"],
       ],
     },
-    { type: "h2", id: "what-popular-hosts-actually-charge", text: "What Popular Hosts Actually Charge (Intro vs Renewal)" },
-    { type: "p", text: `Ranges are useful, but the number that matters is what a named host charges you after the first term. These are the entry plans of five well-known hosts, exactly as printed on their own pricing pages on ${COMPETITOR_SOURCE_LABEL}. Where a host did not print a renewal price, we say so instead of guessing.` },
+    {
+      type: "p",
+      text: "If you are not sure which type you need, start with [what web hosting is and how it works](/blog/what-is-web-hosting), then [shared hosting vs VPS](/blog/shared-hosting-vs-vps). Most small business websites belong in the first two rows.",
+    },
+    { type: "h2", id: "what-popular-hosts-actually-charge", text: "What popular hosts charge: intro vs renewal" },
+    {
+      type: "p",
+      text: "Ranges are useful, but the number that matters is what a named host charges after the first term. These are entry plans exactly as printed on each provider's own page on **13 December 2026**. Prices change often, and several of these hosts run time-limited promotions, so check the linked page before you buy.",
+    },
     {
       type: "table",
       head: ["Host and plan", "Advertised price", "What you must commit to", "Renews at", "Renewal cost per year"],
       rows: [
-        [`Hostinger ${hPremium.name}`, `${formatPrice(hPremium.intro)}/mo`, `${hPremium.months} months paid upfront (${formatPrice(hPremium.upfront)})`, `${formatPrice(hPremium.renews)}/mo`, perYear(hPremium.renews)],
-        [`Bluehost ${bStarter.name}`, `${formatPrice(bStarter.intro)}/mo`, BLUEHOST_TERM, `${formatPrice(bStarter.renews)}/mo`, perYear(bStarter.renews)],
-        [`SiteGround ${sgStartUp.name}`, `${formatPrice(sgStartUp.intro)}/mo`, `${SG_TERM_MONTHS} months prepaid`, `${formatPrice(sgStartUp.renews)}/mo`, perYear(sgStartUp.renews)],
-        [`Namecheap ${ncStellar.name}`, `${formatPrice(ncStellar.yearly)}/mo`, `Annual plan (${formatPrice(ncStellar.monthly)}/mo if you pay monthly)`, "Not printed; the discount does not apply to renewals", "—"],
-        [`GoDaddy ${gdEconomy.name}`, `${formatPrice(gdEconomy.price)}/mo`, GD_HOSTING_TERM, "Not printed (the card shows a struck-through " + formatPrice(gdEconomy.struck) + ")", "—"],
-        ...(STARTER
-          ? [[`Serverlys ${STARTER.name}`, `${formatPrice(STARTER.monthly)}/mo`, "Nothing — that is the month-to-month price", `${formatPrice(STARTER.monthly)}/mo (same price)`, `${formatPrice(OURS_ANNUAL)} on a 12-month term`]]
-          : []),
+        ["[Hostinger](https://www.hostinger.com/web-hosting) Premium (shared)", "$1.99/mo", "48 months paid upfront ($95.52)", "$10.99/mo", "$131.88"],
+        ["[SiteGround](https://www.siteground.com/web-hosting.htm) StartUp (shared)", "$2.99/mo", "12 months prepaid", "$17.99/mo", "$215.88"],
+        ["[Bluehost](https://www.bluehost.com/hosting/shared) Starter (shared)", "$4.24/mo", "12-month term", "$13.79/mo", "$165.48"],
+        ["Hostinger Pro (cloud)", "$7.99/mo", "48 months paid upfront ($383.52)", "$25.99/mo", "$311.88"],
+        ["[WP Engine](https://wpengine.com/plans/) Essential (managed WordPress)", "$28/mo", "Billed annually", "Not stated as a separate renewal price", "$336"],
+        ["[Kinsta](https://kinsta.com/pricing/) entry plans (managed WordPress)", "$30/mo", "Billed annually ($35/mo billed monthly)", "Not stated as a separate renewal price", "$350"],
+        ["[DigitalOcean](https://www.digitalocean.com/pricing/droplets) Basic Droplet, 1 vCPU / 1 GiB (unmanaged VPS)", "$6/mo", "Monthly", "Same price", "$72"],
+        ["[Hostinger](https://www.hostinger.com/vps-hosting) KVM 1 (self-managed VPS)", "$6.49/mo", "24 months", "$11.99/mo", "$143.88"],
+        ["[Liquid Web](https://www.liquidweb.com/dedicated-server-hosting/) Xeon E-2134 (managed dedicated)", "$163.25/mo", "Monthly", "Same price", "$1,959"],
       ],
     },
-    { type: "p", text: `The pattern is clear: an advertised price of $2–$4 a month usually means a long prepaid term and a renewal of $10–$18 a month. SiteGround's ${sgStartUp.name} plan, for example, goes from ${formatPrice(sgStartUp.intro)} to ${formatPrice(sgStartUp.renews)} a month — ${Math.round(sgStartUp.renews / sgStartUp.intro)} times the advertised price. For the sources, links and more plans, see [web hosting renewal prices compared](/web-hosting-renewal-prices).` },
-    ...(STARTER
-      ? [{ type: "callout" as const, title: "Serverlys pricing", text: `Our ${STARTER.name} plan is ${monthlyLine(STARTER)}. Backups, Cloudflare, SSL and free migration are included. Every plan and term is on the [hosting pricing page](/pricing).` }]
-      : []),
-    { type: "h2", id: "pricing-by-hosting-type", text: "Pricing by Hosting Type" },
-    { type: "h3", text: "Shared Hosting: $2–$15/month" },
+    {
+      type: "p",
+      text: "The pattern is clear in the shared rows: an advertised price of $2 to $4 a month means prepaying, and the renewal is three to six times higher. VPS and managed WordPress pricing is flatter, with little or no gap between first term and renewal. For a longer, sourced list of renewal prices, see [web hosting renewal prices compared](/web-hosting-renewal-prices); note that page's figures carry their own reading date.",
+    },
+    { type: "h2", id: "serverlys-pricing", text: "What Serverlys hosting costs" },
+    {
+      type: "p",
+      text: "Serverlys sells [cloud hosting](/hosting) in four sizes. The 36-month price is the lowest per month and is paid upfront; every term renews at the same price you paid for it, so there is no renewal jump to plan for.",
+    },
+    {
+      type: "image",
+      src: "/blog/plans/hosting-plans.webp",
+      alt: "Serverlys cloud hosting plans: Starter Cloud $4.95/mo, Plus Cloud $8.95/mo, Turbo Cloud $14.95/mo and Business Cloud $20.95/mo on a 36-month plan, each card stating today's payment and that the plan renews at the same 36-month total.",
+      w: 1408,
+      h: 1749,
+      caption: "Serverlys cloud hosting plans as shown on [serverlys.com/hosting](/hosting), December 2026. Prices in USD; check the page for current pricing.",
+      href: "/hosting",
+    },
     {
       type: "table",
-      head: ["Plan Tier", "Intro Price", "Renewal Price", "Annual Cost (Year 1)", "Annual Cost (Year 2+)"],
-      rows: [
-        ["Basic", "$1.99–$3.99/mo", "$8.99–$12.99/mo", "$24–$48", "$108–$156"],
-        ["Plus/Standard", "$3.99–$5.99/mo", "$11.99–$16.99/mo", "$48–$72", "$144–$204"],
-        ["Premium", "$5.99–$9.99/mo", "$14.99–$24.99/mo", "$72–$120", "$180–$300"],
-      ],
+      head: ["Plan", "36-month plan", "12-month plan", "Billed monthly", "Renews at"],
+      rows: serverlysRows,
     },
-    { type: "p", text: "The most important number in this table is Year 2+ cost. A shared hosting plan that advertises $2.99/month often costs $12.99/month at renewal — a 334% increase. Always check the renewal price before committing, and calculate your cost over 2–3 years rather than just the first billing period. For dated, sourced figures from six hosts, see [web hosting renewal prices, compared](/web-hosting-renewal-prices)." },
-    { type: "p", text: "**What is included:** 1–3 websites, 10–50GB storage, unmetered bandwidth, free SSL, email accounts. **What usually costs extra:** Automated backups ($1–$3/month), CDN ($5–$10/month), domain privacy ($10–$15/year), priority support ($5–$20/month)." },
-    { type: "h3", text: "Cloud Hosting: $3–$30/month" },
     {
-      type: "table",
-      head: ["Plan Tier", "Intro Price", "Renewal Price", "Annual Cost (Year 1)", "Annual Cost (Year 2+)"],
-      rows: [
-        ["Starter", "$2.91–$5.99/mo", "$5.99–$9.99/mo", "$35–$72", "$72–$120"],
-        ["Business", "$5.99–$14.99/mo", "$9.99–$19.99/mo", "$72–$180", "$120–$240"],
-        ["Pro", "$14.99–$29.99/mo", "$19.99–$39.99/mo", "$180–$360", "$240–$480"],
-      ],
+      type: "p",
+      text: "Every plan includes NVMe storage, cPanel, free SSL, daily backups, LiteSpeed caching and free migration, and 12, 24 and 36-month terms come with a free .com, .net, .org or .info domain for the first year. All plans and terms are on the [pricing page](/pricing).",
     },
-    { type: "p", text: "Cloud hosting renewal increases are typically 50–100%, much less aggressive than shared hosting. Many cloud providers offer flat pricing or small annual increases rather than the dramatic jumps seen in shared hosting. This makes cloud hosting more cost-predictable over multiple years." },
-    { type: "p", text: "**What is included:** NVMe storage, auto-scaling, free SSL, daily backups, CDN, staging environment, 1–unlimited websites. **What usually costs extra:** Dedicated IP ($2–$5/month), premium support ($10–$20/month for some providers)." },
+    { type: "h2", id: "pricing-by-hosting-type", text: "Pricing by hosting type, explained" },
+    { type: "h3", text: "Shared hosting" },
+    {
+      type: "p",
+      text: "Your site shares a server with other accounts. It is the cheapest entry point and enough for most brochure sites and blogs. Almost all of the industry's aggressive introductory pricing happens here, so always compare the renewal row, and calculate the cost over two or three years. **Usually included:** a control panel, free SSL, one or more sites. **Check:** whether backups and restores are included, and how many sites and mailboxes the entry plan allows.",
+    },
+    { type: "h3", text: "Cloud hosting" },
+    {
+      type: "p",
+      text: "Resources come from a cluster rather than one machine. Managed cloud plans with cPanel cost roughly the same as shared hosting at renewal and give more consistent performance. Our comparison of [cloud vs shared hosting](/blog/cloud-vs-shared-hosting) covers the differences.",
+    },
+    { type: "h3", text: "Managed WordPress hosting" },
+    {
+      type: "p",
+      text: "WordPress-specialist hosts charge a premium for platform-level caching, staging, expert support and handling updates for you. Entry plans at the specialists we checked start around $28 to $30 a month on annual billing, for one site with a set monthly visit allowance. Many general hosts also sell WordPress-tuned plans at shared or cloud prices; see [WordPress hosting vs web hosting](/blog/wordpress-hosting-vs-web-hosting).",
+    },
+    { type: "h3", text: "VPS hosting" },
+    {
+      type: "p",
+      text: "You get a guaranteed virtual machine with root access. Unmanaged servers are cheap, from $4 a month for the smallest DigitalOcean Droplet with 512 MiB of memory to $24 for 2 vCPUs and 4 GiB, but you maintain the software. A control panel is extra: [cPanel's own price list](https://cpanel.net/pricing/) showed $29.99 a month for its Solo licence on 13 December 2026, which can cost more than the server itself. Managed VPS plans fold in that licence and the admin work, and are priced accordingly.",
+    },
+    { type: "h3", text: "Dedicated servers" },
+    {
+      type: "p",
+      text: "A whole physical machine. Managed dedicated servers at the provider we checked start at $163.25 a month. Few small business sites need one; [shared, cloud, VPS or dedicated](/blog/shared-cloud-vps-or-dedicated) explains when it makes sense.",
+    },
+    { type: "h2", id: "hidden-costs-that-inflate-your-hosting-bill", text: "Hidden costs that inflate your hosting bill" },
+    { type: "p", text: "The plan price is rarely the whole bill. These are the extras to price before you compare hosts." },
+    { type: "h3", text: "1. Domain registration and renewal" },
+    {
+      type: "p",
+      text: "A \"free domain\" usually means free for the first year only. After that you pay the registrar's renewal price every year, typically $15 to $25 for a .com. Prices move with the registry's wholesale fee: Verisign raised the .com wholesale price from $10.26 to $10.97 a year on November 1, 2026 ([Domain Name Wire](https://domainnamewire.com/2026/04/23/breaking-verisign-raising-wholesale-com-prices/)). At Serverlys a .com is $17.95 for the first year and renews at $20.95, with free WHOIS privacy; some registrars charge for privacy separately.",
+    },
+    { type: "h3", text: "2. Email" },
+    {
+      type: "p",
+      text: "Not every hosting plan includes mailboxes, and many businesses prefer a separate service anyway. On 13 December 2026, [Google Workspace](https://workspace.google.com/pricing) Business Starter listed at $7 per user per month, and Microsoft raised Microsoft 365 Business Basic from $6 to $7 per user per month on July 1, 2026 ([Office Watch](https://office-watch.com/2026/microsoft-365-business-price-increase-2026/)). Serverlys [business email](/business-email) starts at $5.95 a month for two mailboxes, plus a one-time $2.95 setup fee. For a five-person team, that difference adds up; see [setting up business email](/blog/setup-business-email).",
+    },
+    { type: "h3", text: "3. SSL certificates" },
+    {
+      type: "p",
+      text: "A basic certificate should cost nothing: [Let's Encrypt](https://letsencrypt.org/how-it-works/) issues them free and most hosts install and renew them automatically. Paid organization-validated or extended-validation certificates exist, but they encrypt no better and most small business sites do not need them. See [SSL certificates explained](/blog/ssl-certificate-explained).",
+    },
+    { type: "h3", text: "4. Backups and restores" },
+    {
+      type: "p",
+      text: "Some hosts include daily backups; others sell them as an add-on, keep them only a few days, or charge to restore one. Ask three questions: how often, how long are they kept, and can I restore one myself for free? Our [website backup strategy](/blog/website-backup-strategy) explains what good looks like.",
+    },
+    { type: "h3", text: "5. Migration" },
+    {
+      type: "p",
+      text: "Moving an existing site can be free, limited to one site, or charged per site. If you are switching hosts, confirm what is included before you buy; [website migration cost](/blog/website-migration-cost) covers typical arrangements. Serverlys [migrates your site](/migrations) free.",
+    },
+    { type: "h3", text: "6. Setup fees, licences and taxes" },
+    {
+      type: "p",
+      text: "Watch for one-off setup fees on monthly billing, control-panel licences on VPS plans, paid CDN or security add-ons pre-ticked at checkout, and sales tax or VAT added on top of the advertised price depending on where you are.",
+    },
     {
       type: "callout",
-      title: "Serverlys Tip",
-      text: "Our [cloud hosting pricing](/pricing) is transparent — the renewal price is shown right on the pricing page, not hidden in terms of service. Every plan includes NVMe storage, daily backups, Cloudflare, free SSL and free migration.",
+      title: "A quick worked example",
+      text: "A shared plan advertised at $2.99 a month that renews at $17.99 costs $35.88 in the first year and $215.88 in the second. Add a .com renewal at about $20 and email for two people at $7 each per month ($168 a year), and year two is around $400, not $36. Run the same sum for every host you are considering.",
     },
-    { type: "h3", text: "VPS Hosting: $10–$100/month" },
-    {
-      type: "table",
-      head: ["Plan Tier", "Unmanaged", "Managed", "Resources"],
-      rows: [
-        ["Entry (1–2 vCPU, 2GB RAM)", "$10–$20/mo", "$25–$50/mo", "30–50GB NVMe"],
-        ["Mid (2–4 vCPU, 4–8GB RAM)", "$20–$40/mo", "$50–$80/mo", "80–160GB NVMe"],
-        ["High (4–8 vCPU, 16–32GB RAM)", "$40–$80/mo", "$80–$150/mo", "200–400GB NVMe"],
-      ],
-    },
-    { type: "p", text: "VPS pricing is generally more stable than shared or cloud hosting. There is less discounting on introductory rates, so the renewal price is usually similar to what you paid initially. The main cost variable is managed vs. unmanaged: managed VPS hosting costs $15–$70/month more but saves you 5–15 hours of system administration time per month." },
-    { type: "h3", text: "Dedicated Hosting: $80–$500+/month" },
-    {
-      type: "table",
-      head: ["Configuration", "Unmanaged", "Managed"],
-      rows: [
-        ["Entry (4-core, 16GB RAM, 500GB)", "$80–$120/mo", "$150–$250/mo"],
-        ["Mid (8-core, 32GB RAM, 1TB)", "$150–$250/mo", "$250–$400/mo"],
-        ["High (16-core, 64GB+ RAM, 2TB+)", "$250–$500/mo", "$400–$800/mo"],
-      ],
-    },
-    { type: "p", text: "Dedicated hosting is rarely needed for standard websites. It makes sense for high-traffic ecommerce stores processing millions of dollars monthly, SaaS platforms with thousands of concurrent users, or businesses with strict compliance requirements that mandate physical server isolation." },
-    { type: "h3", text: "Managed WordPress Hosting: $5–$60/month" },
-    {
-      type: "table",
-      head: ["Plan Tier", "Price Range", "Sites Included", "Monthly Visitors"],
-      rows: [
-        ["Personal", "$5–$15/mo", "1 site", "25,000–50,000"],
-        ["Business", "$15–$30/mo", "3–5 sites", "100,000–200,000"],
-        ["Agency", "$30–$60/mo", "10–25 sites", "400,000+"],
-      ],
-    },
-    { type: "p", text: "Managed WordPress hosting bundles server management with WordPress-specific optimizations. The premium over standard cloud hosting is $5–$20/month, which covers automatic WordPress updates, plugin management, WordPress-specific caching, and expert WordPress support." },
-    { type: "h2", id: "hidden-costs-that-inflate-your-hosting-bill", text: "Hidden Costs That Inflate Your Hosting Bill" },
-    { type: "p", text: "The advertised price is never the full price. Here are the most common hidden costs and how much they add to your monthly bill:" },
-    { type: "h3", text: "1. Domain Registration and Renewal" },
-    { type: "p", text: "Many hosts offer a \"free\" domain for the first year, then charge $15–$20/year at renewal. Some charge domain privacy protection as an additional $10–$15/year fee. Budget $15–$35/year for a .com domain with privacy protection." },
-    { type: "h3", text: "2. SSL Certificates" },
-    { type: "p", text: "Basic SSL (Let's Encrypt) should always be free. If your host charges for it, switch providers. However, some hosts upsell \"premium\" SSL certificates ($50–$200/year) that are unnecessary for most websites. A free Let's Encrypt certificate provides the same encryption level." },
-    { type: "h3", text: "3. Backup Services" },
-    { type: "p", text: "Automated daily backups should be included. Some providers charge $1–$3/month for this essential feature. Over a year, that is an extra $12–$36 that could have been avoided by choosing a provider that includes backups." },
-    { type: "h3", text: "4. Email Hosting" },
-    { type: "p", text: "Not all hosting plans include email. If yours does not, you will need Google Workspace ($7/user/month), Microsoft 365 ($6/user/month), or Zoho Mail (free for up to 5 users). For a team of 5, that is $0–$35/month in additional email costs." },
-    { type: "h3", text: "5. CDN Services" },
-    { type: "p", text: "A Content Delivery Network is critical for performance, especially with international audiences. Some hosts include CDN free; others charge $5–$15/month. Alternatively, Cloudflare's free plan provides basic CDN functionality at no cost." },
-    { type: "h3", text: "6. Migration Fees" },
-    { type: "p", text: "Switching hosts should be free. Some providers charge $50–$200 for migration. Others offer \"free migration\" but only for a limited number of sites or within a specific timeframe. Check the migration policy before choosing a host." },
-    { type: "quote", text: "The cheapest hosting plan is almost never the cheapest total cost. A $2/month plan with $3/month backups, $10/month CDN, and a $15/year domain renewal costs more than a $10/month plan that includes everything." },
-    { type: "h2", id: "how-to-calculate-your-true-hosting-cost", text: "How to Calculate Your True Hosting Cost" },
-    { type: "p", text: "Use this formula to compare providers accurately:" },
+    { type: "h2", id: "how-to-calculate-your-true-hosting-cost", text: "How to calculate your true hosting cost" },
     {
       type: "ol",
       items: [
-        "Start with the **renewal price**, not the introductory price. You will pay the renewal rate for most of your hosting lifetime.",
-        "Add the cost of any **add-ons you need**: backups, CDN, email, domain privacy, premium support.",
-        "Multiply by 12 to get the **true annual cost**.",
-        "Add **domain registration** and any one-time fees (migration, setup).",
-        "Compare this number across providers, not the advertised monthly rate.",
+        "**Start with the renewal price,** not the introductory price. You will pay it for most of the time you stay.",
+        "**Note the term you must prepay** to get the advertised price, and what leaving early would cost under the refund policy.",
+        "**Add the extras you need:** backups, email, domain renewal, privacy, control panel, CDN.",
+        "**Add one-off costs:** setup fees and migration.",
+        "**Total it over three years** and compare that number across hosts, not the monthly headline.",
       ],
     },
-    { type: "p", text: "Here is an example comparison:" },
     {
-      type: "table",
-      head: ["Cost Item", "Provider A (Shared)", "Provider B (Cloud)"],
-      rows: [
-        ["Advertised price", "$2.99/mo", "$5.99/mo"],
-        ["Renewal price", "$12.99/mo", "$8.99/mo"],
-        ["Backups", "$2/mo extra", "Included"],
-        ["CDN", "$5/mo extra", "Included"],
-        ["Domain", "$17/yr", "Free"],
-        ["**Year 2 annual cost**", "**$257/yr**", "**$108/yr**"],
-      ],
+      type: "p",
+      text: "Our guide to [reading hosting renewal pricing](/blog/how-to-read-hosting-renewal-pricing) walks through the small print line by line, including how \"per month\" prices are calculated on multi-year terms.",
     },
-    { type: "p", text: "Provider A looks cheaper at first glance ($2.99 vs. $5.99), but Provider B costs $149 less per year after the introductory period ends. This is why renewal pricing matters more than introductory pricing." },
+    { type: "h2", id: "web-hosting-cost-per-year", text: "Web hosting cost per year" },
     {
-      type: "callout",
-      title: "Serverlys Tip",
-      text: "We believe in transparent pricing. Our [pricing page](/pricing) shows what every plan renews at next to today's price, with daily backups, Cloudflare, SSL and free migration included — no surprise add-ons.",
+      type: "p",
+      text: "Monthly prices hide the real bill, so it helps to think in years. Using the renewal prices above plus a domain, a realistic yearly budget looks like this:",
     },
-    { type: "h2", id: "web-hosting-cost-per-year", text: "Web Hosting Cost per Year" },
-    { type: "p", text: "Monthly prices hide the real bill, so it helps to think in years. A realistic yearly hosting budget, including the renewal price and a domain:" },
     {
       type: "table",
       head: ["Type of site", "Hosting per year", "Domain per year", "Realistic total per year"],
       rows: [
-        ["Personal site or blog", "$36–$150", "$10–$20", "$46–$170"],
-        ["Small business website", "$90–$300", "$10–$20", "$100–$320"],
-        ["Online store (WooCommerce)", "$180–$600", "$10–$20", "$190–$620"],
-        ["High-traffic site or app", "$600–$2,400+", "$10–$20", "$610–$2,420+"],
+        ["Personal site or blog", "$60–$220", "$15–$25", "$75–$245"],
+        ["Small business website", "$59–$312", "$15–$25", "$74–$337"],
+        ["Online store (WooCommerce)", "$59–$420", "$15–$25", "$74–$445"],
+        ["Custom app on a VPS", "$70–$580 plus admin time", "$15–$25", "$85–$605+"],
       ],
     },
-    { type: "p", text: "Two things move the yearly number more than anything else: the **renewal price** (year two onwards is where cheap plans get expensive) and **add-ons** you have to buy separately, such as backups, a CDN or email. If you want someone else to handle updates, security and backups for you, see what [managed hosting pricing](/managed-hosting) looks like — it usually costs only a few dollars more per month than unmanaged cloud hosting." },
-    { type: "h2", id: "how-to-save-money-on-hosting", text: "How to Save Money on Hosting" },
-    { type: "h3", text: "1. Pay Annually Instead of Monthly" },
-    { type: "p", text: "Most providers offer 20–40% discounts for annual billing compared to month-to-month. If you are committed to a host, annual billing saves $20–$100/year depending on the plan." },
-    { type: "h3", text: "2. Use Providers That Include Add-Ons" },
-    { type: "p", text: "Choose hosts that include backups, CDN, SSL, and email in the base price. Paying for these separately adds $10–$30/month to your bill — money that is better spent on a higher-tier plan with everything included." },
-    { type: "h3", text: "3. Avoid Long-Term Lock-Ins on First Purchase" },
-    { type: "p", text: "Some providers require a 36-month commitment to get the lowest introductory price. If you are unhappy with the service after 6 months, you are stuck. Start with a 12-month plan or month-to-month to test the provider, then commit to a longer term if satisfied." },
-    { type: "h3", text: "4. Skip Unnecessary Upsells" },
-    { type: "p", text: "During checkout, hosting providers often push security add-ons ($5–$15/month), SEO tools ($5/month), and site builders ($3–$5/month). Most of these are available for free through WordPress plugins or third-party services. Only add what you genuinely need." },
-    { type: "h3", text: "5. Consider the Total Cost of Ownership" },
-    { type: "p", text: "Cheap hosting that causes slow page loads, frequent downtime, or poor support costs your business money indirectly. A site that loads 2 seconds slower can lose 7% of conversions. For an ecommerce store doing $10,000/month, that is $700/month in lost revenue — far more than the $10–$20 difference between cheap and quality hosting." },
-    { type: "h2", id: "frequently-asked-questions", text: "Frequently Asked Questions" },
-    { type: "h3", text: "What is the cheapest web hosting available in 2026?" },
-    { type: "p", text: "The absolute cheapest hosting available is around $1–$2/month from budget providers. However, at this price point, you get limited storage, outdated hardware, slow support, and aggressive renewal pricing. The sweet spot for budget hosting that does not compromise on essentials is $3–$5/month for cloud hosting." },
-    { type: "h3", text: "Why does hosting renewal cost so much more than the introductory price?" },
-    { type: "p", text: "Hosting providers use introductory pricing as a customer acquisition tool. They sell hosting below cost to attract new customers, then make their profit on renewals. This is an industry-wide practice, though the size of the increase varies. Some providers increase prices by 50%; others increase by 300–400%. Always check renewal pricing before signing up." },
+    {
+      type: "p",
+      text: "Email is extra in every row if your plan does not include it. If you would rather someone else handled updates, security and backups, see what [managed hosting](/managed-hosting) includes.",
+    },
+    { type: "h2", id: "what-to-expect-in-2027", text: "What to expect in 2027" },
+    {
+      type: "p",
+      text: "Nobody can tell you 2027 hosting prices yet, and any article that does is guessing. Here is what is known, and what we expect, kept separate:",
+    },
+    {
+      type: "ul",
+      items: [
+        "**Known:** Verisign announced a .net wholesale increase from $10.91 to $12.00 a year, effective March 1, 2027 ([Domain Name Wire](https://domainnamewire.com/2026/08/27/verisign-announces-net-price-increase/)). Expect .net renewal prices at registrars to rise around then.",
+        "**Known:** the .com wholesale price rose to $10.97 on November 1, 2026, and Verisign's registry agreement permits further increases in later years. Whether it uses them is not known.",
+        "**Expectation:** introductory pricing on shared hosting will continue. It has been the industry's standard model for years, so plan around renewal prices rather than hoping for flat pricing.",
+        "**Expectation:** email suites keep creeping up as vendors bundle AI features, as Microsoft did in July 2026. Check per-user prices at renewal.",
+      ],
+    },
+    { type: "h2", id: "how-to-save-money-on-hosting", text: "How to save money on hosting" },
+    {
+      type: "ul",
+      items: [
+        "**Pay for a longer term only with a host you trust,** and only if the renewal is also reasonable. Test with a money-back window first.",
+        "**Choose a plan that includes backups, SSL and migration** rather than adding them one by one.",
+        "**Skip pre-ticked upsells** at checkout unless you know you need them.",
+        "**Buy the plan you need now.** Most hosts let you upgrade without moving the site.",
+        "**Keep your domain renewing automatically** so you never pay a redemption fee to get it back.",
+      ],
+    },
+    { type: "h2", id: "faq", text: "Frequently asked questions" },
+    { type: "h3", text: "How much should a small business pay for web hosting?" },
+    {
+      type: "p",
+      text: "Most small business websites are well served by shared or cloud hosting costing roughly $5 to $25 a month at regular prices, or about $60 to $300 a year, plus a domain. Online stores and busy sites may need more memory and cost more.",
+    },
+    { type: "h3", text: "Why is the renewal price higher than the advertised price?" },
+    {
+      type: "p",
+      text: "Many hosts discount the first term, often in exchange for paying one to four years upfront, and charge their regular price at renewal. Always compare renewal prices and total cost over several years, not the headline.",
+    },
+    { type: "h3", text: "Is web hosting a monthly or yearly cost?" },
+    {
+      type: "p",
+      text: "Either. Most hosts offer monthly billing and longer terms of 12 to 48 months; longer terms are usually cheaper per month but paid upfront. Check what each term renews at before choosing.",
+    },
+    { type: "h3", text: "Will web hosting prices go up in 2027?" },
+    {
+      type: "p",
+      text: "No 2027 hosting price list exists yet, so nobody can say for certain. What is known is that .net wholesale domain prices rise on March 1, 2027, which will push some domain renewals up; hosting prices themselves depend on each provider.",
+    },
     { type: "h3", text: "Is free web hosting worth it?" },
-    { type: "p", text: "Free hosting exists, but it comes with severe limitations: ads on your site, no custom domain, minimal storage, no support, and no security guarantees. For a personal experiment or test site, free hosting is fine. For any business, professional project, or site you want people to actually visit, free hosting is not worth the trade-offs." },
-    { type: "h3", text: "How much should a small business spend on hosting?" },
-    { type: "p", text: "Most small businesses should budget $5–$25/month ($60–$300/year) for quality cloud hosting. This covers NVMe storage, daily backups, SSL, CDN, and reliable support. Ecommerce businesses processing significant revenue should budget $15–$50/month for managed cloud hosting with better performance and support." },
-    { type: "h3", text: "Is it cheaper to host a website myself?" },
-    { type: "p", text: "Self-hosting on a home server or personal VPS is technically possible but almost never cost-effective for business websites. When you factor in electricity, hardware depreciation, internet bandwidth, security management time, and the risk of downtime, professional hosting is cheaper and more reliable. Self-hosting is only practical for developers running personal projects or learning server administration." },
+    {
+      type: "p",
+      text: "For an experiment, maybe. Free hosting usually comes with ads, no custom domain, tight limits and little support, which makes it a poor fit for a business website that customers need to trust.",
+    },
+    { type: "h2", id: "next-steps", text: "Next steps" },
+    {
+      type: "p",
+      text: "Write down the renewal price, required term and extras for each host you are considering, and total them over three years. To include Serverlys in that comparison, see the [cloud hosting plans](/hosting), which renew at the price you pay, or compare sourced figures from other hosts on [web hosting renewal prices](/web-hosting-renewal-prices).",
+    },
   ],
 };

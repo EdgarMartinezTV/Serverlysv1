@@ -1,3 +1,9 @@
+import { SCENES_B1 } from "./scenes-b1.mjs";
+import { SCENES_B2 } from "./scenes-b2.mjs";
+import { SCENES_B3 } from "./scenes-b3.mjs";
+import { SCENES_B4 } from "./scenes-b4.mjs";
+import { SCENES_B5 } from "./scenes-b5.mjs";
+import { SCENES_B6 } from "./scenes-b6.mjs";
 import { PHOTO, TICK, X, RING, browser, appwin, float, side, chart, page } from "./lib.mjs";
 
 const MAIN = "left:64px;top:84px;width:920px;height:760px";
@@ -622,6 +628,8 @@ export const SCENES = {
     </div></div>`, MAIN)}
     ${float(`<div class="lab">Refund policy page</div>${checklist([["Window + start date", 1], ["Items that can't return", 1], ["Who pays shipping", 1], ["Linked at checkout", 0]])}`, "right:40px;top:540px;width:340px")}`],
 };
+
+Object.assign(SCENES, SCENES_B1, SCENES_B2, SCENES_B3, SCENES_B4, SCENES_B5, SCENES_B6);
 
 export const render = (slug) => {
   const [tone, html] = SCENES[slug];

@@ -1,223 +1,259 @@
 import type { Article } from "../types";
 
+/**
+ * Rewritten 2026-12-13 (slug kept: it already ranks).
+ *
+ * Sources (checked 2026-12-13):
+ *   - Serverlys email plans: src/app/(en)/business-email/page.tsx PLANS and
+ *     the email-plans capture: Email Essentials $5.95/mo (2 accounts, 35 GB),
+ *     Business Plus $7.95/mo (5 accounts, 45 GB), Enterprise Pro $14.95/mo
+ *     (20 accounts, 60 GB), billed monthly, one-time $2.95 setup fee; webmail,
+ *     IMAP 993, POP3 995, SMTP 465/587 on mail.serverlys.com, TLS.
+ *   - Hosting + cPanel mailboxes: the create-an-email-account tutorial says
+ *     "Every Serverlys hosting plan can create these inboxes"; FREE cPanel is
+ *     on the plan card. No mailbox count or storage is claimed for hosting.
+ *   - Google Workspace: workspace.google.com/pricing, Business Starter $7,
+ *     Standard $14, Plus $22 per user/month with annual commitment (the page
+ *     also advertised a new-customer promotion, not quoted here).
+ *   - Microsoft 365: list prices rose July 1, 2026 (Microsoft licensing FAQ;
+ *     The Register, Office Watch, Red River): Business Basic $7, Standard
+ *     $14, Premium $22 per user/month, annual commitment. microsoft.com
+ *     refused automated fetches, so the article says "around" and links it.
+ *   - Gmail / Yahoo sender rules: support.google.com/a/answer/81126 and
+ *     senders.yahooinc.com/best-practices (all senders SPF or DKIM, PTR, TLS,
+ *     spam rate under 0.3%; 5,000+/day to Gmail: SPF + DKIM + DMARC p=none or
+ *     stricter, alignment, one-click unsubscribe; Yahoo: honor unsubscribes
+ *     within 2 days).
+ *   - Gmail ending POP "Check mail from other accounts" and Gmailify:
+ *     support.google.com/mail/answer/16604719.
+ * The old version's "$60–$180/year per user" saving was dropped (stale).
+ */
 export const article: Article = {
   slug: "setup-business-email",
-  title: "How to Set Up a Professional Business Email Address",
-  description: "Learn how to set up a professional business email address using your own domain. Step-by-step guide covering cPanel email setup, DNS records, and email clients.",
+  title: "How to Create a Professional Business Email",
+  seoTitle: "How to Create a Professional Business Email (2026)",
+  description:
+    "Create a professional business email on your own domain: compare the options and prices, set it up step by step, add SPF, DKIM and DMARC, and pick good names.",
   category: "Getting started",
   published: "2026-07-18",
+  updated: "2026-12-13",
   body: [
-    { type: "p", text: "Sending business emails from a `@gmail.com` or `@yahoo.com` address undermines your credibility before you even say hello. A professional email address like `contact@yourcompany.com` tells customers, partners, and vendors that you are a legitimate operation — not a side hustle run from a kitchen table." },
-    { type: "p", text: "The good news: setting up a professional business email is easier than you think and costs nothing extra if your hosting plan includes email (which most do). This tutorial will walk you through the entire process, from creating your first email account to configuring it on your phone and desktop." },
-    { type: "h2", id: "why-you-need-a-business-email-address", text: "Why You Need a Business Email Address" },
-    { type: "p", text: "Before we get into the how, let us briefly cover the why. A professional email address delivers several concrete business advantages:" },
+    {
+      type: "p",
+      text: "A professional business email is an address on your own domain, like `hello@yourbusiness.com`, instead of a free `@gmail.com` or `@yahoo.com` address. Customers trust it more, it matches your website, and the address belongs to your business rather than to whoever happened to create a free account years ago.",
+    },
+    {
+      type: "p",
+      text: "Setting one up takes about half an hour. You need a domain, a provider to host the mailboxes, and a few DNS records so your messages reach the inbox instead of spam. This guide compares the main options and prices as of December 2026, walks through setup step by step, and covers the authentication rules Gmail and Yahoo now enforce.",
+    },
+    {
+      type: "callout",
+      title: "The short version",
+      text: "Register a domain if you do not have one. Choose where your mailboxes live: the email included with cPanel hosting, a dedicated business email plan, or Google Workspace or Microsoft 365 if you want their office apps. Create the mailbox, point your domain's MX records at the provider, and publish SPF, DKIM and DMARC records. Then add the account to your phone and computer, and use clear, consistent names such as `firstname@` for people and `hello@` or `support@` for shared roles.",
+    },
+    { type: "h2", id: "why-business-email", text: "Why a business email on your own domain matters" },
     {
       type: "ul",
       items: [
-        "**Credibility and trust.** Would you hand your credit card number to someone emailing from `bestbiz2024@hotmail.com`? Neither would your customers.",
-        "**Brand consistency.** Every email you send reinforces your brand name. Over time, `@yourcompany.com` becomes recognizable in your customers' inboxes.",
-        "**Team scalability.** You can create `sales@`, `support@`, `info@`, and individual employee addresses all under your domain.",
-        "**Better deliverability.** Emails from custom domains with proper authentication (SPF, DKIM, DMARC) are less likely to land in spam folders.",
-        "**Ownership and control.** You own the address. If an employee leaves, you can reassign or archive their account without losing business correspondence.",
+        "**Trust.** People are more willing to open an invoice, quote or password reset from `accounts@yourbusiness.com` than from a random free address.",
+        "**Brand.** Every email repeats your domain name, which is also your website address.",
+        "**Control.** The business owns the domain, so it owns the addresses. When someone leaves, you can reset their mailbox or redirect it, rather than losing their customer conversations.",
+        "**Deliverability.** With proper authentication (SPF, DKIM and DMARC), mail from your own domain is easier for Gmail, Outlook and Yahoo to verify, which helps it land in the inbox.",
+        "**Room to grow.** You can add `sales@`, `support@` and a mailbox for each new hire under the same domain.",
       ],
     },
-    { type: "h2", id: "what-you-need-before-starting", text: "What You Need Before Starting" },
-    { type: "p", text: "To set up a business email, you will need:" },
+    { type: "h2", id: "what-you-need", text: "What you need before you start" },
     {
       type: "ol",
       items: [
-        "**A registered domain name** (e.g., `yourcompany.com`). If you do not have one yet, [register one through Serverlys](/register-domain).",
-        "**A hosting plan that includes email hosting.** All [Serverlys cloud hosting plans](/cloud-hosting) include email at no additional cost.",
-        "**Access to your cPanel dashboard.** You received login credentials in your hosting welcome email.",
+        "**A domain name.** If you do not have one yet, [register a domain](/register-domain) first. Our guide on [choosing a domain name](/blog/how-to-choose-a-domain-name) helps you pick one that works for email too: short, easy to spell aloud and without hyphens.",
+        "**An email provider.** Compared in the next section.",
+        "**Access to your domain's DNS,** usually at your registrar or in your hosting control panel, so you can add the records that route and authenticate your mail.",
       ],
     },
-    { type: "h2", id: "step-1-create-an-email-account-in-cpanel", text: "Step 1: Create an Email Account in cPanel" },
-    { type: "p", text: "This is the core step where you actually create the email address. It takes about two minutes." },
+    { type: "h2", id: "options", text: "Your options compared (prices as of December 2026)" },
     {
-      type: "ol",
-      items: [
-        "Log in to your [cPanel dashboard](/blog/cpanel-beginners-guide). You can access it at `yourdomain.com/cpanel` or through the link in your hosting welcome email.",
-        "Scroll to the **Email** section and click **Email Accounts**.",
-        "Click the **Create** button.",
-        "Fill in the form:",
-        "— **Domain:** Select your domain from the dropdown (e.g., `yourcompany.com`).",
-        "— **Username:** Enter the part before the @ sign. Common choices: `info`, `hello`, `contact`, `yourname`.",
-        "— **Password:** Generate a strong password (16+ characters) using the built-in generator or create your own.",
-        "— **Storage Space:** Set a mailbox quota. 1 GB is a good starting point for most accounts. You can increase it later.",
-        "Click **Create** to finish.",
-      ],
+      type: "p",
+      text: "There are four common ways to host business email. The right one depends on how many people need mailboxes and whether you want a full office suite.",
     },
-    { type: "p", text: "Your email address is now active. You can immediately start sending and receiving emails." },
-    {
-      type: "callout",
-      title: "Recommended Email Addresses",
-      text: "Start with these common business emails: `info@` for general inquiries, `support@` for customer service, `sales@` for sales inquiries, and `firstname@` for individual team members.",
-    },
-    { type: "h2", id: "step-2-access-your-email-via-webmail", text: "Step 2: Access Your Email via Webmail" },
-    { type: "p", text: "The fastest way to start using your new email is through webmail, which runs directly in your browser with no software to install." },
-    {
-      type: "ol",
-      items: [
-        "Navigate to `yourdomain.com/webmail` in your browser.",
-        "Enter your full email address (e.g., `info@yourcompany.com`) and the password you set in Step 1.",
-        "Choose a webmail application. Most cPanel hosts offer Roundcube (clean and simple) and Horde (more features). Roundcube is recommended for most users.",
-        "You are now in your inbox. Send a test email to your personal address to confirm it is working.",
-      ],
-    },
-    { type: "h2", id: "step-3-set-up-email-authentication-spf-dkim-dmarc", text: "Step 3: Set Up Email Authentication (SPF, DKIM, DMARC)" },
-    { type: "p", text: "Email authentication prevents your messages from being flagged as spam and stops others from sending emails pretending to be you. These are DNS records that tell receiving mail servers your emails are legitimate." },
-    { type: "h3", text: "SPF (Sender Policy Framework)" },
-    { type: "p", text: "SPF specifies which servers are allowed to send email on behalf of your domain." },
-    {
-      type: "ol",
-      items: [
-        "In cPanel, go to **Zone Editor** (under the Domains section).",
-        "Click **Manage** next to your domain.",
-        "Look for an existing TXT record that starts with `v=spf1`. If one exists, cPanel likely created it automatically.",
-        "If not, click **Add Record** and create a TXT record with this value:",
-      ],
-    },
-    { type: "code", code: "v=spf1 +a +mx +ip4:YOUR_SERVER_IP ~all" },
-    { type: "p", text: "Replace `YOUR_SERVER_IP` with your hosting server's IP address (found in cPanel under Server Information)." },
-    { type: "h3", text: "DKIM (DomainKeys Identified Mail)" },
-    { type: "p", text: "DKIM adds a digital signature to your outgoing emails that proves they were not tampered with in transit." },
-    {
-      type: "ol",
-      items: [
-        "In cPanel, go to **Email Deliverability** (under the Email section).",
-        "Find your domain in the list. If the DKIM status shows a warning, click **Manage**.",
-        "Click **Install the suggested record** to automatically add the DKIM DNS entry.",
-        "Wait 15–30 minutes for the record to propagate.",
-      ],
-    },
-    { type: "h3", text: "DMARC (Domain-based Message Authentication)" },
-    { type: "p", text: "DMARC tells receiving servers what to do when an email fails SPF or DKIM checks." },
-    {
-      type: "ol",
-      items: [
-        "In Zone Editor, click **Add Record**.",
-        "Create a TXT record with the name `_dmarc.yourdomain.com` and this value:",
-      ],
-    },
-    { type: "code", code: "v=DMARC1; p=quarantine; rua=mailto:info@yourdomain.com" },
-    { type: "p", text: "This tells mail servers to quarantine (send to spam) any emails that fail authentication checks, and send reports to your email address." },
-    {
-      type: "callout",
-      title: "Why this matters",
-      text: "In 2026, Google and Microsoft require proper email authentication. Without SPF, DKIM, and DMARC, your business emails are significantly more likely to be marked as spam. Take 10 minutes to set these up now and save yourself months of deliverability headaches later.",
-    },
-    { type: "h2", id: "step-4-connect-your-email-to-gmail-sendreceive", text: "Step 4: Connect Your Email to Gmail (Send/Receive)" },
-    { type: "p", text: "If you prefer using Gmail's interface but want to send and receive from your business address, you can connect them. This is a popular option for small business owners who are already comfortable with Gmail." },
-    {
-      type: "ol",
-      items: [
-        "Open Gmail and click the gear icon → **See all settings**.",
-        "Go to the **Accounts and Import** tab.",
-        "Under \"Check mail from other accounts,\" click **Add a mail account**.",
-        "Enter your business email address and click **Next**.",
-        "Select **Import emails from my other account (POP3)** and click **Next**.",
-        "Enter your email settings:",
-        "— **Username:** Your full email address (e.g., `info@yourcompany.com`).",
-        "— **Password:** The password you set in cPanel.",
-        "— **POP Server:** `mail.yourdomain.com`",
-        "— **Port:** `995`",
-        "— Check **Always use a secure connection (SSL)**.",
-        "Click **Add Account**.",
-        "Gmail will ask if you want to send mail as this address. Select **Yes** and follow the SMTP setup:",
-        "— **SMTP Server:** `mail.yourdomain.com`",
-        "— **Port:** `465`",
-        "— **Username:** Your full email address.",
-        "— **Password:** Same password.",
-        "— Select **Secured connection using SSL**.",
-        "Gmail will send a verification code to your business email. Check webmail, copy the code, and paste it in Gmail to confirm.",
-      ],
-    },
-    { type: "h2", id: "step-5-connect-your-email-to-outlook-or-apple-mail", text: "Step 5: Connect Your Email to Outlook or Apple Mail" },
-    { type: "p", text: "Desktop and mobile email clients provide a more polished experience for daily use. Here are the settings you need for any email client:" },
-    { type: "h3", text: "Incoming Mail (IMAP) Settings" },
     {
       type: "table",
-      head: ["Setting", "Value"],
+      head: ["Option", "Price (Dec 2026)", "Best for", "Things to know"],
       rows: [
-        ["Server", "`mail.yourdomain.com`"],
-        ["Port", "993 (SSL) or 143 (STARTTLS)"],
-        ["Security", "SSL/TLS"],
+        ["Email included with cPanel hosting", "Part of your hosting plan", "Solo owners and small teams who already have hosting", "Mail shares the server with your website; you manage it in cPanel"],
+        ["Serverlys business email", "From $5.95/month for 2 mailboxes (one-time $2.95 setup)", "Small teams who want email on its own plan, priced per plan rather than per user", "Webmail, IMAP, POP3 and SMTP; works with Outlook, Apple Mail, iPhone and Android"],
+        ["[Google Workspace](https://workspace.google.com/pricing)", "Business Starter $7 per user/month with an annual commitment", "Teams that live in Gmail, Google Drive, Docs and Meet", "Priced per user; flexible monthly billing costs more than the annual price"],
+        ["Microsoft 365", "Business Basic around $7 per user/month with an annual commitment, after Microsoft's July 2026 price change", "Teams that use Outlook, Word, Excel and Teams", "Priced per user; see Microsoft's [2026 pricing FAQ](https://www.microsoft.com/en-us/licensing/news/2026-M365-Packaging-Pricing-Updates-FAQ) and its site for current rates"],
+      ],
+    },
+    {
+      type: "p",
+      text: "The cost difference grows with your team. Per-user suites charge for every mailbox, while a plan with a fixed number of mailboxes costs the same whether you use two or five. On the other hand, if your team needs shared documents, video meetings and an office suite, Google Workspace or Microsoft 365 bundles all of that with the email.",
+    },
+    { type: "h3", text: "Serverlys business email plans" },
+    {
+      type: "p",
+      text: "Our own email plans all run on the same mail server with the same features; they differ only in the number of mailboxes and storage. **Email Essentials** is $5.95/month for 2 email accounts and 35 GB, **Business Plus** is $7.95/month for 5 accounts and 45 GB, and **Enterprise Pro** is $14.95/month for 20 accounts and 60 GB. Each is billed monthly with a one-time $2.95 setup fee, and includes webmail, IMAP, POP3 and SMTP over encrypted TLS connections.",
+    },
+    {
+      type: "image",
+      src: "/blog/plans/email-plans.webp",
+      alt: "Serverlys business email plans: Email Essentials at $5.95 a month with 2 email accounts and 35 GB, Business Plus at $7.95 a month with 5 accounts and 45 GB, and Enterprise Pro at $14.95 a month with 20 accounts and 60 GB, each billed monthly with a one-time $2.95 setup fee",
+      w: 1408,
+      h: 2149,
+      caption: "Serverlys business email plans as shown on [serverlys.com/business-email](/business-email), December 2026. Prices in USD; check the page for current pricing.",
+      href: "/business-email",
+    },
+    { type: "h2", id: "step-by-step", text: "How to set up your business email, step by step" },
+    {
+      type: "p",
+      text: "These steps use cPanel, which is what Serverlys hosting uses and what most hosting companies offer. With Google Workspace or Microsoft 365 the order is the same, but you create mailboxes in their admin console instead.",
+    },
+    { type: "h3", text: "Step 1: Create the mailbox" },
+    {
+      type: "ol",
+      items: [
+        "Log in to cPanel (our [cPanel beginner's guide](/blog/cpanel-beginners-guide) shows where to find it).",
+        "In the **Email** section, click **Email Accounts**, then **+ Create**.",
+        "Choose your domain, type the part before the @ (for example `hello`), and set a strong password, ideally generated and stored in a password manager.",
+        "Set a storage limit for the mailbox, or leave it unrestricted if your plan allows, and click **Create**.",
+      ],
+    },
+    {
+      type: "p",
+      text: "Our tutorial on how to [create an email account](/tutorials/create-an-email-account) shows each screen and how to add the mailbox to your phone.",
+    },
+    { type: "h3", text: "Step 2: Make sure your domain's mail goes to the right place" },
+    {
+      type: "p",
+      text: "MX records tell the world which server receives email for your domain. If your domain uses your host's nameservers and your mail lives on that host, the MX record is usually set up for you. If you use Google Workspace, Microsoft 365 or a separate email plan, replace the MX records with the ones your provider gives you, and remove the old ones so mail does not split between two places. Our [Google Workspace or Microsoft 365 tutorial](/tutorials/connect-google-workspace-or-microsoft-365) covers that switch.",
+    },
+    { type: "h3", text: "Step 3: Read and send mail in webmail" },
+    {
+      type: "p",
+      text: "Before setting up any apps, sign in to webmail (on cPanel hosting, usually at `yourdomain.com/webmail`) with the full email address and its password. Send a test message to a personal address and reply to it. If both directions work, the mailbox is live.",
+    },
+    { type: "h3", text: "Step 4: Add the account to your phone and computer" },
+    {
+      type: "p",
+      text: "Use **IMAP** rather than POP3, so the same messages and folders appear on every device. In cPanel, **Email Accounts** then **Connect Devices** shows the exact server names and ports for your mailbox. On Serverlys email plans, the server is `mail.serverlys.com`, with IMAP on port 993 and SMTP on 465 or 587, all encrypted.",
+    },
+    {
+      type: "table",
+      head: ["Setting", "Typical value"],
+      rows: [
         ["Username", "Your full email address"],
+        ["Incoming (IMAP)", "The mail server shown in Connect Devices, port 993, SSL/TLS"],
+        ["Outgoing (SMTP)", "The same server, port 465 (SSL/TLS) or 587 (STARTTLS), authentication on"],
+        ["Password", "The mailbox password you set in step 1"],
       ],
     },
-    { type: "h3", text: "Outgoing Mail (SMTP) Settings" },
+    {
+      type: "p",
+      text: "If you want your business mail inside the Gmail app, add it as an IMAP account in the Gmail mobile app. Google is [ending the POP \"Check mail from other accounts\" feature and Gmailify in Gmail on the web](https://support.google.com/mail/answer/16604719), so do not build your setup around them; forwarding or a proper mail app is more future-proof.",
+    },
+    { type: "h3", text: "Step 5: Add forwarders and shared addresses" },
+    {
+      type: "p",
+      text: "Not every address needs its own mailbox. A forwarder sends mail for `info@` or `billing@` to one or more existing inboxes, which saves mailbox slots on plans with a fixed number. Our tutorial to [set up email forwarding](/tutorials/set-up-email-forwarding) walks through it.",
+    },
+    { type: "h2", id: "authentication", text: "Set up SPF, DKIM and DMARC so you land in the inbox" },
+    {
+      type: "p",
+      text: "These three DNS records prove that mail claiming to come from your domain really does. Without them, your messages are more likely to go to spam, and anyone can send email that looks like it came from you. Our [SPF, DKIM and DMARC guide](/blog/email-security-spf-dkim-dmarc) explains them in depth; here is what each does.",
+    },
     {
       type: "table",
-      head: ["Setting", "Value"],
+      head: ["Record", "What it does", "How to add it"],
       rows: [
-        ["Server", "`mail.yourdomain.com`"],
-        ["Port", "465 (SSL) or 587 (STARTTLS)"],
-        ["Security", "SSL/TLS"],
-        ["Authentication", "Required (same username/password)"],
+        ["SPF", "Lists the servers allowed to send email for your domain. Only one SPF record per domain", "A TXT record starting `v=spf1`; include every service that sends as you"],
+        ["DKIM", "Adds a digital signature to each message so receivers can confirm it was not altered", "Your provider generates it; on cPanel, open Email Deliverability. See the [DKIM tutorial](/tutorials/set-up-dkim)"],
+        ["DMARC", "Tells receivers what to do when SPF or DKIM fail, and sends you reports", "A TXT record at `_dmarc`, starting at `p=none`, then tightening. See the [DMARC tutorial](/tutorials/set-up-dmarc)"],
       ],
     },
-    { type: "quote", text: "Use IMAP instead of POP3 whenever possible. IMAP syncs your email across all devices, so you can read a message on your phone and it will also appear as read on your desktop. POP3 downloads and removes messages from the server, which means they only exist on one device." },
-    { type: "h3", text: "Setting Up on iPhone" },
     {
-      type: "ol",
+      type: "p",
+      text: "A sensible starting DMARC record looks like this. It changes nothing about delivery yet, but sends you reports so you can see every service sending as your domain before you tighten the policy:",
+    },
+    {
+      type: "code",
+      lang: "dns",
+      code: "Type:  TXT\nName:  _dmarc\nValue: v=DMARC1; p=none; rua=mailto:dmarc-reports@yourbusiness.com",
+    },
+    { type: "h3", text: "What Gmail and Yahoo require from senders" },
+    {
+      type: "p",
+      text: "Since February 2024, Gmail and Yahoo have published requirements for everyone who sends to their users. According to [Google's sender guidelines](https://support.google.com/a/answer/81126) and [Yahoo's sender best practices](https://senders.yahooinc.com/best-practices/):",
+    },
+    {
+      type: "ul",
       items: [
-        "Go to **Settings → Mail → Accounts → Add Account → Other**.",
-        "Select **Add Mail Account**.",
-        "Enter your name, email, password, and a description.",
-        "Select **IMAP** and enter the incoming/outgoing server settings from the tables above.",
-        "Tap **Save**. Your email is now available in the Mail app.",
+        "**All senders** need SPF or DKIM, valid forward and reverse DNS for their sending servers, a TLS connection, and a spam complaint rate below 0.3%.",
+        "**Bulk senders** (Google defines this as more than 5,000 messages a day to Gmail accounts) need SPF, DKIM and DMARC (a `p=none` policy is acceptable), a From domain aligned with SPF or DKIM, and one-click unsubscribe on marketing mail. Google advises keeping spam rates below 0.1%, and Yahoo asks that unsubscribes be honored within two days.",
       ],
     },
-    { type: "h3", text: "Setting Up on Android (Gmail App)" },
     {
-      type: "ol",
+      type: "p",
+      text: "A small business sending day-to-day email will rarely hit the bulk threshold, but setting up all three records anyway is the best protection against landing in spam and against someone spoofing your domain. If you send newsletters through a marketing platform, add it to your SPF record and set up its DKIM, too. If messages still go to spam, see [why your emails are going to spam](/blog/why-are-my-emails-going-to-spam).",
+    },
+    { type: "h2", id: "naming", text: "Naming conventions that age well" },
+    {
+      type: "table",
+      head: ["Use", "Good choices", "Avoid"],
+      rows: [
+        ["People", "`firstname@` for small teams; `firstname.lastname@` once two people share a first name", "Nicknames, numbers, anything you would not say on the phone"],
+        ["General enquiries", "`hello@`, `contact@` or `info@`", "Publishing your personal mailbox on the website"],
+        ["Support", "`support@` or `help@`, ideally shared or forwarded to several people", "Routing support to one person who might be away"],
+        ["Money", "`billing@` or `accounts@`", "Mixing invoices into a busy personal inbox"],
+        ["Sales", "`sales@` or `quotes@`", "Different addresses on different pages for the same thing"],
+      ],
+    },
+    {
+      type: "p",
+      text: "Pick one pattern for people and stick to it, so customers can guess an address correctly. Use role addresses (`support@`, `billing@`) on your website and invoices, so they keep working when staff change. And keep a separate mailbox or forwarder for automated mail such as receipts and notifications, so it does not bury customer messages.",
+    },
+    { type: "h2", id: "common-mistakes", text: "Common mistakes" },
+    {
+      type: "ul",
       items: [
-        "Open the Gmail app and tap your profile icon → **Add another account**.",
-        "Select **Other** (not Google).",
-        "Enter your business email address and tap **Next**.",
-        "Select **Personal (IMAP)**.",
-        "Enter your password and the server settings from the tables above.",
-        "Tap **Next** to finish.",
+        "**Two SPF records.** Only one is allowed; a second makes SPF fail for everything. Merge them into one.",
+        "**Forgetting other senders.** Your website's contact form, invoicing tool and newsletter service all send as your domain and need to be in SPF and signed with DKIM.",
+        "**Leaving old MX records** when switching providers, so some mail goes to the old server.",
+        "**Sharing one password** across several people instead of giving each person a mailbox or using forwarders.",
+        "**Weak passwords and no 2FA** on email accounts. Whoever controls your inbox can reset most of your other accounts. Turn on [two-factor authentication](/blog/two-factor-authentication) wherever your provider offers it.",
+        "**Letting the domain expire.** When the domain lapses, email stops too. Turn on auto-renew.",
       ],
     },
-    { type: "h2", id: "step-6-set-up-email-forwarding-optional", text: "Step 6: Set Up Email Forwarding (Optional)" },
-    { type: "p", text: "If you want emails sent to `info@yourcompany.com` to automatically forward to your personal email, you can set up email forwarding in cPanel:" },
+    { type: "h2", id: "faq", text: "Frequently asked questions" },
+    { type: "h3", text: "Can I create a business email for free?" },
     {
-      type: "ol",
-      items: [
-        "In cPanel, go to **Forwarders** (under the Email section).",
-        "Click **Add Forwarder**.",
-        "Enter the email address to forward from and the destination address.",
-        "Click **Add Forwarder** to save.",
-      ],
+      type: "p",
+      text: "You always need a domain, which has a yearly cost, but the mailbox itself can be included at no extra cost if your hosting plan comes with email in cPanel. Free webmail services do not let you use your own domain. Dedicated business email plans and office suites such as Google Workspace or Microsoft 365 charge a monthly fee for the mailboxes.",
     },
-    { type: "p", text: "You can also create a \"catch-all\" address that receives any email sent to a non-existent address at your domain. However, be cautious with catch-alls — they tend to attract a lot of spam." },
-    { type: "h2", id: "step-7-create-an-email-signature", text: "Step 7: Create an Email Signature" },
-    { type: "p", text: "A professional email signature reinforces your brand in every message you send. Here is a simple, effective template:" },
-    { type: "code", code: "John Smith\nFounder, Your Company Name\nPhone: (555) 123-4567\nEmail: john@yourcompany.com\nWeb: yourcompany.com" },
-    { type: "p", text: "Keep it clean and avoid including quotes, animations, or large images. Most modern email clients let you add HTML signatures with your logo, but simple text signatures are more universally compatible and load faster." },
-    { type: "h2", id: "troubleshooting-common-issues", text: "Troubleshooting Common Issues" },
-    { type: "h3", text: "Emails going to spam" },
-    { type: "p", text: "Make sure SPF, DKIM, and DMARC records are correctly configured. Use a tool like `mail-tester.com` to test your email score. Send a test message to the tool's unique address and it will grade your email setup on a scale of 1–10." },
-    { type: "h3", text: "Cannot connect email client" },
-    { type: "p", text: "Double-check your server name, port, and security settings. The most common mistake is using the wrong port or forgetting to enable SSL. Try `mail.yourdomain.com` as the server (not `smtp.yourdomain.com`)." },
-    { type: "h3", text: "Emails not being received" },
-    { type: "p", text: "Check your MX records in cPanel's Zone Editor. Your domain's MX record should point to your hosting server (e.g., `mail.yourdomain.com` with priority 0). If you recently changed hosting providers, MX records may need to be updated." },
+    { type: "h3", text: "How much does a professional email address cost?" },
     {
-      type: "callout",
-      title: "Need help?",
-      text: "Serverlys support team can help you set up business email on any of our [hosting plans](/cloud-hosting). All plans include unlimited email accounts, and our team is available 24/7 to assist with configuration. [View plans](/pricing).",
+      type: "p",
+      text: "As of December 2026, Serverlys business email starts at $5.95 a month for two mailboxes plus a one-time $2.95 setup fee, Google Workspace Business Starter is $7 per user per month with an annual commitment, and Microsoft 365 Business Basic is around $7 per user per month with an annual commitment after Microsoft's July 2026 price change. Email included with cPanel hosting costs nothing beyond the hosting plan. Add the yearly cost of your domain to any of these.",
     },
-    { type: "h2", id: "frequently-asked-questions", text: "Frequently Asked Questions" },
-    { type: "h3", text: "How many email accounts can I create?" },
-    { type: "p", text: "Most hosting plans allow unlimited email accounts. The limiting factor is usually disk space — each email account uses storage for incoming messages. A typical 10 GB hosting plan can comfortably support 20–30 active email accounts." },
-    { type: "h3", text: "Can I use my business email with Google Workspace?" },
-    { type: "p", text: "Yes. Google Workspace (formerly G Suite) lets you use your custom domain with Gmail's interface and tools. It costs $6–$18/user/month. If your hosting includes email, you can use that for free instead and still get a professional address." },
-    { type: "h3", text: "What is the difference between IMAP and POP3?" },
-    { type: "p", text: "IMAP keeps emails on the server and syncs across all your devices. POP3 downloads emails to one device and removes them from the server (by default). For business use, IMAP is almost always the better choice because you can access your email from your phone, laptop, and desktop simultaneously." },
-    { type: "h3", text: "How do I add an email account for a new employee?" },
-    { type: "p", text: "Follow Step 1 above to create a new email account in cPanel. Then share the login credentials with the employee. You can create accounts like `firstname@yourcompany.com` or `firstname.lastname@yourcompany.com`." },
-    { type: "h3", text: "Is hosting-included email as reliable as Google Workspace or Microsoft 365?" },
-    { type: "p", text: "For small teams (under 10 people), hosting-included email works perfectly well and saves $60–$180/year per user. For larger teams that need advanced collaboration tools (shared calendars, video conferencing, cloud storage), Google Workspace or Microsoft 365 may be worth the investment." },
+    { type: "h3", text: "Can I use my business email in Gmail or Outlook?" },
+    {
+      type: "p",
+      text: "Yes. Add the account to Outlook, Apple Mail or the Gmail mobile app using IMAP for incoming and SMTP for outgoing mail, with the server names your provider shows (in cPanel, under Email Accounts and Connect Devices). Google is ending the POP-based \"Check mail from other accounts\" feature in Gmail on the web, so use the mobile app, a desktop mail app or forwarding instead.",
+    },
+    { type: "h3", text: "Do I need SPF, DKIM and DMARC for a small business?" },
+    {
+      type: "p",
+      text: "Yes. Gmail and Yahoo require every sender to use SPF or DKIM, and require all three from bulk senders. Even at low volume, having all three makes your mail easier to trust, helps it reach the inbox and stops others from spoofing your domain. Start DMARC at p=none to collect reports, then tighten it once every legitimate sender passes.",
+    },
+    { type: "h3", text: "What is the best email address format for a business?" },
+    {
+      type: "p",
+      text: "Use firstname@yourbusiness.com for individuals in a small team, switching to firstname.lastname@ as the team grows, and role addresses such as hello@, support@ and billing@ for shared functions. Keep the pattern consistent, avoid numbers and nicknames, and put role addresses on your website so they keep working when staff change.",
+    },
+    { type: "h2", id: "next-steps", text: "Next steps" },
+    {
+      type: "p",
+      text: "If you already have hosting with cPanel, create your first mailbox now and then add SPF, DKIM and DMARC. If you want email on its own plan with a fixed number of mailboxes, [see Serverlys business email plans](/business-email). Either way, follow up with our [email deliverability tutorial](/tutorials/email-deliverability) so your first messages land in the inbox.",
+    },
   ],
 };

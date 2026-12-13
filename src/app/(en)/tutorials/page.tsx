@@ -105,7 +105,7 @@ export default function TutorialsPage() {
           <SectionHead
             id="all-heading"
             title="All Serverlys tutorials"
-            sub="Domains, DNS, email, WordPress, security and recovery, newest first. Every guide gives the exact records, settings and commands."
+            sub="Domains, DNS, email, WordPress, security, recovery and servers, newest first. Every guide gives the exact records, settings and commands."
           />
           <AllTutorials />
         </div>

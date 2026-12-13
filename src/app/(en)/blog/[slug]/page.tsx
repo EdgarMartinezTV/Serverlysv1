@@ -171,6 +171,34 @@ function BlockView({ block }: { block: Block }) {
           <code className="font-mono text-fg-on-dark-secondary">{block.code}</code>
         </pre>
       );
+    case "image": {
+      const img = (
+        <Image
+          src={block.src}
+          alt={block.alt}
+          width={block.w}
+          height={block.h}
+          sizes="(min-width: 800px) 704px, 100vw"
+          className="h-auto w-full rounded-xl ring-1 ring-inset ring-line"
+        />
+      );
+      return (
+        <figure className="mt-8">
+          {block.href ? (
+            <Link href={block.href} className="block transition-opacity hover:opacity-90">
+              {img}
+            </Link>
+          ) : (
+            img
+          )}
+          {block.caption ? (
+            <figcaption className="mt-3 text-caption text-fg-muted">
+              <RichText text={block.caption} />
+            </figcaption>
+          ) : null}
+        </figure>
+      );
+    }
     case "table":
       return (
         <div className="mt-6 min-w-0 overflow-x-auto rounded-xl ring-1 ring-inset ring-line">
@@ -213,6 +241,39 @@ function BlockView({ block }: { block: Block }) {
         </div>
       );
   }
+}
+
+/**
+ * Table of contents from the h2s. A native <details> (open by default) so it
+ * collapses without any client JavaScript; links are plain in-page anchors.
+ * Short posts (under four sections) skip it: a contents box longer than the
+ * article's own outline is noise.
+ */
+function Contents({ body }: { body: readonly Block[] }) {
+  const items = body.filter((b): b is Extract<Block, { type: "h2" }> => b.type === "h2");
+  if (items.length < 4) return null;
+  return (
+    <nav aria-label="Contents" className="mt-8 rounded-2xl bg-canvas-secondary px-6 py-5">
+      <details open className="group">
+        <summary className="flex cursor-pointer list-none items-center justify-between text-body font-semibold text-fg [&::-webkit-details-marker]:hidden">
+          Contents
+          <span aria-hidden="true" className="text-fg-muted transition-transform group-open:rotate-180">
+            ▾
+          </span>
+        </summary>
+        <ol className="mt-4 flex flex-col gap-2.5">
+          {items.map((h, i) => (
+            <li key={h.id} className="flex gap-3 text-small leading-snug">
+              <span className="w-5 shrink-0 tabular-nums text-fg-muted">{i + 1}.</span>
+              <a href={`#${h.id}`} className="text-fg-secondary hover:text-primary">
+                {h.text}
+              </a>
+            </li>
+          ))}
+        </ol>
+      </details>
+    </nav>
+  );
 }
 
 export default async function ArticlePage(props: PageProps<"/blog/[slug]">) {
@@ -282,6 +343,7 @@ export default async function ArticlePage(props: PageProps<"/blog/[slug]">) {
 
         <div className="mt-10 border-t border-line pt-2">
           <p className="mt-6 text-[19px] leading-[1.7] text-fg-secondary sm:text-[21px]">{article.description}</p>
+          <Contents body={article.body} />
           {article.body.map((block, i) => (
             <BlockView key={i} block={block} />
           ))}
