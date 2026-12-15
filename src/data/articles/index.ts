@@ -60,6 +60,16 @@ import { batch20261213B3 } from "./batch-2026-12-13-b3";
 import { batch20261213B4 } from "./batch-2026-12-13-b4";
 import { batch20261213B5 } from "./batch-2026-12-13-b5";
 import { batch20261213B6 } from "./batch-2026-12-13-b6";
+import { batch20261214Hosting } from "./batch-2026-12-14-hosting";
+import { batch20261214Domains } from "./batch-2026-12-14-domains";
+import { batch20261214Performance } from "./batch-2026-12-14-performance";
+import { batch20261214Ai } from "./batch-2026-12-14-ai";
+import { batch20261214GettingStarted } from "./batch-2026-12-14-getting-started";
+import { batch20261214Security } from "./batch-2026-12-14-security";
+import { batch20261214Wordpress } from "./batch-2026-12-14-wordpress";
+import { batch20261214Ecommerce } from "./batch-2026-12-14-ecommerce";
+import { batch20261214Marketing } from "./batch-2026-12-14-marketing";
+import { batch20261214Business } from "./batch-2026-12-14-business";
 
 export type { Article, ArticleCategory, Block };
 
@@ -84,7 +94,7 @@ export type { Article, ArticleCategory, Block };
  * head of this list as its lead article, and "whatever happened to be first in
  * the file" is not an editorial decision.
  */
-export const articles: readonly Article[] = [...originalArticles, ...batch20261025, ...batch20261029, ...batch20261109, ...batch20261112, ...batch20261114, ...batch20261115, ...batch20261116, ...batch20261120, ...batch20261121, ...batch20261122, ...batch20261123, ...batch20261123b, ...batch20261124, ...batch20261124b, ...batch20261125, ...batch20261125b, ...batch20261129, ...batch20261130, ...batch20261201, ...batch20261201b, ...batch20261202, ...batch20261204, ...batch20261204b, ...batch20261207, ...batch20261207Hosting, ...batch20261207Domains, ...batch20261207Performance, ...batch20261207Ai, ...batch20261207GettingStarted, ...batch20261207Security, ...batch20261207Wordpress, ...batch20261207Ecommerce, ...batch20261208Hosting, ...batch20261208Domains, ...batch20261208Performance, ...batch20261208Ai, ...batch20261208GettingStarted, ...batch20261208Security, ...batch20261208Wordpress, ...batch20261208Ecommerce, ...batch20261210Hosting, ...batch20261210Domains, ...batch20261210Performance, ...batch20261210Ai, ...batch20261210GettingStarted, ...batch20261210Security, ...batch20261210Wordpress, ...batch20261210Ecommerce, ...batch20261211Nxdomain, ...batch20261211Reached, ...batch20261211Upload, ...batch20261211Selfhost, ...batch20261211Inbound, ...batch20261213B1, ...batch20261213B2, ...batch20261213B3, ...batch20261213B4, ...batch20261213B5, ...batch20261213B6, ...legacyArticles].sort(
+export const articles: readonly Article[] = [...originalArticles, ...batch20261025, ...batch20261029, ...batch20261109, ...batch20261112, ...batch20261114, ...batch20261115, ...batch20261116, ...batch20261120, ...batch20261121, ...batch20261122, ...batch20261123, ...batch20261123b, ...batch20261124, ...batch20261124b, ...batch20261125, ...batch20261125b, ...batch20261129, ...batch20261130, ...batch20261201, ...batch20261201b, ...batch20261202, ...batch20261204, ...batch20261204b, ...batch20261207, ...batch20261207Hosting, ...batch20261207Domains, ...batch20261207Performance, ...batch20261207Ai, ...batch20261207GettingStarted, ...batch20261207Security, ...batch20261207Wordpress, ...batch20261207Ecommerce, ...batch20261208Hosting, ...batch20261208Domains, ...batch20261208Performance, ...batch20261208Ai, ...batch20261208GettingStarted, ...batch20261208Security, ...batch20261208Wordpress, ...batch20261208Ecommerce, ...batch20261210Hosting, ...batch20261210Domains, ...batch20261210Performance, ...batch20261210Ai, ...batch20261210GettingStarted, ...batch20261210Security, ...batch20261210Wordpress, ...batch20261210Ecommerce, ...batch20261211Nxdomain, ...batch20261211Reached, ...batch20261211Upload, ...batch20261211Selfhost, ...batch20261211Inbound, ...batch20261213B1, ...batch20261213B2, ...batch20261213B3, ...batch20261213B4, ...batch20261213B5, ...batch20261213B6, ...batch20261214Hosting, ...batch20261214Domains, ...batch20261214Performance, ...batch20261214Ai, ...batch20261214GettingStarted, ...batch20261214Security, ...batch20261214Wordpress, ...batch20261214Ecommerce, ...batch20261214Marketing, ...batch20261214Business, ...legacyArticles].sort(
   (a, b) => b.published.localeCompare(a.published),
 );
 

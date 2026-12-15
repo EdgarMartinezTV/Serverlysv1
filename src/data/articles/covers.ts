@@ -4,6 +4,16 @@
  * A new article without one falls back to the coded category thumbnail.
  */
 export const COVERS: ReadonlySet<string> = new Set([
+  "who-is-hosting-this-website",
+  "how-much-does-a-domain-name-cost",
+  "good-website-load-time",
+  "chatgpt-prompts-for-small-business",
+  "how-to-make-a-website-for-free",
+  "how-to-check-if-a-website-is-safe",
+  "change-wordpress-theme-safely",
+  "accept-payments-on-your-website",
+  "email-marketing-for-small-business",
+  "how-to-write-a-business-plan",
   "shared-hosting-vs-vps",
   "how-to-choose-a-domain-name",
   "how-to-get-a-free-domain-name",
