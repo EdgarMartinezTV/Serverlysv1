@@ -27,7 +27,8 @@
  * page: a completion date (SEJ's "around Nov. 24" is their arithmetic, so the
  * post says "up to two weeks"), any Search Console data bug, and what the
  * update targets. ⚠ When the rollout completes, add the end date and set
- * `updated`. Same editorial rules as original.ts: no invented statistics or
+ * `updated`. DONE 2026-12-16: completion Nov 24 added, links to the
+ * December update post. Same editorial rules as original.ts: no invented statistics or
  * quotes. No price quoted. No cover photo yet: falls back to the category
  * thumbnail.
  */
@@ -42,6 +43,7 @@ export const batch20261122: readonly Article[] = [
       "Google's November 2026 core update started on November 10. What a core update is, how to tell whether it affected your site, and what to do (and not do) if your traffic dropped.",
     category: "Getting started",
     published: "2026-11-22",
+    updated: "2026-12-16",
     body: [
       {
         type: "p",
@@ -54,7 +56,7 @@ export const batch20261122: readonly Article[] = [
       {
         type: "callout",
         title: "Where things stand",
-        text: "As of November 22, 2026, the update is still listed as rolling out. Google posts the completion on the [Search Status Dashboard](https://status.search.google.com/products/rGHU1u87FJnkP6W2GwMi/history). Rankings can keep moving until then, so anything you measure today is a snapshot of an unfinished change.",
+        text: "**Update, December 16, 2026:** Google marked the November update complete on **November 24, 2026**. A second core update, the **December 2026 core update**, started on December 2, so rankings are still moving. Read [what the December 2026 core update means](/blog/google-december-2026-core-update) before analysing your traffic, and use a baseline week from before November 10.",
       },
       { type: "h2", id: "what-is-a-core-update", text: "What a core update is" },
       {
@@ -151,10 +153,10 @@ export const batch20261122: readonly Article[] = [
         text: "Hosting cannot make a page rank, but it can stop a good page from losing out: every Serverlys [hosting plan](/hosting) runs on NVMe storage with free SSL, which keeps pages fast and secure. If you want someone to look at a drop with you, our [SEO services](/seo) start with an audit of the pages and queries that changed, using your own Search Console data. If you are not sure where to start, [contact support](/support) and we will point you in the right direction.",
       },
       { type: "h2", id: "faq", text: "Frequently asked questions" },
-      { type: "h3", text: "When will the November 2026 core update finish?" },
+      { type: "h3", text: "When did the November 2026 core update finish?" },
       {
         type: "p",
-        text: "Google said the rollout, which started on November 10, 2026, may take up to two weeks. It has not announced an exact end date. Google marks the update as complete on its Search Status Dashboard when it is done.",
+        text: "The rollout started on November 10, 2026 and Google marked it complete on November 24, 2026, according to its Search Status Dashboard. The December 2026 core update then started on December 2, 2026.",
       },
       { type: "h3", text: "Did Google penalise my site?" },
       {

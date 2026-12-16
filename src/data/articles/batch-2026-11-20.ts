@@ -35,6 +35,7 @@ export const batch20261120: readonly Article[] = [
       "WordPress 7.1.5 patches 20 security issues, including an unauthenticated flaw that could lead to remote code execution. What it fixes, how to check you have it, and what changes when 7.2 arrives on December 8.",
     category: "WordPress",
     published: "2026-11-20",
+    updated: "2026-12-16",
     body: [
       {
         type: "p",
@@ -43,6 +44,11 @@ export const batch20261120: readonly Article[] = [
       {
         type: "p",
         text: "It lands one day after the first release candidate of WordPress 7.2, which is due on December 8. This guide covers what 7.1.5 fixes, how to make sure your site actually has it, and what to check before 7.2 arrives.",
+      },
+      {
+        type: "callout",
+        title: "Update, December 16, 2026",
+        text: "**WordPress 7.2 is now out** (released December 8, 2026). See [WordPress 7.2 is out: what's new and how to update](/blog/wordpress-7-2-is-out). If you are staying on 7.1 for now, 7.1.5 is still the version to be on.",
       },
       {
         type: "callout",
