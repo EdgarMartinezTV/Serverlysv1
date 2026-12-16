@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { Container } from "@/components/ui/container";
 import { Button, IconButton } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -55,6 +56,9 @@ const SWATCHES: Array<[string, string]> = [
 ];
 
 export default function DesignSystemPage() {
+  // Internal tool: shows how the site is built, so it only exists in local dev.
+  // In production it is a plain 404 — not linked, not indexed, not reachable.
+  if (process.env.NODE_ENV === "production") notFound();
   return (
     <Container className="py-16">
       <header className="pb-8">

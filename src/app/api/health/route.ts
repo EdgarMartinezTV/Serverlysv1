@@ -7,13 +7,14 @@ import { NextResponse } from "next/server";
  * health check that fails when a third party is slow restarts a healthy
  * container for someone else's outage. What it proves is that the Node process
  * is up and its event loop is answering, which is exactly what a hung or
- * crashed server cannot do.
+ * crashed server cannot do. It returns nothing else (no uptime, no versions):
+ * the endpoint is public, and runtime details are fingerprinting material.
  */
 export const dynamic = "force-dynamic";
 
 export function GET() {
   return NextResponse.json(
-    { ok: true, uptimeSeconds: Math.round(process.uptime()) },
+    { ok: true },
     { headers: { "Cache-Control": "no-store" } },
   );
 }
