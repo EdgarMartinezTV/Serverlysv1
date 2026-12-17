@@ -164,7 +164,7 @@ function info(): ToolResult {
       legalName: company.legalName,
       website: company.url,
       description: company.description,
-      support: { email: company.email, phone: company.phone, ticket: billing.sales },
+      support: { email: company.email, chat: "ConvoAI live chat on every page", ticket: billing.sales, phone: "No public phone line: support is by email and chat only." },
       clientArea: billing.clientArea,
       refunds:
         "Hosting, email and ConvoAI Pro plans have a 30-day money-back guarantee from the first payment; a free domain included with the plan has its regular price deducted and stays with the customer. Domain registrations, renewals and transfers are not refundable.",

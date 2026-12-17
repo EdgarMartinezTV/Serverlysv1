@@ -158,10 +158,6 @@ export default function GlobalError({
             If it keeps happening, email{" "}
             <a href="mailto:support@serverlys.com" style={{ color: "#0000ff" }}>
               support@serverlys.com
-            </a>{" "}
-            or call{" "}
-            <a href="tel:+13056711272" style={{ color: "#0000ff" }}>
-              (305) 671-1272
             </a>
             .
           </p>

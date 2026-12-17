@@ -357,7 +357,7 @@ export const en: LandingCopy = {
       "Your Google Business Profile, hours and photos",
       "What to fix first, in plain language",
     ],
-    contactLine: "Prefer to talk? Call",
+    contactLine: "Prefer email? Write to",
     fields: {
       restaurant: "Restaurant name",
       contact: "Your name",
@@ -407,13 +407,13 @@ export const en: LandingCopy = {
       notified:
         "Your request is with the Serverlys team. We’ll contact you by phone or email to set up your review.",
       saved:
-        "Your request is saved, but we couldn’t confirm it reached our inbox. So nothing is left to chance, please email support@serverlys.com quoting the reference below, or call us.",
+        "Your request is saved, but we couldn’t confirm it reached our inbox. So nothing is left to chance, please email support@serverlys.com quoting the reference below.",
       reference: "Reference",
       again: "Send another request",
     },
     failure: {
       title: "We couldn’t send your request",
-      body: "Your details are still in the form. Please try again, call us, or open a sales ticket instead.",
+      body: "Your details are still in the form. Please try again, email us, or open a sales ticket instead.",
       ticket: "Open a sales ticket",
     },
   },

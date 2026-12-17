@@ -411,13 +411,13 @@ function ReviewSection({ copy, locale }: { copy: LandingCopy; locale: Locale }) 
           </div>
           <p className={cn("mt-8 text-[15px]", MUTED)}>
             {f.contactLine}{" "}
-            <a href={company.phoneHref} className="font-semibold text-primary underline-offset-4 hover:underline">
-              {company.phone}
+            <a href={`mailto:${company.email}`} className="font-semibold text-primary underline-offset-4 hover:underline">
+              {company.email}
             </a>
           </p>
         </div>
         <div className="min-w-0">
-          <ReviewForm copy={f} locale={locale} phone={company.phone} phoneHref={company.phoneHref} salesHref={billing.sales} />
+          <ReviewForm copy={f} locale={locale} contact={company.email} contactHref={`mailto:${company.email}`} salesHref={billing.sales} />
         </div>
       </Wrap>
     </section>

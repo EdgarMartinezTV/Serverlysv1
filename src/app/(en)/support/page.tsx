@@ -9,13 +9,14 @@ import { PageHero } from "../resources/_components/page-hero";
 import { PageBreadcrumbs } from "@/components/ui/page-breadcrumbs";
 import { t as tx } from "@/i18n/t";
 import { lh } from "@/i18n/href";
+import { ChatButton } from "@/components/retell/chat-button";
 
 const PATH = "/support";
 
 export const metadata = pageMetadata({
   title: "Support — get help with your Serverlys account",
   description:
-    "Open a ticket, request a free migration, or reach the Serverlys team by email or phone. What we handle, and how to give us what we need to fix it fast.",
+    "Open a ticket, request a free migration, or reach the Serverlys team by email or live chat. What we handle, and how to give us what we need to fix it fast.",
   path: PATH,
 });
 
@@ -23,8 +24,8 @@ export const metadata = pageMetadata({
  * Support.
  *
  * Every destination here is a real WHMCS endpoint or a real contact route.
- * There is no live-chat widget and no ticket-status lookup, because neither
- * exists yet — a button that opens nothing is worse than no button.
+ * There is no public phone line (removed 2026-12-17): support is a ticket,
+ * email, or live chat with ConvoAI, which hands off to the team.
  */
 const CHANNELS = [
   {
@@ -42,11 +43,11 @@ const CHANNELS = [
     action: { label: emailDisplay, href: `mailto:${company.email}` },
   },
   {
-    icon: "phone" as const,
-    title: "Phone",
+    icon: "chat" as const,
+    title: "Live chat",
     detail:
-      "For urgent problems on a live site — an outage, a failed migration, a checkout that has stopped taking orders.",
-    action: { label: company.phone, href: company.phoneHref },
+      "Ask ConvoAI on any page for an instant answer, day or night. Anything that needs a person, such as an outage or a failed migration, goes straight to the team.",
+    action: { label: "Chat with us", href: null },
   },
 ];
 
@@ -73,7 +74,7 @@ export default function SupportPage() {
         <SectionHeader
           eyebrow={tx("Ways to reach us")}
           title={tx("Three routes, same team")}
-          lede={tx("Pick whichever fits the problem. Nothing here routes to a bot.")}
+          lede={tx("Pick whichever fits the problem. A person reads anything the chat cannot settle.")}
         />
         <ul className="mt-12 grid gap-4 sm:grid-cols-3">
           {CHANNELS.map((c) => (
@@ -83,13 +84,17 @@ export default function SupportPage() {
               </span>
               <h3 className="text-body-lg font-semibold text-fg">{tx(c.title)}</h3>
               <p className="flex-1 text-small text-fg-secondary">{tx(c.detail)}</p>
-              <a
-                href={lh(c.action.href)}
-                className="inline-flex min-h-[2.75rem] items-center gap-1.5 text-small font-semibold text-primary hover:text-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-              >
-                {tx(c.action.label)}
-                <ArrowUpRight />
-              </a>
+              {c.action.href ? (
+                <a
+                  href={lh(c.action.href)}
+                  className="inline-flex min-h-[2.75rem] items-center gap-1.5 text-small font-semibold text-primary hover:text-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                >
+                  {tx(c.action.label)}
+                  <ArrowUpRight />
+                </a>
+              ) : (
+                <ChatButton size="sm" className="self-start">{tx(c.action.label)}</ChatButton>
+              )}
             </li>
           ))}
         </ul>

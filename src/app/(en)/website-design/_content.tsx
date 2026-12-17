@@ -188,7 +188,7 @@ export const FAQS = [
   {
     question: "Can I talk to someone before I buy?",
     answer:
-      "Yes. Call us or send your questions through the support form and we will answer before you commit to anything. Every project still starts with a written scope.",
+      "Yes. Chat with us on any page, email us, or send your questions through the support form and we will answer before you commit to anything. Every project still starts with a written scope.",
   },
   {
     question: "What counts as a subpage?",

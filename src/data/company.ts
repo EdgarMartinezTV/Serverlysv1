@@ -21,8 +21,6 @@ export const company = {
   description:
     "Managed cloud, WordPress and ecommerce hosting with free migration, free SSL and daily backups. Renewal pricing shown up front.",
   email: "support@serverlys.com",
-  phone: "(305) 671-1272",
-  phoneHref: "tel:+13056711272",
 } as const;
 
 /**

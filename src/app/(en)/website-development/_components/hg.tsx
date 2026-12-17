@@ -1,7 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
-import { company, billing } from "@/data/company";
+import { OpenChat } from "@/components/assistant/open-chat";
+import { billing } from "@/data/company";
 import { FeatureIcon } from "@/components/ref/feature-icon";
 import { BrandIcon, type BrandSlug } from "@/components/retell/brands";
 import { Accordion, LineTabs, PanelTabs } from "../../website-design/_components/hg-client";
@@ -806,9 +807,9 @@ export function FinalCta() {
           <a href={billing.sales} className="inline-flex h-12 items-center justify-center rounded-[10px] bg-white px-8 text-[16px] font-bold text-[#18181a] transition-colors hover:bg-[#eef1ff]">
             Get a scope and a price
           </a>
-          <a href={company.phoneHref} className="inline-flex h-12 items-center justify-center rounded-[10px] px-6 text-[16px] font-bold text-white ring-1 ring-white/40 transition-colors hover:bg-white/10">
-            Call {company.phone}
-          </a>
+          <OpenChat className="inline-flex h-12 items-center justify-center rounded-[10px] px-6 text-[16px] font-bold text-white ring-1 ring-white/40 transition-colors hover:bg-white/10">
+            Chat with us
+          </OpenChat>
         </div>
       </Wrap>
     </section>

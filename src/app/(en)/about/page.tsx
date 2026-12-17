@@ -638,13 +638,13 @@ function TalkToUs() {
             INK,
           )}
         >{tx("A person reads every message. Ask us anything.")}</h2>
-        <p className="mx-auto mt-4 max-w-[520px] text-[15px] text-[#4a4f57]">{tx("Call ")}{tx(company.phone)}{tx(", email ")}{tx(emailDisplay)}{tx(", or ask ConvoAI now, and the team follows up on anything that needs a human.")}</p>
+        <p className="mx-auto mt-4 max-w-[520px] text-[15px] text-[#4a4f57]">{tx("Email ")}{tx(emailDisplay)}{tx(" or ask ConvoAI now, and the team follows up on anything that needs a human.")}</p>
         <div className="mt-8 flex flex-wrap justify-center gap-2">
           <ChatButton size="sm">{tx("Ask ConvoAI")}</ChatButton>
           <a
-            href={lh(company.phoneHref)}
+            href={lh(`mailto:${company.email}`)}
             className="inline-flex h-9 items-center rounded-[4px] bg-[#0b1530] px-3.5 text-[13px] font-semibold text-white hover:bg-[#1b2750]"
-          >{tx("Call ")}{tx(company.phone)}
+          >{tx("Email us")}
           </a>
         </div>
       </Wrap>
@@ -681,7 +681,7 @@ const FAQS = [
   },
   {
     question: "How do I contact Serverlys?",
-    answer: `Call ${company.phone}, email ${company.email}, open a ticket in the client area, or ask ConvoAI in the chat on any page. A person reads every message.`,
+    answer: `Email ${company.email}, open a ticket in the client area, or ask ConvoAI in the chat on any page. A person reads every message.`,
   },
 ];
 

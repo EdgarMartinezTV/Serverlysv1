@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { OpenChat } from "@/components/assistant/open-chat";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { billing, company } from "@/data/company";
@@ -543,12 +544,12 @@ function FinalCta({ copy, locale }: { copy: CleaningCopy; locale: Locale }) {
             </ul>
             <p className="mt-10 text-[15px] text-white/75">
               {c.call}{" "}
-              <a href={company.phoneHref} className="font-semibold text-white underline underline-offset-4">
-                {company.phone}
+              <a href={`mailto:${company.email}`} className="font-semibold text-white underline underline-offset-4">
+                {company.email}
               </a>
             </p>
           </div>
-          <ConsultationForm copy={copy.form} locale={locale} phone={company.phone} phoneHref={company.phoneHref} salesHref={billing.sales} />
+          <ConsultationForm copy={copy.form} locale={locale} contact={company.email} contactHref={`mailto:${company.email}`} salesHref={billing.sales} />
         </Wrap>
       </div>
     </section>
@@ -563,12 +564,12 @@ function MobileBar({ copy }: { copy: CleaningCopy }) {
       <a href="#consultation" className="flex h-12 flex-1 items-center justify-center rounded-full bg-primary text-[15px] font-semibold text-white shadow-[0_14px_30px_-10px_rgb(0_0_255/0.6)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
         {copy.mobileBar.consult}
       </a>
-      <a href={company.phoneHref} className="flex h-12 items-center justify-center gap-1.5 rounded-full bg-[#0b1530] px-4 text-[15px] font-semibold text-white shadow-[0_14px_30px_-10px_rgb(11_21_48/0.6)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
-        <svg viewBox="0 0 24 24" aria-hidden="true" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.8">
-          <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" />
+      <OpenChat className="flex h-12 items-center justify-center gap-1.5 rounded-full bg-[#0b1530] px-4 text-[15px] font-semibold text-white shadow-[0_14px_30px_-10px_rgb(11_21_48/0.6)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+        <svg viewBox="0 0 24 24" aria-hidden="true" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M4 5h16v11H9l-5 4V5Z" />
         </svg>
         {copy.mobileBar.call}
-      </a>
+      </OpenChat>
     </div>
   );
 }

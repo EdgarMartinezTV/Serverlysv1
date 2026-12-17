@@ -33,14 +33,15 @@ const ORDER: Field[] = ["restaurant", "contact", "website", "phone", "email", "l
 export function ReviewForm({
   copy,
   locale,
-  phone,
-  phoneHref,
+  contact,
+  contactHref,
   salesHref,
 }: {
   copy: LandingCopy["form"];
   locale: Locale;
-  phone: string;
-  phoneHref: string;
+  /** Shown when sending fails: the support email (no public phone since 2026-12-17). */
+  contact: string;
+  contactHref: string;
   salesHref: string;
 }) {
   // Fixed prefix, not useId(): these ids are also URL fragments in the error
@@ -286,8 +287,8 @@ export function ReviewForm({
           </h3>
           <p className="mt-1">{status.message}</p>
           <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 font-semibold">
-            <a href={phoneHref} className="underline underline-offset-2">
-              {phone}
+            <a href={contactHref} className="underline underline-offset-2">
+              {contact}
             </a>
             <a href={salesHref} className="underline underline-offset-2">
               {copy.failure.ticket}

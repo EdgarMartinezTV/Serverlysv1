@@ -90,7 +90,7 @@ export function GET() {
   lines.push("## Contact");
   lines.push("");
   lines.push(`- Email: ${company.email}`);
-  lines.push(`- Telephone: ${company.phone}`);
+  lines.push(`- Live chat: ConvoAI, on every page of ${company.url}`);
   lines.push(`- Billing and account login: ${billing.clientArea}`);
   lines.push(`- Full XML sitemap: ${canonical("/sitemap.xml")}`);
   lines.push("");

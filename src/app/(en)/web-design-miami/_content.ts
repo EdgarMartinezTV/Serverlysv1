@@ -40,7 +40,7 @@ export const LOCAL = [
   },
   {
     title: "A Miami team on your project",
-    body: `Serverlys is a Miami company. Call ${company.phone} and you talk to the people who design, build and host your site, not a call centre.`,
+    body: `Serverlys is a Miami company. Email ${company.email} or chat with us on any page and you reach the people who design, build and host your site, not a call centre.`,
   },
 ] as const;
 
@@ -53,7 +53,7 @@ export const MIAMI_FAQS = [
   },
   {
     question: "Are you based in Miami?",
-    answer: `Yes. Serverlys, LLC is a Miami company, founded in 2022. We design and build websites for businesses across Miami-Dade and Broward, and you can reach us at ${company.phone}.`,
+    answer: `Yes. Serverlys, LLC is a Miami company, founded in 2022. We design and build websites for businesses across Miami-Dade and Broward, and you can reach us at ${company.email} or through the chat on any page.`,
   },
   {
     question: "Can you build my website in English and Spanish?",

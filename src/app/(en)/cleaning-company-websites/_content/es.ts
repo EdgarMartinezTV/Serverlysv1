@@ -322,7 +322,7 @@ export const es: CleaningCopy = {
     title: "¿Listo para hacer crecer su empresa de limpieza en línea?",
     body: "Cuéntenos sobre su empresa. Revisaremos su sitio actual y su presencia en Google y le recomendaremos el plan adecuado, nos contrate o no.",
     bullets: ["Una revisión real de su sitio actual", "Una recomendación y un precio claros", "En inglés o en español"],
-    call: "¿Prefiere hablar? Llame al",
+    call: "¿Prefiere el correo? Escriba a",
   },
 
   form: {
@@ -382,17 +382,17 @@ export const es: CleaningCopy = {
       url: "Escriba una dirección web válida, como ejemplo.com.",
       services: "Elija al menos un servicio.",
       choose: "Por favor, elija una opción.",
-      rateLimited: "Demasiadas solicitudes desde esta conexión. Espere unos minutos o llámenos.",
-      network: "No pudimos conectar con nuestro servidor. Revise su conexión e intente de nuevo, o llámenos.",
+      rateLimited: "Demasiadas solicitudes desde esta conexión. Espere unos minutos o escríbanos.",
+      network: "No pudimos conectar con nuestro servidor. Revise su conexión e intente de nuevo, o escríbanos.",
     },
     success: {
       title: "Gracias. Recibimos su solicitud.",
       notified: "Su solicitud ya está con el equipo de Serverlys. Le contactaremos por teléfono o correo para agendar su consulta.",
-      saved: "Su solicitud quedó guardada. Si no sabe de nosotros en un día hábil, por favor llámenos.",
+      saved: "Su solicitud quedó guardada. Si no sabe de nosotros en un día hábil, por favor escríbanos.",
       reference: "Su referencia",
       again: "Enviar otra solicitud",
     },
-    failure: { title: "Algo salió mal", body: "Su solicitud no se envió. Intente de nuevo o llámenos.", ticket: "Abrir un ticket de ventas" },
+    failure: { title: "Algo salió mal", body: "Su solicitud no se envió. Intente de nuevo o escríbanos.", ticket: "Abrir un ticket de ventas" },
   },
 
   related: {
@@ -407,5 +407,5 @@ export const es: CleaningCopy = {
     ],
   },
 
-  mobileBar: { consult: "Consulta gratis", call: "Llamar" },
+  mobileBar: { consult: "Consulta gratis", call: "Chat" },
 };

@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { billing, company } from "@/data/company";
+import { billing, company, emailDisplay } from "@/data/company";
 import { blackFridayActive, maxDealPct } from "@/data/pricing";
 import { t as tx } from "@/i18n/t";
 import { lh } from "@/i18n/href";
@@ -50,9 +50,9 @@ export function FinalCta({ plansHref = "/#plans" }: { plansHref?: string } = {})
             <Button href={lh(plansHref)} variant="inverse" size="lg">{sale ? tx("Claim deal") : tx("Compare plans")}</Button>
             <Button href={lh(billing.sales)} variant="onBrand" size="lg">{tx("Talk to an expert")}</Button>
           </div>
-          <p className="mt-8 text-small text-white/80">{tx("Prefer the phone?")}{" "}
-            <a href={lh(company.phoneHref)} className="tabular inline-block py-1 text-white underline underline-offset-2">
-              {tx(company.phone)}
+          <p className="mt-8 text-small text-white/80">{tx("Prefer email?")}{" "}
+            <a href={lh(`mailto:${company.email}`)} className="inline-block py-1 text-white underline underline-offset-2">
+              {tx(emailDisplay)}
             </a>{" "}{tx("· Existing customer?")}{" "}
             <a href={lh(billing.login)} className="inline-block py-1 text-white underline underline-offset-2">{tx("Client login")}</a>
           </p>

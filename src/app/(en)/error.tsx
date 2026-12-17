@@ -103,13 +103,6 @@ export default function RouteError({
               className="font-medium text-primary underline underline-offset-4"
             >
               {company.email}
-            </a>{" "}
-            or call{" "}
-            <a
-              href={company.phoneHref}
-              className="font-medium text-primary underline underline-offset-4"
-            >
-              {company.phone}
             </a>
             . Account and billing are at{" "}
             <a

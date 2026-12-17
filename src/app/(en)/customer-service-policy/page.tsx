@@ -1,6 +1,6 @@
 import { LegalPage, type LegalSection } from "@/components/legal/legal-page";
 import { pageMetadata } from "@/lib/seo";
-import { company, emailDisplay } from "@/data/company";
+import { emailDisplay } from "@/data/company";
 import { PageBreadcrumbs } from "@/components/ui/page-breadcrumbs";
 import { t as tx } from "@/i18n/t";
 
@@ -46,7 +46,7 @@ const SECTIONS: readonly LegalSection[] = [
         items: [
           "A ticket from your client area. This is the fastest route for anything account-specific, because it arrives already tied to your account and nobody has to verify who you are first.",
           `Email to ${emailDisplay} from the address on the account.`,
-          `Telephone on ${company.phone}.`,
+          "Live chat with ConvoAI, our assistant, on any page of this site. It answers straight away and hands anything that needs a person to the team.",
         ],
       },
       {

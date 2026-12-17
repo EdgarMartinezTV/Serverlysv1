@@ -132,10 +132,8 @@ export function organizationGraph() {
         logo: { "@id": LOGO_ID },
         image: { "@id": LOGO_ID },
         email: company.email,
-        telephone: company.phone,
         /*
-         * Country only, on purpose. Serverlys is a US company with a US support
-         * line, so this is a verified fact; a street address is NOT published
+         * Country only, on purpose. Serverlys is a US company so this is a verified fact; a street address is NOT published
          * (global brand, no storefront, no local targeting — see the SEO entity
          * decision). Agents and AI-readiness checks read a missing `address` as
          * an incomplete business node.
@@ -146,7 +144,6 @@ export function organizationGraph() {
             "@type": "ContactPoint",
             contactType: "customer support",
             email: company.email,
-            telephone: company.phone,
             availableLanguage: ["en"],
           },
         ],

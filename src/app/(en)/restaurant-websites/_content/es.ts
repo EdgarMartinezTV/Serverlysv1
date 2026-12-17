@@ -354,7 +354,7 @@ export const es: LandingCopy = {
       "Su perfil de Google, horario y fotos",
       "Qué arreglar primero, en palabras sencillas",
     ],
-    contactLine: "¿Prefiere hablar? Llame al",
+    contactLine: "¿Prefiere el correo? Escriba a",
     fields: {
       restaurant: "Nombre del restaurante",
       contact: "Su nombre",
@@ -405,13 +405,13 @@ export const es: LandingCopy = {
       notified:
         "Su solicitud está con el equipo de Serverlys. Le contactaremos por teléfono o correo para coordinar su revisión.",
       saved:
-        "Su solicitud quedó guardada, pero no pudimos confirmar que llegó a nuestra bandeja. Para no dejar nada al azar, escriba a support@serverlys.com con la referencia de abajo, o llámenos.",
+        "Su solicitud quedó guardada, pero no pudimos confirmar que llegó a nuestra bandeja. Para no dejar nada al azar, escriba a support@serverlys.com con la referencia de abajo.",
       reference: "Referencia",
       again: "Enviar otra solicitud",
     },
     failure: {
       title: "No pudimos enviar su solicitud",
-      body: "Sus datos siguen en el formulario. Intente de nuevo, llámenos o abra un ticket de ventas.",
+      body: "Sus datos siguen en el formulario. Intente de nuevo, escríbanos o abra un ticket de ventas.",
       ticket: "Abrir un ticket de ventas",
     },
   },

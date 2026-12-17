@@ -308,7 +308,7 @@ export const en = {
     title: "Ready to Grow Your Cleaning Business Online?",
     body: "Tell us about your company. We’ll review your current website and Google presence and recommend the right plan, whether or not you hire us.",
     bullets: ["A real review of your current site", "A clear recommendation and price", "In English or Spanish"],
-    call: "Prefer to talk? Call",
+    call: "Prefer email? Write to",
   },
 
   form: {
@@ -368,17 +368,17 @@ export const en = {
       url: "Enter a valid website address, like example.com.",
       services: "Choose at least one service.",
       choose: "Please choose an option.",
-      rateLimited: "Too many requests from this connection. Please wait a few minutes or call us.",
-      network: "We couldn’t reach our server. Check your connection and try again, or call us.",
+      rateLimited: "Too many requests from this connection. Please wait a few minutes or email us.",
+      network: "We couldn’t reach our server. Check your connection and try again, or email us.",
     },
     success: {
       title: "Thank you. Your request is in.",
       notified: "Your request is with the Serverlys team. We’ll contact you by phone or email to schedule your consultation.",
-      saved: "Your request has been saved. If you don’t hear from us within one business day, please call us.",
+      saved: "Your request has been saved. If you don’t hear from us within one business day, please email us.",
       reference: "Your reference",
       again: "Send another request",
     },
-    failure: { title: "Something went wrong", body: "Your request was not sent. Please try again or call us.", ticket: "Open a sales ticket" },
+    failure: { title: "Something went wrong", body: "Your request was not sent. Please try again or email us.", ticket: "Open a sales ticket" },
   },
 
   related: {
@@ -393,7 +393,7 @@ export const en = {
     ] as [string, string][],
   },
 
-  mobileBar: { consult: "Free consultation", call: "Call" },
+  mobileBar: { consult: "Free consultation", call: "Chat" },
 };
 
 export type CleaningCopy = typeof en;

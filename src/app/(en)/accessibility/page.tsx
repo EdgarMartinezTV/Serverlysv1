@@ -104,7 +104,7 @@ const SECTIONS: readonly LegalSection[] = [
       },
       {
         type: "p",
-        text: "We treat accessibility reports as defects rather than feature requests. We aim to reply to an accessibility report within one business day. If something on this site prevents you doing business with us, we will also do that business with you by phone on (305) 671-1272 or by email in the meantime, at no disadvantage to you.",
+        text: "We treat accessibility reports as defects rather than feature requests. We aim to reply to an accessibility report within one business day. If something on this site prevents you doing business with us, we will also do that business with you by email or live chat in the meantime, at no disadvantage to you.",
       },
     ],
   },

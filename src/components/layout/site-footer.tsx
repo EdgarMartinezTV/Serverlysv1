@@ -171,9 +171,6 @@ export function SiteFooter() {
             </p>
             {/* min-h-6: 24px tap targets (WCAG 2.5.8). */}
             <p className="mt-2 flex flex-wrap items-center gap-x-4">
-              <a href={lh(company.phoneHref)} className="tabular inline-flex min-h-6 items-center transition-colors hover:text-primary">
-                {tx(company.phone)}
-              </a>
               <a href={lh(`mailto:${company.email}`)} className="inline-flex min-h-6 items-center transition-colors hover:text-primary">
                 {tx(emailDisplay)}
               </a>

@@ -44,7 +44,7 @@ const SECTIONS: readonly LegalSection[] = [
     blocks: [
       {
         type: "p",
-        text: `${company.legalName} operates this website and the services described on it. Correspondence about any of the documents listed below reaches us at ${emailDisplay} or on ${company.phone}.`,
+        text: `${company.legalName} operates this website and the services described on it. Correspondence about any of the documents listed below reaches us at ${emailDisplay}.`,
       },
       {
         type: "note",

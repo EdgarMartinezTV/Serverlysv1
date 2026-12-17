@@ -89,7 +89,7 @@ export function companyFacts() {
 export function contactChannels() {
   return {
     email: company.email,
-    phone: company.phone,
+    chat: "ConvoAI live chat on every page (this conversation)",
     supportPage: "/support",
     /** WHMCS sales queue. Same destination as the site's existing CTAs. */
     salesTicket: billing.sales,
