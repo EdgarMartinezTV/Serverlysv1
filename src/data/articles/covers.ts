@@ -138,6 +138,7 @@ export const COVERS: ReadonlySet<string> = new Set([
   "403-forbidden-error",
   "how-to-check-if-a-domain-name-is-good",
   "503-service-unavailable-error",
+  "502-bad-gateway-error",
   "why-your-brand-name-matters",
   "abandoned-cart-recovery",
   "bandwidth-vs-storage",
