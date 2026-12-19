@@ -4,6 +4,16 @@
  * A new article without one falls back to the coded category thumbnail.
  */
 export const COVERS: ReadonlySet<string> = new Set([
+  "508-resource-limit-is-reached",
+  "how-to-buy-a-domain-name",
+  "reduce-unused-javascript",
+  "add-a-chatbot-to-your-website",
+  "how-to-clear-your-browser-cache",
+  "deceptive-site-ahead-warning",
+  "wordpress-memory-exhausted-error",
+  "set-shipping-rates-online-store",
+  "how-to-get-more-google-reviews",
+  "how-to-price-your-services",
   "who-is-hosting-this-website",
   "how-much-does-a-domain-name-cost",
   "good-website-load-time",

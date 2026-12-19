@@ -58,3 +58,7 @@ Coded product mockups, NOT AI-generated (2026-12-13), 16 covers:
 shared-hosting-vs-vps how-to-choose-a-domain-name how-to-get-a-free-domain-name how-to-create-a-wordpress-website small-business-website-examples best-products-to-sell-online profitable-business-ideas start-a-business-with-500-dollars how-to-start-a-cleaning-business how-to-rank-on-google how-to-get-backlinks get-leads-without-angi-or-homeadvisor facebook-ads-for-small-business get-your-first-100-customers build-an-ai-customer-service-agent automate-your-business-with-ai
 Same method as the 2026-11-25 set (scripts/blog-cover-mockups, scenes-b1..b6.mjs);
 fictional businesses, domains and figures; photos from public/industries only.
+
+Coded product mockups, NOT AI-generated (2026-12-19), 10 covers:
+508-resource-limit-is-reached how-to-buy-a-domain-name reduce-unused-javascript add-a-chatbot-to-your-website how-to-clear-your-browser-cache deceptive-site-ahead-warning wordpress-memory-exhausted-error set-shipping-rates-online-store how-to-get-more-google-reviews how-to-price-your-services
+Same method (scripts/blog-cover-mockups, scenes-d-*.mjs); fictional businesses, domains and figures; no photos.
