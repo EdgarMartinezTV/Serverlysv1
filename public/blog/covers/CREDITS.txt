@@ -62,3 +62,7 @@ fictional businesses, domains and figures; photos from public/industries only.
 Coded product mockups, NOT AI-generated (2026-12-19), 10 covers:
 508-resource-limit-is-reached how-to-buy-a-domain-name reduce-unused-javascript add-a-chatbot-to-your-website how-to-clear-your-browser-cache deceptive-site-ahead-warning wordpress-memory-exhausted-error set-shipping-rates-online-store how-to-get-more-google-reviews how-to-price-your-services
 Same method (scripts/blog-cover-mockups, scenes-d-*.mjs); fictional businesses, domains and figures; no photos.
+
+Coded product mockups, NOT AI-generated (2026-12-20), 10 covers:
+ai-agents-for-web-hosting new-gtld-2026-round vibe-coded-website-core-web-vitals search-console-generative-ai-performance-report holiday-hours-website-google php2shell-php-vulnerability check-wordpress-for-fake-plugin-backdoor handle-holiday-returns-online-store chatgpt-ads-for-small-business small-business-marketing-budget-2027
+Same method (scripts/blog-cover-mockups, scenes-e-*.mjs); fictional businesses, domains and figures; no photos.

@@ -325,6 +325,7 @@ export const originalArticles: readonly Article[] = [
       "Customers now ask AI assistants instead of scrolling results. What decides whether your business is the one they name, and what to fix first.",
     category: "AI",
     published: "2026-10-15",
+    updated: "2026-12-20",
     body: [
       {
         type: "p",
@@ -362,7 +363,7 @@ export const originalArticles: readonly Article[] = [
       },
       {
         type: "p",
-        text: "Google is unusually direct about its AI features. Its [guidance for site owners](https://developers.google.com/search/docs/appearance/ai-features) says there are no additional requirements to appear in AI Overviews or AI Mode, no special schema to add and no new AI text files to create. A page that is indexed and eligible to show a snippet in normal search is eligible to appear. In other words: the way into Google's AI answers is the way into Google.",
+        text: "Google is unusually direct about its AI features. Its [guide for site owners](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) says there is no special schema to add and no new AI text files to create. A page that is indexed and eligible to show a snippet in normal search is eligible to appear, as long as your site has not switched off AI features in Search Console: the [Search generative AI setting](https://support.google.com/webmasters/answer/16908024) is set to Include by default. In other words: the way into Google's AI answers is the way into Google.",
       },
       {
         type: "p",
@@ -413,7 +414,7 @@ export const originalArticles: readonly Article[] = [
         type: "ul",
         items: [
           "**Ask the assistants yourself.** Each month, ask ChatGPT, Gemini and Perplexity the three questions your best customers would ask. Note who gets named, and which pages they cite.",
-          "**Check Google Search Console.** Google counts AI Overview and AI Mode traffic inside the normal Performance report, under the Web search type.",
+          "**Check Google Search Console.** AI Overview and AI Mode traffic is counted in the normal Performance report, and Search Console now also has a dedicated report for it: see [how to read the Generative AI performance report](/blog/search-console-generative-ai-performance-report).",
           "**Look for AI referrals in analytics.** Visits from chatgpt.com, perplexity.ai and similar domains show up as referral traffic in Google Analytics 4. Our [GA4 guide](/blog/google-analytics-4-guide) shows where to look.",
           '**Ask new customers how they found you.** "ChatGPT told me" is an answer more owners are hearing, and it rarely shows up in any dashboard.',
         ],

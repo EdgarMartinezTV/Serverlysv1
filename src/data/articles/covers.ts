@@ -4,6 +4,16 @@
  * A new article without one falls back to the coded category thumbnail.
  */
 export const COVERS: ReadonlySet<string> = new Set([
+  "ai-agents-for-web-hosting",
+  "new-gtld-2026-round",
+  "vibe-coded-website-core-web-vitals",
+  "search-console-generative-ai-performance-report",
+  "holiday-hours-website-google",
+  "php2shell-php-vulnerability",
+  "check-wordpress-for-fake-plugin-backdoor",
+  "handle-holiday-returns-online-store",
+  "chatgpt-ads-for-small-business",
+  "small-business-marketing-budget-2027",
   "508-resource-limit-is-reached",
   "how-to-buy-a-domain-name",
   "reduce-unused-javascript",

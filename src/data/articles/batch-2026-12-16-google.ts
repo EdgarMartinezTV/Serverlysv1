@@ -26,7 +26,10 @@
  * because of the CMA (Google gives the general policy, not the reason for
  * this one), a completion date (3 weeks from Dec 2 is our arithmetic, so the
  * text says "up to three weeks"), anything about AI Overviews/AI Mode.
- * ⚠ When the rollout completes, add the end date and set `updated`.
+ * 2026-12-20 update: Status Dashboard marks the rollout "complete as of
+ *   December 18, 2026" (status.search.google.com incident AXrqxXXdtSjj3672ux7X);
+ *   January 2027 core update preannounced Dec 16 ("scheduled to be released in
+ *   January 2027", focus incl. freshness) — incident fU879N8NogSGvAqh2dqp.
  * Same editorial rules as original.ts. No price quoted. No cover photo yet.
  */
 import type { Article } from "./types";
@@ -37,24 +40,25 @@ export const batch20261216Google: readonly Article[] = [
     title: "Google's December 2026 core update: what changed, and what small business sites should do",
     seoTitle: "Google December 2026 core update: what to do",
     description:
-      "Google's December 2026 core update began on December 2, right after the November one. What Google says it targets and how to read your traffic now.",
+      "Google's December 2026 core update ran from December 2 to December 18. What Google says it targets, the January update to come, and how to read your traffic.",
     category: "Getting started",
     published: "2026-12-16",
+    updated: "2026-12-20",
     body: [
       {
         type: "p",
-        text: "Google has confirmed that its **December 2026 core update** started rolling out on **December 2, 2026**. That makes it the second core update in a month: the November 2026 core update only finished on November 24. On top of that, a separate **December 2026 spam update** ran on December 8 and 9.",
+        text: "Google has confirmed that its **December 2026 core update** started rolling out on **December 2, 2026**, and its Search Status Dashboard marked the rollout [complete as of December 18](https://status.search.google.com/products/rGHU1u87FJnkP6W2GwMi/history). That makes it the second core update in a month: the November 2026 core update only finished on November 24. On top of that, a separate **December 2026 spam update** ran on December 8 and 9.",
       },
       {
         type: "p",
-        text: "If your Google traffic has been jumpy since late November, you are not imagining it. This guide sets out what Google has actually said about the December update, what is unusual about it, and how to avoid drawing the wrong conclusions from your numbers while it is still rolling out.",
+        text: "If your Google traffic has been jumpy since late November, you are not imagining it. This guide sets out what Google has actually said about the December update, what is unusual about it, and how to read your numbers now that it has finished, with another core update already announced for January.",
       },
       {
         type: "callout",
         title: "The short version",
-        text: "Three Google changes overlap: the November core update (Nov 10–24), the December core update (started Dec 2, may take up to three weeks) and the December spam update (Dec 8–9). **Do not make big changes to your site yet.** Wait until Google marks the December update complete, give it at least another week, then compare a full week after with a full week before **November 10** in Search Console.",
+        text: "Three Google changes overlap: the November core update (Nov 10–24), the December core update (Dec 2–18) and the December spam update (Dec 8–9). A **January 2027 core update** is already announced. **Do not make big changes to your site yet.** The December update finished on December 18: give it at least another week, then compare a full week after with a full week before **November 10** in Search Console.",
       },
-      { type: "h2", id: "timeline", text: "The timeline so far" },
+      { type: "h2", id: "timeline", text: "The timeline" },
       {
         type: "table",
         head: ["Date (2026)", "What happened"],
@@ -63,7 +67,8 @@ export const batch20261216Google: readonly Article[] = [
           ["November 24", "November core update marked complete. The same morning, Google pre-announces a December core update"],
           ["December 2", "December 2026 core update starts. Google only confirmed this date on December 16"],
           ["December 8–9", "December 2026 spam update runs and completes"],
-          ["Up to ~3 weeks after Dec 2", "December core update expected to finish. Google has not given an end date"],
+          ["December 16", "Google pre-announces a January 2027 core update, \"scheduled to be released in January 2027\""],
+          ["December 18", "December core update marked complete on the Search Status Dashboard"],
         ],
       },
       {
@@ -117,7 +122,7 @@ export const batch20261216Google: readonly Article[] = [
       {
         type: "ol",
         items: [
-          "**Wait until the December update is marked complete** on the Status Dashboard. Google's own advice is to wait for completion \"plus at least a week of post-rollout data\" before evaluating.",
+          "**Wait a week after completion.** The Status Dashboard marked the December update complete on December 18. Google's own advice is to wait for completion \"plus at least a week of post-rollout data\" before evaluating.",
           "**In Search Console, open Performance → Search results** and use **Compare**.",
           "**Use a baseline week before November 10**, such as November 2 to 8, so you are not comparing one update with another.",
           "**Compare full weeks**, Monday to Sunday, and allow for the holidays: late December traffic is unusual for most businesses whatever Google does. If you can, also compare with the same weeks last year.",
@@ -129,11 +134,11 @@ export const batch20261216Google: readonly Article[] = [
         text: "Our [November core update guide](/blog/google-november-2026-core-update) walks through each of these Search Console steps in more detail, and the same method applies here.",
       },
       { type: "h2", id: "what-to-do", text: "What to do now" },
-      { type: "h3", text: "While the update is still rolling out" },
+      { type: "h3", text: "In the first week after it finished" },
       {
         type: "ul",
         items: [
-          "**Do not rewrite pages, delete content or change titles.** Rankings can move several times before the rollout ends, and changes made now make the final picture impossible to read.",
+          "**Do not rewrite pages, delete content or change titles.** Google advises waiting at least a week after a rollout completes before judging it, and with a January core update on the way, changes made now make the picture even harder to read.",
           "**Do fix real problems** you already know about: a broken contact form, a slow page, an outdated price, a missing phone number. Those are worth fixing regardless of Google.",
           "**Check that your site was up.** An outage during an update can look like an update drop. See [is my website down?](/blog/is-my-website-down)",
         ],
@@ -156,7 +161,7 @@ export const batch20261216Google: readonly Article[] = [
       { type: "h3", text: "When did the Google December 2026 core update start?" },
       {
         type: "p",
-        text: "Google says it released the December 2026 core update on December 2, 2026, and that the rollout may take up to three weeks. It confirmed the start date on its Search Status Dashboard on December 16.",
+        text: "Google says it released the December 2026 core update on December 2, 2026, and confirmed that start date on its Search Status Dashboard on December 16. The dashboard marked the rollout complete as of December 18, 2026, so it took 16 days.",
       },
       { type: "h3", text: "What is the December 2026 core update targeting?" },
       {
@@ -166,12 +171,17 @@ export const batch20261216Google: readonly Article[] = [
       { type: "h3", text: "Is the December spam update the same as the core update?" },
       {
         type: "p",
-        text: "No. The December 2026 spam update was a separate, shorter change that ran from December 8 to December 9 and targets practices that break Google's spam policies. The core update is a broad reassessment of relevance and quality that is still rolling out.",
+        text: "No. The December 2026 spam update was a separate, shorter change that ran from December 8 to December 9 and targets practices that break Google's spam policies. The core update is a broad reassessment of relevance and quality, and it finished on December 18.",
       },
       { type: "h3", text: "My traffic dropped in December. Is it the core update?" },
       {
         type: "p",
-        text: "Possibly, but December traffic falls for many businesses anyway because of the holidays. Wait until the update is complete, then compare full weeks against a week before November 10 in Search Console, and check whether your average position fell or only your clicks.",
+        text: "Possibly, but December traffic falls for many businesses anyway because of the holidays. The update finished on December 18: wait at least a week after that, then compare full weeks against a week before November 10 in Search Console, and check whether your average position fell or only your clicks.",
+      },
+      { type: "h3", text: "Is there another Google core update coming?" },
+      {
+        type: "p",
+        text: "Yes. On December 16 Google pre-announced a January 2027 core update on its [Search Status Dashboard](https://status.search.google.com/products/rGHU1u87FJnkP6W2GwMi/history). Google says it focuses on improving how its systems evaluate content, including freshness, and that it is scheduled to be released in January 2027. No exact date has been given.",
       },
       { type: "h3", text: "Why did Google announce this core update in advance?" },
       {

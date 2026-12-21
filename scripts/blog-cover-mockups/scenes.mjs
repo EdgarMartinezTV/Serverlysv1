@@ -19,6 +19,16 @@ import { SCENES_D_WORDPRESS } from "./scenes-d-wordpress.mjs";
 import { SCENES_D_ECOMMERCE } from "./scenes-d-ecommerce.mjs";
 import { SCENES_D_MARKETING } from "./scenes-d-marketing.mjs";
 import { SCENES_D_BUSINESS } from "./scenes-d-business.mjs";
+import { SCENES_E_HOSTING } from "./scenes-e-hosting.mjs";
+import { SCENES_E_DOMAINS } from "./scenes-e-domains.mjs";
+import { SCENES_E_PERFORMANCE } from "./scenes-e-performance.mjs";
+import { SCENES_E_AI } from "./scenes-e-ai.mjs";
+import { SCENES_E_GETTING_STARTED } from "./scenes-e-getting-started.mjs";
+import { SCENES_E_SECURITY } from "./scenes-e-security.mjs";
+import { SCENES_E_WORDPRESS } from "./scenes-e-wordpress.mjs";
+import { SCENES_E_ECOMMERCE } from "./scenes-e-ecommerce.mjs";
+import { SCENES_E_MARKETING } from "./scenes-e-marketing.mjs";
+import { SCENES_E_BUSINESS } from "./scenes-e-business.mjs";
 import { PHOTO, TICK, X, RING, browser, appwin, float, side, chart, page } from "./lib.mjs";
 
 const MAIN = "left:64px;top:84px;width:920px;height:760px";
@@ -651,7 +661,7 @@ export const SCENES = {
     ${float(`<div class="lab">Refund policy page</div>${checklist([["Window + start date", 1], ["Items that can't return", 1], ["Who pays shipping", 1], ["Linked at checkout", 0]])}`, "right:40px;top:540px;width:340px")}`],
 };
 
-Object.assign(SCENES, SCENES_B1, SCENES_B2, SCENES_B3, SCENES_B4, SCENES_B5, SCENES_B6, SCENES_C1, SCENES_C2, SCENES_C3, SCENES_C4, SCENES_C5, SCENES_D_HOSTING, SCENES_D_DOMAINS, SCENES_D_PERFORMANCE, SCENES_D_AI, SCENES_D_GETTING_STARTED, SCENES_D_SECURITY, SCENES_D_WORDPRESS, SCENES_D_ECOMMERCE, SCENES_D_MARKETING, SCENES_D_BUSINESS);
+Object.assign(SCENES, SCENES_B1, SCENES_B2, SCENES_B3, SCENES_B4, SCENES_B5, SCENES_B6, SCENES_C1, SCENES_C2, SCENES_C3, SCENES_C4, SCENES_C5, SCENES_D_HOSTING, SCENES_D_DOMAINS, SCENES_D_PERFORMANCE, SCENES_D_AI, SCENES_D_GETTING_STARTED, SCENES_D_SECURITY, SCENES_D_WORDPRESS, SCENES_D_ECOMMERCE, SCENES_D_MARKETING, SCENES_D_BUSINESS, SCENES_E_HOSTING, SCENES_E_DOMAINS, SCENES_E_PERFORMANCE, SCENES_E_AI, SCENES_E_GETTING_STARTED, SCENES_E_SECURITY, SCENES_E_WORDPRESS, SCENES_E_ECOMMERCE, SCENES_E_MARKETING, SCENES_E_BUSINESS);
 
 export const render = (slug) => {
   const [tone, html] = SCENES[slug];
