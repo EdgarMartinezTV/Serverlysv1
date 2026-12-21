@@ -167,6 +167,17 @@ const LABEL: Record<string, string> = {
   "set-up-an-autoresponder": "Out of office",
   "replace-wp-cron-with-a-real-cron-job": "*/15 * * * *",
   "self-host-n8n-on-a-vps": "docker compose up -d",
+  "fix-wordpress-white-screen": "WP_DEBUG_LOG true",
+  "update-wordpress-safely": "Backup → Update",
+  "clean-a-hacked-wordpress-site": "Scan: clean",
+  "track-a-missing-email": "550 5.1.1",
+  "fix-too-many-redirects": "301 ↻ 301 ↻ 301",
+  "raise-php-upload-and-memory-limits": "memory_limit 256M",
+  "stop-spam-with-spam-filters": "Spam score ≥ 5",
+  "redirect-a-domain-or-page": "/old → /new",
+  "read-your-resource-usage": "508 · entry processes",
+  "fix-404-on-every-page": "404 → Permalinks",
+  "block-an-ip-address": "Deny 192.0.2.45",
 };
 
 const BG: Record<Tutorial["category"], string> = {

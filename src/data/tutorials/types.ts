@@ -40,6 +40,24 @@ export type Step = {
   shot?: { id: ScreenId; caption: string };
   /** What the reader should see once this step worked, so they know to move on. */
   check?: string;
+  /**
+   * Optional "Pro tip": the insider detail that makes this step click, such as
+   * why the setting exists or a shortcut. Must be true and specific; never
+   * filler, never a sales line.
+   */
+  tip?: string;
+};
+
+/**
+ * One self-check question shown after the steps. Each wrong option must be a
+ * mistake people really make, so picking it teaches something. `answer` is
+ * the index into `options`; `why` explains the right answer in plain words.
+ */
+export type QuizQuestion = {
+  question: string;
+  options: readonly string[];
+  answer: number;
+  why: string;
 };
 
 /**
@@ -81,6 +99,14 @@ export type Tutorial = {
    * Two to four sentences, no jargon.
    */
   intro: string;
+  /**
+   * Optional "Sound familiar?" opener: the moment a reader lands on this page,
+   * told in the second person ("You open your site and..."). A hypothetical,
+   * never an invented customer story, quote or statistic.
+   */
+  scenario?: string;
+  /** Optional "Test yourself" questions shown after the steps (2-4). */
+  quiz?: readonly QuizQuestion[];
   /** Glossary keys for every technical word the page uses; shown before step one. */
   terms: readonly GlossaryKey[];
   /** One or two sentences: how the reader can tell the whole job worked. */

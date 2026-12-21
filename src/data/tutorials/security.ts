@@ -262,4 +262,221 @@ export const securityTutorials: readonly Tutorial[] = [
     products: ["/wordpress-hosting", "/site-management"],
     related: ["reset-wordpress-password-phpmyadmin", "install-ssl-certificate-wordpress", "wordpress-automatic-backups"],
   },
+  {
+    slug: "clean-a-hacked-wordpress-site",
+    published: "2026-12-21",
+    title: "Clean up a hacked WordPress site",
+    summary:
+      "Spam pages, strange redirects or a Google warning? Contain the damage, remove the malware, lock every door the attacker could use again, and get the warning lifted.",
+    category: "Security",
+    minutes: 90,
+    scenario:
+      "A customer tells you your website sent them to a casino page. Or Google shows \"This site may be hacked\" under your name, or Chrome puts a red warning in front of your homepage. You log in and find an administrator you never created. Your stomach drops. Breathe: hacked WordPress sites are cleaned every day, and the order you do things in matters more than how technical you are.",
+    intro:
+      "Cleaning a hacked site has three parts. First, find and remove the harmful code, the malware. Second, close the door the attacker used and change every key they might have copied, or they simply walk back in next week. Third, tell Google the site is clean so the warning comes off. This tutorial goes through all three, using the scanner and backups already in your Serverlys cPanel.",
+    terms: ["malware", "imunify", "backup", "jetbackup", "restore", "plugin", "theme", "wp-admin", "wp-config", "salts", "database", "db-user", "ftp", "file-manager", "public-html", "cpanel", "client-area", "two-factor"],
+    done:
+      "A fresh Imunify scan finds nothing, no unknown administrators remain, every password and the security keys have been changed, the site no longer redirects anywhere strange in a private window, and Google Search Console shows no security issues (or a review has been requested).",
+    before: [
+      "Access to your Serverlys client area and cPanel.",
+      "Your WordPress administrator login, if it still works.",
+      "A clean computer: change passwords from a device you trust, since a stolen password sometimes starts with an infected laptop.",
+      "About an hour and a half. If you would rather we handle it, our site management team can.",
+    ],
+    steps: [
+      {
+        title: "Write down what you see",
+        detail:
+          "Before changing anything, note the symptoms and when they started: the strange addresses visitors were sent to, the names of unknown users, the date of the Google warning. Take screenshots. This tells you which backup is from before the hack and helps you check, at the end, that every symptom is gone.",
+        check: "You have a short list of symptoms with dates.",
+      },
+      {
+        title: "Run the malware scanner",
+        detail:
+          "Your hosting includes Imunify, which scans your files for known malware. In cPanel, open it under Security (it may be called Imunify360 or ImunifyAV). Start a scan of your account and wait for it to finish. It lists infected files with their location. Depending on your version it offers a Cleanup button that removes the malicious code and keeps a copy of the original file.",
+        where: ["cPanel", "Security", "Imunify360 / ImunifyAV", "Scan"],
+        check: "You see the scan result: a list of infected files, or a clean result.",
+        tip: "A clean scan does not prove the site is clean, it proves no known pattern matched. New or hand-written backdoors can slip past any scanner, which is why the next steps replace WordPress's own files rather than trusting them.",
+      },
+      {
+        title: "Decide: restore a backup, or clean in place",
+        detail:
+          "If you know roughly when the hack started and nothing important changed since, restoring a backup from before that date is the fastest clean start. JetBackup in cPanel keeps daily copies; the \"Restore a backup\" tutorial shows how. You still need to do every step below afterwards, because the hole they used is still in the restored copy. If the infection is older than your backups, or you have orders and posts you cannot lose, clean in place with the next steps.",
+        where: ["cPanel", "Files", "JetBackup 5"],
+        check: "You have either restored a pre-hack backup or decided to clean in place.",
+      },
+      {
+        title: "Remove administrators you do not recognise",
+        detail:
+          "Attackers often create their own admin account to get back in. In the dashboard, open Users and click Administrator above the list to filter. Delete any account you did not create. When WordPress asks what to do with its content, choose to delete it, unless you recognise the posts.",
+        where: ["WordPress dashboard", "Users", "Administrator", "Delete"],
+        check: "Every remaining administrator is a person you know.",
+      },
+      {
+        title: "Replace WordPress's own files with fresh copies",
+        detail:
+          "Malware likes to hide inside WordPress's core files, where nobody looks. Replace them all with clean originals: in the dashboard, open Updates and click Re-install version (the current version number). This overwrites WordPress's files but not your content, uploads or settings.",
+        where: ["WordPress dashboard", "Updates", "Re-install version"],
+        check: "WordPress says it has been updated successfully.",
+      },
+      {
+        title: "Reinstall plugins and themes from the source",
+        detail:
+          "Delete any plugin or theme you are not using: inactive code can still be attacked. For the ones you keep, delete and reinstall them from wordpress.org or from the developer's site, rather than updating over the top, so any file the attacker added inside their folders disappears. Write down your plugin settings first if they matter. Never reinstall a \"free\" copy of a paid plugin from an unofficial site: those are a common way malware gets in.",
+        where: ["WordPress dashboard", "Plugins", "Installed Plugins"],
+        check: "Only plugins and themes you use remain, all freshly installed and up to date.",
+      },
+      {
+        title: "Look for PHP files in the uploads folder",
+        detail:
+          "wp-content/uploads should only contain your pictures and documents. A .php file in there is almost always a backdoor, a hidden door the attacker left to get back in. In File Manager, open wp-content/uploads and use Search (top right) for .php in the current folder and subfolders. Delete any PHP file you find there. While you are in public_html, sort by Last Modified and look at anything changed around the date the hack started that you did not change yourself.",
+        where: ["cPanel", "File Manager", "public_html", "wp-content", "uploads", "Search"],
+        check: "No .php files remain inside uploads.",
+      },
+      {
+        title: "Change every password, in this order",
+        detail:
+          "Assume every password the attacker could see is stolen. Change: your Serverlys client area password; your cPanel password; every FTP account (delete the ones you do not use); the database user's password in cPanel's MySQL Databases, then put the new one into the DB_PASSWORD line of wp-config.php straight away, or the site cannot connect; and every WordPress administrator's password. Use a different long password for each.",
+        where: ["cPanel", "Databases", "Manage My Databases", "Current Users", "Change Password"],
+        check: "You can log in everywhere with the new passwords, and the site still loads.",
+        tip: "Change the database password and wp-config.php within the same minute. In between, the site shows \"Error establishing a database connection\". If that happens, the \"Fix Error establishing a database connection\" tutorial walks you through it.",
+      },
+      {
+        title: "Replace the security keys",
+        detail:
+          "Changing passwords does not log out someone who already has a valid login cookie. Replacing WordPress's security keys does. Open the address below in your browser: it generates eight fresh random lines. In wp-config.php, replace the eight existing lines that start with define( 'AUTH_KEY', define( 'SECURE_AUTH_KEY' and so on with the new ones, and save. Everyone, you included, is logged out.",
+        code: "https://api.wordpress.org/secret-key/1.1/salt/",
+        check: "You are logged out of wp-admin and can log back in with your new password.",
+      },
+      {
+        title: "Turn on two-factor login and a fresh scan",
+        detail:
+          "Add two-factor login for every administrator (the \"Harden your WordPress login\" tutorial shows how), so a stolen password alone is no longer enough. Then run the Imunify scan again.",
+        check: "The new scan comes back clean and every administrator uses two-factor login.",
+      },
+      {
+        title: "Ask Google to lift the warning",
+        detail:
+          "If Google flagged the site, open Google Search Console for your domain, then Security & Manual Actions, then Security issues. It lists the problems Google detected, with example pages. Once those pages are clean, tick I have fixed these issues and click Request Review, describing what you removed and changed. Reviews usually take a few days.",
+        where: ["Google Search Console", "Security & Manual Actions", "Security issues", "Request Review"],
+        check: "Search Console shows the review as requested, or says no issues were detected.",
+      },
+    ],
+    quiz: [
+      {
+        question: "You restored a clean backup from before the hack. Are you done?",
+        options: ["Yes, the malware is gone", "No: the hole they used and the stolen passwords are still there, so you still change passwords, update and harden"],
+        answer: 1,
+        why: "A backup brings back the site as it was just before the attack, including the outdated plugin or weak password that let them in. Without closing the door, it happens again.",
+      },
+      {
+        question: "You find wp-content/uploads/2024/05/image-cache.php. What is it most likely?",
+        options: ["A normal thumbnail file", "A backdoor: the uploads folder should only hold media, not PHP", "Part of WordPress core"],
+        answer: 1,
+        why: "WordPress never puts PHP files into uploads. A PHP file there is a classic hiding place for code that lets an attacker back in.",
+      },
+      {
+        question: "Why replace the security keys (salts) after changing passwords?",
+        options: ["It speeds up the site", "It logs out everyone with an existing login cookie, including an attacker who is still signed in", "Google requires it"],
+        answer: 1,
+        why: "A password change stops new logins; it does not end sessions already open. New keys make every existing login cookie invalid.",
+      },
+    ],
+    gotcha:
+      "Cleaning the files but skipping the password and key changes, or the other way round. The most common story is a site that is \"cleaned\", then hacked again a week later through the same outdated plugin or the same reused password. Remove the malware and close the door, in the same afternoon.",
+    products: ["/site-management", "/wordpress-hosting"],
+    related: ["harden-wordpress-login", "restore-a-backup", "update-wordpress-safely"],
+  },
+  {
+    slug: "block-an-ip-address",
+    published: "2026-12-21",
+    title: "Find and block a bad visitor with IP Blocker",
+    summary:
+      "Someone keeps hammering your login page or flooding your contact form. Find their IP address in your visitor log and block it from your website in cPanel.",
+    category: "Security",
+    minutes: 15,
+    scenario:
+      "Your contact form delivers forty junk messages an hour. Or your security plugin keeps emailing \"failed login attempt for user admin\" from the same address. Or your site slowed down and you suspect something is hitting it non-stop. You want to point at that one visitor and say: not you, not any more.",
+    intro:
+      "Every visitor reaches your site from an IP address, a number like a return address on an envelope. cPanel's Visitors page shows which addresses asked for which pages, so you can spot the one misbehaving. IP Blocker then tells the server to turn that address away from your website. It is a precise tool for a single persistent nuisance, not a wall against the whole internet, and this tutorial also shows when to reach for something else.",
+    terms: ["ip-address", "access-log", "bot", "status-code", "htaccess", "cdn", "cpanel", "wp-admin"],
+    done:
+      "The address appears under Currently-Blocked IP Addresses in IP Blocker, the junk stops, and your own visit to the site still works.",
+    before: [
+      "Access to cPanel.",
+      "Your own public IP address, so you never block yourself. Search \"what is my IP\" in any search engine and note the number.",
+    ],
+    steps: [
+      {
+        title: "Open your site's visitor log",
+        detail:
+          "In cPanel, open Visitors under Metrics, then click the magnifying glass next to your domain. It lists the most recent requests to your site: the IP address, the time, the page (URL), the status code and the browser or bot (User Agent).",
+        where: ["cPanel", "Metrics", "Visitors", "your domain"],
+        check: "You see a table of recent visits with an IP column.",
+        tip: "Click the column header to sort, or use the search box above the table to filter by a page such as wp-login.php or xmlrpc.php. Repeated requests to those two from one address are the classic sign of a password-guessing bot.",
+      },
+      {
+        title: "Find the address that stands out",
+        detail:
+          "Look for one IP address appearing over and over, especially requesting wp-login.php, xmlrpc.php, your contact form page, or addresses that do not exist (status 404). Copy that IP. Make sure it is not your own address, and not a well-known search engine bot: the User Agent column says Googlebot or bingbot for those, and blocking them hides your site from search.",
+        check: "You have one IP address that is clearly misbehaving and is not yours or a search engine.",
+      },
+      {
+        title: "Using Cloudflare? Block it there instead",
+        detail:
+          "If your domain runs through Cloudflare's proxy (the orange cloud), visitors reach Cloudflare first. Blocking at Cloudflare stops the request before it ever touches your hosting, which is better. In Cloudflare, open your domain, then Security, and add a rule that blocks that IP address. Skip the next step.",
+        where: ["Cloudflare dashboard", "your domain", "Security"],
+      },
+      {
+        title: "Block the address in IP Blocker",
+        detail:
+          "In cPanel, open IP Blocker under Security. In the Add an IP or Range box, paste the address and click Add. You can also enter a range: 192.0.2.10-192.0.2.40, or a whole block written as 192.0.2.0/24 (the 256 addresses from 192.0.2.0 to 192.0.2.255). Start with the single address; only widen it if the attack clearly comes from neighbours of that number.",
+        where: ["cPanel", "Security", "IP Blocker", "Add an IP or Range", "Add"],
+        code: "192.0.2.45",
+        check: "The address appears under Currently-Blocked IP Addresses.",
+      },
+      {
+        title: "Check you can still reach your own site",
+        detail:
+          "Open your site and wp-admin in a private window. If you cannot, you blocked a range that includes your own address: go back to IP Blocker and click Delete next to it.",
+        check: "Your site and dashboard load normally for you.",
+      },
+      {
+        title: "Know when blocking addresses is the wrong tool",
+        detail:
+          "IP Blocker adds deny rules to your site's .htaccess file, so it protects your website, not your email or cPanel login. Determined bots also rotate through thousands of addresses, so blocking them one by one turns into whack-a-mole. If new addresses keep appearing, protect the target instead: a login limiter and two-factor (see \"Harden your WordPress login\"), a CAPTCHA on your form, or Cloudflare in front of the site.",
+      },
+      {
+        title: "Review the list every few months",
+        detail:
+          "IP addresses change owners. An address that attacked you in spring may belong to an ordinary home connection by autumn. Remove old blocks you no longer need, so you are not turning away real customers.",
+        where: ["cPanel", "Security", "IP Blocker", "Delete"],
+        check: "Only recent, still-relevant addresses are listed.",
+      },
+    ],
+    quiz: [
+      {
+        question: "Which visitor should you NOT block, even though it visits hundreds of pages a day?",
+        options: ["An address hitting wp-login.php every few seconds", "Googlebot", "An address requesting random pages that all return 404"],
+        answer: 1,
+        why: "Search engine crawlers visit lots of pages on purpose. Blocking them removes your site from search results.",
+      },
+      {
+        question: "What does 192.0.2.0/24 block?",
+        options: ["Just 192.0.2.0", "The 256 addresses from 192.0.2.0 to 192.0.2.255", "24 random addresses"],
+        answer: 1,
+        why: "/24 means the first three numbers are fixed and the last one can be anything from 0 to 255.",
+      },
+      {
+        question: "Login attempts keep coming from a new address every few minutes. Best move?",
+        options: ["Keep adding each one to IP Blocker", "Protect the login itself with a limiter and two-factor, or put Cloudflare in front", "Delete wp-login.php"],
+        answer: 1,
+        why: "When the addresses keep changing, blocking them one by one never catches up. Making the login itself hard to break works no matter where the attempts come from.",
+      },
+    ],
+    gotcha:
+      "Blocking a whole range to stop one pest and accidentally locking out yourself, your office or a big mobile network your customers use. Block the single address first, test from a private window, and widen only if you must.",
+    products: ["/hosting", "/site-management"],
+    related: ["harden-wordpress-login", "clean-a-hacked-wordpress-site", "read-your-resource-usage"],
+  },
 ];

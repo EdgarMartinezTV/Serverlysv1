@@ -48,6 +48,17 @@ const ORDER = [
   "set-up-an-autoresponder",
   "replace-wp-cron-with-a-real-cron-job",
   "self-host-n8n-on-a-vps",
+  "fix-wordpress-white-screen",
+  "update-wordpress-safely",
+  "clean-a-hacked-wordpress-site",
+  "track-a-missing-email",
+  "fix-too-many-redirects",
+  "raise-php-upload-and-memory-limits",
+  "stop-spam-with-spam-filters",
+  "redirect-a-domain-or-page",
+  "read-your-resource-usage",
+  "fix-404-on-every-page",
+  "block-an-ip-address",
 ];
 
 const all = [

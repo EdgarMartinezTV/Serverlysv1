@@ -524,4 +524,100 @@ export const domainsTutorials: readonly Tutorial[] = [
     products: ["/transfer-domain", "/whois-lookup", "/register-domain"],
     related: ["change-nameservers", "point-your-domain", "lower-ttl-before-migration"],
   },
+  {
+    slug: "redirect-a-domain-or-page",
+    published: "2026-12-21",
+    title: "Redirect a domain or a page to another address",
+    summary:
+      "Send an old page, a second domain or a short link to the right address with cPanel's Redirects, choose 301 or 302 correctly, and keep your Google rankings.",
+    category: "Domains & DNS",
+    minutes: 15,
+    scenario:
+      "You renamed a page from /services to /what-we-do, and old links in emails and on Google now land on a 404. Or you bought yourbusiness.net as well as .com and want both to open the same site. Or you printed a flyer and want yourdomain.com/offer to open your booking page. All three are the same small job: a redirect.",
+    intro:
+      "A redirect is a forwarding instruction: when someone asks for one address, the server sends them on to another, like a change-of-address card at the post office. Done properly, visitors never notice and search engines pass the old page's reputation to the new one. cPanel's Redirects page sets one up without editing any files. The only real decision is whether the move is permanent (301) or temporary (302).",
+    terms: ["redirect", "status-code", "domain", "subdomain", "https", "ssl", "htaccess", "dns", "a-record", "cpanel", "private-window"],
+    done:
+      "Opening the old address in a private window lands on the new one, and the redirect checker or curl shows a single 301 (or 302) hop.",
+    before: [
+      "Access to cPanel.",
+      "For a whole second domain: the domain added to your hosting (as an addon domain or alias in Domains) and pointing at your Serverlys server. The \"Point your domain\" tutorial shows how.",
+    ],
+    steps: [
+      {
+        title: "Choose 301 or 302",
+        detail:
+          "Permanent (301) means \"this has moved for good\": browsers remember it and Google transfers the old address's ranking to the new one. Use it for renamed pages, old domains and anything you will not undo. Temporary (302) means \"just for now\": Google keeps the old address in its results. Use it for a seasonal promotion or a page that is briefly offline.",
+        check: "You know which type fits your case.",
+        tip: "Browsers cache 301s hard. If you are still experimenting, start with 302, and switch to 301 once you are sure, because changing your mind after a 301 means some visitors' browsers keep following the old instruction for a while.",
+      },
+      {
+        title: "Open Redirects in cPanel",
+        detail:
+          "In cPanel, open Redirects under Domains. The top half adds a redirect; the bottom lists the ones you already have.",
+        where: ["cPanel", "Domains", "Redirects"],
+        check: "You see the Add Redirect form with a Type drop-down.",
+      },
+      {
+        title: "Fill in where visitors come from",
+        detail:
+          "In Type, choose Permanent (301) or Temporary (302). In the https?://(www.)? drop-down, choose the domain the visitor types. In the box after the slash, enter the old page's path without the domain, for example services. Leave that box empty to redirect the entire domain.",
+        where: ["Redirects", "Type", "https?://(www.)?", "/"],
+        code: "services",
+        check: "Type, domain and path are filled in.",
+      },
+      {
+        title: "Fill in where they should end up",
+        detail:
+          "In Redirects to, type the full new address, including https://. For a renamed page that is something like https://yourdomain.com/what-we-do. For a second domain, it is your main site: https://yourdomain.com.",
+        where: ["Redirects", "Redirects to"],
+        code: "https://yourdomain.com/what-we-do",
+        check: "The destination starts with https:// and opens correctly when you paste it into a browser.",
+      },
+      {
+        title: "Choose the www and wildcard options",
+        detail:
+          "Under www. redirection, Redirect with or without www. is right for almost everyone: it catches both yourdomain.com/services and www.yourdomain.com/services. Tick Wild Card Redirect only when redirecting a whole domain and you want every page to go to the same page on the new domain (old.com/contact to new.com/contact). Leave it unticked to send everything to the one address you entered. Click Add.",
+        where: ["Redirects", "www. redirection", "Redirect with or without www.", "Wild Card Redirect", "Add"],
+        check: "cPanel confirms the redirect was added, and it appears in Current Redirects.",
+      },
+      {
+        title: "Test it in a private window",
+        detail:
+          "Open the old address in a private window. You should land on the new one. To see the exact type, run the command below in Terminal (on Windows, PowerShell with curl.exe): the first line should say 301 or 302, and the Location line the new address. Also try the https:// and www versions of the old address.",
+        code: "curl -sI https://yourdomain.com/services | grep -iE \"^HTTP|^location\"",
+        check: "You see HTTP/2 301 (or 302) and a Location line with the new address.",
+      },
+      {
+        title: "Update your own links",
+        detail:
+          "The redirect catches old links you cannot control, like Google results and links on other sites. For links you do control, such as your menu, buttons and email signature, change them to the new address directly. Every link that goes straight to the right page is one less hop and a slightly faster visit.",
+        check: "Your own menus and buttons point straight at the new address.",
+      },
+    ],
+    quiz: [
+      {
+        question: "You merged two blog posts into one and deleted the old one forever. Which redirect?",
+        options: ["302 Temporary", "301 Permanent", "No redirect, let it 404"],
+        answer: 1,
+        why: "The move is permanent, so 301 tells browsers and Google to treat the new post as the old one's replacement and carry its ranking over.",
+      },
+      {
+        question: "You redirect old.com to new.com with Wild Card Redirect ticked. Where does old.com/contact go?",
+        options: ["new.com", "new.com/contact", "A 404"],
+        answer: 1,
+        why: "Wildcard keeps the rest of the path, so every old page goes to its matching page on the new domain.",
+      },
+      {
+        question: "The redirect for your second domain does nothing at all. What is the most likely reason?",
+        options: ["301 is broken", "The second domain is not added to your hosting or does not point at the server yet", "You need a plugin"],
+        answer: 1,
+        why: "The redirect rule lives on your hosting. A visitor's request only reaches it if the domain's DNS points at your Serverlys server and the domain is on your account.",
+      },
+    ],
+    gotcha:
+      "Redirecting every old page to the homepage. Visitors looking for a specific page get dumped on the front door, and Google treats a mass redirect to the homepage like a 404 anyway. Redirect each old page to its closest new equivalent.",
+    products: ["/domain-name", "/hosting"],
+    related: ["fix-too-many-redirects", "point-your-domain", "set-up-subdomain"],
+  },
 ];

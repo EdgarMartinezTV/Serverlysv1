@@ -426,4 +426,209 @@ export const wordpressTutorials: readonly Tutorial[] = [
     products: ["/wordpress-hosting", "/site-management"],
     related: ["wordpress-automatic-backups", "wordpress-fast-on-day-one", "create-a-database"],
   },
+  {
+    slug: "update-wordpress-safely",
+    published: "2026-12-21",
+    title: "Update WordPress, plugins and themes without breaking your site",
+    summary:
+      "Updates close the holes attackers use, but a careless click can take a site down. Make a fresh backup, update in the right order, test as you go, and know how to undo.",
+    category: "WordPress",
+    minutes: 30,
+    scenario:
+      "Your dashboard has a red badge: 14 updates available. You know you should click Update All. You also remember the time an update turned someone's homepage into a white screen. So the badge sits there for months, and every month the site gets a little easier to break into. There is a calm middle way, and it takes about half an hour.",
+    intro:
+      "Most hacked WordPress sites were running a plugin with a known, already-fixed security hole: the fix was sitting in the Updates screen, unclicked. Updating is the single most protective thing you can do. Doing it safely just means three habits: a backup made right before you start, one update at a time so you know which one caused a problem, and a quick check after each.",
+    terms: ["wordpress", "plugin", "theme", "php", "backup", "jetbackup", "restore", "database", "phpmyadmin", "file-manager", "zip-file", "staging", "cache", "wp-admin", "cpanel"],
+    done:
+      "The Updates screen says everything is up to date, your homepage, a post, your contact form and (if you have one) your checkout all work, and you have a backup made just before you started.",
+    before: [
+      "Your WordPress administrator login and access to cPanel.",
+      "A quiet time of day for your site: for most businesses that is early morning or evening.",
+    ],
+    steps: [
+      {
+        title: "Make a fresh backup first",
+        detail:
+          "Serverlys makes a daily backup automatically, but anything added since last night is not in it. Make your own copy now, in two parts. First the database (your posts, pages, orders and settings): in cPanel, open phpMyAdmin, click your WordPress database, then Export, then Export again. Second, your files: in File Manager, right-click the wp-content folder, choose Compress, pick Zip Archive, then download the zip.",
+        where: ["cPanel", "Databases", "phpMyAdmin", "Export"],
+        check: "You have a .sql file and a wp-content zip on your computer, dated today.",
+        tip: "On a shop that takes orders all day, a backup from this morning can already be missing sales. That is why the backup goes right before the update, not \"some time this week\".",
+      },
+      {
+        title: "Read what is waiting",
+        detail:
+          "Open Dashboard, then Updates. WordPress lists core, plugin and theme updates. For anything important to your site (your page builder, your shop plugin, your theme), click View version details and look at the changelog. A jump in the first number, like 4.9 to 5.0, is a major release that can change how things work; read it before you click.",
+        where: ["WordPress dashboard", "Dashboard", "Updates"],
+        check: "You know which updates are small fixes and which are major versions.",
+      },
+      {
+        title: "Check your PHP version is still supported",
+        detail:
+          "Open Tools, then Site Health, then the Info tab, and expand Server: it shows your PHP version. If Site Health's Status tab warns that your PHP is outdated, newer plugins may refuse to run on it. Change it in cPanel under Select PHP Version, ideally on a staging copy first.",
+        where: ["WordPress dashboard", "Tools", "Site Health", "Info", "Server"],
+        check: "You know your PHP version and Site Health shows no critical PHP warning.",
+      },
+      {
+        title: "Update WordPress itself",
+        detail:
+          "If a new WordPress version is listed, click Update to version (number). The site goes into a short maintenance mode, usually under a minute. When it finishes, WordPress shows a welcome screen for the new version.",
+        where: ["WordPress dashboard", "Updates", "Update to version"],
+        check: "The Updates screen says you have the latest version of WordPress.",
+      },
+      {
+        title: "Update plugins one at a time",
+        detail:
+          "Tick a single plugin and click Update Plugins, then open your homepage in another tab and reload it. Start with small plugins and leave the big ones (shop, page builder, membership) for last. If you have twenty small, well-known plugins, updating three or four at a time is reasonable; for anything your business depends on, do it alone.",
+        where: ["WordPress dashboard", "Updates", "Plugins", "Update Plugins"],
+        check: "After each update, your homepage still loads and looks normal.",
+      },
+      {
+        title: "Update the theme last",
+        detail:
+          "Update your theme after the plugins. If you or a developer edited the theme's files directly, the update overwrites those edits. That is why custom changes belong in a child theme, a small separate theme that inherits from the main one and survives updates. If you are not sure, ask whoever built the site before updating.",
+        where: ["WordPress dashboard", "Updates", "Themes", "Update Themes"],
+        check: "The site looks the same as before the update.",
+      },
+      {
+        title: "Test the things that make you money",
+        detail:
+          "Clear any cache (for example LiteSpeed Cache, Purge All) so you see the new version, then open a private window and test what matters: the homepage, a blog post, your contact form (send yourself a message), and if you sell online, add something to the cart and go as far as the payment page.",
+        check: "Each of those works, and the test message arrives in your inbox.",
+      },
+      {
+        title: "If something broke, undo just that one",
+        detail:
+          "If a page breaks right after one particular plugin update, deactivate that plugin from Plugins and check the site again. If you cannot reach the dashboard, rename the plugin's folder in File Manager (the \"Fix the WordPress white screen\" tutorial shows how). Then check the plugin's support forum: other people usually report the same problem within hours. For a wider mess, restore the backup you made in step one.",
+        check: "The site is working again, with only the problem plugin paused.",
+      },
+      {
+        title: "Turn on automatic updates where it is safe",
+        detail:
+          "WordPress already installs small security releases of itself automatically. For simple, well-maintained plugins, click Enable auto-updates in the Plugins list, so their fixes arrive without you. Keep big plugins and your theme on manual updates, done with this routine once a month.",
+        where: ["WordPress dashboard", "Plugins", "Installed Plugins", "Enable auto-updates"],
+        check: "The Automatic Updates column shows which plugins update themselves.",
+      },
+    ],
+    quiz: [
+      {
+        question: "When is the right moment to make the backup?",
+        options: ["Last week is fine", "Right before you start updating", "After the updates, if something broke"],
+        answer: 1,
+        why: "Anything added since your last backup, such as new orders, comments or posts, is lost if you have to roll back. A backup made minutes before the update loses nothing.",
+      },
+      {
+        question: "Why update plugins one at a time on an important site?",
+        options: ["WordPress cannot do more than one", "If something breaks, you know exactly which update caused it", "It is faster"],
+        answer: 1,
+        why: "Update twelve at once and the site breaks, and you have twelve suspects. One at a time, the culprit is always the last one you clicked.",
+      },
+      {
+        question: "A developer edited your theme's style.css directly. What happens when you update the theme?",
+        options: ["Nothing, edits are kept", "The edits are overwritten by the new version", "The update refuses to run"],
+        answer: 1,
+        why: "An update replaces the theme's files with the developer's new ones. Custom changes belong in a child theme, which updates leave alone.",
+      },
+    ],
+    gotcha:
+      "Clicking Update All on a busy shop in the middle of the day, without a fresh backup. If one of those updates conflicts, you lose sales while it is down and the morning's orders if you roll back. Back up, update one at a time, and choose a quiet hour.",
+    products: ["/site-management", "/wordpress-hosting"],
+    related: ["wordpress-automatic-backups", "fix-wordpress-white-screen", "restore-a-backup"],
+  },
+  {
+    slug: "raise-php-upload-and-memory-limits",
+    published: "2026-12-21",
+    title: "Raise the WordPress upload size and memory limit",
+    summary:
+      "\"The uploaded file exceeds the upload_max_filesize directive\" or \"Allowed memory size exhausted\"? Raise the right PHP limit in cPanel and tell WordPress to use it.",
+    category: "WordPress",
+    minutes: 15,
+    scenario:
+      "You try to upload a theme, a video or a big PDF and WordPress says \"The uploaded file exceeds the upload_max_filesize directive in php.ini.\" Or an import stops halfway with \"Allowed memory size of 134217728 bytes exhausted\". You search the error and find ten forum answers telling you to edit five different files. You only need one screen in cPanel.",
+    intro:
+      "PHP, the language WordPress runs on, has a few safety ceilings: how big an upload may be, how much memory one page may use, and how many seconds a task may run. They stop one runaway task from hogging the server. When a real job needs more, you raise the ceiling in cPanel's Select PHP Version page. This tutorial shows which setting fixes which error, and which numbers are sensible.",
+    terms: ["php", "php-limits", "wordpress", "wp-config", "resource-limits", "cpanel", "file-manager", "public-html"],
+    done:
+      "Media, Add New in WordPress shows the new Maximum upload file size, and the upload or import that failed now completes.",
+    before: [
+      "Access to cPanel. The \"Log in to cPanel\" tutorial shows how.",
+      "The exact error message you saw, so you know which limit to change.",
+    ],
+    steps: [
+      {
+        title: "Match the error to the setting",
+        detail:
+          "Each error points at one setting. \"exceeds the upload_max_filesize directive\" means upload_max_filesize, and post_max_size must be at least as big. \"Allowed memory size of ... bytes exhausted\" means memory_limit. \"Maximum execution time of 30 seconds exceeded\" means max_execution_time. A form or menu that silently loses fields when you save a very long page often means max_input_vars. Note the one you need.",
+        check: "You know which of the four settings to change.",
+        tip: "The number in a memory error is in bytes. 134217728 bytes is 128 MB, so the limit you hit was 128M, and the next sensible step up is 256M.",
+      },
+      {
+        title: "See your current limit in WordPress",
+        detail:
+          "Open Media, then Add New Media File: below the upload box WordPress shows Maximum upload file size. For all the limits at once, open Tools, Site Health, Info, and expand Server: it lists the PHP memory limit, max input time, upload max filesize and PHP post max size.",
+        where: ["WordPress dashboard", "Tools", "Site Health", "Info", "Server"],
+        check: "You have the current values written down.",
+      },
+      {
+        title: "Open Select PHP Version in cPanel",
+        detail:
+          "In cPanel, find Select PHP Version under Software. The top of the page shows Current PHP version, and there are tabs for Extensions and Options.",
+        where: ["cPanel", "Software", "Select PHP Version"],
+        check: "You see the Current PHP version and the Options tab.",
+      },
+      {
+        title: "If it says native, pick a numbered version first",
+        detail:
+          "If the current version says native, the Options tab is locked: native is the server's built-in PHP, which you cannot adjust. Choose the numbered version matching it (if native shows 8.3, choose 8.3) from the drop-down and click Set as current. Your site keeps running the same PHP version, but now its options can be changed.",
+        where: ["Select PHP Version", "Current PHP version", "Set as current"],
+        check: "The current version shows a number, and the Options tab can be opened.",
+      },
+      {
+        title: "Raise the limit on the Options tab",
+        detail:
+          "Open Options. Each setting has a drop-down of allowed values; changes save as soon as you pick them. Sensible values for a normal WordPress site: upload_max_filesize 64M and post_max_size 64M or a little higher (post_max_size must never be smaller than upload_max_filesize), memory_limit 256M, max_execution_time 120 for imports, max_input_vars 3000 for big menus. Only raise what your error needs.",
+        where: ["Select PHP Version", "Options", "upload_max_filesize"],
+        check: "The new values show in the Options list.",
+        tip: "Bigger is not always better. A higher memory_limit lets one heavy page use more memory, but your hosting plan still has an overall memory share. If several heavy pages run at once, you hit that limit instead: see \"Read your Resource Usage\".",
+      },
+      {
+        title: "Memory error still there? Tell WordPress",
+        detail:
+          "WordPress has its own memory setting, which by default asks for only 40M for normal pages. If memory errors continue, open wp-config.php in File Manager (right-click, Edit) and add the line below just above the line that says /* That's all, stop editing! */. WordPress can never use more than the PHP memory_limit you set in the last step.",
+        where: ["cPanel", "File Manager", "public_html", "wp-config.php", "Edit"],
+        code: "define( 'WP_MEMORY_LIMIT', '256M' );",
+        check: "Site Health, Info, WordPress Constants shows WP_MEMORY_LIMIT as 256M.",
+      },
+      {
+        title: "Try the upload again",
+        detail:
+          "Reload Media, Add New Media File: Maximum upload file size should now show the new value. Retry the upload or import that failed.",
+        where: ["WordPress dashboard", "Media", "Add New Media File"],
+        check: "The new maximum shows, and the file uploads.",
+      },
+    ],
+    quiz: [
+      {
+        question: "You set upload_max_filesize to 128M but left post_max_size at 8M. What is the real upload limit?",
+        options: ["128M", "8M, because the whole upload has to fit inside post_max_size", "136M"],
+        answer: 1,
+        why: "An upload is sent as part of a form submission, and post_max_size caps the whole submission. Keep it equal to or larger than upload_max_filesize.",
+      },
+      {
+        question: "The Options tab will not open and the version says native. Why?",
+        options: ["Your plan does not allow PHP", "native is the server's built-in PHP and cannot be adjusted; choose the matching numbered version first", "You need to log out and in"],
+        answer: 1,
+        why: "Picking the same version number from the list gives you an adjustable copy of PHP without changing which version runs your site.",
+      },
+      {
+        question: "\"Allowed memory size of 268435456 bytes exhausted\". What limit did you hit?",
+        options: ["64M", "128M", "256M"],
+        answer: 2,
+        why: "268,435,456 bytes divided by 1,048,576 (bytes in a megabyte) is 256. So the site already has 256M; it is worth finding which plugin needs that much before raising it further.",
+      },
+    ],
+    gotcha:
+      "Pasting php_value lines into .htaccess because a forum said so. On servers that do not run PHP as an Apache module, those lines cause a 500 Internal Server Error and take the whole site down. Use Select PHP Version in cPanel instead.",
+    products: ["/wordpress-hosting", "/hosting"],
+    related: ["fix-wordpress-white-screen", "read-your-resource-usage", "upload-website-files"],
+  },
 ];

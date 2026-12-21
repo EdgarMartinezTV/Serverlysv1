@@ -129,6 +129,12 @@ export default async function TutorialPage(props: PageProps<"/tutorials/[slug]">
           </nav>
 
           <article className="min-w-0">
+            {tutorial.scenario && (
+              <div className="mb-4 rounded-2xl bg-canvas-secondary p-5 ring-1 ring-line">
+                <p className="text-micro font-semibold tracking-wide text-primary uppercase">Sound familiar?</p>
+                <p className="mt-2 max-w-[62ch] text-body text-fg">{tutorial.scenario}</p>
+              </div>
+            )}
             <div className="rounded-2xl p-5 ring-1 ring-line">
               <h2 className="text-body font-semibold text-fg">What this does, in plain words</h2>
               <p className="mt-2 max-w-[62ch] text-body text-fg-secondary">{tutorial.intro}</p>
@@ -230,6 +236,15 @@ export default async function TutorialPage(props: PageProps<"/tutorials/[slug]">
                         </span>
                       </p>
                     )}
+                    {s.tip && (
+                      <p className="mt-3 flex max-w-[62ch] gap-2.5 rounded-lg bg-brand-50 px-3.5 py-2.5 text-small text-fg">
+                        <span aria-hidden="true" className="font-bold text-primary">★</span>
+                        <span>
+                          <span className="font-semibold">Pro tip: </span>
+                          {s.tip}
+                        </span>
+                      </p>
+                    )}
                   </div>
                 </li>
               ))}
@@ -250,6 +265,52 @@ export default async function TutorialPage(props: PageProps<"/tutorials/[slug]">
                 <p className="mt-2 max-w-[62ch] text-small text-fg-secondary">{tutorial.gotcha}</p>
               </div>
             </div>
+
+            {tutorial.quiz && tutorial.quiz.length > 0 && (
+              <section aria-labelledby="test-yourself" className="mt-8 rounded-2xl p-5 ring-1 ring-line">
+                <h2 id="test-yourself" className="text-body font-semibold text-fg">
+                  Test yourself
+                </h2>
+                <p className="mt-1 text-small text-fg-muted">
+                  Pick an answer in your head, then open the question to check it.
+                </p>
+                <ol className="mt-4 flex flex-col gap-3">
+                  {tutorial.quiz.map((q, qi) => (
+                    <li key={q.question}>
+                      <details className="group rounded-xl bg-canvas-secondary p-4 ring-1 ring-line">
+                        <summary className="flex min-h-11 cursor-pointer list-none items-start justify-between gap-4 [&::-webkit-details-marker]:hidden">
+                          <span className="text-small text-fg">
+                            <span className="font-semibold">
+                              {qi + 1}. {q.question}
+                            </span>
+                            <span className="mt-2 flex flex-col gap-1 text-fg-secondary">
+                              {q.options.map((o, oi) => (
+                                <span key={o}>
+                                  {String.fromCharCode(65 + oi)}. {o}
+                                </span>
+                              ))}
+                            </span>
+                          </span>
+                          <span aria-hidden="true" className="mt-0.5 shrink-0 text-small font-medium text-primary">
+                            <span className="group-open:hidden">Show answer</span>
+                            <span className="hidden group-open:inline">Hide</span>
+                          </span>
+                        </summary>
+                        <p className="mt-3 flex gap-2.5 rounded-lg bg-success-soft px-3.5 py-2.5 text-small text-fg">
+                          <span aria-hidden="true" className="font-bold text-success">✓</span>
+                          <span>
+                            <span className="font-semibold">
+                              Answer {String.fromCharCode(65 + q.answer)}: {q.options[q.answer]}.{" "}
+                            </span>
+                            {q.why}
+                          </span>
+                        </p>
+                      </details>
+                    </li>
+                  ))}
+                </ol>
+              </section>
+            )}
 
             {products.length > 0 && (
               <div className="mt-8 rounded-2xl p-5 ring-1 ring-line">

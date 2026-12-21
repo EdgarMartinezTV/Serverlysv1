@@ -323,6 +323,58 @@ export const GLOSSARY = {
     term: "Webhook",
     def: "A web address that waits for another app to send it data. When a form is submitted or a payment comes in, that app calls the address and your workflow starts.",
   },
+  htaccess: {
+    term: ".htaccess file",
+    def: "A hidden settings file in your website's folder that tells the server how to handle visits, for example which addresses to redirect. Its name starts with a dot, so File Manager only shows it after you tick Show Hidden Files in Settings.",
+  },
+  "debug-log": {
+    term: "Debug log",
+    def: "A plain text file, wp-content/debug.log, where WordPress writes its error messages once you switch debug logging on. It tells you which file and which line broke, instead of a blank page.",
+  },
+  "status-code": {
+    term: "HTTP status code",
+    def: "A three-digit number the server sends with every page. 200 means OK, 301 means moved for good, 302 means moved for now, 404 means not found, and numbers starting with 5 mean the server hit an error.",
+  },
+  cookies: {
+    term: "Cookies",
+    def: "Small notes a website saves in your browser, for example to remember that you are logged in. Clearing them makes the site treat you like a new visitor.",
+  },
+  malware: {
+    term: "Malware",
+    def: "Harmful code someone sneaks onto a website, for example to send spam, redirect your visitors to scam pages or steal data. It is usually hidden inside files that look normal.",
+  },
+  imunify: {
+    term: "Imunify",
+    def: "The security scanner on Serverlys hosting. It checks your website files for malware and, depending on the version, can clean infected files for you. In cPanel it shows up under Security as Imunify360 or ImunifyAV.",
+  },
+  salts: {
+    term: "Security keys (salts)",
+    def: "Eight long random lines in wp-config.php that WordPress uses to lock login cookies. Replacing them logs everyone out at once, including anyone who stole a login.",
+  },
+  "php-limits": {
+    term: "PHP limits",
+    def: "Ceilings the server puts on each PHP task: memory_limit (how much memory it may use), upload_max_filesize and post_max_size (how big an upload may be) and max_execution_time (how many seconds it may run).",
+  },
+  "resource-limits": {
+    term: "Resource limits",
+    def: "Shared hosting gives each account its own fair share of the server: processing power (CPU), memory, and how many requests it can handle at the same moment (entry processes). A site that goes over is slowed down or shows a 508 error, instead of slowing everyone else down.",
+  },
+  "spam-score": {
+    term: "Spam score",
+    def: "A number the spam filter gives each incoming email by adding up warning signs. The higher the score, the more spam-like the message. Anything at or above your threshold (5 by default) is treated as spam.",
+  },
+  bounce: {
+    term: "Bounce",
+    def: "An automatic reply saying an email could not be delivered, with a short error code and a reason. Reading the reason usually tells you exactly what to fix.",
+  },
+  "access-log": {
+    term: "Access log",
+    def: "The server's diary of every request to your site: the visitor's IP address, the time, the page asked for, the result and which browser or bot asked.",
+  },
+  bot: {
+    term: "Bot",
+    def: "A program that visits websites automatically. Some are useful, like Google's crawler; others scan for weak passwords, copy content or hammer a site with requests.",
+  },
 } as const;
 
 export type GlossaryKey = keyof typeof GLOSSARY;

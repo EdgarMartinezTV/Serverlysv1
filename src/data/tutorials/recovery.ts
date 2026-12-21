@@ -347,4 +347,288 @@ export const recoveryTutorials: readonly Tutorial[] = [
     products: ["/wordpress-hosting", "/site-management"],
     related: ["restore-a-backup", "move-wordpress-to-a-new-host", "reset-wordpress-password-phpmyadmin"],
   },
+  {
+    slug: "fix-wordpress-white-screen",
+    published: "2026-12-21",
+    title: "Fix the WordPress white screen or \"critical error\"",
+    summary:
+      "Your site shows a blank page or \"There has been a critical error on this website\". Find the exact cause in the debug log, switch off the plugin or theme behind it, and get back online.",
+    category: "Recovery",
+    minutes: 25,
+    scenario:
+      "You open your website and get a completely white page, or one line saying \"There has been a critical error on this website.\" Yesterday it worked. Maybe a plugin updated overnight, or you clicked Update on something an hour ago. Your visitors see the same blank page, and the dashboard may be gone too. It looks like everything is lost. It almost never is: in most cases one file has an error, and WordPress will tell you which one if you ask it the right way.",
+    intro:
+      "A white screen means PHP, the language WordPress runs on, hit an error it could not get past, so it stopped before drawing the page. The cause is nearly always a plugin, the theme, or a PHP version the code does not support. This tutorial switches on WordPress's error diary so you can read the exact problem, then shows the two-minute way to switch off every plugin, or just the theme, from cPanel when you cannot reach the dashboard.",
+    terms: ["php", "plugin", "theme", "wp-admin", "wp-config", "debug-log", "file-manager", "public-html", "cpanel", "wordpress", "backup"],
+    done:
+      "Your homepage and wp-admin both load normally in a private window, the plugin or theme that caused it is identified, and WP_DEBUG is back to false.",
+    before: [
+      "Access to cPanel. The \"Log in to cPanel\" tutorial shows how.",
+      "Five quiet minutes. Nothing in this tutorial deletes anything: every change is a rename or a line you can undo.",
+    ],
+    steps: [
+      {
+        title: "Check your email for WordPress's recovery link",
+        detail:
+          "When WordPress catches a fatal error, it emails the site's admin address a message titled \"Your Site is Experiencing a Technical Issue\". It names the plugin or theme that crashed and contains a special recovery-mode link. That link logs you into a dashboard where only the broken plugin is paused, so you can deactivate it with one click. Search your inbox (and spam folder) for that subject first.",
+        check: "Either you found the email and the recovery link lets you deactivate the named plugin, or there is no email and you continue to the next step.",
+        tip: "The email goes to the address under Settings, General, Administration Email Address. If that is an old inbox nobody reads, change it once the site is back, so the next warning reaches you.",
+      },
+      {
+        title: "Open wp-config.php in File Manager",
+        detail:
+          "wp-config.php is WordPress's main settings file, sitting in your site's main folder (public_html, unless WordPress lives in a subfolder). In cPanel, open File Manager, go into public_html, right-click wp-config.php and choose Edit. If a box warns you about editing, click Edit again.",
+        where: ["cPanel", "Files", "File Manager", "public_html", "wp-config.php", "Edit"],
+        check: "You see the contents of wp-config.php, with lines that start with define(.",
+      },
+      {
+        title: "Switch on the debug log",
+        detail:
+          "Look for a line that says define( 'WP_DEBUG', false );. Replace that one line with the three lines below. If there is no WP_DEBUG line at all, paste the three lines just above the line that says /* That's all, stop editing! */. Do not add WP_DEBUG twice, or PHP complains that it is already defined. WP_DEBUG_DISPLAY false keeps the error messages off your public pages; they go into a file instead. Click Save Changes.",
+        code: "define( 'WP_DEBUG', true );\ndefine( 'WP_DEBUG_LOG', true );\ndefine( 'WP_DEBUG_DISPLAY', false );",
+        check: "The file saved without an error message.",
+      },
+      {
+        title: "Reload the broken page, then read the log",
+        detail:
+          "Open your site again so the error happens once more. WordPress now writes it to wp-content/debug.log. In File Manager, open the wp-content folder, right-click debug.log and choose View or Edit. Scroll to the bottom: the newest lines are last. Look for a line starting with PHP Fatal error. It ends with a file path. If the path contains /wp-content/plugins/some-name/, the plugin in the folder some-name is the cause. If it contains /wp-content/themes/some-name/, it is your theme.",
+        where: ["File Manager", "public_html", "wp-content", "debug.log"],
+        code: "PHP Fatal error:  Uncaught Error: Call to undefined function ... in /home/youruser/public_html/wp-content/plugins/some-plugin/some-file.php:42",
+        check: "You have the name of the folder (plugin or theme) shown in the Fatal error line.",
+        tip: "The words before the path are worth reading too. \"Allowed memory size exhausted\" means a memory limit, not a broken plugin: follow the \"Raise the upload and memory limits\" tutorial instead. \"Call to undefined function\" often means the code needs a newer or older PHP version.",
+      },
+      {
+        title: "Switch off the plugin that caused it",
+        detail:
+          "In File Manager, open wp-content, then plugins. Right-click the folder named in the error and choose Rename. Add -off to the end, for example some-plugin-off, and save. WordPress cannot find the plugin any more, so it stops loading it. Your other plugins keep working.",
+        where: ["File Manager", "public_html", "wp-content", "plugins", "Rename"],
+        check: "Your homepage loads again in a private window.",
+      },
+      {
+        title: "No clear name? Switch off every plugin at once",
+        detail:
+          "If the log is empty or confusing, rename the whole plugins folder to plugins-off. Every plugin stops at once. If the site comes back, a plugin was the cause. Rename the folder back to plugins, then log in to wp-admin and open Plugins: WordPress shows them all as deactivated. Activate them one at a time, reloading your site after each. The one that brings the white screen back is the culprit.",
+        where: ["File Manager", "public_html", "wp-content", "plugins", "Rename"],
+        check: "With plugins switched off, the site and wp-admin load. After re-activating one by one, you know which plugin breaks it.",
+      },
+      {
+        title: "If it is the theme, rename the theme folder",
+        detail:
+          "If the error pointed at wp-content/themes/, open that folder and rename your active theme's folder by adding -off. WordPress then falls back to a default theme such as Twenty Twenty-Five, provided one is still installed in the same folder. Your site will look plain, but it will be online and your content is untouched. Contact the theme's developer, or update it, before switching back.",
+        where: ["File Manager", "public_html", "wp-content", "themes", "Rename"],
+        check: "The site loads with a default WordPress theme.",
+        tip: "This is why it pays to keep one default Twenty-something theme installed even if you never use it: it is WordPress's safety net.",
+      },
+      {
+        title: "Check your PHP version if the error is in everything",
+        detail:
+          "If several unrelated plugins fail with \"undefined function\" or \"syntax error\" after a hosting change, the PHP version may not match what the code expects. In cPanel, open Select PHP Version and note the current version. Old plugins can break on new PHP; very new plugins can need a recent one. Switch to the version the plugin's page on wordpress.org lists as supported, then reload.",
+        where: ["cPanel", "Software", "Select PHP Version"],
+        check: "The site loads on the chosen PHP version.",
+      },
+      {
+        title: "Fix the cause, then switch debug off again",
+        detail:
+          "Update or replace the broken plugin (its developer may already have a fix), and delete the -off folder if you replace it with something else. Then open wp-config.php again and change WP_DEBUG back to false, and delete debug.log. Left on, the log keeps growing and can reveal details about your site to anyone who guesses its address.",
+        code: "define( 'WP_DEBUG', false );",
+        check: "wp-config.php shows WP_DEBUG false and wp-content no longer contains debug.log.",
+      },
+    ],
+    quiz: [
+      {
+        question: "The debug log says: PHP Fatal error ... in /wp-content/plugins/fancy-slider/slider.php. What do you rename?",
+        options: ["The whole wp-content folder", "The fancy-slider folder inside plugins", "wp-config.php"],
+        answer: 1,
+        why: "The path tells you exactly which plugin crashed. Renaming only that folder switches it off and leaves everything else running. Renaming wp-content would take down your themes and uploads too.",
+      },
+      {
+        question: "Why set WP_DEBUG_DISPLAY to false while debugging a live site?",
+        options: ["It makes the site faster", "It keeps error messages off the public page and writes them to debug.log instead", "WordPress requires it for the log to work"],
+        answer: 1,
+        why: "Error messages can show file paths and other details you do not want visitors or attackers to see. The log file gives you the same information privately.",
+      },
+      {
+        question: "You renamed the plugins folder and the site came back. What next?",
+        options: ["Delete all the plugins", "Leave the folder named plugins-off for good", "Rename it back, then reactivate plugins one at a time until the error returns"],
+        answer: 2,
+        why: "Turning everything off proves a plugin is the cause; turning them back on one by one finds which one, so you only lose that single plugin.",
+      },
+    ],
+    gotcha:
+      "Leaving WP_DEBUG on after the fix. debug.log keeps growing with every warning, and on many sites it can be opened by anyone at yourdomain.com/wp-content/debug.log. Switch it back to false and delete the file as soon as you are done.",
+    products: ["/wordpress-hosting", "/site-management"],
+    related: ["restore-a-backup", "raise-php-upload-and-memory-limits", "update-wordpress-safely"],
+  },
+  {
+    slug: "fix-too-many-redirects",
+    published: "2026-12-21",
+    title: "Fix \"too many redirects\" (ERR_TOO_MANY_REDIRECTS)",
+    summary:
+      "Your browser says the page redirected you too many times. Find which two rules are sending visitors around in a circle and remove one of them.",
+    category: "Recovery",
+    minutes: 20,
+    scenario:
+      "You switch your site to https, or turn on Cloudflare, or install a security plugin, and suddenly Chrome says \"This page isn't working: yourdomain.com redirected you too many times.\" Firefox says \"The page isn't redirecting properly.\" Clearing the browser does not help for long. Something is sending your visitors in a circle, and the browser gave up after about twenty laps.",
+    intro:
+      "A redirect loop is two instructions that disagree. One says \"go to the https address\", the other says \"no, go back to http\" (or www against no-www), and the visitor bounces between them forever. It is like two signs at a crossroads pointing at each other. The fix is never to add another redirect: it is to find the two that disagree and remove or correct one of them.",
+    terms: ["redirect", "https", "ssl", "status-code", "cookies", "htaccess", "wordpress", "wp-config", "database", "phpmyadmin", "cdn", "plugin", "cpanel", "file-manager", "terminal", "private-window"],
+    done:
+      "http://yourdomain.com, https://yourdomain.com, http://www.yourdomain.com and https://www.yourdomain.com all end on the same single address with one or two hops, and wp-admin opens without a loop.",
+    before: [
+      "Access to cPanel. If you can still reach the WordPress dashboard, have that open too.",
+      "If your domain uses Cloudflare, your Cloudflare login.",
+    ],
+    steps: [
+      {
+        title: "Rule out old cookies first",
+        detail:
+          "Sometimes the loop is only in your browser: an old login cookie keeps asking for a version of the site that no longer exists. Open the site in a private window. If it works there, clear the cookies for your domain in your normal browser and you are done. If the private window loops too, the problem is on the server, so keep going.",
+        check: "You know whether the loop happens in a private window.",
+      },
+      {
+        title: "Watch the loop happen",
+        detail:
+          "Seeing the actual hops tells you which two rules disagree. On a Mac, open Terminal; on Windows, open PowerShell and type curl.exe instead of curl. Run the command below with your own domain. -I asks only for the headers, -L follows redirects. Each block of output is one hop: the status code (301 or 302) and a Location line saying where it is sending you. Stop it with Ctrl+C if it runs on.",
+        code: "curl -sIL --max-redirs 10 http://yourdomain.com | grep -iE \"^HTTP|^location\"",
+        check: "You see a repeating pattern, such as https://yourdomain.com → http://yourdomain.com → https://yourdomain.com.",
+        tip: "No terminal? In Chrome, open DevTools (F12), go to the Network tab, tick Preserve log, then load the page. Each redirect appears as a row with status 301 or 302; click one and look at Location under Response Headers.",
+      },
+      {
+        title: "Using Cloudflare? Check the SSL mode",
+        detail:
+          "This is the single most common cause. Cloudflare's Flexible mode talks to your server over plain http. Your server, which forces https, answers \"go to https\". Cloudflare forwards that, the browser asks again, Cloudflare fetches over http again, and round it goes. In Cloudflare, open your domain, then SSL/TLS, then Overview, and set the encryption mode to Full (strict). Your Serverlys hosting has a valid certificate, so Full (strict) works.",
+        where: ["Cloudflare dashboard", "your domain", "SSL/TLS", "Overview", "Full (strict)"],
+        check: "The curl command now ends with a single HTTP/2 200 after at most one or two redirects.",
+      },
+      {
+        title: "Make both WordPress addresses match",
+        detail:
+          "If the loop alternates between http and https, or between www and no-www, WordPress's own address setting probably disagrees with your server redirect. WordPress always redirects visitors to its Site Address. If that says http:// while cPanel forces https://, they fight. If you can reach the dashboard, open Settings, General and make WordPress Address (URL) and Site Address (URL) identical, both starting with https:// and both with or without www, matching the version you want people to see.",
+        where: ["WordPress dashboard", "Settings", "General"],
+        check: "Both boxes show exactly the same address, for example https://yourdomain.com.",
+      },
+      {
+        title: "Locked out? Fix the addresses in phpMyAdmin",
+        detail:
+          "When the dashboard itself loops, change the addresses in the database. In cPanel, open phpMyAdmin, click your WordPress database on the left, then the table ending in _options (usually wp_options). The first rows are siteurl and home. Click Edit on each and set option_value to your correct address, with https:// and no slash at the end. The \"Change your WordPress site URL\" tutorial covers this in more detail.",
+        where: ["cPanel", "Databases", "phpMyAdmin", "wp_options", "Edit"],
+        code: "https://yourdomain.com",
+        check: "siteurl and home both show the same https address.",
+        tip: "Not sure which database is your site's? Open wp-config.php: the line define( 'DB_NAME', '...' ) names it.",
+      },
+      {
+        title: "Remove duplicate https redirects",
+        detail:
+          "Only one place should force https. If cPanel's Force HTTPS Redirect is on, you do not also need https rules in .htaccess or a plugin such as Really Simple SSL doing redirects. Pick one, ideally cPanel's switch, and remove the others. In File Manager (with Show Hidden Files ticked in Settings), edit .htaccess in public_html and look for extra RewriteRule lines mentioning https or www above the # BEGIN WordPress block. Copy the file to your computer before you change it.",
+        where: ["cPanel", "Files", "File Manager", "Settings", "Show Hidden Files (dotfiles)", ".htaccess", "Edit"],
+        check: "There is one https redirect in total: either the cPanel switch, or one rule in .htaccess, or one plugin.",
+      },
+      {
+        title: "Test every version of the address",
+        detail:
+          "Run the curl command for all four versions: http and https, with and without www. Each should land on your one preferred address. Then clear your browser cookies and open the site and wp-admin in a private window.",
+        code: "curl -sIL http://www.yourdomain.com | grep -iE \"^HTTP|^location\"\ncurl -sIL https://www.yourdomain.com | grep -iE \"^HTTP|^location\"",
+        check: "All four end with HTTP 200 on the same address.",
+      },
+    ],
+    quiz: [
+      {
+        question: "Your site uses Cloudflare in Flexible mode and cPanel forces https. What happens?",
+        options: ["Everything works and is extra secure", "A redirect loop: Cloudflare asks over http, the server keeps saying go to https", "The certificate expires"],
+        answer: 1,
+        why: "Flexible mode means Cloudflare talks to your server over plain http, so the server's https redirect fires on every request. Full (strict) fixes it.",
+      },
+      {
+        question: "WordPress Address says http://yourdomain.com, Site Address says https://www.yourdomain.com. Is that a problem?",
+        options: ["No, WordPress picks the best one", "Yes, they should be identical and match how your server redirects", "Only for email"],
+        answer: 1,
+        why: "WordPress redirects visitors to its Site Address, and loads its own files from the WordPress Address. When those disagree with each other or with the server, visitors get bounced back and forth.",
+      },
+      {
+        question: "What is the right fix for a redirect loop?",
+        options: ["Add one more redirect to settle it", "Find the two rules that disagree and remove or correct one", "Switch off SSL"],
+        answer: 1,
+        why: "A loop is a disagreement. Adding more rules adds more chances to disagree; removing the duplicate ends it.",
+      },
+    ],
+    gotcha:
+      "Clearing the browser cache, seeing the site work, and calling it fixed. Browsers remember 301 redirects, so your own browser can look fine while new visitors still loop, or the other way round. Always confirm in a private window or with curl.",
+    products: ["/wordpress-hosting", "/site-management"],
+    related: ["force-https", "change-wordpress-site-url", "redirect-a-domain-or-page"],
+  },
+  {
+    slug: "fix-404-on-every-page",
+    published: "2026-12-21",
+    title: "Fix WordPress pages showing 404 (only the homepage works)",
+    summary:
+      "Your homepage loads but every post and page says Not Found. Rebuild WordPress's address rules in one click, or by hand when it cannot write them.",
+    category: "Recovery",
+    minutes: 10,
+    scenario:
+      "You just moved your site to new hosting, or restored a backup, or changed a setting. The homepage looks perfect. But click any menu link, any blog post, any product, and you get \"404 Not Found\". Your content is clearly still in the dashboard. It is not lost: the server has simply forgotten how to turn a pretty address like /about-us into the right page.",
+    intro:
+      "WordPress pages do not exist as separate files. When someone opens yourdomain.com/about-us, a few lines in a hidden file called .htaccess tell the server: \"if there is no real file with this name, hand the request to WordPress and let it find the page\". If those lines are missing or wrong, the server looks for a file called about-us, finds nothing, and shows 404. The homepage still works because it is a real file, index.php. Putting the lines back fixes every page at once.",
+    terms: ["permalinks", "htaccess", "status-code", "wordpress", "wp-admin", "file-manager", "public-html", "cpanel", "private-window"],
+    done:
+      "Your posts, pages and menu links open normally in a private window, with no 404.",
+    before: [
+      "A WordPress administrator login, or access to cPanel's File Manager if you cannot reach the dashboard.",
+    ],
+    steps: [
+      {
+        title: "Re-save the permalink settings",
+        detail:
+          "Permalinks are the readable addresses of your posts. Saving their settings makes WordPress rewrite its rules into .htaccess. In the dashboard, open Settings, Permalinks. Do not change anything: just scroll down and click Save Changes.",
+        where: ["WordPress dashboard", "Settings", "Permalinks", "Save Changes"],
+        check: "WordPress says \"Permalink structure updated.\" Open a few posts in a private window: they load.",
+        tip: "This single click fixes most 404s after a migration, because the .htaccess file is often left behind when files are copied: its name starts with a dot, so many copy tools skip it.",
+      },
+      {
+        title: "If WordPress could not write the file, add the rules yourself",
+        detail:
+          "If the bottom of the Permalinks page says it could not update .htaccess and shows some rules to paste, or if pages still 404, open cPanel's File Manager. Click Settings in the top-right, tick Show Hidden Files (dotfiles) and save. In public_html, look for .htaccess. If it is missing, click + File and create it with exactly that name. Right-click it and choose Edit.",
+        where: ["cPanel", "Files", "File Manager", "Settings", "Show Hidden Files (dotfiles)", "public_html", ".htaccess", "Edit"],
+        check: ".htaccess is open in the editor.",
+      },
+      {
+        title: "Paste the standard WordPress block",
+        detail:
+          "Paste the block below. If the file already has other lines (for example an https redirect added by cPanel), keep them and make sure this block appears only once. WordPress only edits text between # BEGIN WordPress and # END WordPress, so anything else you add should go outside those markers. Click Save Changes.",
+        code: "# BEGIN WordPress\n<IfModule mod_rewrite.c>\nRewriteEngine On\nRewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]\nRewriteBase /\nRewriteRule ^index\\.php$ - [L]\nRewriteCond %{REQUEST_FILENAME} !-f\nRewriteCond %{REQUEST_FILENAME} !-d\nRewriteRule . /index.php [L]\n</IfModule>\n# END WordPress",
+        check: "Posts and pages load in a private window.",
+      },
+      {
+        title: "WordPress in a subfolder? Adjust two lines",
+        detail:
+          "If your site lives at yourdomain.com/blog, the .htaccess file goes in public_html/blog, and two lines change to include the folder name: RewriteBase /blog/ and RewriteRule . /blog/index.php [L]. Otherwise the server sends every request to the wrong index.php.",
+        code: "RewriteBase /blog/\nRewriteRule . /blog/index.php [L]",
+        check: "Posts under /blog/ open instead of returning 404.",
+      },
+      {
+        title: "Still 404 on one page only? Check its slug",
+        detail:
+          "If just one page fails, the rules are fine and the address is wrong. Open the page in the dashboard and look at its URL slug (the last part of the address) in the editor's settings panel. A menu that still links to the old slug, or a page sitting in the Trash, gives a 404 too.",
+        where: ["WordPress dashboard", "Pages", "Edit", "Settings panel", "URL"],
+        check: "The menu link and the page's slug match.",
+      },
+    ],
+    quiz: [
+      {
+        question: "Why does the homepage keep working when every other page shows 404?",
+        options: ["The homepage is cached forever", "The homepage is a real file (index.php); other pages need the .htaccess rules to reach WordPress", "404 only affects blog posts"],
+        answer: 1,
+        why: "Pretty addresses like /about-us are not files. The rewrite rules hand them to index.php; without the rules, the server looks for a file that does not exist.",
+      },
+      {
+        question: "What is the quickest first fix?",
+        options: ["Reinstall WordPress", "Settings, Permalinks, Save Changes without changing anything", "Delete all pages and recreate them"],
+        answer: 1,
+        why: "Saving the permalink settings makes WordPress write its rules into .htaccess again. It changes nothing else.",
+      },
+    ],
+    gotcha:
+      "Pasting the WordPress block a second time below an existing one, or editing between # BEGIN WordPress and # END WordPress by hand to add your own rules. WordPress overwrites that section whenever permalinks are saved, so your custom lines vanish. Keep custom rules above # BEGIN WordPress.",
+    products: ["/wordpress-hosting", "/migrations"],
+    related: ["move-wordpress-to-a-new-host", "fix-too-many-redirects", "fix-wordpress-white-screen"],
+  },
 ];

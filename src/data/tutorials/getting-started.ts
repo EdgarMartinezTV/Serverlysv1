@@ -220,4 +220,103 @@ export const gettingStartedTutorials: readonly Tutorial[] = [
     products: ["/hosting", "/wordpress-hosting"],
     related: ["fix-error-establishing-database-connection", "move-wordpress-to-a-new-host", "log-in-to-cpanel"],
   },
+  {
+    slug: "read-your-resource-usage",
+    published: "2026-12-21",
+    title: "Read your Resource Usage and fix a slow site or 508 error",
+    summary:
+      "Your site is sluggish or shows \"508 Resource Limit Is Reached\". Read cPanel's Resource Usage to see what ran out, find what used it, and fix the cause before paying for more.",
+    category: "Getting started",
+    minutes: 20,
+    scenario:
+      "Most of the time your site is quick. But on Monday mornings, or right after you send a newsletter, pages crawl, and once or twice visitors saw an error page saying \"508 Resource Limit Is Reached\". Is the hosting too small? Is someone attacking you? Is a plugin misbehaving? You do not have to guess: your hosting measures it, minute by minute.",
+    intro:
+      "Shared hosting is like an apartment building: each account gets its own fair share of the building's electricity and water, so one tenant's party cannot black out the others. Your share covers processing power (CPU), memory, and how many visits it handles at the same instant (entry processes). cPanel's Resource Usage page shows how close you get to each limit and when you hit it. Most of the time the fix is not a bigger plan, but a cache, a blocked bot or one heavy plugin.",
+    terms: ["resource-limits", "server", "hosting", "cache", "bot", "access-log", "php", "plugin", "wp-cron", "cron", "cpanel"],
+    done:
+      "Resource Usage shows no recent faults (or far fewer), your pages load quickly at your busy times, and you know which resource was the bottleneck.",
+    before: [
+      "Access to cPanel.",
+      "The rough time the site was slow or showed an error, if you know it.",
+    ],
+    steps: [
+      {
+        title: "Open Resource Usage",
+        detail:
+          "In cPanel, open Resource Usage under Metrics. If your account hit a limit recently, the page says so at the top and lists which limit. If it says your account has not been limited, the slowness is probably not a hosting limit: skip to the last step.",
+        where: ["cPanel", "Metrics", "Resource Usage"],
+        check: "You see either a list of limits that were hit, or a message that there were no issues.",
+      },
+      {
+        title: "Open the detailed view for a week",
+        detail:
+          "Click Details (or Current Usage) and change the period to the last 7 days. You see a graph for each resource. The line shows how much you used; the limit is drawn above it. Faults are the moments your site hit the ceiling and was slowed down or refused a visitor. Match the spikes to times you remember being slow.",
+        check: "You see graphs for CPU, memory and entry processes, with any faults marked.",
+      },
+      {
+        title: "Understand what each limit means",
+        detail:
+          "CPU: the processing power for building pages. Hitting it makes pages slow, not broken. Physical memory (PMEM): memory for your PHP processes; hitting it can show errors or blank pages. Entry processes (EP): how many requests are being worked on at the same instant; hitting it produces the 508 error. I/O and IOPS: how fast your account reads and writes files. Number of processes (NPROC): total running tasks.",
+        check: "You know which of these your faults are in.",
+        tip: "Entry processes is about simultaneous requests, not visitors per day. A site with ten thousand visits a day can stay far under the limit if pages are cached, while one bot firing fifty requests at once can hit it in a second.",
+      },
+      {
+        title: "Turn on page caching first",
+        detail:
+          "The biggest single saving on a WordPress site is a page cache: WordPress builds a page once and the server hands out the saved copy, instead of running PHP and the database for every visitor. Your Serverlys hosting runs LiteSpeed, so install and activate the LiteSpeed Cache plugin. The \"Install WordPress and make it fast on day one\" tutorial shows the settings.",
+        where: ["WordPress dashboard", "Plugins", "Add New Plugin", "LiteSpeed Cache"],
+        check: "LiteSpeed Cache is active, and a second visit to your homepage feels instant.",
+      },
+      {
+        title: "Look for bots in the visitor log",
+        detail:
+          "If spikes do not match your real busy times, something automated may be hammering you. In cPanel, open Visitors under Metrics and look at the times of the spikes: one IP address or one user agent making hundreds of requests, often to wp-login.php, xmlrpc.php or search pages. The \"Find and block a bad visitor\" tutorial shows how to stop it.",
+        where: ["cPanel", "Metrics", "Visitors"],
+        check: "You have either found a misbehaving bot or confirmed the traffic is real visitors.",
+      },
+      {
+        title: "Replace WordPress's built-in scheduler",
+        detail:
+          "WordPress runs scheduled jobs (publishing posts, sending emails, backups) by piggybacking on visits, which adds work to random page loads. On a busy site that adds up. The \"Replace WP-Cron with a real cron job\" tutorial moves those jobs to a proper schedule, once every few minutes.",
+        check: "WP-Cron is disabled in wp-config.php and a cron job runs it on schedule.",
+      },
+      {
+        title: "Find the heavy plugin",
+        detail:
+          "If CPU or memory stays high even with caching, one plugin is often doing too much work on every page: related-posts plugins, statistics plugins that write to the database on each visit, or broken scheduled jobs. Deactivate suspects one at a time on a quiet day and watch the Resource Usage graph and your page speed after each.",
+        where: ["WordPress dashboard", "Plugins", "Installed Plugins", "Deactivate"],
+        check: "You have identified a plugin whose deactivation clearly lowers usage, or ruled plugins out.",
+      },
+      {
+        title: "Upgrade only when real visitors need it",
+        detail:
+          "If your site is cached, bots are blocked, and the graphs still hit the limits at your genuine busy times, your site has simply outgrown its share: that is a good problem. Moving to a bigger plan raises the limits. If Resource Usage showed no limits at all yet the site is slow, the cause is elsewhere, usually large images, a slow theme or external scripts, and a bigger plan will not help.",
+        check: "You know whether the next step is optimisation or a larger plan.",
+      },
+    ],
+    quiz: [
+      {
+        question: "Visitors see \"508 Resource Limit Is Reached\". Which limit was hit?",
+        options: ["Disk space", "Entry processes: too many requests at the same instant", "Bandwidth"],
+        answer: 1,
+        why: "The 508 error appears when the account is already handling its maximum number of simultaneous requests and has to turn the next one away.",
+      },
+      {
+        question: "Why does a page cache reduce resource usage so much?",
+        options: ["It compresses the database", "The server hands out a saved copy instead of running PHP and the database for every visitor", "It blocks visitors"],
+        answer: 1,
+        why: "Building a WordPress page takes real CPU and memory. Serving an already-built copy takes almost none.",
+      },
+      {
+        question: "Resource Usage says your account has not been limited, but the site is slow. Should you upgrade?",
+        options: ["Yes, always", "Probably not: the bottleneck is elsewhere, such as heavy images or a slow theme", "Only if it is Monday"],
+        answer: 1,
+        why: "If you never reach your limits, more resources will sit unused. Look at page weight, images and external scripts instead.",
+      },
+    ],
+    gotcha:
+      "Upgrading the plan as the first fix. If a bot or an uncached site is causing the spikes, a bigger plan only buys a little time before the same graph hits the new ceiling. Cache, block the bot, then decide.",
+    products: ["/hosting", "/wordpress-hosting"],
+    related: ["wordpress-fast-on-day-one", "replace-wp-cron-with-a-real-cron-job", "block-an-ip-address"],
+  },
 ];

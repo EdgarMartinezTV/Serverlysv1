@@ -631,4 +631,200 @@ export const emailTutorials: readonly Tutorial[] = [
     products: ["/business-email"],
     related: ["create-an-email-account", "set-up-email-forwarding", "email-deliverability"],
   },
+  {
+    slug: "track-a-missing-email",
+    published: "2026-12-21",
+    title: "Find out what happened to an email that never arrived",
+    summary:
+      "A customer swears they sent it, or yours never reached them. Use cPanel's Track Delivery to see exactly where the message went, and read the bounce reason in plain words.",
+    category: "Email",
+    minutes: 15,
+    scenario:
+      "A client says \"I emailed you the signed contract yesterday.\" Nothing in your inbox, nothing in spam. Or the opposite: you sent an invoice and they say it never came. Who is right? You do not have to guess. Your server keeps a record of every message it handled, and it will tell you whether the email arrived, where it was put, or exactly why it was refused.",
+    intro:
+      "Every email passes through mail servers that write down what they did with it: accepted, delivered to an inbox, filtered as spam, or rejected with a reason. cPanel's Track Delivery page lets you search that record for any address. It turns \"email is broken\" into a precise answer such as \"rejected because the recipient's mailbox is full\" or \"never reached our server at all\", and each answer has a clear next step.",
+    terms: ["mailbox", "bounce", "spam-score", "spf", "dkim", "dmarc", "mx", "email-forwarder", "cpanel", "webmail"],
+    done:
+      "You know which of these happened: the message was delivered (and where), it was filtered as spam, it was rejected with a specific reason, or it never reached the server. You have taken the next step that answer calls for.",
+    before: [
+      "Access to cPanel.",
+      "The email address of the other person, and roughly when the message was sent. Track Delivery keeps recent history, so check within a few days.",
+    ],
+    steps: [
+      {
+        title: "Open Track Delivery",
+        detail:
+          "In cPanel, open Track Delivery under Email. It searches your server's mail log, the list of every message your server sent or received.",
+        where: ["cPanel", "Email", "Track Delivery"],
+        check: "You see a box labelled Recipient Email and a button to run a report.",
+      },
+      {
+        title: "Search for the address",
+        detail:
+          "For a message someone sent to you, enter your own address as the recipient. For a message you sent, enter theirs. Click Run Report. You can tick or untick Show Success, Show Deferred, Show Failure and Show In-Progress to filter the list.",
+        where: ["Track Delivery", "Recipient Email", "Run Report"],
+        check: "A table of messages appears, with the time, sender, recipient and a result for each.",
+      },
+      {
+        title: "Find the message and read its result",
+        detail:
+          "Look for the right time and sender. A green or success result means the server handed the message to the mailbox, and Delivered To says which one. Deferred means the receiving server said \"try later\" and your server is still retrying. Failure means it was refused. Click the information icon on a row to see the full detail, including the spam score and the exact reply from the other server.",
+        check: "You found the message and know whether it succeeded, was deferred or failed.",
+        tip: "No row at all for a message someone says they sent you? It never reached your server. The problem is on their side: a typo in your address, their own server refusing to send, or your domain's MX record pointing somewhere else.",
+      },
+      {
+        title: "Delivered but not in the inbox? Check where it went",
+        detail:
+          "If the result is success but you cannot see the email, look at Delivered To. It may have gone to a different mailbox through a forwarder, or landed in the spam folder if its spam score was high. Open Webmail and check the Spam folder, and in cPanel check Forwarders and Email Filters for a rule that moves or deletes messages.",
+        where: ["cPanel", "Email", "Forwarders"],
+        check: "You found the message, or found the forwarder or filter that sent it elsewhere.",
+      },
+      {
+        title: "Failed? Read the bounce reason",
+        detail:
+          "The reply from the other server starts with a three-digit code, and the words after it matter most. 550 \"user unknown\" or \"no such user\": the address is wrong or the account was deleted. 552 or \"mailbox full\" / \"over quota\": their inbox is full; they must clear space. 554 or \"rejected as spam\" / \"blocked\": the receiving server did not trust your message. \"SPF\", \"DKIM\" or \"DMARC\" in the reason: your domain's sending records need attention.",
+        code: "550 5.1.1 The email account that you tried to reach does not exist.\n552 5.2.2 The recipient's mailbox is full.\n550 5.7.26 Unauthenticated email is not accepted from this domain (DMARC).",
+        check: "You can say in plain words why the message was refused.",
+        tip: "Codes starting with 4 are temporary (try again later) and your server retries on its own. Codes starting with 5 are permanent: retrying will not help until something changes.",
+      },
+      {
+        title: "Fix authentication failures at the source",
+        detail:
+          "If the reason mentions SPF, DKIM, DMARC or \"unauthenticated\", big providers like Gmail and Outlook could not confirm the message really came from your domain. Work through the \"Set up email that actually gets delivered\" tutorial: it publishes the three records that prove it. Then send a new test message and track it again.",
+        check: "A new test message to the same provider shows a success result.",
+      },
+      {
+        title: "Tell the other person what you found",
+        detail:
+          "Share the precise result: \"Our server shows your message never arrived, can you check the address you used?\" or \"Your server rejected it because your mailbox is full.\" A specific answer saves days of back-and-forth.",
+      },
+    ],
+    quiz: [
+      {
+        question: "Track Delivery shows no record at all of a message a customer says they sent you. What does that mean?",
+        options: ["Your spam filter deleted it", "It never reached your server: check the address they used, or your MX record", "Track Delivery is broken"],
+        answer: 1,
+        why: "Track Delivery logs every message your server receives, including spam. No entry means the message stopped before it got to you.",
+      },
+      {
+        question: "A bounce says \"452 4.2.2 mailbox full, try again later\". Do you need to resend?",
+        options: ["Yes, immediately and repeatedly", "Not yet: codes starting with 4 are temporary and your server retries by itself", "No, the address is wrong"],
+        answer: 1,
+        why: "4xx means \"not right now\". Your server keeps retrying for a while. If it eventually gives up, it sends you a final bounce.",
+      },
+      {
+        question: "The reason says \"Unauthenticated email is not accepted from this domain\". What do you fix?",
+        options: ["The recipient's inbox", "Your domain's SPF, DKIM and DMARC records", "Your email password"],
+        answer: 1,
+        why: "The receiving server could not confirm the email really came from your domain. Those three DNS records are how your domain proves it.",
+      },
+    ],
+    gotcha:
+      "Resending the same message five times when it bounced with a 5xx error. Permanent failures do not fix themselves, and repeatedly sending to an address that refuses you can make providers trust your domain less. Read the reason, fix it, then send once.",
+    products: ["/business-email", "/hosting"],
+    related: ["email-deliverability", "stop-spam-with-spam-filters", "set-up-email-forwarding"],
+  },
+  {
+    slug: "stop-spam-with-spam-filters",
+    published: "2026-12-21",
+    title: "Stop spam with cPanel's spam filters",
+    summary:
+      "Turn on the spam filter, send junk to its own folder instead of your inbox, tune how strict it is, and make sure the senders you care about always get through.",
+    category: "Email",
+    minutes: 15,
+    scenario:
+      "Every morning starts with deleting \"Your account will be suspended\", fake invoices and offers for things you never asked about, before you can find the one email from a real customer. Worse, you almost deleted that customer's message along with the junk. You want the spam gone, but not at the price of losing a genuine order.",
+    intro:
+      "Your Serverlys hosting includes a spam filter (Apache SpamAssassin) that scores every incoming email by adding up warning signs: suspicious links, a sender pretending to be someone else, wording typical of scams. Above a threshold, the message counts as spam. This tutorial switches it on, moves spam to a separate folder you can check calmly, and shows how to adjust it so real mail keeps reaching you.",
+    terms: ["spam-score", "mailbox", "webmail", "email-app", "imap", "cpanel"],
+    done:
+      "Spam Filters shows the filter on and Spam Box on, obvious junk lands in the spam folder instead of your inbox, and the senders on your allow list reach your inbox.",
+    before: [
+      "Access to cPanel and to your email (Webmail or your email app).",
+      "The addresses or domains you never want to miss, such as your accountant, your bank and your biggest customers.",
+    ],
+    steps: [
+      {
+        title: "Open Spam Filters",
+        detail:
+          "In cPanel, open Spam Filters under Email. The page has switches for processing, moving and deleting spam, and a section for advanced settings.",
+        where: ["cPanel", "Email", "Spam Filters"],
+        check: "You see the Spam Filters page with its switches.",
+      },
+      {
+        title: "Turn on spam processing",
+        detail:
+          "Switch on Process New Emails and Mark them as Spam. From now on every new message gets a spam score, and messages above the threshold have their subject marked so you and your email app can recognise them.",
+        where: ["Spam Filters", "Process New Emails and Mark them as Spam"],
+        check: "The switch shows Enabled.",
+      },
+      {
+        title: "Send spam to its own folder",
+        detail:
+          "Switch on Move New Spam to a Separate Folder (Spam Box). Messages marked as spam now go into a folder called spam instead of your inbox. Nothing is deleted, so a false alarm is never lost, just moved.",
+        where: ["Spam Filters", "Move New Spam to a Separate Folder (Spam Box)"],
+        check: "The switch shows Enabled.",
+        tip: "If your email app does not show the spam folder, it may be hiding folders you have not subscribed to. In the app's folder settings (or in Webmail's Settings, Folders), tick spam so it appears.",
+      },
+      {
+        title: "Leave auto-delete off for now",
+        detail:
+          "Automatically Delete New Spam (Auto-Delete) permanently removes messages above a score you choose. It is tempting, but a deleted false positive is gone for good. Keep it off until you have watched the spam folder for a couple of weeks. If you do turn it on later, set its score well above your normal threshold, for example 10, so only the most obvious junk is destroyed.",
+        check: "Auto-Delete is off, or set to a high score.",
+      },
+      {
+        title: "Add the senders you must never miss",
+        detail:
+          "Open Additional Configurations (For Advanced Users), then the list for emails that should never be marked as spam (called Whitelist on older versions, Allowlist on newer ones). Add each address, or a whole domain using an asterisk: *@yourbank.com. Do this for the people in your \"never miss\" list.",
+        where: ["Spam Filters", "Additional Configurations (For Advanced Users)", "Allowlist (Whitelist)"],
+        code: "accountant@example.com\n*@yourbank.com",
+        check: "The addresses appear in the list.",
+      },
+      {
+        title: "Block the senders who keep getting through",
+        detail:
+          "In the same section, the list of emails that should always be marked as spam (Blacklist or Blocklist) does the opposite. Add a persistent sender or domain here. Spammers often change addresses, so this works best for one stubborn newsletter you cannot unsubscribe from rather than for scam waves.",
+        where: ["Spam Filters", "Additional Configurations (For Advanced Users)", "Blocklist (Blacklist)"],
+        check: "The address appears in the list.",
+      },
+      {
+        title: "Adjust how strict the filter is, only if needed",
+        detail:
+          "Spam Threshold Score decides the cut-off. 5 is the default and a good balance. A lower number is stricter: more spam caught, but also more real messages wrongly flagged. A higher number lets more through. After a week, if junk still reaches your inbox, try 4; if real messages keep landing in spam, try 6. Change it one step at a time.",
+        where: ["Spam Filters", "Additional Configurations (For Advanced Users)", "Spam Threshold Score"],
+        check: "The new score is saved.",
+        tip: "Before changing the threshold, look at a few spam messages' scores in Track Delivery. If they score 4.5 and slip through, a threshold of 4 catches them. If real messages score 5.2, an allow list entry is a better fix than loosening the whole filter.",
+      },
+      {
+        title: "Check the spam folder once a week",
+        detail:
+          "For the first few weeks, skim the spam folder once a week for anything real. When you find one, add the sender to your allow list. After that, the filter needs very little attention.",
+        check: "You have looked through the spam folder at least once and rescued anything genuine.",
+      },
+    ],
+    quiz: [
+      {
+        question: "You lower the Spam Threshold Score from 5 to 3. What happens?",
+        options: ["Less spam is caught", "More spam is caught, but more real messages are wrongly flagged too", "Nothing changes"],
+        answer: 1,
+        why: "A lower threshold means fewer warning signs are needed to call something spam. It catches more junk and more innocent mail.",
+      },
+      {
+        question: "Why send spam to a folder instead of deleting it?",
+        options: ["It saves disk space", "A real message wrongly flagged is still there for you to rescue", "Deleting is not possible"],
+        answer: 1,
+        why: "No filter is perfect. A spam folder turns a mistake into a minor delay; deletion turns it into a lost customer email.",
+      },
+      {
+        question: "Your accountant's emails keep landing in spam. Best fix?",
+        options: ["Turn the filter off", "Add their address or domain to the allow list", "Raise the threshold to 20"],
+        answer: 1,
+        why: "An allow list entry fixes that one sender without weakening protection against everyone else.",
+      },
+    ],
+    gotcha:
+      "Switching on Auto-Delete at a low score on day one. Within a week a real order or invoice gets destroyed and nobody knows it ever existed. Move spam to a folder first, watch it, and only auto-delete the very highest scores.",
+    products: ["/business-email", "/hosting"],
+    related: ["track-a-missing-email", "create-an-email-account", "email-deliverability"],
+  },
 ];
