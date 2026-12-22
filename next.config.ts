@@ -372,6 +372,15 @@ const nextConfig: NextConfig = {
         source: "/bio",
         headers: [{ key: "Content-Security-Policy", value: csp("https://calendar.google.com") }],
       },
+      /* /automations embeds the same booking page in its #book band (2026-12-22). */
+      {
+        source: "/automations",
+        headers: [{ key: "Content-Security-Policy", value: csp("https://calendar.google.com") }],
+      },
+      {
+        source: "/es/automations",
+        headers: [{ key: "Content-Security-Policy", value: csp("https://calendar.google.com") }],
+      },
       { source: "/bio/assets/:path*", headers: [publicAssetCache] },
       { source: "/bio/fonts/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
     ];

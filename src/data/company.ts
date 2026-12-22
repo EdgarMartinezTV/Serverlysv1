@@ -46,6 +46,16 @@ export const emailDisplay =
  */
 const BILLING = publicEnv.billingOrigin;
 
+/**
+ * Edgar's Google Calendar appointment schedule "Serverlys Demo" (30-minute
+ * Google Meet call, weekdays, account edgarmartinez2320). Public booking page;
+ * `?gv=true` is Google's embeddable view. Also used by /bio. Pages that iframe
+ * it need frame-src https://calendar.google.com in next.config.ts.
+ */
+export const BOOKING_URL =
+  "https://calendar.google.com/calendar/appointments/schedules/AcZssZ2e7ke_k-LEC2skuFUn3QtgqmajTKqZ--6pmjWhFRVIIkU9GKcuvKOvKq5L2-uLSSThIdPmRjjD";
+export const BOOKING_EMBED_URL = `${BOOKING_URL}?gv=true`;
+
 export const billing = {
   /** Origin WHMCS paths hang off. Not a page on its own (it is the homepage). */
   root: BILLING,

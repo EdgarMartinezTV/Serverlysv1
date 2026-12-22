@@ -54,7 +54,7 @@ export function Hero() {
               ))}
             </ul>
 
-            <CtaButton href={lh("#how-it-works")} tone="on-dark" className="w-full xl:w-auto">
+            <CtaButton href={lh("#book")} tone="on-dark" className="w-full xl:w-auto">
               {tx(HERO.cta)}
             </CtaButton>
 

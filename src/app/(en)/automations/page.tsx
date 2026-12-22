@@ -3,6 +3,7 @@ import { Faqs } from "@/components/ref/faqs";
 import { faqGraph, pageMetadata, serviceGraph } from "@/lib/seo";
 import { FAQS, FAQ_HEAD } from "./_content";
 import { Banner } from "./_components/banner";
+import { Booking } from "./_components/booking";
 import { Bento } from "./_components/bento";
 import { Hero } from "./_components/hero";
 import { Integrate } from "./_components/integrate";
@@ -136,6 +137,7 @@ export default function AutomationsPage() {
       <Triggers />
       <Tutorials />
       <Banner />
+      <Booking />
       <Faqs
         id="faq"
         idPrefix="n8n"

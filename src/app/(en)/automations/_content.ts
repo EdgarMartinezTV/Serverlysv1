@@ -53,11 +53,21 @@ export const HERO = {
  * The sticky rail. Order follows the page, which the Hostinger original's did
  * not — its labels pointed at bands that did not match them.
  */
+/** The embedded Google Calendar booking band (#book). */
+export const BOOKING = {
+  title: "Book your free mapping call",
+  lede: "Pick a time for a 30-minute video call with Edgar, founder of Serverlys. Bring the task that eats your week; we map it and tell you what we would automate, before anything is quoted.",
+  frameTitle: "Book a call with Serverlys",
+  fallbackPrefix: "Calendar not loading?",
+  fallbackLink: "Open the booking page",
+};
+
 export const SUBNAV = [
   { id: "plans", label: "Plans" },
   { id: "how-it-works", label: "How it works" },
   { id: "workflows", label: "Workflows" },
   { id: "integrations", label: "Integrations" },
+  { id: "book", label: "Book a call" },
   { id: "faq", label: "FAQ" },
 ] as const;
 
@@ -356,7 +366,7 @@ export const FAQS: readonly FaqItem[] = [
         type: "p",
         runs: [
           { text: "If you would rather start by talking it through, " },
-          { text: "get in touch", href: "/support" },
+          { text: "book a call", href: "#book" },
           { text: "." },
         ],
       },
