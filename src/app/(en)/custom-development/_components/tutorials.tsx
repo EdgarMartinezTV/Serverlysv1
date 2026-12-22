@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight, Grid, Headline } from "@/components/ref/kit";
 import { TUTORIALS } from "../_content";
-import { RelatedArt } from "./visuals";
+import { RelatedPhoto } from "./mocks";
 import { t as tx } from "@/i18n/t";
 import { lh } from "@/i18n/href";
 
@@ -21,7 +21,7 @@ export function Tutorials() {
           {TUTORIALS.cards.map((card) => (
             <li key={card.key}>
               <Link href={lh(card.href)} className="group flex flex-col gap-4">
-                <RelatedArt
+                <RelatedPhoto
                   kind={card.key}
                   className="overflow-hidden rounded-lg ring-1 ring-line-on-dark transition-transform duration-fast group-hover:-translate-y-0.5"
                 />

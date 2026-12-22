@@ -1,6 +1,6 @@
 import { Check, CtaButton, Grid } from "@/components/ref/kit";
 import { INTEGRATE } from "../_content";
-import { IntegrateArt } from "./visuals";
+import { PlatformMock } from "./mocks";
 import { t as tx } from "@/i18n/t";
 import { lh } from "@/i18n/href";
 
@@ -46,7 +46,7 @@ export function Integrate() {
             </div>
           </div>
 
-          <IntegrateArt className="rounded-2xl" />
+          <PlatformMock />
         </div>
       </Grid>
     </section>

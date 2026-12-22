@@ -2,8 +2,9 @@ import { Grid } from "@/components/ref/kit";
 import { BOOKING_EMBED_URL, BOOKING_URL } from "@/data/company";
 import { BOOKING } from "../_content";
 import { t as tx } from "@/i18n/t";
+import { BookingFrame } from "./booking-frame";
 
-/** Booking band — same geometry as /automations (see that page for measurements). */
+/** Booking band. The calendar itself is hidden until asked for — see booking-frame.tsx. */
 export function Booking() {
   return (
     <section id="book" aria-labelledby="cd-book-heading" className="scroll-mt-24 bg-canvas-dark py-16 lg:py-24">
@@ -14,20 +15,11 @@ export function Booking() {
           </h2>
           <p className="mt-4 text-body-lg text-fg-on-dark-muted">{tx(BOOKING.lede)}</p>
         </div>
-        <div className="mx-auto mt-10 max-w-[980px] overflow-hidden rounded-2xl bg-white ring-1 ring-white/10">
-          <iframe
-            src={BOOKING_EMBED_URL}
-            title={tx(BOOKING.frameTitle)}
-            loading="lazy"
-            className="block h-[720px] w-full border-0 md:h-[680px]"
-          />
-        </div>
-        <p className="mt-5 text-center text-body text-fg-on-dark-muted">
-          {tx(BOOKING.fallbackPrefix)}{" "}
-          <a href={BOOKING_URL} target="_blank" rel="noopener" className="font-semibold text-primary-on-dark underline underline-offset-2">
-            {tx(BOOKING.fallbackLink)}
-          </a>
-        </p>
+        <BookingFrame src={BOOKING_EMBED_URL} frameTitle={tx(BOOKING.frameTitle)} openLabel={tx(BOOKING.openLabel)}
+          fallbackUrl={BOOKING_URL}
+          fallbackPrefix={tx(BOOKING.fallbackPrefix)}
+          fallbackLink={tx(BOOKING.fallbackLink)}
+        />
       </Grid>
     </section>
   );

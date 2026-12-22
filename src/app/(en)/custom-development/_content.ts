@@ -48,6 +48,7 @@ export const BOOKING = {
   title: "Book your free scoping call",
   lede: "Pick a time for a 30-minute video call with Edgar, founder of Serverlys. Tell us what you need built or changed; we work out the scope together and send a written quote, before anything is charged.",
   frameTitle: "Book a call with Serverlys",
+  openLabel: "Book a call",
   fallbackPrefix: "Calendar not loading?",
   fallbackLink: "Open the booking page",
 };

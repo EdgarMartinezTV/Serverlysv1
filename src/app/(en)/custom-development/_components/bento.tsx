@@ -1,6 +1,6 @@
 import { Grid, Headline } from "@/components/ref/kit";
 import { BENTO } from "../_content";
-import { CrmArt, IntegrationsArt, PluginArt, SiteFixArt } from "./visuals";
+import { CrmMock, IntegrationsMock, PluginMock, SiteFixMock } from "./mocks";
 import { t as tx } from "@/i18n/t";
 
 /** Bento band — same geometry as /automations (see that page for measurements). */
@@ -22,14 +22,14 @@ export function Bento() {
         />
 
         <div className="grid gap-4 xl:grid-cols-[524fr_740fr]">
-          <Card title={tx(plugin.title)} body={tx(plugin.body)} art={<PluginArt />} />
+          <Card title={tx(plugin.title)} body={tx(plugin.body)} art={<PluginMock />} />
 
           <div className="grid gap-4">
             <div className="grid gap-4 md:grid-cols-2">
-              <Card title={tx(site.title)} body={tx(site.body)} art={<SiteFixArt />} />
-              <Card title={tx(crm.title)} body={tx(crm.body)} art={<CrmArt />} />
+              <Card title={tx(site.title)} body={tx(site.body)} art={<SiteFixMock />} />
+              <Card title={tx(crm.title)} body={tx(crm.body)} art={<CrmMock />} />
             </div>
-            <Card title={tx(integrations.title)} body={tx(integrations.body)} art={<IntegrationsArt />} />
+            <Card title={tx(integrations.title)} body={tx(integrations.body)} art={<IntegrationsMock />} />
           </div>
         </div>
       </Grid>
