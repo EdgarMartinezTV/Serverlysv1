@@ -66,7 +66,7 @@ export const article: Article = {
     {
       type: "ol",
       items: [
-        "**A domain name.** If you do not have one yet, [register a domain](/register-domain) first. Our guide on [choosing a domain name](/blog/how-to-choose-a-domain-name) helps you pick one that works for email too: short, easy to spell aloud and without hyphens.",
+        "**A domain name.** If you do not have one yet, [register a domain](/domain-name) first. Our guide on [choosing a domain name](/blog/how-to-choose-a-domain-name) helps you pick one that works for email too: short, easy to spell aloud and without hyphens.",
         "**An email provider.** Compared in the next section.",
         "**Access to your domain's DNS,** usually at your registrar or in your hosting control panel, so you can add the records that route and authenticate your mail.",
       ],

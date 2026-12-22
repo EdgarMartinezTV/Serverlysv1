@@ -235,7 +235,7 @@ function MigrationArt() {
  */
 const TOOLS: readonly LaunchTool[] = [
   { title: "Hosting", href: "/hosting", art: <HostingArt /> },
-  { title: "Domains", href: "/register-domain", art: <DomainArt /> },
+  { title: "Domains", href: "/domain-name", art: <DomainArt /> },
   { title: "Business email", href: "/domain-name", art: <EmailArt /> },
   { title: "Free website migration", href: "/migrations", art: <MigrationArt /> },
 ] as const;

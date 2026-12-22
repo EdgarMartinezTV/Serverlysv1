@@ -155,16 +155,6 @@ export const routes: readonly RouteMeta[] = [
     changeFrequency: "weekly",
     parents: ["/", "/domain-name"],
   },
-  {
-    path: "/register-domain",
-    name: "Register a domain",
-    group: "commercial",
-    built: true,
-    indexable: true,
-    priority: 0.9,
-    changeFrequency: "weekly",
-    parents: ["/", "/domain-name"],
-  },
 
   // AI products.
   {
@@ -186,6 +176,27 @@ export const routes: readonly RouteMeta[] = [
     priority: 0.9,
     changeFrequency: "weekly",
     parents: ["/"],
+  },
+  // One page per AI service (2026-12-22); /ai-agents stays the overview.
+  {
+    path: "/ai-chatbot",
+    name: "AI chatbot",
+    group: "commercial",
+    built: true,
+    indexable: true,
+    priority: 0.9,
+    changeFrequency: "weekly",
+    parents: ["/", "/ai-agents"],
+  },
+  {
+    path: "/ai-voice-agent",
+    name: "AI voice agent",
+    group: "commercial",
+    built: true,
+    indexable: true,
+    priority: 0.9,
+    changeFrequency: "weekly",
+    parents: ["/", "/ai-agents"],
   },
   {
     path: "/automations",

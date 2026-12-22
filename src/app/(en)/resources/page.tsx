@@ -56,7 +56,7 @@ const DESTINATIONS = [
     title: "Domain search",
     detail:
       "Check availability against the live registries and see the renewal price before you buy.",
-    href: "/register-domain",
+    href: "/domain-name",
     action: "Search domains",
   },
   {

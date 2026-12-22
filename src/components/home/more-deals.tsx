@@ -42,7 +42,7 @@ export function MoreDeals() {
       body: "A .com, .net, .org or .info is free for the first year with any 12, 24 or 36-month hosting plan.",
       price: null,
       cta: "Search a domain",
-      href: "/register-domain",
+      href: "/domain-name",
     },
     {
       kicker: "ConvoAI Pro",

@@ -62,15 +62,20 @@ const PAGES: Record<string, OgCard> = {
     title: "Your name, with the renewal price shown.",
     detail: "Free WHOIS privacy. No surprise second-year invoice.",
   },
-  "/register-domain": {
-    eyebrow: "Domain search",
-    title: "Check it against the live registries.",
-    detail: "Real availability, real prices, before you commit.",
-  },
   "/ai-agents": {
     eyebrow: "AI agents",
     title: "Nobody should reach a ringing phone.",
     detail: "Chat and voice agents that capture the lead instead of losing it.",
+  },
+  "/ai-chatbot": {
+    eyebrow: "AI chatbot",
+    title: "The chat on your website, answered by AI.",
+    detail: "ConvoAI answers from your content, saves the lead and hands off to your team.",
+  },
+  "/ai-voice-agent": {
+    eyebrow: "AI voice agent",
+    title: "Every call answered, booked or transferred.",
+    detail: "CallFlow is the AI receptionist for your business line.",
   },
   "/automations": {
     eyebrow: "Automations",

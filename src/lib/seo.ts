@@ -110,10 +110,10 @@ const SERVICES = [
   { name: "Web hosting", path: "/hosting" },
   { name: "WordPress hosting", path: "/wordpress-hosting" },
   { name: "Ecommerce hosting", path: "/ecommerce-hosting" },
-  { name: "Domain registration", path: "/register-domain" },
-  // Sister products on their own sites — the page that sells them is there.
-  { name: "AI chatbot", url: "https://convoai.cloud/" },
-  { name: "AI voice agent", url: "https://callflow.serverlys.com/" },
+  { name: "Domain registration", path: "/domain-name" },
+  // One page per AI service on serverlys.com since 2026-12-22.
+  { name: "AI chatbot", path: "/ai-chatbot" },
+  { name: "AI voice agent", path: "/ai-voice-agent" },
   { name: "Web development", path: "/website-development" },
   { name: "Business automations", path: "/automations" },
 ] as const;

@@ -1,6 +1,7 @@
 import { SaleBar } from "@/components/campaign/sale-bar";
 import { JsonLd } from "@/components/ui/json-ld";
-import { DomainHero, Explainers, Manage, Popular, Reasons, Steps, TldTable } from "../domain-name/_components/domain-ui";
+import { DomainHero, Manage, Reasons, Steps } from "../domain-name/_components/domain-ui";
+import { TransferTable } from "./_components/transfer-table";
 import { Faqs } from "@/components/ref/faqs";
 import { DomainSearchApp } from "@/components/domain/domain-search-app";
 import { getTldPricing } from "@/lib/domains/pricing";
@@ -22,6 +23,11 @@ import { t as tx } from "@/i18n/t";
  * it reports a name as `registered`, and every result row already offers the
  * transfer cart alongside the register cart. A registered name is a transfer
  * candidate, which is exactly what someone on this page has.
+ *
+ * 2026-12-22: the registration bands (popular extensions, explainers, the
+ * registration price table) were removed. They were shared word for word with
+ * /domain-name and made the two pages ~75% identical; this page now carries
+ * only transfer content plus its own transfer-price table.
  *
  * No productGraph: a transfer is not priced per extension on our side — the
  * registry's transfer fee applies at checkout — so there is no honest offer
@@ -112,11 +118,9 @@ export default async function TransferDomainPage() {
       {/* Free domain with yearly hosting, sold the reference's way (nothing renders after the sale). */}
       <SaleBar kind="domain" />
       <Reasons copy={tx(REASONS)} />
-      <Popular tlds={tx(featured)} />
-      <Manage />
       <Steps copy={tx(STEPS)} />
-      <Explainers />
-      <TldTable tlds={tx(all)} />
+      <TransferTable tlds={featured} />
+      <Manage />
 
       <Faqs
         idPrefix="td"

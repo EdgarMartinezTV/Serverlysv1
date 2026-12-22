@@ -53,7 +53,7 @@ const SECTIONS: ReadonlyArray<{ heading: string; paths: readonly string[] }> = [
   },
   {
     heading: "Domains and email",
-    paths: ["/domain-name", "/register-domain", "/transfer-domain", "/whois-lookup", "/business-email"],
+    paths: ["/domain-name", "/transfer-domain", "/whois-lookup", "/business-email"],
   },
   {
     heading: "Websites and marketing",

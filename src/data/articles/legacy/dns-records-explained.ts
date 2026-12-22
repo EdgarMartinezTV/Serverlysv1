@@ -59,7 +59,7 @@ export const article: Article = {
     {
       type: "callout",
       title: "Serverlys Tip",
-      text: "When connecting third-party services to subdomains, always verify the CNAME value provided by the service. A typo in a CNAME record means the subdomain will fail to resolve entirely. Serverlys DNS management makes it easy to add and verify CNAME records for all your services. [Get started with Serverlys domains](/register-domain).",
+      text: "When connecting third-party services to subdomains, always verify the CNAME value provided by the service. A typo in a CNAME record means the subdomain will fail to resolve entirely. Serverlys DNS management makes it easy to add and verify CNAME records for all your services. [Get started with Serverlys domains](/domain-name).",
     },
     { type: "h3", text: "MX Record (Mail Exchange Record)" },
     { type: "p", text: "MX records tell the internet where to deliver email for your domain. When someone sends an email to you@yourdomain.com, the sending mail server looks up your domain's MX records to find which mail server should receive the message." },
@@ -192,7 +192,7 @@ export const article: Article = {
     { type: "h3", text: "What happens if I delete all my DNS records?" },
     { type: "p", text: "Your domain will stop working entirely. Without A records, your website won't load. Without MX records, email won't be delivered. Without NS records, the domain becomes unreachable. Always back up your DNS records before making changes." },
     { type: "h3", text: "Should I manage DNS at my registrar or my hosting provider?" },
-    { type: "p", text: "Either works, but managing DNS at your hosting provider often simplifies setup since they can auto-configure records. If you use Serverlys for both [domain registration](/register-domain) and [hosting](/cloud-hosting), DNS records are configured automatically." },
+    { type: "p", text: "Either works, but managing DNS at your hosting provider often simplifies setup since they can auto-configure records. If you use Serverlys for both [domain registration](/domain-name) and [hosting](/cloud-hosting), DNS records are configured automatically." },
     { type: "h3", text: "What is DNS over HTTPS (DoH)?" },
     { type: "p", text: "DNS over HTTPS encrypts DNS queries, preventing ISPs and network operators from seeing which domains you're looking up. It doesn't change how you manage your DNS records — it changes how end users' DNS queries are transmitted. Major browsers support DoH by default in 2026." },
   ],

@@ -100,7 +100,7 @@ export function HostingMock({ className }: { className?: string }) {
   );
 }
 
-/** Domain search results, mirroring the real tool on /register-domain. */
+/** Domain search results, mirroring the real tool on /domain-name. */
 export function DomainMock({ className }: { className?: string }) {
   // Prices come from the site's TLD list (kept in step with WHMCS), never typed here.
   const rows = (
@@ -113,7 +113,7 @@ export function DomainMock({ className }: { className?: string }) {
     ] as const
   ).map(([tld, state]) => [tld, `$${(priceFor(tld) ?? 0).toFixed(2)}`, state] as const);
   return (
-    <BrowserFrame url="serverlys.com/register-domain" className={className}>
+    <BrowserFrame url="serverlys.com/domain-name" className={className}>
       <div className="p-4 sm:p-5">
         <div className="flex items-center gap-2.5 rounded-lg bg-canvas-secondary px-3 py-2.5 ring-1 ring-line">
           <NavIcon name="globe" className="h-4 w-4 shrink-0 text-fg-muted" />

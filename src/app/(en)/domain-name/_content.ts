@@ -19,8 +19,8 @@ import type { FaqItem } from "@/components/ref/faqs";
  */
 
 export const HERO: HeroCopy = {
-  title: "Search for a domain name",
-  lede: "Check availability against the registry, then register at Serverlys.",
+  title: "Search and register a domain name",
+  lede: "Check availability against the registry, then register at Serverlys. The first-year price is the price, and the renewal rate is on the page.",
   promo: {
     title: "Free WHOIS privacy on every eligible extension",
     body: "Applies wherever the registry permits masked contact details.",

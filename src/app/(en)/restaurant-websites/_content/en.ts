@@ -488,7 +488,7 @@ export const en: LandingCopy = {
       ["SEO services", "/seo"],
       ["Social media management", "/social-media"],
       ["Business email", "/business-email"],
-      ["Domain names", "/register-domain"],
+      ["Domain names", "/domain-name"],
       ["WordPress hosting", "/wordpress-hosting"],
       ["Website maintenance", "/site-management"],
       ["AI agents", "/ai-agents"],

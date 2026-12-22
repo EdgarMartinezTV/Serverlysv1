@@ -28,7 +28,7 @@ import { liveCatalog, liveTldBySlug } from "@/lib/domains/catalog-live";
  * the pages do.
  *
  * Shared sections only repeat what other domain pages on this site already
- * state (/register-domain, /transfer-domain, /domain-name): free WHOIS privacy
+ * state (/domain-name, /transfer-domain, /domain-name): free WHOIS privacy
  * where the registry allows it, editable DNS, auto-renewal, the ICANN 60-day
  * transfer lock, live chat and email support.
  *

@@ -89,7 +89,7 @@ export function HostingPanel({ className }: { className?: string }) {
   );
 }
 
-/** Domain search — mirrors the real search on /register-domain. */
+/** Domain search — mirrors the real search on /domain-name. */
 export function DomainPanel({ className }: { className?: string }) {
   return (
     <Shell className={className}>

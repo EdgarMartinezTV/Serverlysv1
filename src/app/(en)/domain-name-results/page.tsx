@@ -7,7 +7,7 @@ import { t as tx } from "@/i18n/t";
 /**
  * Domain search results — hostinger.com/domain-name-results, our way.
  *
- * Every domain search bar in a hero (/domain-name, /register-domain) navigates
+ * Every domain search bar in a hero (/domain-name, /domain-name) navigates
  * here with ?domain=name.tld, as Hostinger's does; this page runs the search
  * on arrival and owns the results: exact match, great alternative, bundle,
  * category tabs, in-place add to the WHMCS cart and the hosting upsell. See

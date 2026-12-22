@@ -13,7 +13,7 @@ import { t as tx } from "@/i18n/t";
 import { lh } from "@/i18n/href";
 
 /*
- * Domain page sections — 2026-10-03, shared by /domain-name, /register-domain,
+ * Domain page sections — 2026-10-03, shared by /domain-name, /domain-name,
  * /transfer-domain and /whois-lookup (they import from here).
  *
  * Built in the page folders rather than by editing components/ref/domain/*,

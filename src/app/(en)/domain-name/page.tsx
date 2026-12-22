@@ -4,6 +4,7 @@ import { DomainHero, Explainers, Manage, Popular, Reasons, Steps, TldTable } fro
 import { Faqs } from "@/components/ref/faqs";
 import { getTldPricing } from "@/lib/domains/pricing";
 import { faqGraph, pageMetadata, productGraph } from "@/lib/seo";
+import { faqsFor } from "@/data/faqs";
 import { FAQS, FAQ_HEAD, HERO, REASONS, STEPS } from "./_content";
 import { DomainSearchApp } from "@/components/domain/domain-search-app";
 import { PageBreadcrumbs } from "@/components/ui/page-breadcrumbs";
@@ -37,11 +38,18 @@ import { t as tx } from "@/i18n/t";
 
 const PATH = "/domain-name";
 
-const TITLE = "Domain Name Search — Check & Register | Serverlys";
 const DESCRIPTION =
-  "Check domain availability against the registry, then register at Serverlys. Free WHOIS privacy where the registry allows it.";
+  "Search domain availability against the registry and register your domain name at Serverlys. Free WHOIS privacy where allowed, and the renewal rate shown before you pay.";
 
-export const metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: PATH });
+/**
+ * The one domain registration page (2026-12-22: /register-domain merged in and
+ * 308s here). The title quotes the cheapest live price, so it is built per render.
+ */
+export async function generateMetadata() {
+  const { cheapest } = await getTldPricing();
+  const title = `Domain Name Search: Check & Register from $${cheapest.price.toFixed(2)} | Serverlys`;
+  return pageMetadata({ title, description: DESCRIPTION, path: PATH });
+}
 
 /** Prices come from WHMCS (lib/domains/pricing); re-render at the same cadence. */
 // Rendered per request so domain prices are always the live WHMCS ones
@@ -53,7 +61,18 @@ const BREADCRUMB = [
   { name: "Domain names", path: PATH },
 ];
 
-const FAQ_TEXT = FAQS.map((f) => ({
+/*
+ * Shared answers scoped to this page in data/faqs.ts that the reference FAQs
+ * below do not already cover (hosting not required, refunds). They came over
+ * from /register-domain when it merged in.
+ */
+const SHARED = faqsFor(PATH).filter((f) => !/WHOIS privacy|move a domain/i.test(f.question));
+const FAQ_ITEMS = [
+  ...FAQS,
+  ...SHARED.map((f) => ({ q: f.question, a: [{ type: "p" as const, runs: [{ text: f.answer }] }] })),
+];
+
+const FAQ_TEXT = FAQ_ITEMS.map((f) => ({
   question: f.q,
   answer: f.a
     .map((b) => (b.type === "ul" ? b.items.join(" ") : b.runs.map((r) => r.text).join("")))
@@ -101,7 +120,7 @@ export default async function DomainNamePage() {
         idPrefix="dn"
         title={tx(FAQ_HEAD.title)}
         description={tx(FAQ_HEAD.description)}
-        items={tx(FAQS)}
+        items={tx(FAQ_ITEMS)}
       />
       <PageBreadcrumbs trail={tx(BREADCRUMB)} />
     </div>

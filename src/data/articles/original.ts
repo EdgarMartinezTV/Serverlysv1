@@ -537,7 +537,7 @@ export const originalArticles: readonly Article[] = [
       { type: "h2", id: "domain", text: "Step 3: Register the domain you want" },
       {
         type: "p",
-        text: "Your domain is the one part of your website you should never let anyone else own. Register it in your own name, with an email address you will still have in five years, and turn on auto-renew. You can [search and register a domain here](/register-domain), and our guide on [keeping control of your domain](/blog/keep-control-of-your-domain) explains the mistakes that cost people theirs.",
+        text: "Your domain is the one part of your website you should never let anyone else own. Register it in your own name, with an email address you will still have in five years, and turn on auto-renew. You can [search and register a domain here](/domain-name), and our guide on [keeping control of your domain](/blog/keep-control-of-your-domain) explains the mistakes that cost people theirs.",
       },
       { type: "h2", id: "hosting", text: "Step 4: Put it on proper hosting" },
       {
@@ -607,7 +607,7 @@ export const originalArticles: readonly Article[] = [
       { type: "h2", id: "how-we-help", text: "Where Serverlys fits in" },
       {
         type: "p",
-        text: "If you built the site yourself and want it somewhere dependable, our [hosting plans](/pricing) start at $7.95/mo, renewing at that same price, with free SSL, daily backups and the cPanel tools above. Domains are [registered here](/register-domain) in your own name.",
+        text: "If you built the site yourself and want it somewhere dependable, our [hosting plans](/pricing) start at $7.95/mo, renewing at that same price, with free SSL, daily backups and the cPanel tools above. Domains are [registered here](/domain-name) in your own name.",
       },
       {
         type: "p",
@@ -1049,7 +1049,7 @@ export const originalArticles: readonly Article[] = [
       { type: "h2", id: "consolidate", text: "Bringing it all under one roof" },
       {
         type: "p",
-        text: "Many businesses end up with domains scattered across several registrars, each with its own login and renewal date. Consolidating them makes all of the above easier to keep up. You can [transfer a domain to Serverlys](/transfer-domain) and manage it alongside your hosting and email, or [register a new one](/register-domain) with WHOIS privacy included where the registry allows and the renewal price shown before you pay. Our [domain transfer guide](/blog/domain-transfer-guide) walks through the steps, including the authorisation code and the timing.",
+        text: "Many businesses end up with domains scattered across several registrars, each with its own login and renewal date. Consolidating them makes all of the above easier to keep up. You can [transfer a domain to Serverlys](/transfer-domain) and manage it alongside your hosting and email, or [register a new one](/domain-name) with WHOIS privacy included where the registry allows and the renewal price shown before you pay. Our [domain transfer guide](/blog/domain-transfer-guide) walks through the steps, including the authorisation code and the timing.",
       },
       {
         type: "p",

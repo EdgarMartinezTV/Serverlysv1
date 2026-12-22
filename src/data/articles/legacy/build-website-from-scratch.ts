@@ -53,7 +53,7 @@ export const article: Article = {
     {
       type: "ol",
       items: [
-        "Go to [Serverlys Domain Registration](/register-domain) and search for your desired domain name.",
+        "Go to [Serverlys Domain Registration](/domain-name) and search for your desired domain name.",
         "Check availability. If your first choice is taken, try variations or different extensions.",
         "Add the domain to your cart and complete registration. Most domains cost $10–$15/year.",
         "Enable domain privacy protection (free with Serverlys) to keep your personal information out of public WHOIS records.",

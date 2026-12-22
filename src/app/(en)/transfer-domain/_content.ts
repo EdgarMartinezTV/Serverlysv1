@@ -7,7 +7,7 @@ import { billing } from "@/data/company";
  * Transfer a domain — built from hostinger.com/domain-name-search at the
  * owner's instruction, sharing that reference's bands.
  *
- * ⚠ See the note in /register-domain/_content.ts: four pages now share this
+ * ⚠ See the note in /domain-name/_content.ts: four pages now share this
  * layout, so the copy here is transfer-specific on purpose.
  *
  * The transfer facts below (60-day lock, auth code, registration carried over)
@@ -29,7 +29,7 @@ export const HERO: HeroCopy = {
   aside: {
     label: "Need a new name?",
     body: "If the name you want is still free, register it rather than transferring.",
-    href: "/register-domain",
+    href: "/domain-name",
   },
 };
 

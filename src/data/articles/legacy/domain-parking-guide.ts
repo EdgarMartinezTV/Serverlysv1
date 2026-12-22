@@ -32,7 +32,7 @@ export const article: Article = {
     { type: "h3", text: "Setting Up Domain Parking" },
     { type: "p", text: "There are two main approaches:" },
     { type: "h3", text: "Method 1: Park Through Your Registrar" },
-    { type: "p", text: "Most domain registrars (including [Serverlys](/register-domain), Namecheap, GoDaddy, Google Domains) offer free domain parking as a default state for newly registered domains." },
+    { type: "p", text: "Most domain registrars (including [Serverlys](/domain-name), Namecheap, GoDaddy, Google Domains) offer free domain parking as a default state for newly registered domains." },
     {
       type: "ol",
       items: [
@@ -138,7 +138,7 @@ export const article: Article = {
     { type: "h3", text: "Is domain parking free?" },
     { type: "p", text: "Parking itself is free through most registrars. You only pay the annual domain registration fee (typically $10–$15/year for .com domains). Monetized parking services are also free to use — they earn revenue through advertising and share a portion with you." },
     { type: "h3", text: "Can I park a domain without hosting?" },
-    { type: "p", text: "Yes. Domain parking does not require a hosting account. Your registrar handles parking through their own servers. You only need hosting if you want to build a website or create a custom landing page. For [domain registration](/register-domain) without hosting, Serverlys offers standalone domain management." },
+    { type: "p", text: "Yes. Domain parking does not require a hosting account. Your registrar handles parking through their own servers. You only need hosting if you want to build a website or create a custom landing page. For [domain registration](/domain-name) without hosting, Serverlys offers standalone domain management." },
     { type: "h3", text: "Does parking a domain protect it from being taken?" },
     { type: "p", text: "Registering the domain protects it, not parking it. As long as the domain is registered in your name and you renew it annually, no one else can take it. Parking is just what you do with the domain while it is not actively hosting a website." },
     { type: "h3", text: "How long should I park a domain before deciding to develop or sell?" },

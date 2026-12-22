@@ -12,7 +12,6 @@ export const ES_PATHS: ReadonlySet<string> = new Set([
   "/business-email",
   "/domain-name",
   "/domain-name-results",
-  "/register-domain",
   "/transfer-domain",
   "/whois-lookup",
   "/dns-propagation-checker",

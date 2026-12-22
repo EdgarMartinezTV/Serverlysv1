@@ -129,8 +129,7 @@ const PRODUCT_CATEGORIES: readonly MegaCategory[] = [
         items: [
           {
             label: "ConvoAI",
-            href: "https://convoai.cloud/",
-            external: true,
+            href: "/ai-chatbot",
             icon: "chat",
             badge: { text: "Live", tone: "success" },
             description: "Answers your customers around the clock.",
@@ -172,7 +171,7 @@ const PRODUCT_CATEGORIES: readonly MegaCategory[] = [
       brand: "convoai",
       title: "An agent that answers at 2am",
       body: "Hours, bookings and pricing answered the moment they are asked — and handed over when they are not routine.",
-      cta: { label: "Explore ConvoAI", href: "https://convoai.cloud/", external: true },
+      cta: { label: "Explore ConvoAI", href: "/ai-chatbot" },
       visual: "ai",
     },
   },
@@ -257,13 +256,7 @@ const PRODUCT_CATEGORIES: readonly MegaCategory[] = [
             label: "Domain names",
             href: "/domain-name",
             icon: "globe",
-            description: "How domains work, and what they renew at.",
-          },
-          {
-            label: "Register a domain",
-            href: "/register-domain",
-            icon: "globe",
-            description: "Live registry availability, from $9.95/yr.",
+            description: "Search the registry and register, from $9.95/yr.",
           },
           {
             label: "Transfer a domain",
@@ -284,13 +277,13 @@ const PRODUCT_CATEGORIES: readonly MegaCategory[] = [
         items: [
           {
             label: "WHOIS privacy",
-            href: "/register-domain",
+            href: "/domain-name",
             icon: "shield",
             description: "Your details stay private, free.",
           },
           {
             label: "DNS management",
-            href: "/register-domain",
+            href: "/domain-name",
             icon: "wrench",
             description: "Records and redirects, no extra cost.",
           },
@@ -301,7 +294,7 @@ const PRODUCT_CATEGORIES: readonly MegaCategory[] = [
       eyebrow: "Domain search",
       title: "Find the name first",
       body: "Live registry availability, with the first-year price beside every extension.",
-      cta: { label: "Search domains", href: "/register-domain" },
+      cta: { label: "Search domains", href: "/domain-name" },
       visual: "domains",
     },
   },
@@ -622,7 +615,6 @@ export const footerNav: readonly NavColumn[] = [
     heading: "Domain",
     links: [
       { label: "Domain name search", href: "/domain-name" },
-      { label: "Buy a domain", href: "/register-domain" },
       { label: "Domain transfer", href: "/transfer-domain" },
       { label: "Domain extensions", href: "/tld" },
       { label: "WHOIS lookup", href: "/whois-lookup" },
@@ -648,8 +640,8 @@ export const footerNav: readonly NavColumn[] = [
   {
     heading: "Tools",
     links: [
-      { label: "ConvoAI", href: "https://convoai.cloud/", external: true },
-      { label: "CallFlow AI", href: "https://callflow.serverlys.com/", external: true },
+      { label: "AI chatbot (ConvoAI)", href: "/ai-chatbot" },
+      { label: "AI voice agent (CallFlow)", href: "/ai-voice-agent" },
       { label: "Automations", href: "/automations" },
       { label: "AI tools", href: "/ai-tools" },
       { label: "Snaply for Chrome", href: "/snaply" },
@@ -807,7 +799,7 @@ export const announcement = {
   titleShort: "Your phone, answered by AI",
   /** Dropped below md, where there is no room for a second clause. */
   detail: "CallFlow books the job and sends you the transcript.",
-  href: "https://callflow.serverlys.com/",
+  href: "/ai-voice-agent",
   linkLabel: "Hear it answer",
   linkLabelShort: "Hear it",
 } as const;

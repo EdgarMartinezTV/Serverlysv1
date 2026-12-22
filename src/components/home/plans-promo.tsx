@@ -140,7 +140,7 @@ export function PlansPromo() {
                   Domains
                 </span>
                 <h3 className="mt-3 text-h3 text-fg">
-                  <CardLink href="/register-domain">Claim the name first</CardLink>
+                  <CardLink href="/domain-name">Claim the name first</CardLink>
                 </h3>
                 <p className="mt-2 text-body text-fg-secondary">
                   Free WHOIS privacy and DNS you can edit yourself. Transfers keep the

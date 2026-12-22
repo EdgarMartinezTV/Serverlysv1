@@ -65,7 +65,7 @@ export const article: Article = {
     {
       type: "callout",
       title: "Serverlys Tip",
-      text: "Serverlys includes free WHOIS privacy protection with every domain registration. No upsells, no annual fees — it's enabled by default to protect your information from day one. [Register a domain with free privacy](/register-domain).",
+      text: "Serverlys includes free WHOIS privacy protection with every domain registration. No upsells, no annual fees — it's enabled by default to protect your information from day one. [Register a domain with free privacy](/domain-name).",
     },
     { type: "h2", id: "gdpr-and-the-evolution-of-whois", text: "GDPR and the Evolution of WHOIS" },
     { type: "p", text: "The European Union's General Data Protection Regulation (GDPR), which took effect in May 2018, fundamentally changed how WHOIS data is handled. Under GDPR, publishing personal information without consent violates privacy rights, creating a direct conflict with ICANN's traditional requirement to publish registrant details." },

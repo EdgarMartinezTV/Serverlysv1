@@ -48,7 +48,7 @@ const TABS: readonly Tab[] = [
     eyebrow: "Domains",
     title: "Find the name, hold the name.",
     body: "Availability read live from the registry, with free WHOIS privacy on everything we register and DNS management included.",
-    href: "/register-domain",
+    href: "/domain-name",
     cta: "Search domains",
     meta: ["Free WHOIS privacy", "DNS included", "From $9.95/yr"],
   },
@@ -307,7 +307,7 @@ function DomainsShowcase() {
     [".eu", "$9.95", "available"],
   ] as const;
   return (
-    <Frame label="serverlys.com/register-domain">
+    <Frame label="serverlys.com/domain-name">
       <div className="p-5 sm:p-6">
         <div className="flex items-center gap-3 rounded-xl bg-canvas-secondary px-4 py-3 ring-1 ring-line">
           <svg viewBox="0 0 20 20" className="h-4 w-4 shrink-0 text-fg-muted">

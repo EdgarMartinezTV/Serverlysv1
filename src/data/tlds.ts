@@ -1,6 +1,6 @@
 /**
  * TLDs Serverlys sells, with real first-year registration prices taken from the
- * live /register-domain and /transfer-domain pages (both agree).
+ * live /domain-name and /transfer-domain pages (both agree).
  *
  * These are STANDARD registration prices. They are not a quote:
  *  · premium/aftermarket names are priced by the registry and are labelled as

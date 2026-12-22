@@ -273,7 +273,7 @@ export const domainsTutorials: readonly Tutorial[] = [
     ],
     gotcha:
       "Switching nameservers before the new provider has your MX and TXT records. The website looks fine on the new host, while email quietly stops arriving or starts failing its SPF check and landing in spam.",
-    products: ["/domain-name", "/register-domain", "/whois-lookup"],
+    products: ["/domain-name", "/whois-lookup"],
     related: ["point-your-domain", "add-a-or-cname-record", "transfer-a-domain"],
   },
   {
@@ -521,7 +521,7 @@ export const domainsTutorials: readonly Tutorial[] = [
     ],
     gotcha:
       "Transferring a domain whose DNS is run by the old registrar. The domain arrives safely, but the website and email stop, because the DNS records they relied on were deleted on the way out.",
-    products: ["/transfer-domain", "/whois-lookup", "/register-domain"],
+    products: ["/transfer-domain", "/whois-lookup", "/domain-name"],
     related: ["change-nameservers", "point-your-domain", "lower-ttl-before-migration"],
   },
   {

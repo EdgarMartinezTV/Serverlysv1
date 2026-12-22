@@ -57,7 +57,7 @@ export const article: Article = {
     {
       type: "callout",
       title: "Serverlys Tip",
-      text: "If you're choosing between a keyword-rich domain and a brandable domain, go brandable. A strong brand builds long-term SEO equity through branded search, natural backlinks, and user trust. [Search for your perfect domain name](/register-domain) on Serverlys.",
+      text: "If you're choosing between a keyword-rich domain and a brandable domain, go brandable. A strong brand builds long-term SEO equity through branded search, natural backlinks, and user trust. [Search for your perfect domain name](/domain-name) on Serverlys.",
     },
     { type: "h2", id: "does-your-tld-domain-extension-affect-seo", text: "Does Your TLD (Domain Extension) Affect SEO?" },
     { type: "p", text: "Google has stated explicitly that all generic top-level domains (gTLDs) are treated equally in search. A .com has no inherent ranking advantage over a .io, .co, .store, or .xyz from an algorithmic standpoint. But there are practical differences that indirectly affect your SEO performance." },

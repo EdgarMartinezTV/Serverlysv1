@@ -26,7 +26,7 @@ const ITEMS = [
     id: "domains",
     label: "Domains",
     detail: "Search, register, transfer",
-    href: "/register-domain",
+    href: "/domain-name",
   },
   {
     id: "email",

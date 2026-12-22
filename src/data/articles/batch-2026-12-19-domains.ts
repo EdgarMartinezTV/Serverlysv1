@@ -46,11 +46,11 @@
  *     give a date or claim the new number is in force.
  *
  * Serverlys facts and where they come from:
- *   - Domain search at /domain-name, /register-domain, /tld, /whois-lookup,
+ *   - Domain search at /domain-name, /domain-name, /tld, /whois-lookup,
  *     /transfer-domain, /dns-propagation-checker: routes exist in src/app/(en).
  *   - Search asks the registry; "unknown" never means free; search hands off
  *     to the cart with the name prefilled; the cart is the authority on
- *     premium pricing: src/app/(en)/register-domain/_content.ts (STEPS).
+ *     premium pricing: src/app/(en)/domain-name/_content.ts (STEPS).
  *   - Renewal shown at checkout before you pay; free privacy where the
  *     registry permits; point to Serverlys hosting, own nameservers or another
  *     provider: register-domain/_content.ts, src/data/faqs.ts.
@@ -205,7 +205,7 @@ export const batch20261219Domains: readonly Article[] = [
       },
       {
         type: "p",
-        text: "You do not need hosting to buy a domain. You can register the name on its own and point it at a website later. At Serverlys the [domain search](/domain-name) hands the name straight to the cart, or you can start from [register a domain](/register-domain).",
+        text: "You do not need hosting to buy a domain. You can register the name on its own and point it at a website later. At Serverlys the [domain search](/domain-name) hands the name straight to the cart, or you can start from [register a domain](/domain-name).",
       },
       { type: "h2", id: "step-8-verification-email", text: "Step 8: click the verification email" },
       {
@@ -297,7 +297,7 @@ export const batch20261219Domains: readonly Article[] = [
       { type: "h2", id: "next-steps", text: "Ready to buy your domain?" },
       {
         type: "p",
-        text: "Search the name you want on the [Serverlys domain search](/domain-name) to see availability and the first-year and renewal price side by side, or go straight to [register a domain](/register-domain). Already own one somewhere else? You can [transfer it to Serverlys](/transfer-domain) once any transfer restriction has passed, and the [domain transfer guide](/blog/domain-transfer-guide) explains the steps.",
+        text: "Search the name you want on the [Serverlys domain search](/domain-name) to see availability and the first-year and renewal price side by side, or go straight to [register a domain](/domain-name). Already own one somewhere else? You can [transfer it to Serverlys](/transfer-domain) once any transfer restriction has passed, and the [domain transfer guide](/blog/domain-transfer-guide) explains the steps.",
       },
     ],
   },

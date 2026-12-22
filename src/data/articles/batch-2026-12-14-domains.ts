@@ -278,7 +278,7 @@ export const batch20261214Domains: readonly Article[] = [
       { type: "h2", id: "find-your-domain", text: "Check the price of your domain" },
       {
         type: "p",
-        text: "The fastest way to see what a name will cost, first year and renewal, is to search for it. Use the [Serverlys domain search](/domain-name) to check availability and prices across every extension we sell, or go straight to [register a domain](/register-domain). Already own one elsewhere? You can [transfer it to Serverlys](/transfer-domain) and keep the time you have already paid for.",
+        text: "The fastest way to see what a name will cost, first year and renewal, is to search for it. Use the [Serverlys domain search](/domain-name) to check availability and prices across every extension we sell, or go straight to [register a domain](/domain-name). Already own one elsewhere? You can [transfer it to Serverlys](/transfer-domain) and keep the time you have already paid for.",
       },
     ],
   },

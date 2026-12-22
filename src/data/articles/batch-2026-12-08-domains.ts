@@ -36,7 +36,7 @@
  *   - src/app/(en)/domain-name/_content.ts: one-year minimum, longer terms for
  *     .com/.net/.org and others, .ai needs two years, automatic renewal
  *     recommended; free WHOIS privacy on supported extensions.
- *   - src/app/(en)/register-domain/_content.ts: "A lapsed domain can be
+ *   - src/app/(en)/domain-name/_content.ts: "A lapsed domain can be
  *     re-registered by anyone", turn on auto-renewal; renewal charged at the
  *     published renewal rate, shown at checkout.
  *   - src/data/tutorials/domains.ts: domains are managed under

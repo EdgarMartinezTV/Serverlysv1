@@ -52,7 +52,7 @@ export const article: Article = {
     {
       type: "callout",
       title: "Serverlys Tip",
-      text: "When setting up subdomains, you'll need to create [CNAME or A records](/blog/dns-records-explained) in your DNS settings. Serverlys DNS management makes it easy to add subdomains and point them to different servers or services. [Get started with Serverlys domains](/register-domain).",
+      text: "When setting up subdomains, you'll need to create [CNAME or A records](/blog/dns-records-explained) in your DNS settings. Serverlys DNS management makes it easy to add subdomains and point them to different servers or services. [Get started with Serverlys domains](/domain-name).",
     },
     { type: "h2", id: "what-the-data-shows", text: "What Actually Differs in Practice" },
     { type: "p", text: "Multiple large-scale studies have examined the subdomain vs. subdirectory question with real data:" },

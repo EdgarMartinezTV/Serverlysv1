@@ -23,7 +23,7 @@ import { ArrowUpRight, Grid } from "../kit";
  * and on brand-800 is 13.41:1, so they read on either ground.
  *
  * The TOOL IS A SLOT, so each page passes its own working one: the
- * availability search on /domain-name and /register-domain, the WHOIS lookup
+ * availability search on /domain-name and /domain-name, the WHOIS lookup
  * on /whois-lookup.
  */
 export type HeroCopy = {

@@ -102,7 +102,7 @@ export const article: Article = {
     {
       type: "callout",
       title: "Serverlys Tip",
-      text: "Once you've found the perfect name using a generator, [search for it on Serverlys](/register-domain) to compare pricing across all available TLDs. We include free WHOIS privacy and DNS management with every registration.",
+      text: "Once you've found the perfect name using a generator, [search for it on Serverlys](/domain-name) to compare pricing across all available TLDs. We include free WHOIS privacy and DNS management with every registration.",
     },
     { type: "h2", id: "creative-strategies-when-generators-fall-short", text: "Creative Strategies When Generators Fall Short" },
     { type: "h3", text: "The Portmanteau Method" },

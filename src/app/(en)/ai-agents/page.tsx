@@ -176,7 +176,7 @@ export default function AiAgentsPage() {
           { label: "Captures the lead", detail: "Name, need and contact land in the built-in CRM contacts.", icon: "book" },
           { label: "Speaks their language", detail: "Detects the customer’s language and replies in it, across more than 30.", icon: "globe" },
         ]}
-        cta={{ label: "See ConvoAI", href: "https://convoai.cloud/" }}
+        cta={{ label: "See the AI chatbot", href: "/ai-chatbot" }}
         visual={<ConvoChat />}
         side="right"
         surface="light"
@@ -208,7 +208,7 @@ export default function AiAgentsPage() {
           { label: "Warm transfer", detail: "Passes the caller to your team with the context, not a cold redirect.", icon: "lifebuoy" },
           { label: "Nothing lost after", detail: "Recording, searchable transcript, post-call analysis and an SMS follow-up.", icon: "chart" },
         ]}
-        cta={{ label: "See CallFlow", href: "https://callflow.serverlys.com/" }}
+        cta={{ label: "See the AI voice agent", href: "/ai-voice-agent" }}
         visual={<div className="flex justify-center"><CallFlowConsole /></div>}
         side="left"
         surface="dark"

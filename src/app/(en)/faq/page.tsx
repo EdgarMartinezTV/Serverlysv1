@@ -33,7 +33,7 @@ const TOPICS: ReadonlyArray<{ id: string; label: string; scopes: readonly string
   { id: "hosting", label: "Choosing and running hosting", scopes: ["/hosting", "/cloud-hosting"] },
   { id: "wordpress", label: "WordPress", scopes: ["/wordpress-hosting"] },
   { id: "ecommerce", label: "Ecommerce", scopes: ["/ecommerce-hosting"] },
-  { id: "domains", label: "Domains", scopes: ["/register-domain"] },
+  { id: "domains", label: "Domains", scopes: ["/domain-name"] },
   { id: "ai", label: "AI agents and automations", scopes: ["/ai-agents", "/automations"] },
 ];
 

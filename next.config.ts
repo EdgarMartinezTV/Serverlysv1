@@ -85,10 +85,17 @@ const nextConfig: NextConfig = {
       { source: "/n8n-automations", destination: "/automations", permanent: true },
       {
         source: "/domain-name-search",
-        destination: "/register-domain",
+        destination: "/domain-name",
         permanent: true,
       },
-      { source: "/domain-search", destination: "/register-domain", permanent: true },
+      { source: "/domain-search", destination: "/domain-name", permanent: true },
+      /*
+       * 2026-12-22: /register-domain merged into /domain-name. The two pages
+       * sold the same service with ~75% the same text and competed in search;
+       * one page per service now.
+       */
+      { source: "/register-domain", destination: "/domain-name", permanent: true },
+      { source: "/es/register-domain", destination: "/es/domain-name", permanent: true },
       { source: "/ai", destination: "/ai-agents", permanent: true },
       { source: "/help", destination: "/support", permanent: true },
       /*
