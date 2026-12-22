@@ -137,6 +137,11 @@ const nextConfig: NextConfig = {
     ];
   },
 
+  /** /bio = Edgar's static link-in-bio page in public/bio (see headers below). */
+  async rewrites() {
+    return [{ source: "/bio", destination: "/bio/index.html" }];
+  },
+
   async headers() {
     const isDev = process.env.NODE_ENV !== "production";
     /*
@@ -170,6 +175,62 @@ const nextConfig: NextConfig = {
       key: "Cache-Control",
       value: "public, max-age=86400, stale-while-revalidate=604800",
     };
+    /*
+     * The policy is built by csp() so /bio (Edgar's static link-in-bio page,
+     * public/bio) can reuse it with ONE change: its "Book a free demo" button
+     * embeds his Google Calendar booking page, so it needs frame-src for
+     * calendar.google.com. Every other page keeps frame-src 'none'.
+     */
+    const csp = (frameSrc: string) =>
+      [
+        "default-src 'self'",
+        /*
+         * 'unsafe-eval' is DEVELOPMENT ONLY. React's dev build uses
+         * eval() for debugging features (reconstructing callstacks across
+         * environments) and Turbopack's HMR uses it too, so without this
+         * the dev server throws on every page and `test:home`'s console
+         * assertion fails. React never uses eval() in production — the
+         * production bundle was verified to raise zero CSP violations —
+         * so the shipped policy must not carry it.
+         */
+        `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} ${convoai}${more(ext.script)}`,
+        // Tailwind and next/font emit inline <style>; no external sheets.
+        `style-src 'self' 'unsafe-inline'${more(ext.style)}`,
+        // data: for inlined SVG/blur placeholders, blob: for canvas work.
+        `img-src 'self' data: blob: ${convoai}${more(ext.img)}`,
+        `font-src 'self' data:${more(ext.font)}`,
+        `connect-src 'self' ${convoai}${more(ext.connect)}`,
+        "object-src 'none'",
+        "base-uri 'self'",
+        /*
+         * In production WHMCS is served on this same origin, so 'self'
+         * covers the plain GET forms that hand off to the cart (/start).
+         * In development the page is on localhost and WHMCS is not, so
+         * the billing origin is allowed there only.
+         */
+        `form-action 'self'${isDev ? ` ${new URL(process.env.NEXT_PUBLIC_BILLING_ORIGIN ?? "https://serverlys.com").origin}` : ""}`,
+        "frame-ancestors 'self'",
+        `frame-src ${frameSrc}`,
+        /*
+         * upgrade-insecure-requests — PRODUCTION ONLY.
+         *
+         * This directive rewrites every SUBRESOURCE request to https,
+         * while leaving the top-level navigation alone. Chrome and
+         * Firefox treat http://localhost as a potentially-trustworthy
+         * origin and skip the upgrade; Safari/WebKit applies it
+         * literally. The result in Safari on `next dev` is that the
+         * document loads over http and then every stylesheet, font,
+         * script and image is fetched over https against a server with
+         * no TLS — "A TLS error caused the secure connection to fail"
+         * for all of them. The page renders as unstyled HTML, which
+         * looks like a catastrophic CSS bug rather than a header.
+         *
+         * It is pure upside in production (every asset is same-origin
+         * over https already) and pure breakage in development, so it is
+         * gated rather than dropped.
+         */
+        ...(isDev ? [] : ["upgrade-insecure-requests"]),
+      ].join("; ");
     return [
       /*
        * Agent discovery (RFC 8288 Link header) on the homepage: where the
@@ -286,55 +347,7 @@ const nextConfig: NextConfig = {
              * font origin is needed. Analytics vendors add theirs via `ext`.
              */
             key: "Content-Security-Policy",
-            value: [
-              "default-src 'self'",
-              /*
-               * 'unsafe-eval' is DEVELOPMENT ONLY. React's dev build uses
-               * eval() for debugging features (reconstructing callstacks across
-               * environments) and Turbopack's HMR uses it too, so without this
-               * the dev server throws on every page and `test:home`'s console
-               * assertion fails. React never uses eval() in production — the
-               * production bundle was verified to raise zero CSP violations —
-               * so the shipped policy must not carry it.
-               */
-              `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} ${convoai}${more(ext.script)}`,
-              // Tailwind and next/font emit inline <style>; no external sheets.
-              `style-src 'self' 'unsafe-inline'${more(ext.style)}`,
-              // data: for inlined SVG/blur placeholders, blob: for canvas work.
-              `img-src 'self' data: blob: ${convoai}${more(ext.img)}`,
-              `font-src 'self' data:${more(ext.font)}`,
-              `connect-src 'self' ${convoai}${more(ext.connect)}`,
-              "object-src 'none'",
-              "base-uri 'self'",
-              /*
-               * In production WHMCS is served on this same origin, so 'self'
-               * covers the plain GET forms that hand off to the cart (/start).
-               * In development the page is on localhost and WHMCS is not, so
-               * the billing origin is allowed there only.
-               */
-              `form-action 'self'${isDev ? ` ${new URL(process.env.NEXT_PUBLIC_BILLING_ORIGIN ?? "https://serverlys.com").origin}` : ""}`,
-              "frame-ancestors 'self'",
-              "frame-src 'none'",
-              /*
-               * upgrade-insecure-requests — PRODUCTION ONLY.
-               *
-               * This directive rewrites every SUBRESOURCE request to https,
-               * while leaving the top-level navigation alone. Chrome and
-               * Firefox treat http://localhost as a potentially-trustworthy
-               * origin and skip the upgrade; Safari/WebKit applies it
-               * literally. The result in Safari on `next dev` is that the
-               * document loads over http and then every stylesheet, font,
-               * script and image is fetched over https against a server with
-               * no TLS — "A TLS error caused the secure connection to fail"
-               * for all of them. The page renders as unstyled HTML, which
-               * looks like a catastrophic CSS bug rather than a header.
-               *
-               * It is pure upside in production (every asset is same-origin
-               * over https already) and pure breakage in development, so it is
-               * gated rather than dropped.
-               */
-              ...(isDev ? [] : ["upgrade-insecure-requests"]),
-            ].join("; "),
+            value: csp("'none'"),
           },
           {
             // Opt out of Chrome's cross-origin preload cache leaking timing.
@@ -343,6 +356,17 @@ const nextConfig: NextConfig = {
           },
         ],
       },
+      /*
+       * Edgar's link-in-bio page (public/bio/index.html, served at /bio by the
+       * rewrite below). Placed last so its CSP replaces the global one: same
+       * policy plus the Google Calendar booking iframe.
+       */
+      {
+        source: "/bio",
+        headers: [{ key: "Content-Security-Policy", value: csp("https://calendar.google.com") }],
+      },
+      { source: "/bio/assets/:path*", headers: [publicAssetCache] },
+      { source: "/bio/fonts/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
     ];
   },
 };

@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Edgar Martinez | Serverlys</title>
+<meta name="description" content="Edgar Martinez: founder of Serverlys. Hosting, websites and AI agents.">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Edgar Martinez | Serverlys">
+<meta property="og:description" content="Founder of Serverlys. Website design plans, hosting and AI agents.">
+<meta property="og:url" content="https://serverlys.com/bio">
+<meta property="og:image" content="https://serverlys.com/bio/assets/website-design.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://serverlys.com/bio">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" as="font" type="font/woff2" href="/bio/fonts/inter-latin.woff2" crossorigin>
+<link rel="preload" as="image" href="/bio/assets/poster.jpg">
+<style>
+@font-face{font-family:Inter;font-style:normal;font-weight:400 700;font-display:swap;src:url(/bio/fonts/inter-latin.woff2) format("woff2")}
+@font-face{font-family:"Russo One";font-style:normal;font-weight:400;font-display:swap;src:url(/bio/fonts/russo-one-latin.woff2) format("woff2")}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:#000;color:#fff;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img{display:block;max-width:100%}
+.noscroll{scrollbar-width:none}.noscroll::-webkit-scrollbar{display:none}
+
+/* ---------- glass (dark) ---------- */
+.glass{
+  --bg:linear-gradient(180deg,#ffffff0f,#ffffff17);
+  --rim:#ffffff12;--spec:#ffffff47;--spec-soft:#ffffff14;
+  isolation:isolate;position:relative;background:var(--bg);
+  -webkit-backdrop-filter:blur(10px) saturate(1.3);backdrop-filter:blur(10px) saturate(1.3);
+  box-shadow:0 8px 24px #0000001f,0 0 0 .5px #ffffff0f,-1.25px 0 0 -.75px #ffffff0f,1.25px 0 0 -.75px #ffffff1a,
+    inset 0 40px 10px -40px var(--rim),inset 0 -40px 10px -40px var(--rim);
+}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;padding:1px;
+  background:linear-gradient(180deg,var(--spec) 0%,transparent 40%,transparent 60%,var(--spec-soft) 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+
+/* ---------- desktop backdrop ---------- */
+.bg-blur{display:none}
+@media (min-width:768px){
+  .bg-blur{display:block;position:fixed;inset:0;z-index:0;pointer-events:none;filter:blur(50px);transform:scale(1.15)}
+  .bg-blur video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .bg-blur::after{content:"";position:absolute;inset:0;background:#0000004d}
+}
+
+/* ---------- page ---------- */
+.page{position:relative;z-index:1}
+.card{width:100%;position:relative}
+@media (min-width:768px){
+  .page{padding:34px 0 40px}
+  .card{width:566px;margin:0 auto;border-radius:30px;box-shadow:0 1px 10px 2px #00000080}
+}
+
+/* hero */
+.hero{position:sticky;top:0;z-index:0;width:100%;aspect-ratio:1/1;overflow:hidden}
+.hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .fade{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}
+@media (min-width:768px){.hero{aspect-ratio:auto;height:546px;border-radius:30px 30px 0 0}}
+
+
+
+.scrollview{position:relative;z-index:2;margin-top:-145px}
+@media (min-width:768px){.scrollview{margin-top:-139px}}
+
+/* user details */
+.details{position:relative;text-align:center;padding-top:21px}
+.details::after{content:"";position:absolute;left:0;right:0;top:-83px;height:208px;z-index:-1;pointer-events:none;
+  background:linear-gradient(#0000 12%,#0000000d 26%,#0000002d 37%,#00000059 48%,#0000008c 59%,#000000bd 69%,#000000e6 80%,#000000fc 93%,#000 100%)}
+.name{height:19px;display:flex;justify-content:center;align-items:center;white-space:nowrap}
+.name span{display:inline-block;font-family:"Russo One",Inter,sans-serif;font-weight:400;font-size:24px;line-height:1;text-transform:uppercase;
+  word-spacing:.32em;-webkit-text-stroke:.7px #fff;transform:skewX(-21deg) scaleX(var(--sx,1.5)) scaleY(.98);text-shadow:0 1px 12px #00000040}
+
+.handle{margin-top:18px;display:inline-flex;align-items:center;gap:3px;font-size:16px;line-height:16px;font-weight:500;color:#ffffffb8}
+.handle svg{width:15px;height:15px}
+.socials{margin-top:8px;display:flex;justify-content:center;gap:5px;padding:3px 0 1px}
+.socials a{width:37px;height:37px;border-radius:999px;background:#f4f4f6;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 3px #0000002e;transition:transform .15s}
+.socials a:hover{transform:scale(1.06)}
+.socials svg{width:21px;height:21px}
+.socials img{width:26px;height:26px;border-radius:7px}
+@media (min-width:768px){.socials a{width:38px;height:38px}.socials svg{width:21px;height:21px}}
+
+.group{background:#000;position:relative;padding-bottom:0}
+@media (min-width:768px){.group{border-radius:0 0 30px 30px;padding-bottom:28px}}
+.followers-row{display:flex;justify-content:center;padding:9px 20px 0}
+.followers{display:inline-flex;align-items:center;gap:6px;height:32px;padding:4px 14px;border-radius:999px;font-size:16px;line-height:24px}
+.followers b{font-weight:600}
+.followers svg{width:16px;height:16px;transition:transform .2s}
+.followers[aria-expanded=true] svg{transform:rotate(180deg)}
+.followers-list{display:grid;grid-template-rows:0fr;transition:grid-template-rows .25s ease;padding:0 20px}
+.followers-list.open{grid-template-rows:1fr}
+.followers-list>div{overflow:hidden}
+.followers-list ul{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding-top:10px}
+.followers-list li{display:flex;align-items:center;gap:6px;font-size:13px;padding:5px 11px;border-radius:999px}
+.followers-list li svg{width:14px;height:14px}
+
+.stack{display:flex;flex-direction:column;gap:24px;padding-top:10px}
+.bio{padding:0 8px;margin:0 20px;font-size:14.56px;line-height:18.72px;text-align:center}
+.bio b{font-weight:600}
+
+/* email */
+.px14{padding:0 14px}
+.subscribe{display:flex;align-items:center;height:56px;border-radius:999px;padding-right:6px}
+.subscribe input{flex:1;min-width:0;height:100%;background:none;border:0;outline:0;color:#fff;font:inherit;font-size:17px;padding:0 20px}
+.subscribe input::placeholder{color:#ffffff80}
+.subscribe button{height:44px;padding:0 32px;border-radius:999px;background:#fff;color:#000;font-size:17px;font-weight:600;transition:background .2s,opacity .2s;white-space:nowrap}
+.subscribe button:disabled{background:#ffffffa6}
+.sub-msg{font-size:13px;text-align:center;color:#ffffffb3;margin-top:8px;min-height:0}
+.sub-msg:empty{display:none}
+
+/* book a demo */
+.cta{display:flex;align-items:center;justify-content:center;gap:10px;height:56px;border-radius:999px;background:#fff;color:#000;font-size:17px;font-weight:600;box-shadow:0 8px 24px #00000059;transition:transform .15s}
+.cta:hover{transform:translateY(-1px)}
+.cta{width:100%}
+.cta svg{width:21px;height:21px}
+.cta .chev{width:18px;height:18px;margin-left:-2px;transition:transform .3s}
+.cta[aria-expanded=true] .chev{transform:rotate(180deg)}
+.bookpanel{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .45s cubic-bezier(.2,.8,.2,1),opacity .3s,margin-top .45s;margin-top:0}
+.bookpanel[hidden]{display:none}
+.bookpanel>.booking{overflow:hidden;min-height:0;transition:padding .45s cubic-bezier(.2,.8,.2,1)}
+.bookpanel:not(.open)>.booking{padding-top:0;padding-bottom:0}
+.bookpanel.open{grid-template-rows:1fr;opacity:1;margin-top:12px}
+.bclose{width:34px;height:34px;border-radius:999px;display:flex;align-items:center;justify-content:center;color:#ffffffb3;flex:none;transition:background .15s}
+.bclose:hover{background:#ffffff1a;color:#fff}
+.bclose svg{width:18px;height:18px}
+.booking{border-radius:20px;padding:16px}
+.btop{display:flex;align-items:center;gap:12px}
+.btop .ic{width:40px;height:40px;border-radius:999px;background:#fff;display:flex;align-items:center;justify-content:center;flex:none}
+.btop .ic svg{width:21px;height:21px}
+.btop h4{font-size:16px;line-height:20px;font-weight:600}
+.btop p{font-size:14px;line-height:20px;color:#ffffff99;margin-top:2px}
+.calframe{margin-top:14px;border-radius:14px;overflow:hidden;background:#fff}
+.calframe iframe{display:block;width:100%;height:960px;border:0}
+.calframe.empty{background:#ffffff0d;padding:22px 16px;text-align:center;font-size:14px;line-height:20px;color:#ffffffb3}
+.calframe.empty a{display:inline-flex;margin-top:12px;height:44px;align-items:center;padding:0 24px;border-radius:999px;background:#fff;color:#000;font-weight:600}
+
+
+/* plan cards (replace the video carousels) */
+.slide a.plan,.plan{position:relative;display:flex;flex-direction:column;height:100%;border-radius:12px;overflow:hidden;padding:14px 14px 12px;
+  background:var(--g);box-shadow:inset 0 0 0 .5px #ffffff26}
+.plan::after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:radial-gradient(#ffffff2e,#0000 70%);pointer-events:none}
+.plan .ptop{display:flex;align-items:center;gap:8px}
+.plan .pname{font-size:19px;line-height:24px;font-weight:700;letter-spacing:-.01em}
+.plan .badge{font-size:11px;line-height:16px;font-weight:600;padding:2px 9px;border-radius:999px;background:#fff;color:#000;white-space:nowrap}
+.plan .pprice{margin-top:6px;font-size:30px;line-height:34px;font-weight:700;letter-spacing:-.02em}
+.plan .pprice small{font-size:13px;font-weight:500;color:#ffffffb3;letter-spacing:0;margin-left:4px}
+.plan ul{list-style:none;margin-top:8px;display:flex;flex-direction:column;gap:3px;font-size:13px;line-height:18px;color:#ffffffe0}
+.plan li{display:flex;gap:6px;align-items:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.plan li::before{content:"";flex:none;width:14px;height:14px;border-radius:50%;background:#ffffff2e url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12.5 4 4 8-9'/%3E%3C/svg%3E") center/9px no-repeat}
+.plan .pcta{margin-top:auto;align-self:stretch;display:flex;align-items:center;justify-content:center;height:36px;border-radius:999px;background:#fff;color:#000;font-size:14px;font-weight:600}
+.track.small .plan{padding:11px 12px}
+.track.small .plan .pname{font-size:14px;line-height:18px}
+.track.small .plan .pprice{margin-top:4px;font-size:22px;line-height:26px}
+.track.small .plan .pprice small{font-size:11px;margin-left:2px}
+.track.small .plan .pmeta{margin-top:auto;font-size:11.5px;line-height:15px;color:#ffffffc7}
+.track.small .plan .badge{font-size:9.5px;padding:1px 7px}
+@media (min-width:768px){
+  .plan{padding:20px 20px 18px}.plan .pname{font-size:24px;line-height:30px}.plan .pprice{margin-top:10px;font-size:42px;line-height:46px}
+  .plan .pprice small{font-size:15px}.plan ul{margin-top:14px;gap:6px;font-size:15px;line-height:20px}.plan li::before{width:16px;height:16px}
+  .plan .pcta{height:44px;font-size:15px}
+  .track.small .plan{padding:14px 16px}.track.small .plan .pname{font-size:16px}.track.small .plan .pprice{font-size:28px;line-height:32px}.track.small .plan .pmeta{font-size:13px;line-height:17px}
+}
+@media (min-width:768px){.track:not(.small) .slide:has(.plan){height:290px}}
+.followers-row[hidden],.followers-list[hidden]{display:none}
+.tips p.sub{font-size:14px;line-height:20px;color:#ffffff99;margin-top:2px}
+.tipbtn small{font-weight:500;opacity:.6;margin-left:6px}
+
+/* links */
+.links{padding:0 16px;display:flex;flex-direction:column;gap:8px}
+.links>.carousel{margin-top:2px}
+.middle-link{position:relative;height:76px;border-radius:16px;overflow:hidden;display:block;
+  box-shadow:inset 0 0 0 .5px #ffffff17,0 8px 24px #00000080}
+.middle-link .mbg{position:absolute;inset:-56px -84px;background-size:cover;background-position:center;filter:blur(28px) saturate(1.2);opacity:.9}
+.middle-link .mov{position:absolute;inset:0;background:#0000008c}
+.middle-link .minner{position:relative;display:flex;align-items:center;gap:10px;padding:10px;height:100%}
+.middle-link .mimg{width:56px;height:56px;border-radius:6px;overflow:hidden;background:#fff3;flex:none}
+.middle-link .mimg img{width:100%;height:100%;object-fit:cover}
+.middle-link .mtitle{font-size:15px;font-weight:600;line-height:18px;text-align:left}
+.big{position:relative;display:block;border-radius:15.6px;overflow:hidden;aspect-ratio:358/201}
+.big img,.big video{width:100%;height:100%;object-fit:cover;display:block}
+.big .vtop{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;gap:8px;padding:12px 12px 26px;background:linear-gradient(#000000a6,#0000)}
+.big .vtop img{width:36px;height:36px;border-radius:50%;flex:none}
+.big .vtop b{display:block;font-size:17px;line-height:20px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.big .vtop small{display:block;font-size:12.5px;line-height:16px;color:#ffffffd9}
+.big .vtop div{min-width:0}
+.big .icon{position:absolute;top:9px;left:7px;width:39px;height:39px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center}
+.big .icon svg{width:22px;height:22px}
+.big .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:45px;border-radius:12px;background:#ff0000e6;display:flex;align-items:center;justify-content:center}
+.big .play svg{width:22px;height:22px}
+.big .shade{position:absolute;inset:0;background:linear-gradient(180deg,#0000 45%,#000000b3 100%)}
+.big .txt{position:absolute;left:9px;right:9px;bottom:6px;font-size:16px;font-weight:600;line-height:23px;text-align:center;text-shadow:0 1px 6px #00000080}
+
+/* carousels */
+.carousel{margin-bottom:0}
+.carousel+.carousel{margin-top:4px}
+.chead{display:flex;align-items:center;gap:8px;margin-bottom:8px;padding:0 4px}
+.chead h3{flex:1;min-width:0;font-size:17px;line-height:25.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cnav{display:flex;gap:4px}
+.cnav button{width:32px;height:32px;border-radius:999px;display:flex;align-items:center;justify-content:center;transition:opacity .2s}
+.cnav button svg{width:16px;height:16px}
+.cnav button:disabled{opacity:.4;cursor:default}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;margin-left:-8px}
+.slide{flex:0 0 80%;padding-left:8px;scroll-snap-align:start;height:208px}
+.slide a{position:relative;display:block;height:100%;border-radius:12px;overflow:hidden}
+.slide img{width:100%;height:100%;object-fit:cover}
+.slide .shade{position:absolute;inset:0;background:linear-gradient(180deg,#0000 50%,#000000a6 100%)}
+.slide p{position:absolute;left:12px;right:12px;bottom:12px;font-size:14px;line-height:20px;font-weight:500;text-align:center;text-shadow:0 1px 4px #00000080;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.track.small .slide{flex-basis:45%;height:132px}
+.track.small .slide p{text-align:left;font-weight:600;bottom:8px;left:12px}
+@media (min-width:768px){.slide{height:316px}.track.small .slide{height:164px}
+  .links{padding:0 14px}
+  .middle-link{height:88px;border-radius:20px}.middle-link .minner{padding:12px;gap:12px}
+  .middle-link .mimg{width:64px;height:64px;border-radius:8px}.middle-link .mtitle{font-size:16px;line-height:20.8px}
+  .contact{height:52px}.terms{font-size:16px}
+  .name{height:19px}.handle{margin-top:15px}}
+
+/* tips */
+.section-title{margin-bottom:8px;padding:0 4px;font-size:17px;line-height:25.5px;font-weight:600}
+.tips{border-radius:20px;background:#ffffff12;padding:16px;box-shadow:0 8px 24px #0000001f}
+.tips .top{display:flex;align-items:center;gap:12px}
+.tips .ic{width:40px;height:40px;border-radius:999px;background:#fff;display:flex;align-items:center;justify-content:center;flex:none}
+.tips .ic svg{width:22px;height:22px}
+.tips h4{font-size:16px;line-height:20px;font-weight:600}
+.tips input.note{display:block;width:100%;background:none;border:0;outline:0;color:#fff;font:inherit;font-size:14px;line-height:20px;margin-top:2px;padding:0}
+.tips input.note::placeholder{color:#ffffff99}
+.amounts{margin-top:16px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.amounts button{height:36px;border-radius:999px;border:1px solid #ffffff33;font-size:14px;font-weight:600;color:#ffffffcc;transition:all .15s;padding:0 8px;min-width:0}
+.amounts button.on{background:#ffffff24;border-color:#fff;color:#fff}
+.amounts input{height:36px;border-radius:999px;border:1px solid #fff;background:#ffffff24;color:#fff;font:inherit;font-size:14px;font-weight:600;text-align:center;outline:0;width:100%;min-width:0}
+.tipbtn{margin-top:12px;display:flex;align-items:center;justify-content:center;height:48px;width:100%;border-radius:999px;background:#fff;color:#000;font-size:16px;font-weight:600}
+
+/* products */
+.products-wrap{padding:0 16px}
+.products{display:flex;gap:12px;overflow-x:auto;-webkit-mask-image:linear-gradient(90deg,#000 88%,#0000);mask-image:linear-gradient(90deg,#000 88%,#0000);padding-right:30px;padding-bottom:14px}
+.product{flex:none;width:114px;display:flex;flex-direction:column;align-items:stretch;padding-bottom:8px;text-align:center}
+.product .pimg{width:114px;height:114px;border-radius:12px;overflow:hidden;background:#fff}
+.product .pimg img{width:100%;height:100%;object-fit:cover;object-position:top}
+.product .pinfo{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.product span{font-size:10px;line-height:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (min-width:768px){.product{width:180px}.product .pimg{width:180px;height:180px}.product .pinfo{margin-top:16px}.product span{font-size:14px;line-height:20px}}
+
+/* contact */
+.contact{display:flex;align-items:center;gap:12px;height:50px;border-radius:999px;padding:0 20px}
+.contact svg{width:22px;height:22px;flex:none}
+.contact .em{flex:1;min-width:0;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.contact button{display:flex;color:#ffffffb3;position:relative}
+.copied{position:absolute;right:0;bottom:30px;font-size:12px;background:#fff;color:#000;padding:3px 8px;border-radius:999px;opacity:0;transform:translateY(4px);transition:all .2s;pointer-events:none;white-space:nowrap}
+.copied.show{opacity:1;transform:none}
+.msgwrap{padding:16px 14px;margin-top:24px}
+.message{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:56px;border-radius:999px;padding:0 24px;font-size:16px;font-weight:600}
+.message svg{width:22px;height:22px}
+
+.terms{text-align:center;opacity:.6;font-size:14px;line-height:24px;padding:24px 0 36px}
+.terms a:hover{text-decoration:underline}
+.terms i{font-style:normal;padding:0 4px}
+</style>
+</head>
+<body>
+
+<!-- Blurred video behind the card on desktop -->
+<div class="bg-blur" aria-hidden="true">
+  <video src="/bio/assets/banner.mp4" poster="/bio/assets/poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
+</div>
+
+<main class="page">
+  <div class="card">
+    <div class="hero" id="hero">
+      <img class="poster" src="/bio/assets/poster.jpg" alt="">
+      <video id="heroVideo" src="/bio/assets/banner.mp4" poster="/bio/assets/poster.jpg" autoplay muted loop playsinline preload="auto"></video>
+      <div class="fade" id="heroFade"></div>
+    </div>
+
+
+    <div class="scrollview">
+      <div class="details">
+        <h1 class="name" id="name"></h1>
+        <div><span class="handle"><span id="handle"></span>
+          <svg viewBox="0 0 24 24" aria-label="Verified"><path fill="#6E7BFF" d="M12 1.5l2.4 1.8 3-.2 1 2.8 2.6 1.6-.7 2.9 1.2 2.7-2.2 2 .1 3-2.9.8-1.6 2.6-2.9-.7L12 22.5l-2.4-1.8-3 .2-1-2.8-2.6-1.6.7-2.9L2.5 11l2.2-2-.1-3 2.9-.8 1.6-2.6 2.9.7z"/><path d="m8.2 12.2 2.5 2.5 5-5.2" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span></div>
+        <nav class="socials" id="socials" aria-label="Social profiles"></nav>
+      </div>
+
+      <div class="group">
+        <div class="followers-row">
+          <button class="followers glass" id="followersBtn" aria-expanded="false" aria-controls="followersList">
+            <span><b id="followersTotal"></b> Total Followers</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+        </div>
+        <div class="followers-list" id="followersList"><div><ul id="followersUl"></ul></div></div>
+
+        <div class="stack">
+          <div class="bio" id="bio"></div>
+
+          <div class="px14">
+            <button type="button" class="cta" id="ctaBtn" aria-expanded="false" aria-controls="book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9.5h18M8 2.8v3.4M16 2.8v3.4"/></svg><span id="ctaText"></span>
+              <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="bookpanel" id="book" hidden>
+              <div class="booking glass">
+                <div class="btop">
+                  <div class="ic" style="color:#000"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9.5h18M8 2.8v3.4M16 2.8v3.4"/></svg></div>
+                  <div style="min-width:0;flex:1"><h4 id="bookTitle"></h4><p id="bookSub"></p></div>
+                  <button type="button" class="bclose" id="bookClose" aria-label="Close calendar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+                </div>
+                <div class="calframe" id="calframe"></div>
+              </div>
+            </div>
+          </div>
+
+
+          <form class="px14" id="subForm" novalidate>
+            <div class="subscribe glass">
+              <input type="email" id="subEmail" placeholder="Your@email.com" autocomplete="email" aria-label="Email address" required>
+              <input type="text" name="company" id="subHp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+              <button type="submit" id="subBtn" disabled>Subscribe</button>
+            </div>
+            <p class="sub-msg" id="subMsg"></p>
+          </form>
+
+          <div class="links" id="links"></div>
+
+          <section class="px14">
+            <h3 class="section-title" id="orderTitle"></h3>
+            <div class="tips">
+              <div class="top">
+                <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M14.8 9.2c-.4-1-1.5-1.7-2.8-1.7-1.6 0-2.8.9-2.8 2.1 0 2.9 5.8 1.5 5.8 4.6 0 1.2-1.3 2.2-3 2.2-1.4 0-2.6-.7-3-1.8M12 6v1.5M12 16.4V18"/></svg></div>
+                <div style="min-width:0;flex:1">
+                  <h4 id="orderHead"></h4>
+                  <p class="sub" id="orderSub"></p>
+                </div>
+              </div>
+              <div class="amounts" id="amounts"></div>
+              <a class="tipbtn" id="tipBtn" target="_blank" rel="noopener"></a>
+            </div>
+          </section>
+
+          <section class="products-wrap">
+            <h3 class="section-title" id="productsTitle"></h3>
+            <div class="products noscroll" id="products"></div>
+          </section>
+
+          <section class="px14">
+            <h3 class="section-title">Contact</h3>
+            <div class="contact glass">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="m3 7 9 6.2L21 7"/></svg>
+              <a class="em" id="email"></a>
+              <button id="copyBtn" aria-label="Copy email">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M16 8V6a3 3 0 0 0-3-3H6a3 3 0 0 0-3 3v7a3 3 0 0 0 3 3h2"/></svg>
+                <span class="copied" id="copied">Copied!</span>
+              </button>
+            </div>
+          </section>
+        </div>
+
+        <div class="msgwrap">
+          <a class="message glass" id="messageBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linejoin="round"><path d="M12 3.5c-4.9 0-8.5 3.4-8.5 7.7 0 1.9.7 3.6 1.9 4.9L4.5 20l4.2-1.4c1 .4 2.1.6 3.3.6 4.9 0 8.5-3.4 8.5-7.8S16.9 3.5 12 3.5z"/></svg>
+            <span>Message</span>
+          </a>
+        </div>
+
+        <div class="terms" id="terms"></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+/* =====================================================================
+   EDIT EVERYTHING HERE. Every text, link and image on the page comes
+   from this object. Items marked TODO are placeholders to replace.
+   ===================================================================== */
+const PROFILE = {
+  name: "Edgar Martinez",
+  handle: "@edgarmartinez",
+  avatar: "/bio/assets/avatar.jpg",                         // TODO: your real handle
+  bio: '<b>@serverlys</b> founder.<br>Building with AI every day.',
+
+  socials: [
+    { type: "instagram", url: "https://www.instagram.com/edgarmartineztv/" },
+    { type: "x",         url: "https://x.com/EdgarMarti75018" },
+    { type: "linkedin",  url: "https://www.linkedin.com/in/edgarmartineztv" },
+    { type: "tiktok",    url: "https://www.tiktok.com/@edgarmartineztv" },
+    { type: "serverlys", url: "https://serverlys.com" },
+  ],
+
+  // Demo booking = your Google Calendar appointment schedule (bookings land on your calendar).
+  // Google Calendar > Create > Appointment schedule > Share > Website embed > copy the iframe "src".
+  bookingUrl: "https://calendar.google.com/calendar/appointments/schedules/AcZssZ2e7ke_k-LEC2skuFUn3QtgqmajTKqZ--6pmjWhFRVIIkU9GKcuvKOvKq5L2-uLSSThIdPmRjjD?gv=true",
+  bookingLink: "https://calendar.app.google/MiitgdCFrtjoUddHA",   // same page, short link to share anywhere
+  ctaText: "Book a free demo",
+  bookingTitle: "Book a free demo",
+  bookingSub: "30 minutes on Google Meet. Pick a time that works for you.",
+
+  // TODO: your real follower counts (they add up into the "Total Followers" pill)
+  followers: [
+    { type: "instagram", count: 0 },
+    { type: "youtube",   count: 0 },
+    { type: "tiktok",    count: 0 },
+    { type: "x",         count: 0 },
+    { type: "linkedin",  count: 0 },
+  ],
+
+  // Email signup. Leave subscribeUrl empty to send signups to your email app.
+  subscribeUrl: "/api/bio-subscribe",   // adds to Resend audience "Bio link subscribers"
+  email: "edgar@serverlys.com",
+
+  links: [
+    { kind: "row", title: "Get your website built: Serverlys", image: "/bio/assets/svc-design.jpg", url: "https://serverlys.com/website-design" },
+    { kind: "row", title: "ConvoAI: an AI agent for your website", image: "/bio/assets/svc-convoai.jpg", url: "https://convoai.cloud/" },
+    { kind: "big", image: "/bio/assets/website-design.jpg", url: "https://serverlys.com/website-design" },
+
+    // Website design plans: one-time prices, same as serverlys.com/website-design (WHMCS pids 33/34/35/51)
+    { kind: "plans", title: "Website Design Plans", items: [
+      { name: "Starter",   price: "$1,399",    unit: "one-time", g: "linear-gradient(150deg,#22356f,#0a1030)",
+        features: ["5 subpages", "100% custom homepage", "SEO-friendly blog"], url: "https://serverlys.com/billing/cart.php?a=add&carttpl=Serverlys&pid=33" },
+      { name: "Plus",      price: "$1,899",    unit: "one-time", badge: "Most popular", g: "linear-gradient(150deg,#2F6BFF,#0b1a5c)",
+        features: ["10 subpages", "100% custom homepage", "SEO-friendly blog"], url: "https://serverlys.com/billing/cart.php?a=add&carttpl=Serverlys&pid=34" },
+      { name: "Pro",       price: "$2,699",    unit: "one-time", g: "linear-gradient(150deg,#5b3cff,#170b45)",
+        features: ["15 subpages", "100% custom homepage", "SEO-friendly blog"], url: "https://serverlys.com/billing/cart.php?a=add&carttpl=Serverlys&pid=35" },
+      { name: "Signature", price: "$5,295.95", unit: "one-time", badge: "High-end", g: "linear-gradient(150deg,#5a4520,#120d05)",
+        features: ["30 subpages + online store", "Payments and bookings set up", "12 months of hosting included"], url: "https://serverlys.com/billing/cart.php?a=add&carttpl=Serverlys&pid=51" },
+    ]},
+
+    // Hosting plans: monthly prices from the WHMCS store (renew at the same price)
+    { kind: "plans", small: true, title: "Hosting Plans", items: [
+      { name: "Starter Cloud",  price: "$7.95",  unit: "/mo", meta: "1 website · 2 GB RAM",          g: "linear-gradient(150deg,#1d2b5c,#070b20)", url: "https://serverlys.com/billing/store/cloud-hosting/starter-cloud" },
+      { name: "Plus Cloud",     price: "$11.95", unit: "/mo", meta: "7 websites · 4 GB RAM",         g: "linear-gradient(150deg,#22356f,#0a1030)", url: "https://serverlys.com/billing/store/cloud-hosting/plus-cloud" },
+      { name: "Turbo Cloud",    price: "$17.95", unit: "/mo", meta: "Unlimited websites · 6 GB RAM", badge: "Most popular", g: "linear-gradient(150deg,#2F6BFF,#0b1a5c)", url: "https://serverlys.com/billing/store/cloud-hosting/turbo-cloud" },
+      { name: "Business Cloud", price: "$23.95", unit: "/mo", meta: "Unlimited websites · 8 GB RAM", g: "linear-gradient(150deg,#5b3cff,#170b45)", url: "https://serverlys.com/billing/store/cloud-hosting/business-cloud" },
+    ]},
+  ],
+
+  // Plan picker (the "Payments" card): each chip opens that plan's checkout
+  orderTitle: "Order your website",
+  orderHead: "Pick your plan",
+  orderSub: "One-time price. Every project is scoped in writing first.",
+  orderDefault: "Plus",
+
+  productsTitle: "Serverlys Services",
+  products: [
+    { title: "Cloud Hosting",       price: "From $7.95/mo",  image: "/bio/assets/svc-cloud.jpg",       url: "https://serverlys.com/cloud-hosting" },
+    { title: "WordPress Hosting",   price: "From $7.95/mo",  image: "/bio/assets/svc-wordpress.jpg",   url: "https://serverlys.com/wordpress-hosting" },
+    { title: "Ecommerce Hosting",   price: "From $7.95/mo",  image: "/bio/assets/svc-ecommerce.jpg",   url: "https://serverlys.com/ecommerce-hosting" },
+    { title: "Website Design",      price: "From $1,399",    image: "/bio/assets/svc-design.jpg",      url: "https://serverlys.com/website-design" },
+    { title: "Web Development",     price: "$99/hr",         image: "/bio/assets/svc-dev.jpg",         url: "https://serverlys.com/website-development" },
+    { title: "ConvoAI Chat",        price: "From $49",       image: "/bio/assets/svc-convoai.jpg",     url: "https://convoai.cloud/" },
+    { title: "Business Automation", price: "Get a quote",    image: "/bio/assets/svc-automations.jpg", url: "https://serverlys.com/automations" },
+    { title: "Domain Names",        price: "From $7.95/yr",  image: "/bio/assets/svc-domain.jpg",      url: "https://serverlys.com/register-domain" },
+    { title: "Website Migration",   price: "Free",           image: "/bio/assets/svc-migrations.jpg",  url: "https://serverlys.com/migrations" },
+    { title: "Free SSL",            price: "Free",           image: "/bio/assets/svc-ssl.jpg",         url: "https://serverlys.com/free-ssl" },
+    { title: "Daily Backups",       price: "Included",       image: "/bio/assets/svc-backups.jpg",     url: "https://serverlys.com/daily-backups" },
+    { title: "Snaply",              price: "Free",           image: "/bio/assets/svc-snaply.jpg",      url: "https://serverlys.com/snaply" },
+  ],
+
+  terms: [
+    { label: "Privacy Policy", url: "https://serverlys.com/privacy-policy" },
+    { label: "Terms", url: "https://serverlys.com/terms-of-service" },
+    { label: "Report", url: "mailto:edgar@serverlys.com?subject=Report" },
+  ],
+};
+
+/* ---------- brand icons (colored, on white circles) ---------- */
+const ICONS = {
+  instagram: `<svg viewBox="0 0 24 24"><defs><radialGradient id="ig" cx="30%" cy="107%" r="150%"><stop offset="0" stop-color="#fdf497"/><stop offset=".05" stop-color="#fdf497"/><stop offset=".45" stop-color="#fd5949"/><stop offset=".6" stop-color="#d6249f"/><stop offset=".9" stop-color="#285AEB"/></radialGradient></defs><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="url(#ig)" stroke-width="2.2"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="url(#ig)" stroke-width="2.2"/><circle cx="17.4" cy="6.6" r="1.3" fill="url(#ig)"/></svg>`,
+  x: `<svg viewBox="0 0 24 24"><path fill="#000" d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.78L17.75 3zm-1.08 16.17h1.7L7.4 4.74H5.58l11.09 14.43z"/></svg>`,
+  linkedin: `<svg viewBox="0 0 24 24"><path fill="#0A66C2" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3V9.5zm6.5 0h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4V9.5z"/></svg>`,
+  youtube: `<svg viewBox="0 0 24 24"><path fill="#FF0000" d="M23 7.2s-.2-1.6-.9-2.3c-.9-.9-1.9-.9-2.3-1C16.6 3.6 12 3.6 12 3.6s-4.6 0-7.8.3c-.4.1-1.4.1-2.3 1C1.2 5.6 1 7.2 1 7.2S.8 9 .8 10.9v1.8c0 1.9.2 3.7.2 3.7s.2 1.6.9 2.3c.9.9 2 .9 2.5 1 1.8.2 7.6.2 7.6.2s4.6 0 7.8-.3c.4-.1 1.4-.1 2.3-1 .7-.7.9-2.3.9-2.3s.2-1.8.2-3.7v-1.8C23.2 9 23 7.2 23 7.2z"/><path fill="#fff" d="M9.7 15.1V8.6l6.2 3.3-6.2 3.2z"/></svg>`,
+  tiktok: `<svg viewBox="0 0 24 24"><path fill="#25F4EE" d="M9.4 9.6v-.9a7 7 0 0 0-1-.1 6.6 6.6 0 0 0-3.8 12 6.6 6.6 0 0 1 4.8-11z"/><path fill="#25F4EE" d="M9.6 19.8a3 3 0 0 0 3-2.9V2.5h2.7a5 5 0 0 1-.1-1H11.5v14.4a3 3 0 0 1-4.4 2.6 3 3 0 0 0 2.5 1.3zM20.4 7.4v-.9a5 5 0 0 1-2.7-.8 5 5 0 0 0 2.7 1.7z"/><path fill="#FE2C55" d="M17.7 5.7a5 5 0 0 1-1.2-3.2h-1a5 5 0 0 0 2.2 3.2zM8.4 12.8a3 3 0 0 0-1.3 5.7 3 3 0 0 1 3.4-4.7V10a6.5 6.5 0 0 0-1-.1h-.1v2.8a3 3 0 0 0-1-.1z"/><path fill="#FE2C55" d="M20.4 7.4v2.8a8.5 8.5 0 0 1-5-1.6v7.3a6.6 6.6 0 0 1-10.3 5.4 6.6 6.6 0 0 0 11.4-4.5V9.5a8.5 8.5 0 0 0 5 1.6V7.6a5 5 0 0 1-1.1-.2z"/><path fill="#000" d="M15.4 16V8.6a8.5 8.5 0 0 0 5 1.6V7.4a5 5 0 0 1-2.7-1.7 5 5 0 0 1-2.2-3.2h-2.6v14.4a3 3 0 0 1-5.4 1.6 3 3 0 0 1 2.4-5.4V10a6.6 6.6 0 0 0-4.8 11.1A6.6 6.6 0 0 0 15.4 16z"/></svg>`,
+  serverlys: `<img src="/bio/assets/serverlys-icon.png" alt="">`,
+  website: `<svg viewBox="0 0 24 24" fill="none" stroke="#2F6BFF" stroke-width="1.9"><circle cx="12" cy="12" r="9.3"/><path d="M2.8 12h18.4M12 2.7c2.6 2.6 3.9 5.7 3.9 9.3s-1.3 6.7-3.9 9.3M12 2.7C9.4 5.3 8.1 8.4 8.1 12s1.3 6.7 3.9 9.3"/></svg>`,
+};
+const LABELS = { serverlys:"Serverlys", instagram:"Instagram", x:"X", linkedin:"LinkedIn", youtube:"YouTube", tiktok:"TikTok", website:"Website" };
+
+/* ---------- render ---------- */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c]));
+const fmt = n => n >= 1e6 ? (n/1e6).toFixed(1).replace(/\.0$/,"")+"M" : n >= 1e3 ? (n/1e3).toFixed(1).replace(/\.0$/,"")+"K" : String(n);
+const ext = u => /^https?:/.test(u) ? ' target="_blank" rel="noopener"' : '';
+
+$("name").innerHTML = `<span>${esc(PROFILE.name)}</span>`;
+// keep the stretched name inside the card: same look as a logo image
+const fitName = () => {
+  const sp = $("name").firstChild; sp.style.setProperty("--sx", 1.5);
+  const max = $("name").clientWidth * 0.74, w = sp.getBoundingClientRect().width;
+  if (w > max) sp.style.setProperty("--sx", (1.5 * max / w).toFixed(3));
+};
+document.fonts.ready.then(fitName); addEventListener("resize", fitName);
+$("handle").textContent = PROFILE.handle;
+$("bio").innerHTML = PROFILE.bio;
+document.title = PROFILE.name + " | Serverlys";
+
+$("socials").innerHTML = PROFILE.socials.map(s =>
+  `<a href="${esc(s.url)}"${ext(s.url)} aria-label="${LABELS[s.type]}">${ICONS[s.type]}</a>`).join("");
+
+const totalFollowers = PROFILE.followers.reduce((a, f) => a + f.count, 0);
+$("followersTotal").textContent = fmt(totalFollowers);
+if (!totalFollowers) { $("followersBtn").parentElement.hidden = true; $("followersList").hidden = true; }
+$("followersUl").innerHTML = PROFILE.followers.map(f =>
+  `<li class="glass">${ICONS[f.type]}<b>${fmt(f.count)}</b> ${LABELS[f.type]}</li>`).join("");
+$("followersBtn").addEventListener("click", e => {
+  const open = e.currentTarget.getAttribute("aria-expanded") !== "true";
+  e.currentTarget.setAttribute("aria-expanded", open);
+  $("followersList").classList.toggle("open", open);
+});
+
+const chev = d => `<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="${d === "l" ? "m14.5 6-6 6 6 6" : "m9.5 6 6 6-6 6"}"/></svg>`;
+$("links").innerHTML = PROFILE.links.map((l, i) => {
+  if (l.kind === "row") return `<a class="middle-link" href="${esc(l.url)}"${ext(l.url)}>
+      <div class="mbg" style="background-image:url('${esc(l.image)}')"></div><div class="mov"></div>
+      <div class="minner"><div class="mimg"><img src="${esc(l.image)}" alt=""></div><div class="mtitle">${esc(l.title)}</div></div></a>`;
+  if (l.kind === "big") return `<a class="big" href="${esc(l.url)}"${ext(l.url)}>
+      ${l.video ? `<video src="${esc(l.video)}" poster="${esc(l.image)}" autoplay muted loop playsinline preload="metadata"></video>` : `<img src="${esc(l.image)}" alt="">`}
+      ${l.title ? `<div class="vtop"><img src="${esc(PROFILE.avatar)}" alt=""><div><b>${esc(l.title)}</b><small>${esc(l.sub || PROFILE.name)}</small></div></div>` : ""}</a>`;
+  const slide = l.kind === "plans"
+    ? it => `<div class="slide"><a class="plan" style="--g:${it.g}" href="${esc(it.url)}"${ext(it.url)}>
+        <div class="ptop"><span class="pname">${esc(it.name)}</span>${it.badge ? `<span class="badge">${esc(it.badge)}</span>` : ""}</div>
+        <div class="pprice">${esc(it.price)}<small>${esc(it.unit)}</small></div>
+        ${l.small ? `<div class="pmeta">${esc(it.meta)}</div>` : `<ul>${it.features.map(x => `<li>${esc(x)}</li>`).join("")}</ul><span class="pcta">Order ${esc(it.name)}</span>`}
+      </a></div>`
+    : it => `<div class="slide"><a href="${esc(it.url)}"${ext(it.url)}><img src="${esc(it.image)}" alt="" loading="lazy"><div class="shade"></div><p>${esc(it.title)}</p></a></div>`;
+  return `<div class="carousel">
+      <div class="chead"><h3>${esc(l.title)}</h3>
+        <div class="cnav"><button class="glass" data-dir="-1" data-t="t${i}" aria-label="Previous">${chev("l")}</button><button class="glass" data-dir="1" data-t="t${i}" aria-label="Next">${chev("r")}</button></div></div>
+      <div class="track noscroll${l.small ? " small" : ""}" id="t${i}">
+        ${l.items.map(slide).join("")}
+      </div></div>`;
+}).join("");
+
+document.querySelectorAll(".cnav button").forEach(b => b.addEventListener("click", () => {
+  const t = $(b.dataset.t), w = t.querySelector(".slide").offsetWidth;
+  t.scrollBy({ left: w * +b.dataset.dir, behavior: "smooth" });
+}));
+const syncNav = t => {
+  const btns = document.querySelectorAll(`.cnav button[data-t="${t.id}"]`);
+  btns[0].disabled = t.scrollLeft <= 2;
+  btns[1].disabled = t.scrollLeft + t.clientWidth >= t.scrollWidth - 2;
+};
+document.querySelectorAll(".track").forEach(t => { t.addEventListener("scroll", () => syncNav(t), { passive: true }); syncNav(t); });
+
+/* products */
+$("productsTitle").textContent = PROFILE.productsTitle;
+$("products").innerHTML = PROFILE.products.map(p =>
+  `<a class="product" href="${esc(p.url)}"${ext(p.url)}><div class="pimg"><img src="${esc(p.image)}" alt="" loading="lazy"></div>
+   <div class="pinfo"><span>${esc(p.title)}</span><span>${esc(p.price)}</span></div></a>`).join("");
+
+/* plan picker */
+const designPlans = PROFILE.links.find(l => l.kind === "plans").items;
+let pick = PROFILE.orderDefault;
+$("orderTitle").textContent = PROFILE.orderTitle;
+$("orderHead").textContent = PROFILE.orderHead;
+$("orderSub").textContent = PROFILE.orderSub;
+function renderPick() {
+  $("amounts").innerHTML = designPlans.map(p => `<button type="button" class="${p.name === pick ? "on" : ""}" data-p="${esc(p.name)}">${esc(p.name)}</button>`).join("");
+  $("amounts").querySelectorAll("button").forEach(b => b.onclick = () => { pick = b.dataset.p; renderPick(); });
+  const p = designPlans.find(x => x.name === pick);
+  $("tipBtn").innerHTML = `Order ${esc(p.name)} · ${esc(p.price)}<small>${esc(p.unit)}</small>`;
+  $("tipBtn").href = p.url;
+}
+renderPick();
+
+/* book a demo */
+$("ctaText").textContent = PROFILE.ctaText;
+$("bookTitle").textContent = PROFILE.bookingTitle;
+$("bookSub").textContent = PROFILE.bookingSub;
+const panel = $("book"), cta = $("ctaBtn");
+function loadCalendar() {
+  if ($("calframe").childElementCount) return;
+  if (PROFILE.bookingUrl) {
+    $("calframe").innerHTML = `<iframe src="${esc(PROFILE.bookingUrl)}" title="Book a demo"></iframe>`;
+  } else {
+    $("calframe").classList.add("empty");
+    $("calframe").innerHTML = `The booking calendar is being set up.<br>Email me and I'll send you a time.<br>
+      <a href="mailto:${esc(PROFILE.email)}?subject=${encodeURIComponent("Demo request")}">Request a demo</a>`;
+  }
+}
+function setBooking(open) {
+  cta.setAttribute("aria-expanded", open);
+  if (open) {
+    loadCalendar();
+    panel.hidden = false;
+    requestAnimationFrame(() => requestAnimationFrame(() => panel.classList.add("open")));
+    setTimeout(() => cta.scrollIntoView({ behavior: "smooth", block: "start" }), 120);
+  } else {
+    panel.classList.remove("open");
+    setTimeout(() => { if (!panel.classList.contains("open")) panel.hidden = true; }, 450);
+  }
+}
+cta.addEventListener("click", () => setBooking(cta.getAttribute("aria-expanded") !== "true"));
+$("bookClose").addEventListener("click", () => { setBooking(false); cta.focus({ preventScroll: true }); });
+if (location.hash === "#book") setBooking(true);   // share yourpage#book to open it directly
+
+/* subscribe */
+const subEmail = $("subEmail"), subBtn = $("subBtn");
+subEmail.addEventListener("input", () => subBtn.disabled = !subEmail.validity.valid || !subEmail.value);
+$("subForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  if (!subEmail.validity.valid) return;
+  if (PROFILE.subscribeUrl) {
+    subBtn.disabled = true;
+    try {
+      const res = await fetch(PROFILE.subscribeUrl, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: subEmail.value, company: $("subHp").value }) });
+      if (!res.ok) throw new Error(res.status);
+      $("subMsg").textContent = "You're subscribed. Thank you!";
+      subEmail.value = "";
+    } catch { $("subMsg").textContent = "Something went wrong. Please try again."; subBtn.disabled = false; }
+  } else {
+    location.href = `mailto:${PROFILE.email}?subject=${encodeURIComponent("Subscribe")}&body=${encodeURIComponent("Please add me: " + subEmail.value)}`;
+  }
+});
+
+/* contact */
+$("email").textContent = PROFILE.email;
+$("email").href = "mailto:" + PROFILE.email;
+$("messageBtn").href = "mailto:" + PROFILE.email;
+$("copyBtn").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(PROFILE.email); } catch {}
+  $("copied").classList.add("show"); setTimeout(() => $("copied").classList.remove("show"), 1400);
+});
+$("terms").innerHTML = PROFILE.terms.map(t => `<a href="${esc(t.url)}"${ext(t.url)}>${esc(t.label)}</a>`).join("<i>|</i>");
+
+
+/* hero fades to black as you scroll (sticky banner) */
+const fade = $("heroFade"), hero = $("hero");
+const onScroll = () => {
+  const p = Math.min(1, Math.max(0, scrollY / (hero.offsetHeight * 0.56)));
+  fade.style.opacity = (p * 0.95).toFixed(3);
+};
+addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
+/* autoplay fallback (iOS low-power mode etc.) */
+document.querySelectorAll("video").forEach(v => { v.muted = true; const p = v.play(); if (p) p.catch(() => {}); });
+</script>
+</body>
+</html>
