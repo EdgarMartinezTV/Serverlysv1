@@ -1,6 +1,7 @@
 import { CtaButton, Grid } from "@/components/ref/kit";
 import { TRIGGERS } from "../_content";
-import { RequestArt, FeatureIcon } from "./visuals";
+import { FeatureIcon } from "./visuals";
+import { RequestMock } from "./mocks";
 import { t as tx } from "@/i18n/t";
 import { lh } from "@/i18n/href";
 
@@ -13,7 +14,7 @@ export function Triggers() {
           <div className="grid items-center gap-10 xl:grid-cols-2 xl:gap-x-12">
             {/* The art bleeds to the panel's left and top edges but must not
                 run into the feature row beneath it, hence the bottom inset. */}
-            <RequestArt className="pb-6 xl:pb-12" />
+            <RequestMock />
 
             <div className="flex flex-col px-6 pb-6 md:px-10 xl:py-12 xl:pr-20 xl:pl-0">
               <h2

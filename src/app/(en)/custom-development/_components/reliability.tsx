@@ -1,6 +1,6 @@
 import { CtaButton, Grid } from "@/components/ref/kit";
 import { RELIABILITY } from "../_content";
-import { ReleaseLogArt } from "./visuals";
+import { ReleaseMock } from "./mocks";
 import { t as tx } from "@/i18n/t";
 import { lh } from "@/i18n/href";
 
@@ -37,7 +37,7 @@ export function Reliability() {
               </div>
             </div>
 
-            <ReleaseLogArt className="xl:pr-12" />
+            <ReleaseMock className="xl:mr-12" />
           </div>
         </div>
       </Grid>
