@@ -51,6 +51,9 @@ export const BOOKING = {
   openLabel: "Book a call",
   fallbackPrefix: "Calendar not loading?",
   fallbackLink: "Open the booking page",
+  planQuestion: "Which plan is this call about?",
+  planUnsure: "Not sure yet",
+  planNote: "Not sure? That's fine. We confirm the size of the job on the call.",
 };
 
 export const SUBNAV = [

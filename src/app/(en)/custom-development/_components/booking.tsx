@@ -1,6 +1,6 @@
 import { Grid } from "@/components/ref/kit";
 import { BOOKING_EMBED_URL, BOOKING_URL } from "@/data/company";
-import { BOOKING } from "../_content";
+import { BOOKING, PLANS } from "../_content";
 import { t as tx } from "@/i18n/t";
 import { BookingFrame } from "./booking-frame";
 
@@ -19,6 +19,10 @@ export function Booking() {
           fallbackUrl={BOOKING_URL}
           fallbackPrefix={tx(BOOKING.fallbackPrefix)}
           fallbackLink={tx(BOOKING.fallbackLink)}
+          plans={PLANS.map((p) => ({ id: p.name, label: tx(p.name) }))}
+          planQuestion={tx(BOOKING.planQuestion)}
+          planUnsure={tx(BOOKING.planUnsure)}
+          planNote={tx(BOOKING.planNote)}
         />
       </Grid>
     </section>

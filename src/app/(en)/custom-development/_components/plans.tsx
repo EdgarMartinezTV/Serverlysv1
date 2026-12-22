@@ -41,6 +41,7 @@ export function Plans() {
 
                   <a
                     href={lh("#book")}
+                    data-plan={p.name}
                     className={`mt-6 flex h-12 items-center justify-center rounded-md text-body font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
                       featured ? "bg-white text-fg hover:bg-ink-100" : "text-white ring-1 ring-inset ring-white/50 hover:bg-white/10"
                     }`}
