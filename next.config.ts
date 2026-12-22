@@ -65,11 +65,8 @@ const nextConfig: NextConfig = {
       // Search Console still reports /email as a 404 from the previous site.
       { source: "/email", destination: "/business-email", permanent: true },
       { source: "/web-design", destination: "/website-design", permanent: true },
-      {
-        source: "/custom-development",
-        destination: "/website-development",
-        permanent: true,
-      },
+      // /custom-development was redirected to /website-development until
+      // 2026-12-22; it is now its own page (custom plugin / site / CRM requests).
       { source: "/seo-marketing", destination: "/seo", permanent: true },
       {
         source: "/socialmedia-management",
@@ -379,6 +376,11 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/es/automations",
+        headers: [{ key: "Content-Security-Policy", value: csp("https://calendar.google.com") }],
+      },
+      /* /custom-development has the same #book band (2026-12-22). */
+      {
+        source: "/custom-development",
         headers: [{ key: "Content-Security-Policy", value: csp("https://calendar.google.com") }],
       },
       { source: "/bio/assets/:path*", headers: [publicAssetCache] },

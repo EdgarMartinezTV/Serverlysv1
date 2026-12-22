@@ -1,0 +1,30 @@
+import { CtaButton, Grid } from "@/components/ref/kit";
+import { BANNER } from "../_content";
+import { t as tx } from "@/i18n/t";
+import { lh } from "@/i18n/href";
+
+/** Banner band — same geometry as /automations (see that page for measurements). */
+export function Banner() {
+  return (
+    <section aria-labelledby="cd-banner-heading" className="bg-canvas-dark">
+      <div className="bg-[linear-gradient(315deg,var(--color-canvas-dark),var(--color-canvas-dark)_20%,transparent_20%,transparent_80%,var(--color-canvas-dark)_80%),linear-gradient(to_right,var(--color-canvas-dark),var(--color-canvas-dark)_15%,var(--color-surface-dark)_15%,var(--color-surface-dark)_85%,var(--color-canvas-dark)_85%)] py-20">
+        <Grid>
+          <div className="mx-auto flex max-w-[676px] flex-col items-center text-center">
+            <h2
+              id="cd-banner-heading"
+              className="text-[18px] leading-[26px] font-semibold tracking-[-0.09px] text-fg-on-dark"
+            >
+              {tx(BANNER.overline)}
+            </h2>
+            <p className="mt-4 text-[28px] leading-9 font-normal tracking-[-0.14px] text-fg-on-dark lg:text-[36px] lg:leading-[44px] lg:tracking-[-0.18px]">
+              {tx(BANNER.title)}
+            </p>
+            <CtaButton href={lh("#book")} tone="on-dark" className="mt-8">
+              {tx(BANNER.cta)}
+            </CtaButton>
+          </div>
+        </Grid>
+      </div>
+    </section>
+  );
+}
