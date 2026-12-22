@@ -1711,6 +1711,7 @@
 "Please ask us before disputing a payment with your bank. A refund through us is faster, and a chargeback can lead to the service being suspended while it is open, as the terms of service explain.":"Pídenos el reembolso antes de disputar un pago con tu banco. Un reembolso a través de nosotros es más rápido, y un contracargo puede hacer que el servicio se suspenda mientras esté abierto, como explican los términos del servicio.",
 "Plugin updates stay under your control — we apply core updates, not plugin updates, because a plugin update is the most common way a working site breaks. If one does break something, the nightly backup restores it for free.":"Las actualizaciones de plugins quedan bajo tu control: aplicamos las del núcleo, no las de plugins, porque actualizar un plugin es la causa más común de que un sitio se rompa. Si alguna rompe algo, el respaldo nocturno lo restaura gratis.",
 "Plugins and theme":"Plugins y tema",
+"Plugins, site changes and CRM work.":"Plugins, cambios en tu sitio y CRM.",
 "Point at it, then send it":"Señálalo y envíalo",
 "Point it at Serverlys hosting, your own nameservers, or another provider.":"Apúntalo al hosting de Serverlys, a tus propios servidores de nombres o a otro proveedor.",
 "Point the name at Serverlys hosting, at your own nameservers, or at another provider entirely. Records stay editable either way.":"Apunta el nombre al hosting de Serverlys, a tus propios nameservers o a otro proveedor. Los registros siguen editables en todo caso.",

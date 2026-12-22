@@ -315,9 +315,9 @@ const PRODUCT_CATEGORIES: readonly MegaCategory[] = [
           // Restaurant + cleaning websites live in the footer only (Edgar, 2026-12-05).
           {
             label: "Custom development",
-            href: "/website-development",
+            href: "/custom-development",
             icon: "wrench",
-            description: "Applications and integrations.",
+            description: "Plugins, site changes and CRM work.",
           },
           {
             label: "Migrations",
@@ -629,7 +629,7 @@ export const footerNav: readonly NavColumn[] = [
       { label: "Miami web design", href: "/web-design-miami" },
       { label: "Restaurant websites", href: "/restaurant-websites" },
       { label: "Cleaning company websites", href: "/cleaning-company-websites" },
-      { label: "Custom development", href: "/website-development" },
+      { label: "Custom development", href: "/custom-development" },
       { label: "SEO", href: "/seo" },
       { label: "Marketing", href: "/marketing" },
       { label: "Social media", href: "/social-media" },
