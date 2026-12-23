@@ -11,7 +11,7 @@ import { BLACK_FRIDAY, bfPrice, blackFridayActive } from "@/data/pricing";
  * nobody answers in time. Sold on ConvoAI, the AI Employee that works the
  * chats like a trained staff member, 24/7.
  *
- * LAYOUT (third pass; plans cut to three on 2026-12-23, Enterprise dropped, Edgar: "look exactly like hostinger.com/self-hosted-n8n").
+ * LAYOUT (third pass; plans cut to three on 2026-12-23: Do it yourself, Done for you, Enterprise (Edgar: "one is the enterprise plan"), Edgar: "look exactly like hostinger.com/self-hosted-n8n").
  * Band order and shapes follow the live reference as captured 2026-12-22:
  * hero → rail → 3 plan cards + "Included in every plan" → split
  * integrate band → bento → (their global-infrastructure band = our Meta
@@ -143,20 +143,23 @@ export const PLANS: readonly WaPlan[] = [
     ],
   },
   {
-    id: "managed",
-    name: "Fully managed",
-    badge: "Automations",
-    description: "Everything in Done for you, plus WhatsApp connected to all your other tools.",
-    price: PRO,
-    per: "/mo + build",
-    note: "ConvoAI Pro plus the build, quoted in writing after a free call. Changes made by us on request.",
+    id: "enterprise",
+    name: "Enterprise",
+    badge: "Fully managed",
+    description: "Everything in Done for you, plus ConvoAI Enterprise: several AI Employees, your brand, SSO and an SLA.",
+    price: "Custom",
+    note: "ConvoAI Enterprise with our full build and management, priced for your locations and volume after a free call.",
     cta: "Choose plan",
     href: "#book",
     specs: [
-      { icon: "refresh", strong: "Leads synced", rest: " to your CRM or sheets" },
-      { icon: "bolt", strong: "Follow-up flows", rest: " built for you" },
-      { icon: "star", strong: "Review requests", rest: " after every job" },
-      { icon: "shield", strong: "Monthly check", rest: " of answers" },
+      { icon: "users", strong: "Unlimited", rest: " AI Employees and conversations" },
+      { icon: "building", strong: "Several locations", rest: " or brands" },
+      { icon: "refresh", strong: "Custom integrations", rest: " with your CRM and tools" },
+      { icon: "brain", strong: "Custom fine-tuning", rest: " on your playbook" },
+      { icon: "brand", strong: "White label,", rest: " your brand everywhere" },
+      { icon: "shield", strong: "SSO / SAML,", rest: " security and audit logs" },
+      { icon: "check", strong: "SLA guarantee", rest: " and GDPR DPA" },
+      { icon: "star", strong: "Dedicated", rest: " account manager" },
     ],
   },
 ];
@@ -175,7 +178,7 @@ export const INCLUDED = {
     { label: "Click-to-WhatsApp ads attribution", tip: "See which ad each conversation came from." },
     { label: "Analytics and reports", tip: "Conversations, leads, bookings and handoffs, over any period." },
   ],
-  footnote: "Every plan runs on ConvoAI Pro. Meta's WhatsApp message charges are separate and billed by Meta.",
+  footnote: "Do it yourself and Done for you run on ConvoAI Pro; Enterprise runs on ConvoAI Enterprise. Meta's WhatsApp message charges are separate and billed by Meta.",
   compareLabel: "Compare all features",
   compareHide: "Hide comparison",
 };
@@ -205,6 +208,8 @@ export const COMPARE: {
         { label: "Appointment booking and reminders", values: [true, true, true] },
         { label: "Handoff to a person with a summary", values: [true, true, true] },
         { label: "Training on your business", values: ["You", "Done by us", "Done by us"] },
+        { label: "Number of AI Employees", values: ["1", "1", "Unlimited"] },
+        { label: "Custom fine-tuning on your playbook", values: [false, false, true] },
         { label: "Monthly check of answers", values: [false, false, true] },
       ],
     },
@@ -219,12 +224,19 @@ export const COMPARE: {
       ],
     },
     {
-      title: "Automation and support",
+      title: "Automation, enterprise and support",
       rows: [
         { label: "ConvoAI automation workflows", values: [true, true, true] },
         { label: "REST API and webhooks", values: [true, true, true] },
-        { label: "Connected to your other tools (n8n)", values: [false, false, true] },
+        { label: "Custom integrations with your other tools", values: [false, false, true] },
         { label: "Changes made by us on request", values: [false, false, true] },
+        { label: "Several locations or brands", values: [false, false, true] },
+        { label: "Full white label, your brand everywhere", values: [false, false, true] },
+        { label: "SSO / SAML for your organization", values: [false, false, true] },
+        { label: "Enterprise security and audit logs", values: [false, false, true] },
+        { label: "Training data export and ownership", values: [false, false, true] },
+        { label: "SLA guarantee and GDPR DPA", values: [false, false, true] },
+        { label: "Dedicated account manager", values: [false, false, true] },
       ],
     },
   ],
