@@ -1,6 +1,6 @@
 import { Check, CtaButton, Grid } from "@/components/ref/kit";
 import { INTEGRATE } from "../_content";
-import { CrmMock } from "./mocks";
+import { IntegrateArt } from "./art";
 import { t as tx } from "@/i18n/t";
 import { lh } from "@/i18n/href";
 
@@ -8,7 +8,7 @@ import { lh } from "@/i18n/href";
 export function Integrate() {
   return (
     <section
-      id="crm"
+      id="integrations"
       aria-labelledby="wa-integrate-heading"
       className="scroll-mt-32 bg-canvas-dark py-12 xl:py-12"
     >
@@ -40,13 +40,13 @@ export function Integrate() {
             </ul>
 
             <div className="mt-8">
-              <CtaButton href={lh("#book")} tone="on-dark">
+              <CtaButton href={lh("#plans")} tone="on-dark">
                 {tx(INTEGRATE.cta)}
               </CtaButton>
             </div>
           </div>
 
-          <CrmMock />
+          <IntegrateArt className="rounded-2xl" />
         </div>
       </Grid>
     </section>

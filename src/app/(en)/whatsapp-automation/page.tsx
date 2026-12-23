@@ -1,25 +1,24 @@
 import { JsonLd } from "@/components/ui/json-ld";
-import { Faqs } from "@/components/ref/faqs";
 import { faqGraph, pageMetadata, serviceGraph } from "@/lib/seo";
 import { FAQS, FAQ_HEAD } from "./_content";
 import { Banner } from "./_components/banner";
 import { Booking } from "./_components/booking";
 import { Bento } from "./_components/bento";
+import { Examples } from "./_components/examples";
+import { SplitFaq } from "./_components/faq";
 import { Hero } from "./_components/hero";
 import { Integrate } from "./_components/integrate";
 import { MetaRules } from "./_components/meta-rules";
-import { Process } from "./_components/process";
 import { Plans } from "./_components/plans";
-import { Reliability } from "./_components/reliability";
 import { SubNav } from "./_components/subnav";
-import { Triggers } from "./_components/triggers";
 import { Tutorials } from "./_components/tutorials";
 import { PageBreadcrumbs } from "@/components/ui/page-breadcrumbs";
 import { breadcrumbTrail } from "@/data/routes";
 import { t as tx } from "@/i18n/t";
 
 /**
- * WhatsApp CRM automation (2026-12-22).
+ * WhatsApp CRM automation (2026-12-22). Third pass: laid out exactly like
+ * hostinger.com/self-hosted-n8n (band map in _content.ts header).
  *
  * For businesses that run their sales on WhatsApp. Sells ConvoAI's AI
  * Employee on WhatsApp: answers 24/7, saves leads to the CRM, books, follows
@@ -78,23 +77,21 @@ export default function WhatsAppAutomationPage() {
       <Hero />
       <SubNav />
       <Plans />
-      <Process />
-      <Bento />
       <Integrate />
+      <Bento />
       <MetaRules />
-      <Reliability />
-      <Triggers />
+      <Examples />
       <Tutorials />
       <Banner />
       <Booking />
-      <Faqs
+      <SplitFaq
         id="faq"
-        idPrefix="wa"
-        tone="dark"
-        size="lg"
         title={tx(FAQ_HEAD.title)}
         description={tx(FAQ_HEAD.description)}
         items={tx(FAQS)}
+        more={FAQ_HEAD.more}
+        ask={FAQ_HEAD.ask}
+        askPrompt={FAQ_HEAD.askPrompt}
       />
       <PageBreadcrumbs trail={tx(breadcrumbTrail(PATH))} />
     </div>

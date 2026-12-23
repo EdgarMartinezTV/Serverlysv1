@@ -1,6 +1,6 @@
 import { Check, CtaButton, Grid, ShieldCheck } from "@/components/ref/kit";
 import { HERO } from "../_content";
-import { HeroCanvas } from "./hero-canvas";
+import { HeroArt } from "./art";
 import { t as tx } from "@/i18n/t";
 import { lh } from "@/i18n/href";
 
@@ -8,8 +8,6 @@ import { lh } from "@/i18n/href";
 export function Hero() {
   return (
     <section aria-labelledby="wa-hero-heading" className="relative isolate overflow-hidden bg-canvas-dark pt-9 pb-14 md:pb-16 xl:pb-20">
-      {/* Brand light behind the workflow, the reference's purple glow in our blue. */}
-      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(45%_70%_at_78%_55%,rgb(0_0_255/0.35),transparent_70%)]" />
       <Grid>
         <div className="flex flex-col items-stretch gap-8 xl:flex-row xl:items-center xl:justify-between xl:gap-x-20">
           <div className="xl:w-[580px] xl:shrink-0">
@@ -35,7 +33,7 @@ export function Hero() {
               ))}
             </ul>
 
-            <CtaButton href={lh("#book")} tone="on-dark" className="w-full xl:w-auto">
+            <CtaButton href={lh("#plans")} tone="on-dark" className="w-full xl:w-auto">
               {tx(HERO.cta)}
             </CtaButton>
 
@@ -52,7 +50,7 @@ export function Hero() {
            * prioritise and no layout shift to reserve against.
            */}
           <div className="xl:max-w-[700px] xl:flex-1">
-            <HeroCanvas />
+            <HeroArt />
           </div>
         </div>
       </Grid>

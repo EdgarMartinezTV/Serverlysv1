@@ -30,7 +30,7 @@ export function SubNav() {
     <nav aria-label={tx("On this page")} className="sticky top-18 z-30 bg-canvas-dark py-2.5">
       {/* Own gutters: the track is centred on the viewport, not on the grid. */}
       <div className="flex justify-start overflow-x-auto px-4 md:px-10 xl:justify-center xl:px-20">
-        <ul className="flex shrink-0 items-center gap-2 rounded-full bg-surface-dark-active p-[5px]">
+        <ul className="flex shrink-0 items-center gap-0.5 rounded-full sm:gap-2 bg-surface-dark-active p-[5px]">
           {SUBNAV.map((item) => {
             const current = active === item.id;
             return (
@@ -39,7 +39,7 @@ export function SubNav() {
                   href={lh(`#${item.id}`)}
                   aria-current={current ? "true" : undefined}
                   className={cn(
-                    "inline-flex h-10 items-center rounded-full px-4 text-[14px] leading-5 font-semibold whitespace-nowrap transition-colors duration-fast focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-on-dark",
+                    "inline-flex h-10 items-center rounded-full px-3 text-[13px] sm:px-4 sm:text-[14px] leading-5 font-semibold whitespace-nowrap transition-colors duration-fast focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-on-dark",
                     current
                       ? "bg-white text-ink-950"
                       : "text-fg-on-dark hover:bg-white/10",
