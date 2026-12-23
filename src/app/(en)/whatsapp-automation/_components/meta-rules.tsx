@@ -3,7 +3,6 @@ import { lh } from "@/i18n/href";
 import { META, META_STATUS } from "../_content";
 import { OptInCard, TemplateCard, WindowTimeline } from "./mocks";
 import { RuleIcon } from "./rule-icon";
-import { RulesExplorer } from "./rules-explorer";
 import { t as tx } from "@/i18n/t";
 
 /**
@@ -70,9 +69,6 @@ export function MetaRules() {
           </div>
           <WindowTimeline />
         </div>
-
-        {/* Every rule — an interactive compliance checklist */}
-        <RulesExplorer />
 
         {/* A template and an opt-in, as they really look */}
         <div className="mt-4 grid gap-4 md:grid-cols-2">
