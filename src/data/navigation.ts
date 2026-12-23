@@ -140,6 +140,12 @@ const PRODUCT_CATEGORIES: readonly MegaCategory[] = [
             icon: "bolt",
             description: "The admin nobody wants to do, done for you.",
           },
+          {
+            label: "WhatsApp automation",
+            href: "/whatsapp-automation",
+            icon: "chat",
+            description: "An AI Employee that works your WhatsApp 24/7.",
+          },
         ],
       },
       {
@@ -643,6 +649,7 @@ export const footerNav: readonly NavColumn[] = [
       { label: "AI chatbot (ConvoAI)", href: "/ai-chatbot" },
       { label: "AI voice agent (CallFlow)", href: "/ai-voice-agent" },
       { label: "Automations", href: "/automations" },
+      { label: "WhatsApp automation", href: "/whatsapp-automation" },
       { label: "AI tools", href: "/ai-tools" },
       { label: "Snaply for Chrome", href: "/snaply" },
       { label: "Migrate to Serverlys", href: "/migrations" },

@@ -383,6 +383,11 @@ const nextConfig: NextConfig = {
         source: "/custom-development",
         headers: [{ key: "Content-Security-Policy", value: csp("https://calendar.google.com") }],
       },
+      /* /whatsapp-automation has the same #book band (2026-12-22). */
+      {
+        source: "/whatsapp-automation",
+        headers: [{ key: "Content-Security-Policy", value: csp("https://calendar.google.com") }],
+      },
       { source: "/bio/assets/:path*", headers: [publicAssetCache] },
       { source: "/bio/fonts/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
     ];

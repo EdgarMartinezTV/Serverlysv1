@@ -343,6 +343,16 @@ export const routes: readonly RouteMeta[] = [
     parents: ["/", "/es/restaurant-websites"],
   },
   {
+    path: "/whatsapp-automation",
+    name: "WhatsApp CRM automation",
+    group: "commercial",
+    built: true,
+    indexable: true,
+    priority: 0.8,
+    changeFrequency: "monthly",
+    parents: ["/"],
+  },
+  {
     path: "/custom-development",
     name: "Custom development",
     group: "commercial",
