@@ -328,6 +328,22 @@ export const META = {
   windowBody:
     "When a customer messages you, a 24-hour customer-service window opens. Inside it, you can reply however you like. Once it closes, the only way to message that customer first is a template Meta has approved. Every new message from the customer opens a new window. ConvoAI shows on each chat whether the window is open and how long is left.",
   rulesTitle: "Every rule a business owner should know",
+  rulesLede: "Fifteen rules, grouped the way they affect your day. Pick one to see what Meta requires and exactly how we handle it for you.",
+  checklistTitle: "Meta compliance",
+  checklistStatus: "15 of 15 handled",
+  ruleWord: "Rule",
+  sourceLabel: "Read the source",
+  prevLabel: "Previous rule",
+  nextLabel: "Next rule",
+  /** Indexes into rules[]; every rule appears exactly once. */
+  groups: [
+    { title: "Your account and number", rules: [0, 1, 12, 14] },
+    { title: "Sending messages", rules: [2, 3, 6, 7, 11] },
+    { title: "Consent and privacy", rules: [4, 5, 13] },
+    { title: "AI and what you sell", rules: [8, 9, 10] },
+  ],
+  /** Rule index → index into links[]: the official document each rule comes from. */
+  ruleSource: [2, 0, 0, 0, 0, 0, 0, 0, 0, 2, 1, 3, 0, 0, 2],
   meansLabel: "What Meta requires",
   weDoLabel: "How we handle it",
   rules: [
