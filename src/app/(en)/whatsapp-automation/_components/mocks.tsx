@@ -101,7 +101,7 @@ export function OptInCard() {
 }
 
 const RELATED: Record<string, { src: string; tag: string }> = {
-  chatbot: { src: "care-laptop", tag: "Website chat" },
+  design: { src: "care-laptop", tag: "Web design" },
   automations: { src: "biz-kitchen", tag: "Automations" },
   voice: { src: "care-tablet", tag: "Voice agent" },
 };

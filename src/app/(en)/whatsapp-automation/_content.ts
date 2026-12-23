@@ -473,7 +473,7 @@ export const TUTORIALS = {
   cta: "See all",
   ctaHref: "/sitemap",
   cards: [
-    { key: "chatbot", title: "ConvoAI on your website", href: "/ai-chatbot" },
+    { key: "design", title: "A website built to bring in leads", href: "/website-design" },
     { key: "automations", title: "Automate the rest of your admin", href: "/automations" },
     { key: "voice", title: "An AI voice agent for your phone line", href: "/ai-voice-agent" },
   ],
