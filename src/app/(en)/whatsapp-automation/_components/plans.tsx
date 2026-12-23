@@ -24,7 +24,7 @@ export function Plans() {
       <Grid>
         <Headline id="wa-plans-heading" title={tx(PLANS_HEAD.title)} tone="dark" className="mb-10 xl:mb-12" />
 
-        <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+        <ul className="grid gap-4 lg:grid-cols-3">
           {PLANS.map((p) => {
             const featured = !!p.featured;
             const booking = p.href.startsWith("#");

@@ -53,7 +53,7 @@ export function CompareToggle() {
             {COMPARE.sections.map((sec) => (
               <tbody key={sec.title}>
                 <tr>
-                  <th colSpan={5} scope="colgroup" className="bg-white/[0.03] px-5 py-2.5 text-micro font-semibold tracking-[0.08em] text-brand-400 uppercase">
+                  <th colSpan={PLANS.length + 1} scope="colgroup" className="bg-white/[0.03] px-5 py-2.5 text-micro font-semibold tracking-[0.08em] text-brand-400 uppercase">
                     {tx(sec.title)}
                   </th>
                 </tr>

@@ -11,9 +11,9 @@ import { BLACK_FRIDAY, bfPrice, blackFridayActive } from "@/data/pricing";
  * nobody answers in time. Sold on ConvoAI, the AI Employee that works the
  * chats like a trained staff member, 24/7.
  *
- * LAYOUT (third pass, Edgar: "look exactly like hostinger.com/self-hosted-n8n").
+ * LAYOUT (third pass; plans cut to three on 2026-12-23, Enterprise dropped, Edgar: "look exactly like hostinger.com/self-hosted-n8n").
  * Band order and shapes follow the live reference as captured 2026-12-22:
- * hero → 4-item rail → 4 plan cards + "Included in every plan" → split
+ * hero → rail → 3 plan cards + "Included in every plan" → split
  * integrate band → bento → (their global-infrastructure band = our Meta
  * rules) → (their review carousel = our example chats, NOT reviews) →
  * related guides → angled banner → booking → two-column FAQ.
@@ -159,22 +159,6 @@ export const PLANS: readonly WaPlan[] = [
       { icon: "shield", strong: "Monthly check", rest: " of answers" },
     ],
   },
-  {
-    id: "enterprise",
-    name: "Enterprise",
-    badge: "Multi-location",
-    description: "Several AI Employees for several locations or brands, with your brand on everything.",
-    price: "Custom",
-    note: "ConvoAI Enterprise, priced for your locations and volume. Talk to us about your setup.",
-    cta: "Choose plan",
-    href: "#book",
-    specs: [
-      { icon: "users", strong: "Unlimited", rest: " AI Employees" },
-      { icon: "building", strong: "Several locations", rest: " or brands" },
-      { icon: "brand", strong: "White label,", rest: " your brand everywhere" },
-      { icon: "shield", strong: "SLA", rest: " and GDPR DPA" },
-    ],
-  },
 ];
 
 /** "Included in every plan" — dotted-underline items explain themselves on hover/focus, like the reference. */
@@ -191,7 +175,7 @@ export const INCLUDED = {
     { label: "Click-to-WhatsApp ads attribution", tip: "See which ad each conversation came from." },
     { label: "Analytics and reports", tip: "Conversations, leads, bookings and handoffs, over any period." },
   ],
-  footnote: "Every plan except Enterprise runs on ConvoAI Pro. Meta's WhatsApp message charges are separate and billed by Meta.",
+  footnote: "Every plan runs on ConvoAI Pro. Meta's WhatsApp message charges are separate and billed by Meta.",
   compareLabel: "Compare all features",
   compareHide: "Hide comparison",
 };
@@ -204,46 +188,43 @@ export const COMPARE: {
     {
       title: "WhatsApp on Meta's official API",
       rows: [
-        { label: "Official WhatsApp Cloud API", values: [true, true, true, true] },
-        { label: "Number connection", values: ["You", "Done for you", "Done for you", "Done for you"] },
-        { label: "Meta business verification", values: ["You", "Guided by us", "Guided by us", "Guided by us"] },
-        { label: "Templates (images, buttons, lists)", values: ["You write them", "Written by us", "Written by us", "Written by us"] },
-        { label: "Broadcasts to segments", values: [true, true, true, true] },
-        { label: "Opted-out contacts skipped", values: [true, true, true, true] },
-        { label: "Click-to-WhatsApp ads attribution", values: [true, true, true, true] },
+        { label: "Official WhatsApp Cloud API", values: [true, true, true] },
+        { label: "Number connection", values: ["You", "Done for you", "Done for you"] },
+        { label: "Meta business verification", values: ["You", "Guided by us", "Guided by us"] },
+        { label: "Templates (images, buttons, lists)", values: ["You write them", "Written by us", "Written by us"] },
+        { label: "Broadcasts to segments", values: [true, true, true] },
+        { label: "Opted-out contacts skipped", values: [true, true, true] },
+        { label: "Click-to-WhatsApp ads attribution", values: [true, true, true] },
       ],
     },
     {
       title: "AI Employee",
       rows: [
-        { label: "Unlimited AI replies, 24/7", values: [true, true, true, true] },
-        { label: "Knowledge base from your documents", values: [true, true, true, true] },
-        { label: "Appointment booking and reminders", values: [true, true, true, true] },
-        { label: "Handoff to a person with a summary", values: [true, true, true, true] },
-        { label: "Training on your business", values: ["You", "Done by us", "Done by us", "Done by us"] },
-        { label: "Number of AI Employees", values: ["1", "1", "1", "Unlimited"] },
-        { label: "Monthly check of answers", values: [false, false, true, true] },
+        { label: "Unlimited AI replies, 24/7", values: [true, true, true] },
+        { label: "Knowledge base from your documents", values: [true, true, true] },
+        { label: "Appointment booking and reminders", values: [true, true, true] },
+        { label: "Handoff to a person with a summary", values: [true, true, true] },
+        { label: "Training on your business", values: ["You", "Done by us", "Done by us"] },
+        { label: "Monthly check of answers", values: [false, false, true] },
       ],
     },
     {
       title: "CRM and inbox",
       rows: [
-        { label: "Shared team inbox", values: [true, true, true, true] },
-        { label: "Contacts, tags and lead scoring", values: [true, true, true, true] },
-        { label: "Sales pipeline", values: ["You set it up", "Built for you", "Built for you", "Built for you"] },
-        { label: "Website chat and email in the same inbox", values: [true, true, true, true] },
-        { label: "Analytics and reports", values: [true, true, true, true] },
+        { label: "Shared team inbox", values: [true, true, true] },
+        { label: "Contacts, tags and lead scoring", values: [true, true, true] },
+        { label: "Sales pipeline", values: ["You set it up", "Built for you", "Built for you"] },
+        { label: "Website chat and email in the same inbox", values: [true, true, true] },
+        { label: "Analytics and reports", values: [true, true, true] },
       ],
     },
     {
       title: "Automation and support",
       rows: [
-        { label: "ConvoAI automation workflows", values: [true, true, true, true] },
-        { label: "REST API and webhooks", values: [true, true, true, true] },
-        { label: "Connected to your other tools (n8n)", values: [false, false, true, true] },
-        { label: "Changes made by us on request", values: [false, false, true, true] },
-        { label: "White label and SSO", values: [false, false, false, true] },
-        { label: "Dedicated account manager", values: [false, false, false, true] },
+        { label: "ConvoAI automation workflows", values: [true, true, true] },
+        { label: "REST API and webhooks", values: [true, true, true] },
+        { label: "Connected to your other tools (n8n)", values: [false, false, true] },
+        { label: "Changes made by us on request", values: [false, false, true] },
       ],
     },
   ],
