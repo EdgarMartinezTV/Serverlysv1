@@ -3,6 +3,7 @@ import { cn } from "@/lib/utils";
 import { INCLUDED, PLANS, PLANS_HEAD } from "../_content";
 import { SpecIcon } from "./art";
 import { CompareToggle } from "./compare";
+import { PoweredByConvoAI } from "./powered-by";
 import { t as tx } from "@/i18n/t";
 import { lh } from "@/i18n/href";
 
@@ -22,7 +23,10 @@ export function Plans() {
   return (
     <section id="plans" aria-labelledby="wa-plans-heading" className="scroll-mt-32 bg-canvas-dark py-14 xl:py-20">
       <Grid>
-        <Headline id="wa-plans-heading" title={tx(PLANS_HEAD.title)} tone="dark" className="mb-10 xl:mb-12" />
+        <Headline id="wa-plans-heading" title={tx(PLANS_HEAD.title)} tone="dark" className="mb-5" />
+        <div className="mb-10 flex justify-center xl:mb-12">
+          <PoweredByConvoAI />
+        </div>
 
         <ul className="grid gap-4 lg:grid-cols-3">
           {PLANS.map((p) => {

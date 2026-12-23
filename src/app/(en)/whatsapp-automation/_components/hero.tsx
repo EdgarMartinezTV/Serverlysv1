@@ -1,6 +1,7 @@
 import { Check, CtaButton, Grid, ShieldCheck } from "@/components/ref/kit";
 import { HERO } from "../_content";
 import { HeroArt } from "./art";
+import { PoweredByConvoAI } from "./powered-by";
 import { t as tx } from "@/i18n/t";
 import { lh } from "@/i18n/href";
 
@@ -41,6 +42,7 @@ export function Hero() {
               <ShieldCheck className="size-5 shrink-0" />
               {tx(HERO.guarantee)}
             </p>
+            <PoweredByConvoAI className="mt-4" />
           </div>
 
           {/*
