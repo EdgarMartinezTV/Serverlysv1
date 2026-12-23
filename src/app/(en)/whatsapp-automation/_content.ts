@@ -11,7 +11,7 @@ import { BLACK_FRIDAY, bfPrice, blackFridayActive } from "@/data/pricing";
  * nobody answers in time. Sold on ConvoAI, the AI Employee that works the
  * chats like a trained staff member, 24/7.
  *
- * LAYOUT (third pass; plans cut to three on 2026-12-23: Essentials (= ConvoAI Essentials, website chat, NO WhatsApp), Done for you (Pro), Enterprise (Edgar: "one is the enterprise plan"), Edgar: "look exactly like hostinger.com/self-hosted-n8n").
+ * LAYOUT (third pass; plans on 2026-12-23: Starter = ConvoAI Essentials (website chat, NO WhatsApp), Professional = ConvoAI Pro (store feature list), Enterprise = ConvoAI Enterprise (Edgar: "one is the enterprise plan"), Edgar: "look exactly like hostinger.com/self-hosted-n8n").
  * Band order and shapes follow the live reference as captured 2026-12-22:
  * hero → rail → 3 plan cards + "Included in every plan" → split
  * integrate band → bento → (their global-infrastructure band = our Meta
@@ -106,12 +106,12 @@ export type WaPlan = {
 export const PLANS: readonly WaPlan[] = [
   {
     id: "essentials",
-    name: "Essentials",
+    name: "Starter",
     badge: "Website chat",
-    description: "Start with an AI Employee in the chat on your website. WhatsApp is added from Done for you.",
+    description: "An AI Employee in the chat on your website, at no cost. WhatsApp starts on Professional.",
     price: "$0.00",
     per: "/mo",
-    note: "ConvoAI Essentials, the same features as the store. Website chat only: WhatsApp comes with ConvoAI Pro.",
+    note: "ConvoAI Essentials, with the same features as the store. Website chat only: WhatsApp comes with Professional.",
     cta: "Choose plan",
     href: billing.order("convoai", "convoai-essentials"),
     specs: [
@@ -126,9 +126,9 @@ export const PLANS: readonly WaPlan[] = [
   },
   {
     id: "setup",
-    name: "Done for you",
+    name: "Professional",
     badge: SALE_ON ? `Most requested · ${SALE_PCT} off` : "Most requested",
-    description: "We connect your number, train your AI Employee and build your pipeline.",
+    description: "ConvoAI Pro on WhatsApp, website chat and email, set up and trained for you.",
     featured: true,
     ...(SALE_ON ? { was: PRO } : {}),
     price: SALE_ON ? PRO_SALE : PRO,
@@ -139,23 +139,30 @@ export const PLANS: readonly WaPlan[] = [
     cta: "Choose plan",
     href: "#book",
     specs: [
-      { icon: "plug", strong: "Number connected", rest: " for you" },
-      { icon: "brain", strong: "AI Employee trained", rest: " on your business" },
-      { icon: "doc", strong: "Templates written", rest: " and submitted to Meta" },
-      { icon: "check", strong: "Opt-in", rest: " added to your forms" },
+      { icon: "users", strong: "1", rest: " AI Employee" },
+      { icon: "bolt", strong: "Unlimited", rest: " AI replies" },
+      { icon: "chat", strong: "WhatsApp and email", rest: " channels, plus website chat" },
+      { icon: "users", strong: "Up to 10", rest: " team members" },
+      { icon: "doc", strong: "Knowledge base:", rest: " answers from your docs" },
+      { icon: "refresh", strong: "Automation", rest: " workflows" },
+      { icon: "funnel", strong: "CRM pipeline", rest: " with lead scoring and tags" },
+      { icon: "plug", strong: "REST API and webhooks", rest: " (Zapier, Make, n8n)" },
+      { icon: "star", strong: "Analytics", rest: " and reports" },
+      { icon: "check", strong: "Priority support", rest: " from real humans" },
+      { icon: "brain", strong: "Setup and training", rest: " done for you" },
     ],
   },
   {
     id: "enterprise",
     name: "Enterprise",
     badge: "Fully managed",
-    description: "Everything in Done for you, plus ConvoAI Enterprise: several AI Employees, your brand, SSO and an SLA.",
+    description: "Everything in Professional, plus ConvoAI Enterprise: unlimited AI Employees, your brand, SSO and an SLA.",
     price: "Custom",
     note: "ConvoAI Enterprise with our full build and management, priced for your locations and volume after a free call.",
     cta: "Choose plan",
     href: "#book",
     specs: [
-      { icon: "users", strong: "Unlimited", rest: " AI Employees and conversations" },
+      { icon: "users", strong: "Unlimited", rest: " AI Employees and teammates" },
       { icon: "building", strong: "Several locations", rest: " or brands" },
       { icon: "refresh", strong: "Custom integrations", rest: " with your CRM and tools" },
       { icon: "brain", strong: "Custom fine-tuning", rest: " on your playbook" },
@@ -169,7 +176,7 @@ export const PLANS: readonly WaPlan[] = [
 
 /** "Included in every plan" — dotted-underline items explain themselves on hover/focus, like the reference. */
 export const INCLUDED = {
-  title: "Included with WhatsApp: Done for you and Enterprise",
+  title: "Included with WhatsApp: Professional and Enterprise",
   items: [
     { label: "Official WhatsApp Cloud API", tip: "Your number runs on Meta's own API, connected with Embedded Signup. No unofficial tools." },
     { label: "Shared team inbox", tip: "Everyone on your team sees and answers the same WhatsApp number from the browser." },
@@ -181,7 +188,7 @@ export const INCLUDED = {
     { label: "Click-to-WhatsApp ads attribution", tip: "See which ad each conversation came from." },
     { label: "Analytics and reports", tip: "Conversations, leads, bookings and handoffs, over any period." },
   ],
-  footnote: "Essentials is ConvoAI Essentials, Done for you runs on ConvoAI Pro, and Enterprise on ConvoAI Enterprise. Prices in USD. Meta's WhatsApp message charges are separate and billed by Meta.",
+  footnote: "Starter is ConvoAI Essentials, Professional is ConvoAI Pro, and Enterprise is ConvoAI Enterprise. Prices in USD. Meta's WhatsApp message charges are separate and billed by Meta.",
   compareLabel: "Compare all features",
   compareHide: "Hide comparison",
 };
@@ -219,7 +226,7 @@ export const COMPARE: {
     {
       title: "CRM and inbox",
       rows: [
-        { label: "Shared team inbox", values: [false, true, true] },
+        { label: "Team members in the shared inbox", values: [false, "Up to 10", "Unlimited"] },
         { label: "Contacts, tags and lead scoring", values: ["Contacts", true, true] },
         { label: "Sales pipeline", values: [false, "Built for you", "Built for you"] },
         { label: "Website chat and email in the same inbox", values: ["Website chat", true, true] },
@@ -535,7 +542,7 @@ export const FAQS: readonly FaqItem[] = [
       },
       {
         type: "p",
-        runs: [{ text: "Essentials covers website chat only. To put your AI Employee on WhatsApp, choose Done for you or Enterprise." }],
+        runs: [{ text: "Starter covers website chat only. To put your AI Employee on WhatsApp, choose Professional or Enterprise." }],
       },
     ],
   },
