@@ -130,9 +130,9 @@ export const PLANS: readonly WaPlan[] = [
     badge: "Most requested",
     description: "We connect your number, train your AI Employee and build your pipeline.",
     featured: true,
-    price: PRO,
+    price: "$49.95",
     per: "/mo + setup",
-    note: "ConvoAI Pro plus a one-time setup, quoted in writing after a free call. Nothing to sign before the call.",
+    note: "$49.95 a month plus a one-time setup, quoted in writing after a free call. Nothing to sign before the call.",
     cta: "Choose plan",
     href: "#book",
     specs: [
@@ -178,7 +178,7 @@ export const INCLUDED = {
     { label: "Click-to-WhatsApp ads attribution", tip: "See which ad each conversation came from." },
     { label: "Analytics and reports", tip: "Conversations, leads, bookings and handoffs, over any period." },
   ],
-  footnote: "Do it yourself and Done for you run on ConvoAI Pro; Enterprise runs on ConvoAI Enterprise. Meta's WhatsApp message charges are separate and billed by Meta.",
+  footnote: "Prices in USD. Meta's WhatsApp message charges are separate and billed by Meta.",
   compareLabel: "Compare all features",
   compareHide: "Hide comparison",
 };
