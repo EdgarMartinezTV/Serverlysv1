@@ -7,6 +7,7 @@ import { Booking } from "./_components/booking";
 import { Bento } from "./_components/bento";
 import { Hero } from "./_components/hero";
 import { Integrate } from "./_components/integrate";
+import { MetaRules } from "./_components/meta-rules";
 import { Process } from "./_components/process";
 import { Plans } from "./_components/plans";
 import { Reliability } from "./_components/reliability";
@@ -80,6 +81,7 @@ export default function WhatsAppAutomationPage() {
       <Process />
       <Bento />
       <Integrate />
+      <MetaRules />
       <Reliability />
       <Triggers />
       <Tutorials />

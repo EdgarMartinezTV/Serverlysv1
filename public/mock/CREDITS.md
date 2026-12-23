@@ -104,3 +104,13 @@ about-miami        Ev0Vj_0PPck  Alejandro Luengo — Miami skyline over the bay 
 about-miami-night  P4tbpnpz61Y  Steele Rutherford — Miami at night
 about-cables       yhJVLxcquEY  Albert Stoynov — patched network cables
 about-servers      iZe21DzHnUg  Winston Chen — server cooling fans
+
+Avatar crops (160×160 face crops of the photos above, for /whatsapp-automation
+chat and inbox mockups — the people are stock models standing in for
+fictional customers, never named as real clients):
+
+avatar-maria  ← social-report    avatar-daniel ← care-mechanic
+avatar-sam    ← seo-technical    avatar-priya  ← webdev-store
+avatar-jordan ← care-laptop      avatar-lucia  ← webdev-cta
+avatar-ana    ← social-engage    avatar-nina   ← mkt-hero
+avatar-grace  ← care-hero        avatar-mei    ← move-celebrate
