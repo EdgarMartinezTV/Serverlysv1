@@ -5,8 +5,8 @@ import { t as tx } from "@/i18n/t";
 
 /**
  * Example chats, in the reference's review-carousel shape (a row of dark
- * cards running off both edges, faded). ⚠ These are labelled EXAMPLES of
- * messages an AI Employee handles, never reviews: the "Example" tag on every
+ * cards running off both edges, faded). ⚠ These are labelled use cases (EXAMPLES) of
+ * messages an AI Employee handles, never reviews: the "Use case" tag on every
  * card is load-bearing honesty. Faces are stock models (CREDITS.md).
  */
 export function Examples() {

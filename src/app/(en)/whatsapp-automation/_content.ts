@@ -453,7 +453,7 @@ export const META_STATUS = {
 
 export const EXAMPLES = {
   title: "Chats your AI Employee handles every day",
-  tag: "Example",
+  tag: "Use case",
   items: [
     { who: "maria", name: "Maria · nail studio", text: "Hi! how much is a gel manicure? anything open Saturday?", outcome: "Answered and booked, 11:48 PM" },
     { who: "daniel", name: "Daniel · roofing", text: "Got a leak after the storm, I'm in Coral Gables. Can someone come this week?", outcome: "Saved as a hot lead, team alerted" },
