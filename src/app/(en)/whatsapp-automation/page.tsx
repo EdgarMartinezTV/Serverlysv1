@@ -75,6 +75,8 @@ export default function WhatsAppAutomationPage() {
       <JsonLd data={faqGraph(FAQ_TEXT, PATH)} />
 
       <Hero />
+      {/* The rail sticks only while this wrapper is on screen, so it leaves before the footer. */}
+      <div>
       <SubNav />
       <Plans />
       <Integrate />
@@ -93,6 +95,7 @@ export default function WhatsAppAutomationPage() {
         ask={FAQ_HEAD.ask}
         askPrompt={FAQ_HEAD.askPrompt}
       />
+      </div>
       <PageBreadcrumbs trail={tx(breadcrumbTrail(PATH))} />
     </div>
   );

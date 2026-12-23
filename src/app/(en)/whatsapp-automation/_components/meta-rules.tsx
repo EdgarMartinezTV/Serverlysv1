@@ -15,7 +15,7 @@ import { t as tx } from "@/i18n/t";
 
 export function MetaRules() {
   return (
-    <section id="meta-rules" aria-labelledby="wa-meta-heading" className="relative isolate scroll-mt-32 overflow-hidden bg-canvas-dark pt-14 pb-16 xl:pt-20 xl:pb-24">
+    <section id="meta-rules" aria-labelledby="wa-meta-heading" className="relative isolate scroll-mt-32 overflow-clip bg-canvas-dark pt-14 pb-16 xl:pt-20 xl:pb-24">
       {/* The reference's globe glow, in our blue. */}
       <div aria-hidden="true" className="absolute inset-x-0 top-[22%] bottom-0 -z-10 bg-[radial-gradient(60%_55%_at_50%_100%,rgb(0_0_255/0.42),rgb(0_0_120/0.18)_55%,transparent_80%)]" />
       <Grid>

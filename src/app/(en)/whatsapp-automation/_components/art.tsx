@@ -86,67 +86,119 @@ function Bot({ x, y, className = "stroke-white" }: { x: number; y: number; class
 /* ── Hero ───────────────────────────────────────────────────────────────── */
 
 /**
+ * Motion for the art, scoped by class so nothing else on the site picks it
+ * up: dots travel along the connectors and the picked node breathes. Only
+ * under prefers-reduced-motion: no-preference, and only transform/opacity/
+ * dash offsets, so it costs nothing on the main thread.
+ */
+const FLOW_CSS = `
+@keyframes wa-flow { to { stroke-dashoffset: -24; } }
+@keyframes wa-pulse { 0%,100% { opacity: .15; transform: scale(1); } 50% { opacity: .5; transform: scale(1.06); } }
+@keyframes wa-row { 0%,8% { opacity: 0; transform: translateY(6px); } 16%,92% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  .wa-flow { stroke-dasharray: 4 8; animation: wa-flow .9s linear infinite; }
+  .wa-pulse { transform-box: fill-box; transform-origin: center; animation: wa-pulse 2.4s ease-in-out infinite; }
+  .wa-row { animation: wa-row 9s ease-out infinite both; }
+}`;
+
+function FlowStyle() {
+  return <style>{FLOW_CSS}</style>;
+}
+
+/**
  * The reference's hero: a chat trigger → AI Agent → edit node row floating
- * over grid paper, then an angled glowing slab holding the product mark.
+ * over grid paper, then an angled glowing slab holding the product card.
  * Ours: WhatsApp chat → AI Employee → calendar (the booking), and the slab
- * holds the WhatsApp channel joined to the AI Employee.
+ * holds the connected number's live activity: the same night-time booking
+ * the bento tells, minute by minute. Everything fades out at the edges (a
+ * radial mask), so there are no hard corners on the dark page.
  */
 export function HeroArt({ className }: { className?: string }) {
+  const rows: [string, string, string, boolean][] = [
+    ["11:47 PM", "New chat from Maria", "chat", false],
+    ["11:47 PM", "Answered: price and open slots", "bolt", false],
+    ["11:48 PM", "Booked Saturday, 10:00 AM", "calendar", true],
+  ];
   return (
-    <svg viewBox="0 0 600 400" role="presentation" aria-hidden className={cn("h-auto w-full", className)}>
+    <svg viewBox="0 0 600 440" role="presentation" aria-hidden className={cn("h-auto w-full", className)}>
+      <FlowStyle />
       <defs>
-        <radialGradient id="wa-hero-glow" cx="50%" cy="32%" r="60%">
-          <stop offset="0" className="text-brand-600" stopColor="currentColor" stopOpacity="0.55" />
+        <radialGradient id="wa-hero-glow" cx="55%" cy="45%" r="55%">
+          <stop offset="0" className="text-brand-600" stopColor="currentColor" stopOpacity="0.6" />
+          <stop offset="0.6" className="text-brand-600" stopColor="currentColor" stopOpacity="0.18" />
           <stop offset="1" className="text-brand-600" stopColor="currentColor" stopOpacity="0" />
         </radialGradient>
         <linearGradient id="wa-hero-slab" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" className="text-brand-600" stopColor="currentColor" stopOpacity="0.85" />
-          <stop offset="1" className="text-brand-600" stopColor="currentColor" stopOpacity="0.05" />
+          <stop offset="0" className="text-brand-600" stopColor="currentColor" stopOpacity="0.9" />
+          <stop offset="1" className="text-brand-600" stopColor="currentColor" stopOpacity="0" />
         </linearGradient>
-        <linearGradient id="wa-hero-fade" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0.75" stopColor="white" />
+        <radialGradient id="wa-hero-fade" cx="52%" cy="45%" r="62%">
+          <stop offset="0.55" stopColor="white" />
           <stop offset="1" stopColor="white" stopOpacity="0" />
-        </linearGradient>
+        </radialGradient>
         <mask id="wa-hero-mask">
-          <rect width="600" height="400" fill="url(#wa-hero-fade)" />
+          <rect width="600" height="440" fill="url(#wa-hero-fade)" />
         </mask>
       </defs>
 
+      {/* Atmosphere: glow, grid and slab, all faded at the edges */}
       <g mask="url(#wa-hero-mask)">
-        <rect x="40" y="0" width="560" height="400" fill="url(#wa-hero-glow)" />
-        <svg x="40" y="0" width="520" height="250">
-          <GridPaper id="wa-hero-grid" />
-        </svg>
-
-        {/* Slab */}
-        <path d="M0 400V250l70-60h500v210z" fill="url(#wa-hero-slab)" opacity="0.6" />
-        <rect x="66" y="222" width="440" height="96" rx="10" className="fill-[#0b1230] stroke-brand-500" strokeWidth="1.6" />
-        <path d="M100 270h110M362 270h110" className="stroke-brand-500" strokeWidth="2" />
-        {/* WhatsApp channel ↔ AI Employee, joined */}
-        <circle cx="252" cy="270" r="22" className="fill-[#25d366]/15 stroke-[#25d366]" strokeWidth="1.6" />
-        <Glyph name="wa" x={240} y={258} className="stroke-[#25d366]" />
-        <path d="M276 270h20" className="stroke-fg-on-dark-muted" strokeWidth="1.6" strokeDasharray="3 3" />
-        <circle cx="320" cy="270" r="22" className="fill-brand-600/30 stroke-brand-500" strokeWidth="1.6" />
-        <Bot x={306} y={256} />
-        <rect x="66" y="330" width="440" height="60" rx="10" className="fill-[#0b1230]/80 stroke-line-on-dark" strokeWidth="1.2" />
+        <rect width="600" height="440" fill="url(#wa-hero-glow)" />
+        <GridPaper id="wa-hero-grid" />
+        <path d="M20 440V250l64-56h500v246z" fill="url(#wa-hero-slab)" opacity="0.55" />
+        <path d="M84 194h500" className="stroke-brand-500" strokeWidth="1.5" />
       </g>
+
+      {/* Activity card on the slab */}
+      <rect x="92" y="222" width="452" height="196" rx="16" className="fill-[#0b0f24] stroke-brand-500/80" strokeWidth="1.5" />
+      <circle cx="124" cy="254" r="16" className="fill-[#25d366]/15 stroke-[#25d366]" strokeWidth="1.4" />
+      <Glyph name="wa" x={115} y={245} size={18} className="stroke-[#25d366]" />
+      <text x="150" y="250" className="fill-fg-on-dark text-[14px] font-semibold">
+        {tx("WhatsApp Business")}
+      </text>
+      <circle cx="154" cy="265" r="3.5" className="fill-[#22c55e]" />
+      <text x="163" y="269" className="fill-success-fill text-[12px]">
+        {tx("Connected · answering 24/7")}
+      </text>
+      <rect x="392" y="240" width="134" height="28" rx="14" className="fill-white/[0.06] stroke-white/15" />
+      <text x="459" y="258" textAnchor="middle" className="fill-fg-on-dark-secondary text-[11px] font-semibold">
+        {tx("Official Cloud API")}
+      </text>
+      <path d="M110 284h416" className="stroke-white/10" />
+      {rows.map(([time, text, icon, done], i) => (
+        <g key={text} className="wa-row" style={{ animationDelay: `${i * 0.9}s` }}>
+          <rect x="110" y={296 + i * 38} width="416" height="30" rx="9" className={done ? "fill-[#22c55e]/10" : "fill-white/[0.03]"} />
+          <Glyph name={icon} x={120} y={302 + i * 38} size={18} className={done ? "stroke-success-fill" : "stroke-fg-on-dark-muted"} />
+          <text x="148" y={316 + i * 38} className={cn("text-[13px]", done ? "fill-success-fill font-semibold" : "fill-fg-on-dark")}>
+            {tx(text)}
+          </text>
+          <text x="514" y={316 + i * 38} textAnchor="end" className="fill-fg-on-dark-muted text-[11px] tabular-nums">
+            {time}
+          </text>
+        </g>
+      ))}
 
       {/* Node row */}
       <g className="text-fg-on-dark-muted">
-        <Glyph name="bolt" x={22} y={88} size={20} />
+        <Glyph name="bolt" x={30} y={88} size={20} />
       </g>
-      <path d="M58 52h44a16 16 0 0 1 16 16v44a16 16 0 0 1-16 16H58a16 16 0 0 1-16-16V68a16 16 0 0 1 16-16z" transform="translate(6 0)" className="fill-[#0b1230] stroke-white/70" strokeWidth="1.6" />
-      <Glyph name="chat" x={70} y={76} size={28} className="stroke-white" />
-      <path d="M130 98h30" className="stroke-white/50" strokeWidth="1.6" />
-      <rect x="160" y="60" width="210" height="78" rx="12" className="fill-[#0b1230] stroke-white/70" strokeWidth="1.6" />
-      <Bot x={186} y={84} />
-      <text x="228" y="106" className="fill-fg-on-dark text-[19px] font-semibold">
+      <rect x="62" y="62" width="74" height="74" rx="16" className="fill-[#0b0f24] stroke-[#25d366]" strokeWidth="1.8" />
+      <Glyph name="wa" x={83} y={83} size={32} className="stroke-[#25d366]" />
+      <path d="M136 99h30" className="stroke-white/25" strokeWidth="1.6" />
+      <path d="M136 99h30" className="wa-flow stroke-white" strokeWidth="1.8" />
+      <rect x="166" y="60" width="212" height="78" rx="14" className="fill-[#0b0f24] stroke-white/70" strokeWidth="1.6" />
+      <Bot x={192} y={84} />
+      <text x="234" y="106" className="fill-fg-on-dark text-[19px] font-semibold">
         {tx("AI Employee")}
       </text>
-      <path d="M370 98h20v-40h18" className="stroke-white/50" strokeWidth="1.6" fill="none" />
-      <rect x="408" y="22" width="76" height="76" rx="12" className="fill-[#0b1230] stroke-brand-500" strokeWidth="2.4" />
-      <Glyph name="calendar" x={430} y={44} size={32} className="stroke-white" />
-      <Cursor x={472} y={84} />
+      <path d="M378 99h22v-40h20" className="stroke-white/25" strokeWidth="1.6" fill="none" />
+      <path d="M378 99h22v-40h20" className="wa-flow stroke-white" strokeWidth="1.8" fill="none" />
+      <rect x="414" y="16" width="86" height="86" rx="18" className="wa-pulse fill-brand-600/40" />
+      <rect x="420" y="22" width="74" height="74" rx="14" className="fill-[#0b0f24] stroke-brand-500" strokeWidth="2.4" />
+      <Glyph name="calendar" x={441} y={43} size={32} className="stroke-white" />
+      <Cursor x={480} y={80} />
+      <path d="M272 138v84" className="stroke-brand-500/40" strokeWidth="1.6" />
+      <path d="M272 138v84" className="wa-flow stroke-brand-500" strokeWidth="1.8" />
     </svg>
   );
 }
@@ -165,6 +217,7 @@ const TOOLS: [string, string][] = [
 export function IntegrateArt({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 600 400" role="presentation" aria-hidden className={cn("h-auto w-full", className)}>
+      <FlowStyle />
       <rect width="600" height="400" rx="16" className="fill-[#101014]" />
       <GridPaper id="wa-int-grid" />
       <g className="text-fg-on-dark-muted">
@@ -181,7 +234,8 @@ export function IntegrateArt({ className }: { className?: string }) {
       <path d="M380 98h44" className="stroke-line-on-dark" strokeWidth="1.6" />
       <rect x="424" y="72" width="52" height="52" rx="14" className="fill-none stroke-line-on-dark" strokeWidth="1.6" />
       <Glyph name="plus" x={438} y={86} className="stroke-fg-on-dark-muted" />
-      <path d="M275 136v60a20 20 0 0 1-20 20h0a20 20 0 0 0-20 20v18" className="stroke-success-fill" strokeWidth="2" fill="none" />
+      <path d="M275 136v60a20 20 0 0 1-20 20h0a20 20 0 0 0-20 20v18" className="stroke-success-fill/40" strokeWidth="2" fill="none" />
+      <path d="M275 136v60a20 20 0 0 1-20 20h0a20 20 0 0 0-20 20v18" className="wa-flow stroke-success-fill" strokeWidth="2.2" fill="none" />
 
       {TOOLS.map(([icon, name], i) => {
         const cx = 54 + i * 98;
