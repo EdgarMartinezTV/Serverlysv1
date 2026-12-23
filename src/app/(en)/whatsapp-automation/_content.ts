@@ -71,11 +71,10 @@ export const BOOKING = {
   planNote: "Not sure? That's fine. We work out the right setup on the call.",
 };
 
-/** The sticky rail: four items, like the reference. */
+/** The sticky rail. Meta rules left out at Edgar's request (2026-12-23); the band itself stays. */
 export const SUBNAV = [
   { id: "plans", label: "Pricing" },
   { id: "what-it-does", label: "What it does" },
-  { id: "meta-rules", label: "Meta rules" },
   { id: "faq", label: "FAQ" },
 ] as const;
 
