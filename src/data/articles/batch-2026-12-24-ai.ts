@@ -486,7 +486,7 @@ Header set X-Robots-Tag "noindex"
       },
       {
         type: "p",
-        text: "If you host with us, you can upload the file yourself in minutes using the steps above. If you'd like someone to look at the bigger picture, our [SEO service](/seo) starts with a technical audit that covers your sitemap and robots.txt, and we report results in plain English with no ranking guarantees. Questions? Reach our team through [support](/support) by email or chat.",
+        text: "If you host with us, you can upload the file yourself in minutes using the steps above. If you'd like someone to look at the bigger picture, our [SEO service](/seo) starts with a technical audit that covers your sitemap and robots.txt, and we report results in plain English with no ranking guarantees. And if you want an AI agent answering your own visitors from content you wrote, the same way, see our [AI chatbot for websites](/ai-chatbot). Questions? Reach our team through [support](/support) by email or chat.",
       },
     ],
   },

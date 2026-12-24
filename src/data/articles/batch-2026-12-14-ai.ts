@@ -476,7 +476,7 @@ export const batch20261214Ai: readonly Article[] = [
       },
       {
         type: "p",
-        text: "Start with three prompts from this list that match the jobs you put off most, fill them in with your real details, and save the versions that work. If prompts 11 to 13 left you with a solid set of FAQ answers, they can do more than sit on a page. ConvoAI, the [AI website chat agent from Serverlys](/ai-agents), answers visitors' questions from the content you give it, around the clock, and hands the conversation to a person when it should. Our guide to [building an AI customer service agent](/blog/build-an-ai-customer-service-agent) explains how to set one up well, whichever product you choose.",
+        text: "Start with three prompts from this list that match the jobs you put off most, fill them in with your real details, and save the versions that work. If prompts 11 to 13 left you with a solid set of FAQ answers, they can do more than sit on a page. ConvoAI, the [AI chatbot for websites from Serverlys](/ai-chatbot), answers visitors' questions from the content you give it, around the clock, and hands the conversation to a person when it should. Our guide to [building an AI customer service agent](/blog/build-an-ai-customer-service-agent) explains how to set one up well, whichever product you choose.",
       },
       {
         type: "p",

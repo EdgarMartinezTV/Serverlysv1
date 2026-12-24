@@ -117,7 +117,7 @@ export const batch20261214Marketing: readonly Article[] = [
       },
       {
         type: "p",
-        text: "If you don't have customers or traffic yet, the list grows slowly at first. Our guide to [getting your first 100 customers](/blog/get-your-first-100-customers) covers where those first people come from; ask each of them to join your list.",
+        text: "If you don't have customers or traffic yet, the list grows slowly at first. Our guide to [getting your first 100 customers](/blog/get-your-first-100-customers) covers where those first people come from; ask each of them to join your list. Your social profiles are another source: put the signup link in your bio and mention it in posts now and then. If keeping those profiles active is the job you never get to, our [social media management](/social-media) plans handle the posting.",
       },
       { type: "h2", id: "choose-a-tool", text: "Choosing an email marketing tool" },
       {

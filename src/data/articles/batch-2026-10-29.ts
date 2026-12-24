@@ -58,7 +58,7 @@ export const batch20261029: readonly Article[] = [
       { type: "h2", id: "no-certificate", text: "1. There is no certificate at all" },
       {
         type: "p",
-        text: "If `https://yourdomain.com` does not load, or shows a certificate for your hosting company's server name instead of your domain, no certificate has been issued for your site yet. On most hosting this is free and automatic. On cPanel hosting, look for **SSL/TLS Status** and click **Run AutoSSL**. Other control panels have an equivalent \"Let's Encrypt\" or \"free SSL\" switch.",
+        text: "If `https://yourdomain.com` does not load, or shows a certificate for your hosting company's server name instead of your domain, no certificate has been issued for your site yet. On most hosting this is free and automatic (every Serverlys plan includes [free SSL](/free-ssl), issued for each domain on the account). On cPanel hosting, look for **SSL/TLS Status** and click **Run AutoSSL**. Other control panels have an equivalent \"Let's Encrypt\" or \"free SSL\" switch.",
       },
       {
         type: "p",

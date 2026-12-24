@@ -5,7 +5,8 @@ import { breadcrumbTrail } from "@/data/routes";
 import { faqGraph, pageMetadata } from "@/lib/seo";
 import { getTldPricing } from "@/lib/domains/pricing";
 import { t as tx } from "@/i18n/t";
-import { FAQS, FAQ_HEAD, HERO } from "./_content";
+import { FAQS, FAQ_HEAD, GUIDE, GUIDE_SECTIONS, HERO } from "./_content";
+import { Guide } from "@/components/ref/guide";
 import { Features, WhatIs } from "./_components/sections";
 import { WhoisTool } from "./_components/whois-tool";
 
@@ -54,6 +55,7 @@ export default async function WhoisLookupPage() {
       <WhoisTool hero={HERO} pricing={all} />
       <Features />
       <WhatIs />
+      <Guide id="wl-guide" title={GUIDE.title} intro={GUIDE.intro} sections={GUIDE_SECTIONS} surface="white" />
       <div className="[&>section]:bg-white [&>section]:py-14 xl:[&>section]:py-20">
         <Faqs
           idPrefix="wl"

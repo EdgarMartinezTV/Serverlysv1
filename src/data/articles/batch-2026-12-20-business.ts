@@ -207,7 +207,7 @@ export const batch20261220Business: readonly Article[] = [
         type: "ul",
         items: [
           "**Paid ads.** Social ads (the most-used tactic in the LocaliQ survey) and search ads. Start small, track every lead, and scale what works. [Facebook ads for small business](/blog/facebook-ads-for-small-business) covers a first campaign step by step.",
-          "**Content.** Photos, short videos, blog posts and service pages. Mostly time rather than money, unless you hire help.",
+          "**Content.** Photos, short videos, blog posts and service pages. Mostly time rather than money, unless you hire help, such as a [social media management](/social-media) plan that handles posting for you.",
           "**Reviews and referrals.** A review request routine, a small referral reward, printed cards with a QR code. Cheap, and referrals are still the top lead source. See [how to get more Google reviews](/blog/how-to-get-more-google-reviews).",
           "**Email.** Your cheapest repeat-sales channel once a list exists. See [email marketing for small business](/blog/email-marketing-for-small-business).",
           "**Local search.** Keeping your Google Business Profile and directory listings accurate and active. The [local SEO guide](/blog/local-seo-guide) covers the free basics.",
@@ -289,7 +289,7 @@ export const batch20261220Business: readonly Article[] = [
       { type: "h3", text: "Is SEO still worth budgeting for?" },
       {
         type: "p",
-        text: "For local businesses, the basics usually are: an accurate Google Business Profile, a clear page for each service and area, and steady reviews. LocaliQ found fewer businesses investing in SEO in 2026 but higher satisfaction among those who did. Start with the free basics in the [local SEO guide](/blog/local-seo-guide) before paying for more.",
+        text: "For local businesses, the basics usually are: an accurate Google Business Profile, a clear page for each service and area, and steady reviews. LocaliQ found fewer businesses investing in SEO in 2026 but higher satisfaction among those who did. Start with the free basics in the [local SEO guide](/blog/local-seo-guide) before paying for more; if you do budget for help, our [SEO services](/seo) list exactly what each monthly plan includes.",
       },
       { type: "h3", text: "Where do I start if I have almost no budget?" },
       {

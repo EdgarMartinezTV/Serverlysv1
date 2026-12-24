@@ -266,7 +266,7 @@ export const article: Article = {
       ],
     },
     { type: "h3", text: "Ongoing Maintenance" },
-    { type: "p", text: "Launching is not the finish line — it is the starting line. Plan to spend 1–2 hours per week on these maintenance tasks:" },
+    { type: "p", text: "Launching is not the finish line — it is the starting line. Plan to spend 1–2 hours per week on these maintenance tasks, or hand them to a [website maintenance plan](/site-management) if you'd rather not:" },
     {
       type: "ul",
       items: [
@@ -286,7 +286,7 @@ export const article: Article = {
     { type: "h3", text: "How much does it cost to build a website from scratch?" },
     { type: "p", text: "A basic website costs $3–$15/month for hosting plus $10–$15/year for a domain. If you use free WordPress themes and plugins, the total first-year cost can be under $50. Professional themes cost $30–$60 one-time, and premium plugins range from $50–$200/year." },
     { type: "h3", text: "Do I need to know how to code?" },
-    { type: "p", text: "No. WordPress and modern page builders like Elementor and Gutenberg let you build professional websites entirely through visual drag-and-drop editors. Knowing basic HTML and CSS can be helpful for fine-tuning, but it is absolutely not required." },
+    { type: "p", text: "No. WordPress and modern page builders like Elementor and Gutenberg let you build professional websites entirely through visual drag-and-drop editors. Knowing basic HTML and CSS can be helpful for fine-tuning, but it is absolutely not required. If you'd rather not build it yourself at all, a [custom website design](/website-design) service can build it for you, and [custom web development](/website-development) covers features no plugin offers." },
     { type: "h3", text: "How long does it take to build a website?" },
     { type: "p", text: "A simple 5–7 page website can be built in 4–8 hours if you follow a guide like this one. A more complex site with ecommerce, custom features, or extensive content might take 2–4 weeks of part-time work." },
     { type: "h3", text: "Should I use WordPress or a website builder like Wix or Squarespace?" },

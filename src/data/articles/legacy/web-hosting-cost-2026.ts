@@ -118,7 +118,7 @@ export const article: Article = {
     },
     {
       type: "p",
-      text: "Every plan includes NVMe storage, cPanel, free SSL, daily backups, LiteSpeed caching and free migration, and 12, 24 and 36-month terms come with a free .com, .net, .org or .info domain for the first year. All plans and terms are on the [pricing page](/pricing).",
+      text: "Every plan includes NVMe storage, cPanel, [free SSL](/free-ssl), [daily backups](/daily-backups), LiteSpeed caching and free migration, and 12, 24 and 36-month terms come with a free .com, .net, .org or .info domain for the first year. All plans and terms are on the [pricing page](/pricing).",
     },
     { type: "h2", id: "pricing-by-hosting-type", text: "Pricing by hosting type, explained" },
     { type: "h3", text: "Shared hosting" },

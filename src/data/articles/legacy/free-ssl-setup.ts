@@ -47,7 +47,7 @@ export const article: Article = {
     {
       type: "callout",
       title: "Serverlys Tip",
-      text: "All [Serverlys hosting plans](/cloud-hosting) include free SSL certificates that auto-install and auto-renew. You never have to worry about certificate expiration or manual installation.",
+      text: "All [Serverlys hosting plans](/cloud-hosting) include [free SSL certificates](/free-ssl) that auto-install and auto-renew. You never have to worry about certificate expiration or manual installation.",
     },
     { type: "h2", id: "method-2-lets-encrypt-via-cpanel-plugin", text: "Method 2: Let's Encrypt via cPanel Plugin" },
     { type: "p", text: "Some hosting providers include a dedicated Let's Encrypt plugin in cPanel that gives you more control over certificate issuance." },

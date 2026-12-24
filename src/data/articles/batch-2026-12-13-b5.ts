@@ -148,7 +148,7 @@ export const batch20261213B5: readonly Article[] = [
       { type: "h2", id: "tactics-that-work", text: "Eight white-hat tactics that work for small businesses" },
       {
         type: "p",
-        text: "None of these are tricks. Each one gives another site a real reason to link to you. Start with the two or three that fit your business best.",
+        text: "None of these are tricks. Each one gives another site a real reason to link to you. Start with the two or three that fit your business best. If the asset you have in mind is an interactive tool, such as a quote calculator, and nothing off the shelf does it, that's a job for [custom web development](/website-development).",
       },
       { type: "h3", text: "1. Create one linkable asset" },
       {
@@ -444,7 +444,7 @@ export const batch20261213B5: readonly Article[] = [
       {
         type: "ul",
         items: [
-          "**Turn on instant notifications** for form submissions, Google Business Profile messages and calls you miss, and reply with a quick text when you cannot pick up.",
+          "**Turn on instant notifications** for form submissions, Google Business Profile messages and calls you miss, and reply with a quick text when you cannot pick up. If missed calls are the bigger leak, an [AI voice agent](/ai-voice-agent) can answer them and book the job.",
           "**Use a short quote form** that captures the essentials (service, address or zip, size, preferred date) so your first reply can include a price range or a booking time.",
           "**Publish your answers.** A clear pricing and FAQ page answers the questions that would otherwise wait for a callback.",
           "**Answer after hours.** Many people request quotes in the evening. An AI chat agent on your website can answer common questions, collect the job details and contact information, and hand the conversation to you in the morning.",
@@ -452,7 +452,7 @@ export const batch20261213B5: readonly Article[] = [
       },
       {
         type: "p",
-        text: "That last point is what our own product does. [ConvoAI](/ai-agents) is the Serverlys AI chat agent for your website: it answers visitors in the messenger on your site, captures them as contacts in a built-in CRM, and hands off to a person instantly when needed. ConvoAI Essentials is included at $0 with every Serverlys hosting plan (1 agent, 65 AI replies every 2 weeks), and ConvoAI Pro at $49 a month adds unlimited replies, WhatsApp and email channels, a knowledge base and appointment booking. We cover the setup in [what AI agents can do for a small business](/blog/what-ai-agents-can-do-for-a-small-business).",
+        text: "That last point is what our own product does. ConvoAI is the Serverlys [AI chatbot for your website](/ai-chatbot): it answers visitors in the messenger on your site, captures them as contacts in a built-in CRM, and hands off to a person instantly when needed. ConvoAI Essentials is included at $0 with every Serverlys hosting plan (1 agent, 65 AI replies every 2 weeks), and ConvoAI Pro at $49 a month adds unlimited replies, WhatsApp and email channels, a knowledge base and appointment booking. We cover the setup in [what AI agents can do for a small business](/blog/what-ai-agents-can-do-for-a-small-business).",
       },
       AI_AGENT_PLANS_IMG,
       { type: "h2", id: "common-mistakes", text: "Common mistakes" },
@@ -751,7 +751,7 @@ export const batch20261213B5: readonly Article[] = [
       { type: "h2", id: "get-help", text: "Get the foundation right" },
       {
         type: "p",
-        text: "Ads work best on top of a fast website with a clear offer and a steady organic presence. If you want social handled for you, our [social media management](/social-media) plans cover posting and community management, and the Pro plan includes paid ads setup on Meta or Google (setup only; the ad spend is yours). For search, our [marketing plans](/marketing) are powered by our SEO plans: local SEO, Google Business Profile optimization, content, links and a monthly report. They do not include paid ads, which keeps the two jobs separate and the reporting honest.",
+        text: "Ads work best on top of a fast website with a clear offer and a steady organic presence. If you want social handled for you, our [social media management](/social-media) plans cover posting and community management, and the Pro plan includes paid ads setup on Meta or Google (setup only; the ad spend is yours). For search, our [marketing plans](/marketing) are powered by our [SEO plans](/seo): local SEO, Google Business Profile optimization, content, links and a monthly report. They do not include paid ads, which keeps the two jobs separate and the reporting honest.",
       },
       MARKETING_PLANS_IMG,
       {
@@ -887,7 +887,7 @@ export const batch20261213B5: readonly Article[] = [
       },
       {
         type: "p",
-        text: "For ads, our step-by-step guide to [running Facebook ads for small businesses](/blog/facebook-ads-for-small-business) covers setup, objectives and budgets. For search, [how to rank on Google](/blog/how-to-rank-on-google) is the place to start. If you serve homes, [how to generate leads without paying Angi or HomeAdvisor](/blog/get-leads-without-angi-or-homeadvisor) compares the options side by side.",
+        text: "For ads, our step-by-step guide to [running Facebook ads for small businesses](/blog/facebook-ads-for-small-business) covers setup, objectives and budgets. For search, [how to rank on Google](/blog/how-to-rank-on-google) is the place to start, or our [SEO services](/seo) can do that work for you. If you serve homes, [how to generate leads without paying Angi or HomeAdvisor](/blog/get-leads-without-angi-or-homeadvisor) compares the options side by side.",
       },
       { type: "h2", id: "referral-program", text: "Build a simple referral program" },
       {

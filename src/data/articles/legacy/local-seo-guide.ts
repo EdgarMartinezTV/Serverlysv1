@@ -50,12 +50,12 @@ export const article: Article = {
     },
     {
       type: "p",
-      text: "Google also notes that your position in regular web results counts toward prominence, so local SEO and your website's SEO work together. Our guide to [how to rank your website on Google](/blog/how-to-rank-on-google) covers the website side.",
+      text: "Google says prominence is also based on things like [how many websites link to your business and how many reviews you have](https://support.google.com/business/answer/7091), so local SEO and your website's SEO work together. Our guide to [how to rank your website on Google](/blog/how-to-rank-on-google) covers the website side.",
     },
     { type: "h2", id: "google-business-profile", text: "Set up your Google Business Profile the right way" },
     {
       type: "p",
-      text: "Your Google Business Profile is free, and it's the single most important piece of local SEO. Google's [guidelines for representing your business](https://support.google.com/business/answer/3038177) are strict, and breaking them can get a profile suspended, so set it up correctly from the start.",
+      text: "Your Google Business Profile is free, and it's the single most important piece of local SEO. Google's [guidelines for representing your business](https://support.google.com/business/answer/3038177) are strict, and breaking them can get a profile suspended, so set it up correctly from the start. For a field-by-field walkthrough, see our [Google Business Profile setup guide](/blog/google-business-profile-setup).",
     },
     { type: "h3", text: "Check that you're eligible" },
     {

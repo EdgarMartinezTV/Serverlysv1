@@ -272,7 +272,7 @@ export const batch20261214Hosting: readonly Article[] = [
       { type: "h2", id: "moving-host", text: "Found your host and want to move?" },
       {
         type: "p",
-        text: "Once you know where your site lives, you can decide whether it should stay there. Our guide to [migrating a website to a new host](/blog/migrate-website-new-host) walks through the move without downtime, and [reading hosting renewal pricing](/blog/how-to-read-hosting-renewal-pricing) helps you compare what you pay now with what you would pay elsewhere. Serverlys [cloud hosting](/hosting) plans include cPanel and a free website migration, and our team can do the move for you: see [how migrations work](/migrations). Not sure what your lookups mean? [Contact support](/support) and we will read them with you.",
+        text: "Once you know where your site lives, you can decide whether it should stay there. Our guide to [migrating a website to a new host](/blog/migrate-website-new-host) walks through the move without downtime, and [reading hosting renewal pricing](/blog/how-to-read-hosting-renewal-pricing) helps you compare what you pay now with what you would pay elsewhere. Serverlys [cloud hosting](/hosting) plans include cPanel and a free website migration, and our team can do the move for you: see [how migrations work](/migrations). Not sure what your lookups mean? [Contact support](/support) and we will read them with you. If you also want the domain itself in the same account, you can [transfer your domain to Serverlys](/transfer-domain) and keep the time you have already paid for.",
       },
     ],
   },

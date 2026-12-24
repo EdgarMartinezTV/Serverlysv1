@@ -84,7 +84,7 @@ export const article: Article = {
     { type: "h3", text: "ConvoAI (our product)" },
     {
       type: "p",
-      text: "ConvoAI is the AI chat agent Serverlys makes, so weigh this entry accordingly. It runs in the messenger on your website, answers from the content you give it, adds visitors to a built-in CRM and hands the conversation to a person instantly when needed. **ConvoAI Essentials is $0 and included with every Serverlys hosting plan** (1 AI agent, 65 AI replies every 2 weeks, hallucination prevention, quick answers and human handoff). **ConvoAI Pro is $49 a month or $468 a year** and adds unlimited AI replies, the same agent on WhatsApp and email, a knowledge base that answers from your documents, appointment booking, automation workflows and an API. Limitation: the Essentials reply allowance suits a small site; busier sites need Pro. Details are on our [AI agents](/ai-agents) page.",
+      text: "ConvoAI is the AI chat agent Serverlys makes, so weigh this entry accordingly. It runs in the messenger on your website, answers from the content you give it, adds visitors to a built-in CRM and hands the conversation to a person instantly when needed. **ConvoAI Essentials is $0 and included with every Serverlys hosting plan** (1 AI agent, 65 AI replies every 2 weeks, hallucination prevention, quick answers and human handoff). **ConvoAI Pro is $49 a month or $468 a year** and adds unlimited AI replies, the same agent on WhatsApp and email, a knowledge base that answers from your documents, appointment booking, automation workflows and an API. Limitation: the Essentials reply allowance suits a small site; busier sites need Pro. Details are on our [AI chatbot](/ai-chatbot) page.",
     },
     {
       type: "image",
@@ -177,7 +177,7 @@ export const article: Article = {
     { type: "h2", id: "coding-and-websites", text: "Coding and websites" },
     {
       type: "p",
-      text: "AI coding tools let a non-developer build a simple tool or page and let a developer work faster. They are impressive, but what they produce still has to be hosted, secured and maintained.",
+      text: "AI coding tools let a non-developer build a simple tool or page and let a developer work faster. They are impressive, but what they produce still has to be hosted, secured and maintained. When a job needs more than a prompt, such as a WordPress plugin or a CRM integration, our [custom development](/custom-development) team quotes it in writing first.",
     },
     { type: "h3", text: "GitHub Copilot" },
     {

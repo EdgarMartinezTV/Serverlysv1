@@ -39,7 +39,7 @@ export const article: Article = {
     { type: "h3", text: "Using a Third-Party DNS Provider" },
     { type: "p", text: "Services like Cloudflare, AWS Route 53, and Google Cloud DNS offer premium DNS hosting with features like DDoS protection, faster global resolution, and advanced traffic routing. Using these services requires pointing your nameservers to their infrastructure." },
     { type: "h3", text: "Consolidating Domain Management" },
-    { type: "p", text: "If you have domains at multiple registrars, you might want all your DNS managed in one place. Changing nameservers lets you centralize DNS management without transferring the domain registration itself." },
+    { type: "p", text: "If you have domains at multiple registrars, you might want all your DNS managed in one place. Changing nameservers lets you centralize DNS management without transferring the domain registration itself. If you want the registrations in one place too, that is a [domain transfer](/transfer-domain), a separate step that leaves your nameservers as they are." },
     {
       type: "callout",
       title: "Serverlys Tip",
@@ -50,7 +50,7 @@ export const article: Article = {
     { type: "h3", text: "Step 1: Get the New Nameserver Addresses" },
     { type: "p", text: "Your new hosting provider or DNS service will provide the nameserver addresses you need. These are usually found in your welcome email, account dashboard, or setup documentation. You'll typically receive 2-4 nameserver addresses." },
     { type: "h3", text: "Step 2: Log Into Your Domain Registrar" },
-    { type: "p", text: "Nameserver changes are made at the domain registrar — the company where you registered (or transferred) your domain name. This might be a different company from your hosting provider." },
+    { type: "p", text: "Nameserver changes are made at the domain registrar — the company where you registered (or transferred) your domain name. This might be a different company from your hosting provider. If you have not got a domain yet, you choose its nameservers after you [register a domain name](/domain-name)." },
     { type: "h3", text: "Step 3: Find the Nameserver Settings" },
     { type: "p", text: "Navigate to your domain's settings. Look for options labeled \"Nameservers,\" \"DNS Management,\" \"Custom Nameservers,\" or \"Name Server Settings.\" The exact location varies by registrar." },
     { type: "h3", text: "Step 4: Replace the Existing Nameservers" },

@@ -7,7 +7,7 @@ import { PLAN_CARD_ITEM, PlanCard } from "@/components/ref/plan-card";
 import { TermProvider } from "@/components/ref/term";
 import { t as tx } from "@/i18n/t";
 import { lh } from "@/i18n/href";
-import { AI_TOOLS, BANNER, HERO, HOW, PRICING_HEAD, SAVINGS, STEPS, WHY } from "../_content";
+import { AI_TOOLS, BANNER, GUIDE, HERO, HOW, PRICING_HEAD, SAVINGS, STEPS, WHY, type GuideBlock } from "../_content";
 import { SavingsTable, WhyAccordion } from "./interactive";
 import { MockPhoto } from "@/components/ui/mock-photo";
 
@@ -323,6 +323,96 @@ export function How() {
               <span className="rounded-md bg-primary px-3 py-1.5 text-[12px] font-semibold text-white">{tx("Submit request")} →</span>
             </div>
           </div>
+        </div>
+      </Grid>
+    </section>
+  );
+}
+
+/* ── "What our website migration service covers" ───────────────────────
+ * The long-form answer to the service queries (2026-12-24 SEO pass). Same
+ * vocabulary as the bands around it: the centred 48/56 heading, and the
+ * rounded canvas-secondary cards of "All it takes is two steps", with card
+ * titles at 20/28 and body at 16/24. Lists use the hero's blue tick. */
+function GuideRuns({ runs }: { runs: Extract<GuideBlock, { type: "p" }>["runs"] }) {
+  return (
+    <>
+      {runs.map((r, i) =>
+        "href" in r ? (
+          /^https?:/.test(r.href) ? (
+            <a key={i} href={r.href} className="font-medium text-primary underline decoration-from-font">
+              {tx(r.text)}
+            </a>
+          ) : (
+            <Link key={i} href={lh(r.href)} className="font-medium text-primary underline decoration-from-font">
+              {tx(r.text)}
+            </Link>
+          )
+        ) : (
+          <span key={i}>{tx(r.text)}</span>
+        ),
+      )}
+    </>
+  );
+}
+
+function GuideBody({ blocks }: { blocks: GuideBlock[] }) {
+  return (
+    <div className="mt-3 flex flex-col gap-3 text-[16px] leading-6 text-fg-secondary">
+      {blocks.map((b, i) => {
+        if (b.type === "p")
+          return (
+            <p key={i}>
+              <GuideRuns runs={b.runs} />
+            </p>
+          );
+        if (b.type === "ol")
+          return (
+            <ol key={i} className="flex flex-col gap-2.5">
+              {b.items.map((item, n) => (
+                <li key={item} className="flex items-start gap-3">
+                  <span className="grid size-6 shrink-0 place-items-center rounded-full bg-brand-50 text-[13px] font-semibold text-primary ring-1 ring-brand-100">
+                    {n + 1}
+                  </span>
+                  <span>{tx(item)}</span>
+                </li>
+              ))}
+            </ol>
+          );
+        return (
+          <ul key={i} className="flex flex-col gap-2.5">
+            {b.items.map((item) => (
+              <li key={item} className="flex items-start gap-2.5">
+                <Check className="mt-0.5 size-5 shrink-0 text-primary" />
+                <span>{tx(item)}</span>
+              </li>
+            ))}
+          </ul>
+        );
+      })}
+    </div>
+  );
+}
+
+export function Guide() {
+  return (
+    <section aria-labelledby="wm-guide-heading" className="bg-canvas py-14 md:py-16 xl:py-20">
+      <Grid>
+        <div className="mx-auto flex max-w-[880px] flex-col items-center text-center">
+          <h2 id="wm-guide-heading" className={cn(H2, "text-fg")}>
+            {tx(GUIDE.title)}
+          </h2>
+          <p className="mt-4 text-[16px] leading-6 text-fg-secondary">{tx(GUIDE.lede)}</p>
+        </div>
+        <div className="mt-10 grid items-start gap-4 xl:mt-12 xl:grid-cols-2 xl:gap-6">
+          {GUIDE.sections.map((sec) => (
+            <section key={sec.id} aria-labelledby={`wm-guide-${sec.id}`} className="rounded-2xl bg-canvas-secondary p-6">
+              <h3 id={`wm-guide-${sec.id}`} className="text-[20px] leading-7 text-fg">
+                {tx(sec.title)}
+              </h3>
+              <GuideBody blocks={sec.blocks} />
+            </section>
+          ))}
         </div>
       </Grid>
     </section>

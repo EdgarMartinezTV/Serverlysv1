@@ -112,7 +112,7 @@ export const article: Article = {
         "**Verify by running a WHOIS lookup** after a few minutes",
       ],
     },
-    { type: "p", text: "If your registrar charges for this service, consider whether the cost is justified or if it's worth switching to a registrar that includes it for free." },
+    { type: "p", text: "If your registrar charges for this service, consider whether the cost is justified or if it's worth switching to a registrar that includes it for free. A [domain transfer to Serverlys](/transfer-domain) keeps your remaining registration time and comes with free WHOIS privacy." },
     { type: "h2", id: "frequently-asked-questions", text: "Frequently Asked Questions" },
     { type: "h3", text: "Does WHOIS privacy affect email delivery?" },
     { type: "p", text: "No. WHOIS privacy only changes the public-facing contact information in the WHOIS database. It has no impact on your email delivery, MX records, or [DNS configuration](/blog/dns-records-explained)." },

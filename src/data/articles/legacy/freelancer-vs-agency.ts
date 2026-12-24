@@ -83,7 +83,7 @@ export const article: Article = {
     {
       type: "ul",
       items: [
-        "**Your project is complex.** Custom web applications, enterprise ecommerce, or sites requiring multiple integrated systems (CRM, ERP, marketing automation) need a team with diverse skills.",
+        "**Your project is complex.** Custom web applications, enterprise ecommerce, or sites requiring multiple integrated systems (CRM, ERP, marketing automation) need a team with diverse skills. If you only need one feature or integration added to an existing site, hourly [custom web development](/website-development) can be a lighter option than a full project.",
         "**You need ongoing support.** Agencies offer retainer arrangements for ongoing maintenance, updates, and improvements. Freelancers may or may not be available months after launch.",
         "**Your brand requires strategy, not just execution.** If you need help defining your brand positioning, messaging, content strategy, and user experience — not just coding a design — an agency provides strategic thinking that most freelancers do not.",
         "**You need reliability guarantees.** Agencies have teams, which means if one person is sick or leaves, your project continues. A freelancer is a single point of failure.",
@@ -133,7 +133,7 @@ export const article: Article = {
         "**Get a written contract.** It should cover scope, timeline, payment schedule, revision limits, ownership of deliverables, and what happens if either party wants to end the engagement.",
         "**Own your hosting and domain.** Register your [domain](/domain-name) yourself and set up your own [hosting account](/cloud-hosting). Give your developer access, but maintain ownership. Never let someone else control your domain registration.",
         "**Request source files.** You should own all design files (Figma, Photoshop), all code, and all content. If the relationship ends, you need these to continue with a different developer.",
-        "**Plan for post-launch.** Discuss ongoing maintenance, updates, and support before the project starts. Who will handle WordPress updates? Plugin updates? Security monitoring? Content changes?",
+        "**Plan for post-launch.** Discuss ongoing maintenance, updates, and support before the project starts. Who will handle WordPress updates? Plugin updates? Security monitoring? Content changes? If nobody on either side wants that job, a [website maintenance plan](/site-management) covers updates, backups and security monitoring every month.",
       ],
     },
     { type: "h2", id: "frequently-asked-questions", text: "Frequently Asked Questions" },

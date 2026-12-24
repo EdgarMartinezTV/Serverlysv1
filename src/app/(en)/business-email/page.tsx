@@ -79,9 +79,11 @@ const DESCRIPTION = BF
   : `Professional email at your own domain from ${money(PLANS[0].price)}/mo. Webmail, IMAP and secure SMTP, so it works in your browser, on your phone and in Outlook or Apple Mail.`;
 
 export const metadata = pageMetadata({
+  /* 2026-12-24 SEO pass: ≤60 chars, keyword first; the sale wording still
+     follows blackFridayActive() at build time. */
   title: BF
-    ? `Business Email at Your Own Domain, Christmas Sale from ${money(FROM)}/mo | Serverlys`
-    : `Business Email at Your Own Domain, from ${money(PLANS[0].price)}/mo | Serverlys`,
+    ? `Business Email: Christmas Sale from ${money(FROM)}/mo | Serverlys`
+    : `Business Email at Your Own Domain from ${money(PLANS[0].price)}/mo | Serverlys`,
   description: DESCRIPTION,
   path: PATH,
 });

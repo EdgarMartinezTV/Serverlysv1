@@ -809,7 +809,7 @@ export const originalArticles: readonly Article[] = [
       },
       {
         type: "p",
-        text: "If you would rather hand the whole server side over, [managed hosting](/managed-hosting) adds patching, hardening and monitoring by our team, with restores done for you. Your content and your plugin choices stay yours; keeping the platform underneath them healthy becomes ours.",
+        text: "If you would rather hand the whole server side over, [managed hosting](/managed-hosting) adds patching, hardening and monitoring by our team, with restores done for you. Your content and your plugin choices stay yours; keeping the platform underneath them healthy becomes ours. And if you'd rather not run this routine on the WordPress side either, our [website maintenance plans](/site-management) cover updates, daily backups, uptime monitoring, malware scans and a monthly report for you.",
       },
       {
         type: "p",
@@ -1241,11 +1241,11 @@ export const originalArticles: readonly Article[] = [
       { type: "h2", id: "where", text: "Putting it to work" },
       {
         type: "p",
-        text: "[ConvoAI](https://convoai.cloud/) is built around exactly this process. You describe your business when you create the agent, and on the Pro plan you can upload your own documents (price lists, policies, FAQs) for it to answer from. When it does not know something, it brings in your team instead of guessing, and every conversation lands in one inbox where you can see what customers really ask. You can start on the free plan with no credit card.",
+        text: "[ConvoAI, our AI chatbot for websites](/ai-chatbot), is built around exactly this process. You describe your business when you create the agent, and on the Pro plan you can upload your own documents (price lists, policies, FAQs) for it to answer from. When it does not know something, it brings in your team instead of guessing, and every conversation lands in one inbox where you can see what customers really ask. You can start on the free plan with no credit card.",
       },
       {
         type: "p",
-        text: "If you would rather have it set up for you, including a phone agent as well as chat, our [AI agents service](/ai-agents) can set it up for you, on chat and on the phone. And for a broader view of where AI fits a small business, see [what an AI agent can genuinely do](/blog/what-ai-agents-can-do-for-a-small-business).",
+        text: "If you would rather have it set up for you, including a phone agent as well as chat, our [AI agents service](/ai-agents) can set it up for you, on chat and on the phone. And for a broader view of where AI fits a small business, see [what an AI agent can genuinely do](/blog/what-ai-agents-can-do-for-a-small-business). If more of your customers phone than type, our [AI voice agent](/ai-voice-agent) answers calls from the same kind of written answers.",
       },
     ],
   },
@@ -1364,7 +1364,7 @@ export const originalArticles: readonly Article[] = [
       },
       {
         type: "p",
-        text: "The website comes first, because that is where people look for you. The same agent also answers **WhatsApp and email** (with Instagram, Messenger and SMS in private beta), and every conversation from every channel lands in **one shared inbox** where you and your team can read it, reply to it or take it over.",
+        text: "The website comes first, because that is where people look for you. The same agent also answers **WhatsApp and email** (with Instagram, Messenger and SMS in private beta), and every conversation from every channel lands in **one shared inbox** where you and your team can read it, reply to it or take it over. If WhatsApp is where most of your customers write, see [WhatsApp automation](/whatsapp-automation).",
       },
       {
         type: "quote",
@@ -1445,7 +1445,7 @@ export const originalArticles: readonly Article[] = [
       },
       {
         type: "p",
-        text: "The Free plan is enough to find out whether visitors use it, and they usually ask more than you expect. If the free replies run out, the AI pauses until they reset two weeks later, while new messages keep arriving in your inbox for you to answer and you get a notification, so no lead is lost. Prices and plan details are as published on [ConvoAI's pricing page](https://convoai.cloud/pricing) on the day this was written.",
+        text: "The Free plan is enough to find out whether visitors use it, and they usually ask more than you expect. If the free replies run out, the AI pauses until they reset two weeks later, while new messages keep arriving in your inbox for you to answer and you get a notification, so no lead is lost. Prices and plan details are as published on [ConvoAI's pricing page](https://convoai.cloud/pricing) on the day this was written. Our [AI chatbot](/ai-chatbot) page keeps the current plans, including the ConvoAI Essentials plan that comes with every Serverlys hosting plan.",
       },
       { type: "h2", id: "small-claim", text: "A small promise you can check" },
       {
@@ -1507,7 +1507,7 @@ export const originalArticles: readonly Article[] = [
         items: [
           "SSL certificates, and whether the free one covers subdomains",
           "Daily backups — and separately, whether restoring one costs money",
-          "Migration of your existing site",
+          "Migration of your existing site, and whether the host's [website migration service](/migrations) is free or billed per site",
           "WHOIS privacy on domains, which is free at some registrars and a line item at others",
           "Email mailboxes, and how many",
           "Staging environments, if you will ever need to test a change safely",
@@ -1583,7 +1583,7 @@ export const originalArticles: readonly Article[] = [
           "Put the old site into a read-only state if it accepts orders or comments, so nothing is written to a database you are about to replace",
           "Sync the database one final time",
           "Change the A record — or the nameservers, if you are moving DNS as well",
-          "Issue the SSL certificate on the new host once the record resolves there",
+          "Issue the SSL certificate on the new host once the record resolves there (hosts with [free SSL](/free-ssl) do this automatically)",
           "Test the live domain from a device that has never visited the new server: a phone on mobile data works",
           "Raise the TTL back to something sensible once you are happy",
         ],
@@ -1792,7 +1792,7 @@ export const originalArticles: readonly Article[] = [
       },
       {
         type: "p",
-        text: "Scoped this way, the measurable result is not 'AI transformation'. It is that calls outside business hours turn into leads on Monday morning instead of into nothing. That is a small claim, and it is one you can check.",
+        text: "Scoped this way, the measurable result is not 'AI transformation'. It is that calls outside business hours turn into leads on Monday morning instead of into nothing. That is a small claim, and it is one you can check. Serverlys runs both kinds: an [AI voice agent](/ai-voice-agent) for the phone and an [AI chatbot for your website](/ai-chatbot).",
       },
     ],
   },

@@ -25,7 +25,7 @@ export const article: Article = {
     {
       type: "callout",
       title: "Serverlys Tip",
-      text: "When you sign up for Serverlys hosting, our migration team handles steps 1–5 for you. We manage the entire process including DNS configuration, with zero downtime guaranteed. [Learn about our free migration service](/migrations).",
+      text: "When you sign up for Serverlys hosting, our migration team handles steps 1–5 for you. We manage the entire process, test the copy before the switch, and time the DNS change so visitors don't see downtime. [Learn about our free migration service](/migrations).",
     },
     { type: "h2", id: "step-1-set-up-your-new-hosting-account", text: "Step 1: Set Up Your New Hosting Account" },
     { type: "p", text: "Sign up with your new hosting provider and set up your account. Do not cancel your old hosting yet — both accounts need to run simultaneously during the transition." },
@@ -182,7 +182,7 @@ export const article: Article = {
       items: [
         "**Canceling old hosting before DNS propagates.** This is the number one cause of migration downtime. Keep both servers running for at least a week after the DNS switch.",
         "**Forgetting to update database credentials.** After importing your database to the new server, update the connection string in your site's configuration file.",
-        "**Ignoring SSL setup.** Install and verify your SSL certificate on the new server before switching DNS. A missing SSL certificate causes browser security warnings.",
+        "**Ignoring SSL setup.** Install and verify your SSL certificate on the new server before switching DNS. A missing SSL certificate causes browser security warnings. If your new host includes a [free SSL certificate](/free-ssl), confirm it has been issued for your domain once DNS points there.",
         "**Not testing forms and transactions.** Pages may look correct but forms, checkout processes, and dynamic features can fail due to different server configurations.",
         "**Forgetting about hardcoded URLs.** Check your database and configuration files for hardcoded URLs that reference the old server's IP or temporary domain.",
       ],

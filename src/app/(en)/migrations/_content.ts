@@ -28,11 +28,15 @@ import { billing } from "@/data/company";
  */
 
 export const HERO = {
-  /** While Black Friday runs: "Up to 37% off" + this line. */
-  bfTitle: "Website migration",
+  /**
+   * While Black Friday runs: "Up to 37% off" + this line.
+   * 2026-12-24 SEO: the h1 names the head term ("website migration service",
+   * 851 impressions at #69; "website migration services" 674 at #77).
+   */
+  bfTitle: "Website migration service",
   /** After the sale. */
   accent: "Free",
-  title: "website migration for every site you bring",
+  title: "website migration service for every site you bring",
   bullets: [
     "Migrate as many websites as your plan holds, for free",
     "Our team moves it for you, with no downtime",
@@ -167,6 +171,212 @@ export const BANNER = {
   linkHref: "/refund-policy",
   bodyTail: "(exclusions may apply).",
   cta: "Get started",
+};
+
+/**
+ * "What our website migration service covers" — the long-form band under
+ * "See how site migration works" (2026-12-24 SEO pass). Search Console showed
+ * /migrations at #61–#77 for "website migration service(s)", "site migration
+ * service", "web migration services", "free website migration", "hosting
+ * migration service" and "hosting for wordpress with free migration" with
+ * ~1,300 words on the page. Every statement here restates something the site
+ * already promises elsewhere: the FAQs below, data/faqs.ts (files, database
+ * and email onto a staging URL; plan site limits; stores get a test order),
+ * the /free-ssl copy (issued and renewed automatically once the domain points
+ * at us) and data/company.ts (the request is a support ticket). Nothing new
+ * is claimed — no SLA, no "24/7", no guaranteed turnaround.
+ */
+export type GuideBlock =
+  | { type: "p"; runs: ({ text: string } | { text: string; href: string })[] }
+  | { type: "ul"; items: string[] }
+  | { type: "ol"; items: string[] };
+
+export const GUIDE: {
+  title: string;
+  lede: string;
+  sections: { id: string; title: string; blocks: GuideBlock[] }[];
+} = {
+  title: "What our website migration service covers",
+  lede: "A website migration service moves a site from one host to another: its files, its database and its email, then points your domain at the new copy once it has been tested. Ours is free with Serverlys hosting and done by our team, so there is no plugin to run and nothing to copy yourself.",
+  sections: [
+    {
+      id: "what-we-migrate",
+      title: "What we migrate",
+      blocks: [
+        {
+          type: "ul",
+          items: [
+            "Website files: your theme, plugins, uploads, images and code.",
+            "Databases: the pages, posts, products, orders, customers and users your site stores.",
+            "Email accounts that live on your current web hosting, moved together with the site.",
+            "DNS: we tell you exactly which records to change and when, or make the change for you with your login.",
+            "SSL: a free certificate is issued for your domain on the new server as soon as the domain points at it, and renewed automatically after that.",
+          ],
+        },
+        {
+          type: "p",
+          runs: [
+            { text: "Everything is copied to a staging URL first, so you can check the new copy privately before any visitor sees it. Moving your domain registration is a separate job; if you want that too, see " },
+            { text: "domain transfer", href: "/transfer-domain" },
+            { text: "." },
+          ],
+        },
+      ],
+    },
+    {
+      id: "process",
+      title: "The process, step by step",
+      blocks: [
+        {
+          type: "ol",
+          items: [
+            "Choose a hosting plan that holds all the sites you are bringing, and complete checkout.",
+            "Open a migration request from your client area with the site's address and a login for your current host or WordPress admin.",
+            "Our team replies to confirm, then copies the files, database and email to a staging URL on Serverlys.",
+            "You check the staging copy. For a store, place a test order before anything points at us.",
+            "We agree a quiet time for the switch with you and lower your DNS TTL beforehand.",
+            "Right before the switch we sync anything that changed since the first copy, such as new orders or form entries, then change DNS.",
+            "We tell you when the move is finished. Only then cancel your old hosting.",
+          ],
+        },
+      ],
+    },
+    {
+      id: "timeline",
+      title: "How long a migration takes",
+      blocks: [
+        {
+          type: "p",
+          runs: [
+            {
+              text: "A simple WordPress migration is typically done in under two hours. A control-panel migration of another open-source CMS, such as Laravel or PrestaShop, usually takes longer, sometimes more than 20 hours. Because the DNS TTL is lowered before the switch, the change itself spreads in minutes rather than the day or two it can take otherwise.",
+            },
+          ],
+        },
+        {
+          type: "p",
+          runs: [
+            { text: "Your site keeps running on your current host for the whole time, so the length of the copy never means downtime. For the order of operations behind that, read " },
+            { text: "how to move a website without downtime", href: "/blog/move-a-website-without-downtime" },
+            { text: "." },
+          ],
+        },
+      ],
+    },
+    {
+      id: "what-you-need",
+      title: "What you need to provide",
+      blocks: [
+        {
+          type: "ul",
+          items: [
+            "The website's address (URL).",
+            "Either its WordPress admin login or the control-panel login at your current host.",
+            "Any backup files you already have. They are optional, but they help.",
+            "What the site runs on, if it is not WordPress.",
+            "A login for wherever your domain's DNS is managed, if you want us to make the switch. Otherwise we send you the exact records to change.",
+          ],
+        },
+      ],
+    },
+    {
+      id: "platforms",
+      title: "WordPress, other platforms and cPanel-to-cPanel moves",
+      blocks: [
+        {
+          type: "p",
+          runs: [
+            { text: "WordPress and WooCommerce sites are the most common move. Our " },
+            { text: "WordPress hosting", href: "/wordpress-hosting" },
+            { text: " and " },
+            { text: "WooCommerce hosting", href: "/ecommerce-hosting" },
+            {
+              text: " plans include the same free migrator, and a store goes to staging first so checkout can be tested before cutover.",
+            },
+          ],
+        },
+        {
+          type: "p",
+          runs: [
+            {
+              text: "Sites on other open-source software, from Laravel apps to PrestaShop stores, move through the control panel. They take longer, but we can still migrate them. If your current host runs cPanel, its control-panel login is all we need, and your new account uses cPanel too, so you manage the site in a panel you already know.",
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: "email",
+      title: "Email migration",
+      blocks: [
+        {
+          type: "p",
+          runs: [
+            {
+              text: "If your mailboxes are on your current web hosting, tell us in the request and we move them along with the site. If your email runs on a separate service, it can stay where it is: the only thing that matters is that your domain's mail (MX) records are kept exactly as they are when DNS changes. Want professional email at your domain on Serverlys instead? See ",
+            },
+            { text: "business email", href: "/business-email" },
+            { text: "." },
+          ],
+        },
+      ],
+    },
+    {
+      id: "dns",
+      title: "A zero-downtime DNS switch",
+      blocks: [
+        {
+          type: "p",
+          runs: [
+            {
+              text: "Repointing your domain before the new copy is ready is what causes avoidable downtime, so we never do it early. The switch happens only after the new site is built and tested, at a time agreed with you, with the TTL lowered in advance. A final sync carries over anything placed during the move, and while the change spreads both servers hold your full site, so every visitor lands on a working page whichever server answers.",
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: "limits",
+      title: "What cannot be migrated, and the limits",
+      blocks: [
+        {
+          type: "ul",
+          items: [
+            "Sites built on closed website builders such as Wix, Squarespace and Shopify cannot be migrated, because those platforms do not let the files out. They are rebuilt instead.",
+            "You can move as many websites as your plan holds: one on Starter, up to seven on Plus, and unlimited on Turbo and Business.",
+            "Each website needs its own migration request. Moving a whole portfolio? Tell us how many and we schedule them for you.",
+            "Cancelling your old hosting before we confirm the move is finished is the one thing that can lose data.",
+          ],
+        },
+        {
+          type: "p",
+          runs: [
+            { text: "For a builder site, our " },
+            { text: "website design service", href: "/website-design" },
+            { text: " can rebuild it and copy the content across." },
+          ],
+        },
+      ],
+    },
+    {
+      id: "checklist",
+      title: "Pre-migration checklist",
+      blocks: [
+        {
+          type: "ul",
+          items: [
+            "Count your sites and pick a plan that holds them all, so nothing waits for an upgrade.",
+            "Find your logins: WordPress admin or your current host's control panel, plus wherever your domain's DNS lives.",
+            "Download a recent backup if your host offers one, and attach it to the request.",
+            "Note where your email lives: on your web hosting, or on a separate service.",
+            "Tell us any dates to avoid for the switch, such as a launch or a big sale.",
+            "Check your old hosting's renewal date, and keep it paid until we confirm the move is complete.",
+            "After the switch, check your pages, forms, checkout and email on the live domain.",
+          ],
+        },
+      ],
+    },
+  ],
 };
 
 /** Where the form in step 2 actually lives. */
@@ -331,6 +541,75 @@ export const FAQS: FaqItem[] = [
         runs: [
           {
             text: "Yes, the whole time. Your site keeps serving from its current host while we copy and test the new one. At the switch we sync anything that changed during the move, such as new orders, and while the DNS change spreads both servers have your full site, so every visitor lands on a working page. That is why you must keep your old hosting until we tell you the move is finished.",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    q: "Is website migration really free?",
+    a: [
+      {
+        type: "p",
+        runs: [
+          {
+            text: "Yes. Migration is included with Serverlys hosting at no extra cost, for as many websites as your plan holds. You pay only for the hosting plan, which comes with a 30-day money-back guarantee.",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    q: "Which hosting for WordPress comes with free migration?",
+    a: [
+      {
+        type: "p",
+        runs: [
+          { text: "Every Serverlys plan does, including our " },
+          { text: "managed WordPress hosting", href: "/wordpress-hosting" },
+          {
+            text: ". Our team moves the files, database and email to a staging URL, you check it, and DNS only changes when you say so.",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    q: "Can you migrate a site from one cPanel host to another?",
+    a: [
+      {
+        type: "p",
+        runs: [
+          {
+            text: "Yes. Send us the control-panel login for your current host with the request. Your Serverlys account runs cPanel as well, so after the move you manage the site the same way.",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    q: "Will my SSL certificate move with the site?",
+    a: [
+      {
+        type: "p",
+        runs: [
+          { text: "It does not need to. Every plan includes " },
+          { text: "free SSL", href: "/free-ssl" },
+          {
+            text: ", issued automatically for your domains once they point at your hosting and renewed before it expires, so the site is on HTTPS from the switch onwards.",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    q: "Do I need to transfer my domain to migrate my website?",
+    a: [
+      {
+        type: "p",
+        runs: [
+          {
+            text: "No. Your domain can stay where it is registered: the switch only changes its DNS records, and we tell you which ones or change them with your login. You can transfer the domain later as a separate step if you want everything in one place.",
           },
         ],
       },

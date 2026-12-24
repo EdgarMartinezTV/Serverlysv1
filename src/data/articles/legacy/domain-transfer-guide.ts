@@ -18,7 +18,7 @@ export const article: Article = {
         "**Nameserver change:** Changes where your DNS records are hosted without moving the domain registration. If you just want to use a different hosting provider or DNS service, you may only need to [update your nameservers](/blog/nameservers-explained) — no transfer required.",
       ],
     },
-    { type: "p", text: "If you're switching hosting providers but happy with your current registrar, a nameserver change is simpler and faster. If you want to move the domain itself to a new registrar, read on." },
+    { type: "p", text: "If you're switching hosting providers but happy with your current registrar, a nameserver change is simpler and faster. If you want to move the domain itself to a new registrar, read on. And if you need a brand-new name rather than moving one you already own, start with a [domain name search](/domain-name) instead." },
     { type: "h2", id: "pre-transfer-checklist", text: "Pre-Transfer Checklist" },
     { type: "p", text: "Before initiating a transfer, complete these essential preparation steps:" },
     { type: "h3", text: "1. Verify Your Domain Is Eligible" },
@@ -73,7 +73,7 @@ export const article: Article = {
     },
     { type: "h3", text: "Step 4: Approve the Transfer" },
     { type: "p", text: "After initiating the transfer, the process requires approval from the domain owner. You'll receive an email at the registrant email address on file asking you to confirm the transfer. Click the approval link to proceed." },
-    { type: "p", text: "If you don't approve within 5 days, many transfers will still proceed automatically. However, actively approving speeds up the process significantly — from up to 7 days down to as little as a few hours." },
+    { type: "p", text: "If you don't approve within 5 days, many transfers will still proceed automatically. Approving it yourself as soon as the request arrives is usually the fastest way to finish." },
     { type: "h3", text: "Step 5: Wait for Completion" },
     { type: "p", text: "The standard transfer timeline looks like this:" },
     {
@@ -105,7 +105,7 @@ export const article: Article = {
     {
       type: "callout",
       title: "Serverlys Tip",
-      text: "When you [transfer a domain to Serverlys](/transfer-domain), we automatically import your existing DNS records when possible, reducing the risk of email disruption. Our support team can also help verify your email configuration after the transfer completes.",
+      text: "When you [transfer a domain to Serverlys](/transfer-domain), copy your DNS records (especially MX records for email) before you switch nameservers, so email keeps working. Our support team can also help verify your email configuration after the transfer completes.",
     },
     { type: "h2", id: "preserving-seo-during-a-domain-transfer", text: "Preserving SEO During a Domain Transfer" },
     { type: "p", text: "A registrar-to-registrar transfer of the same domain name should not affect your SEO rankings at all, because your domain name, URLs, and content remain unchanged. Google doesn't know or care which registrar manages your domain registration." },
@@ -138,7 +138,7 @@ export const article: Article = {
     { type: "h3", text: "Website Down After Transfer" },
     { type: "p", text: "If your website goes down after the transfer completes, the most likely cause is DNS records not being replicated at the new registrar. Log into the new registrar's DNS panel and verify all records match your pre-transfer documentation. Pay special attention to A records and CNAME records." },
     { type: "h3", text: "Domain Stuck in \"Pending Transfer\"" },
-    { type: "p", text: "Transfers can take up to 7 days, but if a transfer has been pending for more than 5 days, contact both the gaining and losing registrars. The losing registrar may need to explicitly release the domain, or there may be a technical issue delaying the process." },
+    { type: "p", text: "Most transfers finish within about a week. If one has been pending for more than 5 days, contact both the gaining and losing registrars. The losing registrar may need to explicitly release the domain, or there may be a technical issue delaying the process." },
     { type: "quote", text: "The most common transfer mistakes aren't technical — they're preparation mistakes. Documenting your DNS records, lowering TTL in advance, and having a clear plan for email continuity eliminates 90% of transfer problems." },
     { type: "h2", id: "after-the-transfer-verification-steps", text: "After the Transfer: Verification Steps" },
     {
@@ -163,6 +163,6 @@ export const article: Article = {
     { type: "h3", text: "Can I transfer a domain that's about to expire?" },
     { type: "p", text: "It's risky. Most registrars won't accept transfers for domains expiring within 15 days. Renew the domain at the current registrar first, then initiate the transfer. The renewal time will carry over." },
     { type: "h3", text: "How much does a domain transfer cost?" },
-    { type: "p", text: "Transfer fees typically match the cost of one year of registration ($10-15 for .com domains). This fee includes a one-year extension of your registration. Some registrars like Serverlys offer free or discounted transfers for certain TLDs." },
+    { type: "p", text: "Transfer fees typically match the cost of one year of registration, and that fee includes a one-year extension of your registration. Check the [domain transfer](/transfer-domain) page for current Serverlys transfer prices." },
   ],
 };

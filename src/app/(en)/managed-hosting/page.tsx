@@ -35,10 +35,13 @@ const AFTER = BF ? `Christmas Sale first month, then ${REGULAR}/mo` : `renews at
 const TOP = CLOUD.at(-1);
 
 export const metadata = pageMetadata({
+  /* 2026-12-24 SEO pass: keyword first, ≤60 chars with the brand. The sale
+     wording still switches on blackFridayActive() at build time, so the
+     campaign mechanism (and its 2027-01-01 redeploy) is unchanged. */
   title: BF
-    ? `Managed Hosting Pricing & Services, Christmas Sale from ${FROM}/mo`
-    : `Managed Hosting Pricing & Services from ${FROM}/mo | Serverlys`,
-  description: `Managed web hosting for small business from ${FROM}/mo (${AFTER}): patching, security, daily backups, free restores and migration included.`,
+    ? `Managed Hosting Pricing: Christmas Sale ${FROM}/mo | Serverlys`
+    : `Managed Hosting Pricing & Plans from ${FROM}/mo | Serverlys`,
+  description: `Managed hosting for small business from ${FROM}/mo (${AFTER}): patching, security, daily backups, free restores and migration included.`,
   path: PATH,
 });
 
@@ -179,14 +182,14 @@ export default function ManagedHostingPage() {
         <BlackFridayProductHero
           id="managed-bf-hero"
           groupId="cloud"
-          headline="Managed web hosting for small business"
+          headline="Managed hosting for small business"
           bullets={["We patch, secure, monitor and back up the server", "Free restores when something goes wrong", "Free migration and a free AI website chat"]}
           ctaHref="#plans"
         />
       ) : (
       <ProductHero
         eyebrow="Managed hosting"
-        title="Managed web hosting for small business: we run the server"
+        title="Managed hosting for small business: we run the server"
         lede={`Managed hosting services mean we patch, secure, monitor and back up the server your website runs on, and restore it for free when something goes wrong. Managed hosting pricing starts at ${FROM}/mo (${AFTER}), with free migration and no add-ons to buy.`}
         breadcrumb={[
           { name: "Home", href: "/" },

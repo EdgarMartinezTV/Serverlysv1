@@ -82,7 +82,7 @@ export const batch20261112: readonly Article[] = [
       { type: "h3", text: "3. It is how you get found on Google" },
       {
         type: "p",
-        text: "Search engines rank web pages. A website with a page for each service you offer and each area you serve gives Google something to match against what people type, such as \"emergency plumber near me\" or \"birthday cake delivery\". It also strengthens your Google Business Profile, which links to it. Our [local SEO guide](/blog/local-seo-guide) shows how the two work together, and if your site exists but does not appear, see [why a website is not showing on Google](/blog/website-not-showing-on-google).",
+        text: "Search engines rank web pages. A website with a page for each service you offer and each area you serve gives Google something to match against what people type, such as \"emergency plumber near me\" or \"birthday cake delivery\". It also strengthens your Google Business Profile, which links to it. Our [local SEO guide](/blog/local-seo-guide) shows how the two work together, and if your site exists but does not appear, see [why a website is not showing on Google](/blog/website-not-showing-on-google). If you'd rather have someone handle the search side, our [SEO services](/seo) cover keyword research, local SEO and technical fixes.",
       },
       { type: "h3", text: "4. AI assistants read websites too" },
       {
@@ -420,9 +420,9 @@ export const batch20261112: readonly Article[] = [
       {
         type: "ul",
         items: [
-          "**Website chat**: answers visitors while they are deciding, which is when a fast reply matters most.",
+          "**Website chat**: an [AI chatbot on your website](/ai-chatbot) answers visitors while they are deciding, which is when a fast reply matters most.",
           "**Messaging and email**: drafts or sends replies to common questions on WhatsApp, email and social inboxes.",
-          "**Phone**: an [AI receptionist](/blog/ai-receptionist-for-small-business) can answer calls, take messages and book appointments.",
+          "**Phone**: an [AI receptionist](/blog/ai-receptionist-for-small-business) can answer calls, take messages and book appointments, which is what our [AI voice agent](/ai-voice-agent), CallFlow, does.",
         ],
       },
       { type: "h2", id: "leads", text: "2. Capturing and qualifying leads" },

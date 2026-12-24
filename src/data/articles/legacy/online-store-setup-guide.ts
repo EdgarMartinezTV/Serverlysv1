@@ -110,7 +110,7 @@ export const article: Article = {
       type: "ul",
       items: [
         "**Free SSL (HTTPS).** Required for taking payments and for browser trust. Our [SSL guide](/blog/ssl-certificate-explained) explains why.",
-        "**Daily backups** you can restore yourself, because orders and customer data change every day.",
+        "**Daily backups** you can restore yourself, because orders and customer data change every day. Check that [daily backups and free restores](/daily-backups) are part of the plan, not an add-on.",
         "**Fast storage and caching** so product pages and checkout load quickly on phones.",
         "**WordPress and WooCommerce pre-installed or one-click install**, with automatic updates.",
         "**Clear renewal pricing**, so the second year does not surprise you.",

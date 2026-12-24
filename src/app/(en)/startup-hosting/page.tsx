@@ -57,7 +57,8 @@ const FROM = LONG ? formatPrice(LONG.bf?.perMonth ?? LONG.perMonth) : "";
 const MONTHLY = STARTER ? quote(STARTER, "monthly") : null;
 
 export const metadata = pageMetadata({
-  title: BF ? `Cloud Hosting for Startups, Christmas Sale ${PCT} Off | Serverlys` : "Cloud Hosting for Startups, Managed and Simple | Serverlys",
+  /* 2026-12-24 SEO pass: sale variant was 61 chars; brand dropped while the sale runs. */
+  title: BF ? `Cloud Hosting for Startups: Christmas Sale ${PCT} Off` : "Cloud Hosting for Startups, Managed and Simple | Serverlys",
   description: BF
     ? `Managed cloud hosting for startups from ${FROM}/mo this Christmas, ${PCT} off your first payment. Renewal price shown, free migration.`
     : `Managed cloud hosting for startups from ${FROM}/mo: no DevOps hire, unmetered bandwidth, free migration and the renewal price shown before you pay.`,

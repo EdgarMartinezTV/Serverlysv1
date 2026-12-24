@@ -4,7 +4,7 @@ import { PageBreadcrumbs } from "@/components/ui/page-breadcrumbs";
 import { breadcrumbTrail } from "@/data/routes";
 import { canonical, faqGraph, pageMetadata, serviceGraph } from "@/lib/seo";
 import { FAQS, FAQ_HEAD } from "./_content";
-import { AiTools, Banner, Hero, How, Pricing, Savings, Steps, Why } from "./_components/sections";
+import { AiTools, Banner, Guide, Hero, How, Pricing, Savings, Steps, Why } from "./_components/sections";
 
 /**
  * /migrations — rebuilt 2026-11-24 on the hostinger.com/website-migration
@@ -16,6 +16,11 @@ import { AiTools, Banner, Hero, How, Pricing, Savings, Steps, Why } from "./_com
  * Migration is free with a cloud hosting plan, so the plan cards are the cloud
  * group from data/pricing.ts: the same prices, renewal lines and order links
  * as /cloud-hosting.
+ *
+ * 2026-12-24 SEO pass: h1 now "Website migration service", and a long-form
+ * <Guide /> band (what we migrate, process, timeline, what you need,
+ * platforms, email, DNS, limits, checklist) plus five more FAQs take the
+ * page from ~1,300 to ~2,300 words. Copy and its sourcing are in _content.ts.
  */
 
 const PATH = "/migrations";
@@ -65,6 +70,7 @@ export default function MigrationsPage() {
       <Pricing />
       <Steps />
       <How />
+      <Guide />
       <Why />
       <Savings />
       <AiTools />

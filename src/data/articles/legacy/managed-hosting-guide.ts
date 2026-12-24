@@ -7,14 +7,22 @@ import { groupById, monthlyLine } from "@/data/pricing";
  * "managed hosting pricing" (positions 19–48). The guide keeps the
  * explainer intent and hands the buying intent to /managed-hosting with
  * matching anchor text. Serverlys prices come from pricing.ts.
+ *
+ * 2026-12-24 SEO pass: still outranking /managed-hosting ("managed hosting"
+ * guide #37 vs page #69; "managed hosting pricing" #16 vs #32). Title and
+ * description made plainly informational ("What is…", no "cost/pricing"
+ * lead), and the /managed-hosting links cut to three buying-intent anchors:
+ * near the top ("managed hosting plans"), the cost section ("managed hosting
+ * pricing") and the close. The two promo callouts no longer link it.
  */
 const STARTER = groupById("cloud")?.plans[0];
 const OUR_PRICE = STARTER ? monthlyLine(STARTER) : "";
 
 export const article: Article = {
   slug: "managed-hosting-guide",
-  title: "What Is Managed Hosting? Cost, Benefits and Who Needs It",
-  description: "Managed hosting explained: what it includes, what managed hosting costs, how it differs from unmanaged, and whether your website actually needs it.",
+  title: "What Is Managed Hosting? A Plain Guide to What It Includes and Costs",
+  seoTitle: "What Is Managed Hosting? A Plain-English Guide",
+  description: "What managed hosting means, what the provider does for you, how it differs from unmanaged hosting, typical costs, and how to tell if your site needs it.",
   category: "Hosting",
   published: "2026-07-18",
   updated: "2026-12-04",
@@ -32,7 +40,7 @@ export const article: Article = {
         ["Who needs it?", "Any business without its own technical staff, and any site where downtime or a hack costs money."],
       ],
     },
-    { type: "p", text: "Want to compare real plans rather than ranges? See our [managed hosting pricing and services](/managed-hosting) — every plan shows what it renews at next to today's price." },
+    { type: "p", text: "This page explains the idea. If you already know you want it and would rather compare real plans than ranges, see our [managed hosting plans](/managed-hosting) — every plan shows what it renews at next to today's price." },
     { type: "h2", id: "managed-hosting-defined", text: "Managed Hosting Defined" },
     { type: "p", text: "Managed hosting is a service model where the hosting provider takes responsibility for the technical operations of your server. Instead of just renting you space on a machine, they actively maintain, monitor, and optimize the environment your website runs on." },
     { type: "p", text: "At minimum, managed hosting includes:" },
@@ -76,7 +84,7 @@ export const article: Article = {
     {
       type: "callout",
       title: "Serverlys Tip",
-      text: `Our [managed cloud hosting](/managed-hosting) includes daily backups, security patching, monitoring, free restores and free migration — from ${OUR_PRICE}. You get the benefits of cloud infrastructure with zero server management required.`,
+      text: `Our managed cloud hosting includes daily backups, security patching, monitoring, free restores and [free website migration](/migrations) — from ${OUR_PRICE}. You get the benefits of cloud infrastructure with zero server management required.`,
     },
     { type: "h3", text: "Managed VPS Hosting" },
     { type: "p", text: "A Virtual Private Server with dedicated resources, managed by the hosting provider. You get root-level performance without needing root-level knowledge. The provider handles OS configuration, security, updates, and monitoring while you get dedicated CPU, RAM, and storage." },
@@ -148,7 +156,7 @@ export const article: Article = {
     {
       type: "ul",
       items: [
-        "**Daily backups with free restores** — not a paid add-on, and not only weekly.",
+        "**Daily backups with free restores** — not a paid add-on, and not only weekly. Here is what good [daily website backups](/daily-backups) look like.",
         "**Security patching and malware cleanup** done by the host, not left to you.",
         "**Free migration** of your existing site, done by the host's team.",
         "**Free SSL and a CDN** so the site is secure and fast everywhere.",
@@ -180,7 +188,7 @@ export const article: Article = {
     {
       type: "callout",
       title: "Serverlys Tip",
-      text: `Not sure if managed hosting is right for you? Start with our [small business managed hosting](/managed-hosting) plans from ${OUR_PRICE}. If you decide you want more control, you can adjust your management level anytime. There is no lock-in.`,
+      text: `Not sure if managed hosting is right for you? Start with our small business managed hosting plans from ${OUR_PRICE}.`,
     },
     { type: "h2", id: "what-to-look-for-in-a-managed-hosting-provider", text: "What to Look for in a Managed Hosting Provider" },
     { type: "p", text: "Not all managed hosting is created equal. When evaluating providers, check for these specific services:" },
@@ -221,5 +229,6 @@ export const article: Article = {
     { type: "p", text: "Managed hosting covers the server infrastructure: hardware, operating system, security, and backups. A maintenance plan typically covers the application layer: WordPress updates, plugin updates, content changes, and design tweaks. Some providers bundle both, but they are fundamentally different services targeting different parts of your web stack." },
     { type: "h3", text: "Is managed hosting worth it for a small blog?" },
     { type: "p", text: "For a personal blog with no revenue, managed shared hosting at $5–$10/month is usually sufficient and worth the small premium for security and backups. For a blog that generates income through ads or affiliate marketing, managed cloud hosting provides better performance and reliability, which directly affects your earnings through better SEO rankings and user experience." },
+    { type: "p", text: "Decided managed hosting fits your site? Compare [managed hosting pricing](/managed-hosting) on our plans, with the renewal price printed next to every first-term price." },
   ],
 };

@@ -6,7 +6,7 @@ import { TextButtonBand } from "@/components/sections/text-button-band";
 import { FaqSection } from "@/components/sections/faq";
 import { FinalCta } from "@/components/sections/final-cta";
 import { JsonLd } from "@/components/ui/json-ld";
-import { ChatMock } from "@/components/product-ui/mocks";
+import { AutomationMock, ChatMock } from "@/components/product-ui/mocks";
 import { ConvoChat } from "@/components/product-ui/live/convo-chat";
 import { PanelCard, PricingPanel, INK, MUTED } from "@/components/retell/kit";
 import { billing } from "@/data/company";
@@ -84,6 +84,51 @@ const FAQS = [
     question: "Do I need Serverlys hosting to use ConvoAI?",
     answer: `No. ConvoAI works on any website. Essentials comes with Serverlys hosting at no extra cost; without our hosting, you can start on Pro at ${PRO}/month.`,
   },
+  {
+    question: "Which languages does the chatbot speak?",
+    answer:
+      "ConvoAI detects the visitor’s language and replies in it, across more than 30 languages, with nothing to configure. That matters most for a business whose customers do not all write in the same language as its website.",
+  },
+  {
+    question: "Does the chatbot tell visitors it is AI?",
+    answer:
+      "Yes. It introduces itself as an assistant. Pretending to be a person damages trust the first time someone notices, and in several places it is not permitted, so ConvoAI does not do it.",
+  },
+  {
+    question: "Can it book appointments in the chat?",
+    answer:
+      "From ConvoAI Pro, yes. Pro includes a smart agenda with automated appointment booking, so a visitor who asks about availability can finish the conversation with a booked time instead of a promise to call back. On Essentials, the chatbot captures the request and the contact for your team.",
+  },
+  {
+    question: "Can it answer on WhatsApp too?",
+    answer:
+      "From ConvoAI Pro. The same agent answers your WhatsApp Business number and your email channel, and every conversation lands in the same inbox. WhatsApp needs a verified Meta Business account and a number connected through Meta’s official Cloud API; a number on the regular WhatsApp Business app has to be migrated first.",
+  },
+  {
+    question: "Can it connect to my other tools?",
+    answer:
+      "ConvoAI Pro includes automation workflows, a REST API and webhooks that work with Zapier, Make and n8n, so a new lead or booking can reach the tools you already use. If you would rather not build that yourself, Serverlys builds and runs automations and custom integrations for you.",
+  },
+  {
+    question: "What happens to my visitors’ data?",
+    answer:
+      "Your knowledge base and conversation data are kept separate and used only to power your own agent. Customer data is encrypted in transit and at rest, and it is not sold or shared. Your conversations are not used to train shared or general-purpose models. You can delete a contact’s data on request and export your data in standard formats; a Data Processing Agreement is available on Enterprise.",
+  },
+  {
+    question: "Is there a contract?",
+    answer:
+      "No. ConvoAI has no contracts or commitments, and you can request cancellation from your Serverlys client area at any time. ConvoAI Essentials has no expiry date.",
+  },
+  {
+    question: "What should the chatbot never be used for?",
+    answer:
+      "It is not an emergency line and it should not give medical, legal, financial or other regulated advice. It is built for the routine: answering common questions, capturing details, booking and handing the rest to a person. Anything where a confident wrong answer would be harmful belongs with your team.",
+  },
+  {
+    question: "Is the AI chatbot the same as the AI voice agent?",
+    answer:
+      "No. ConvoAI is the chatbot for your website, WhatsApp and email. CallFlow is the AI voice agent that answers your business phone line. They are separate products; many businesses start with the chat that comes with their hosting and add the phone later.",
+  },
 ].map((f) => ({ ...f, scopes: [PATH] }));
 
 function chatServiceGraph() {
@@ -151,11 +196,28 @@ export default function AiChatbotPage() {
       />
 
       <FeatureGrid
+        id="how-it-works"
+        eyebrow="How it works"
+        title="How the chatbot handles a conversation, step by step"
+        lede="Every conversation follows the same path, whether it starts at lunchtime or at three in the morning. Here is what happens between the visitor’s first message and the moment your team sees it."
+        surface="subtle"
+        columns={3}
+        items={[
+          { label: "1. A visitor opens the chat", detail: "The messenger sits on every page of your site. The visitor types a question in their own words, not into a menu of buttons.", icon: "layout" },
+          { label: "2. It replies in their language", detail: "ConvoAI detects the language the visitor writes in and answers in it, across more than 30 languages, with nothing for you to configure.", icon: "globe" },
+          { label: "3. It answers from your content", detail: "The reply comes from the quick answers you wrote and, on Pro, the documents in your knowledge base, so it talks about your business rather than in general.", icon: "sparkles" },
+          { label: "4. It admits what it does not know", detail: "Hallucination prevention is built in. When the answer is not in your content, the chatbot says so and offers a person instead of guessing.", icon: "shield" },
+          { label: "5. It saves who they are", detail: "When the conversation turns into an enquiry, a booking or an order, the visitor’s name, contact and need are saved to the built-in CRM contacts.", icon: "book" },
+          { label: "6. It routes the rest to your team", detail: "Smart AI routing sends each conversation where it belongs, and instant human handoff passes it to your shared inbox with everything already said attached.", icon: "lifebuoy" },
+        ]}
+      />
+
+      <FeatureGrid
         id="setup"
         eyebrow="Setup"
         title="On your website in an afternoon"
         lede="No developer and no code. The chatbot is useful from the first answer you write, and gets better as you add more."
-        surface="subtle"
+        surface="light"
         columns={4}
         items={[
           { label: "1. Paste the script", detail: "One tag from the ConvoAI dashboard, on WordPress or any other site.", icon: "layout" },
@@ -166,11 +228,43 @@ export default function AiChatbotPage() {
       />
 
       <FeatureGrid
+        id="answers"
+        eyebrow="What it answers"
+        title="The questions it takes off your hands"
+        lede="Most website questions are the same dozen, asked again every day. Those are the ones the chatbot answers on its own, as long as the answer is in the content you gave it."
+        surface="subtle"
+        columns={3}
+        items={[
+          { label: "Hours and location", detail: "When you are open, where you are and how to reach you: the questions visitors ask before anything else.", icon: "compass" },
+          { label: "Prices and services", detail: "What you offer and what it costs, in the words you wrote, so the answer matches your price list.", icon: "chart" },
+          { label: "Delivery and returns", detail: "Delivery areas, shipping times and your returns policy, answered the same way every time.", icon: "cart" },
+          { label: "Availability and booking", detail: "Whether a slot is free and, on Pro, booking it in the conversation through the smart agenda.", icon: "book" },
+          { label: "Policies and documents", detail: "On Pro, answers from the menus, price lists and policies you upload to the knowledge base.", icon: "shield" },
+          { label: "Products", detail: "On Pro, showing products from your catalog and guiding the visitor through a conversation funnel.", icon: "sparkles" },
+        ]}
+      />
+
+      <ShowcaseSplit
+        id="handoff"
+        eyebrow="What it hands off"
+        title="What it passes to a person"
+        body="A chatbot that tries to answer everything is worse than none. You decide what ConvoAI should never handle alone: refunds, complaints, anything unusual. When a conversation reaches one of those, or a question your content does not answer, the chatbot tells the visitor, gives the message you wrote, and passes the conversation to your team in the shared inbox with the history attached. Your team answers the actual question instead of asking it again."
+        points={[
+          { label: "Your limits", detail: "You choose the topics it never answers alone.", icon: "lifebuoy" },
+          { label: "Your fallback message", detail: "What the visitor reads before a person takes over.", icon: "chat" },
+          { label: "One shared inbox", detail: "Chat, WhatsApp and email conversations in one place for your team.", icon: "mail" },
+        ]}
+        visual={<ChatMock />}
+        side="left"
+        surface="light"
+      />
+
+      <FeatureGrid
         id="features"
         eyebrow="What it does"
         title="More than a chat window"
         lede="Every feature below is listed on the live ConvoAI plans. The plan column says where each one starts."
-        surface="light"
+        surface="subtle"
         columns={3}
         items={[
           { label: "Hallucination prevention", detail: "When the answer is not in your content, it says so instead of guessing. Every plan.", icon: "shield" },
@@ -182,6 +276,86 @@ export default function AiChatbotPage() {
           { label: "Product catalog", detail: "Show products and run conversation funnels in the chat. From Pro.", icon: "cart" },
           { label: "Automations and API", detail: "Workflows, REST API and webhooks for Zapier, Make and n8n. From Pro.", icon: "bolt" },
           { label: "Analytics and reports", detail: "See what visitors ask and how conversations end. From Pro.", icon: "chart" },
+        ]}
+      />
+
+      <FeatureGrid
+        id="use-cases"
+        eyebrow="Use cases"
+        title="What a website chatbot does for different businesses"
+        lede="The questions change from one trade to the next. The job does not: answer the routine in the chat, capture the enquiry, and pass the rest to you."
+        surface="light"
+        columns={3}
+        items={[
+          { label: "Restaurants and cafés", detail: "Visitors checking the menu, opening hours, dietary options or delivery areas get an answer on the spot, and on Pro can book a table in the chat.", icon: "cart" },
+          { label: "Online shops", detail: "Delivery times, returns and stock questions answered before the visitor leaves the product page; on Pro, products shown from your catalog in the chat.", icon: "cart" },
+          { label: "Clinics and practices", detail: "Opening times, directions and what to bring answered in the chat, appointment requests captured, and anything clinical passed to your front desk.", icon: "shield" },
+          { label: "Trades and home services", detail: "The enquiry that arrives in the evening, captured with what needs doing and where, so you can quote in the morning instead of losing it.", icon: "wrench" },
+          { label: "Salons and studios", detail: "Prices, services and availability answered without anyone picking up the phone, then a booking through Pro’s smart agenda.", icon: "sparkles" },
+          { label: "Agencies and consultants", detail: "Enquiries qualified in the chat (what they need, timing, budget) and ranked with lead scoring and tags in the Pro CRM pipeline.", icon: "compass" },
+        ]}
+      />
+
+      <FeatureGrid
+        id="compare"
+        eyebrow="Compared"
+        title="How an AI chatbot differs from a live chat widget, a contact form or an FAQ page"
+        lede="Each of these has a place, and ConvoAI works alongside your team rather than instead of it. The difference is what happens when a visitor asks a question and nobody is free."
+        surface="subtle"
+        columns={2}
+        items={[
+          { label: "A live chat widget", detail: "Live chat is answered by people, so it is only as fast as whoever is online. ConvoAI answers immediately from your content, and when a person is needed it hands the conversation to your team in the same shared inbox.", icon: "chat" },
+          { label: "A contact form", detail: "A form takes the message and the visitor waits for a reply. The chatbot answers the question now and still saves the name, contact and need to your CRM contacts for follow-up.", icon: "mail" },
+          { label: "An FAQ page", detail: "An FAQ page asks the visitor to find the answer and read it in your words and your language. The chatbot answers the question as they asked it, in the language they wrote it in.", icon: "book" },
+          { label: "A menu of buttons", detail: "A scripted bot only follows the paths someone drew in advance. ConvoAI reads the visitor’s own words, answers from what you wrote, and says so when the answer is not there.", icon: "compass" },
+        ]}
+      />
+
+      <ShowcaseSplit
+        id="after-the-chat"
+        eyebrow="After the chat"
+        title="What happens after the conversation ends"
+        body="A captured lead is only useful if it reaches the right place. On Pro, ConvoAI’s automation workflows, REST API and webhooks for Zapier, Make and n8n send a new contact or booking to the tools you already use. When the job is bigger than a webhook, such as a CRM that has to stay in step or a workflow across several systems, Serverlys builds and runs the automation for you, and takes on custom development for integrations that do not exist yet."
+        points={[
+          { label: "CRM pipeline", detail: "Lead scoring and tags on Pro.", icon: "chart" },
+          { label: "Webhooks and API", detail: "Zapier, Make and n8n on Pro.", icon: "bolt" },
+          { label: "Analytics and reports", detail: "What visitors ask and how conversations end, on Pro.", icon: "book" },
+        ]}
+        cta={{ label: "See automations", href: "/automations" }}
+        visual={<AutomationMock />}
+        side="right"
+        surface="dark"
+      />
+
+      <FeatureGrid
+        id="data"
+        eyebrow="Your data"
+        title="What happens to your visitors’ conversations"
+        lede="The chatbot handles what your customers tell you, so where that goes matters. This is what the ConvoAI terms and plans say."
+        surface="subtle"
+        columns={3}
+        items={[
+          { label: "Yours to own", detail: "You own the conversations and the content you give the agent. Serverlys holds them to run the service for you.", icon: "book" },
+          { label: "Not used to train shared models", detail: "Your conversations and content are not used to train shared or general-purpose models, ours or a vendor’s.", icon: "shield" },
+          { label: "Kept to your account", detail: "Your knowledge base and conversation data are kept separate and used only to power your own agent.", icon: "lifebuoy" },
+          { label: "Encrypted", detail: "Customer data is encrypted in transit and at rest, and it is not sold or shared.", icon: "shield" },
+          { label: "Export and delete", detail: "Export your data in standard formats, and delete a contact’s data on request.", icon: "mail" },
+          { label: "DPA on Enterprise", detail: "A Data Processing Agreement, SLA guarantee and audit logs come with ConvoAI Enterprise.", icon: "server" },
+        ]}
+      />
+
+      <FeatureGrid
+        id="which-plan"
+        eyebrow="Choosing a plan"
+        title="Essentials, Pro or Enterprise?"
+        lede="Start with the plan that matches how busy your chat is today and which channels your customers use."
+        surface="light"
+        columns={4}
+        items={[
+          { label: "Essentials", detail: `${formatAgentPrice(convoEssentials.monthly ?? 0)} with Serverlys hosting. One agent on your website, 65 AI replies every 2 weeks, for a site that gets a few questions a day.`, icon: "layout" },
+          { label: "Pro", detail: `${PRO}/month. Unlimited AI replies, WhatsApp and email, your documents in the knowledge base, booking and the CRM pipeline, for a business that runs on conversations.`, icon: "bolt" },
+          { label: "Enterprise", detail: "Custom pricing. Unlimited agents for several locations or brands, full white label, SSO and a dedicated account manager.", icon: "compass" },
+          { label: "Not on Serverlys hosting?", detail: `ConvoAI works on any website. Without our hosting, start on Pro at ${PRO}/month.`, icon: "globe" },
         ]}
       />
 
@@ -237,6 +411,15 @@ export default function AiChatbotPage() {
           );
         })}
       </PricingPanel>
+
+      <TextButtonBand
+        id="whatsapp"
+        eyebrow="Selling on WhatsApp"
+        title="Most of your sales happen on WhatsApp?"
+        body="ConvoAI Pro puts the same agent on your WhatsApp Business number. If WhatsApp is where your customers buy, our WhatsApp automation service sets it up and trains it for you on Meta’s official API."
+        cta={{ label: "See WhatsApp automation", href: "/whatsapp-automation" }}
+        surface="light"
+      />
 
       <TextButtonBand
         id="voice"

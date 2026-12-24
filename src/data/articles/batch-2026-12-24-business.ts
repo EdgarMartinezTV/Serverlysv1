@@ -164,7 +164,7 @@ export const batch20261224Business: readonly Article[] = [
       },
       {
         type: "p",
-        text: "For each feature, add one line on why you need it. \"Online booking, because most of our calls are people asking for a time slot\" tells a designer how prominent it should be.",
+        text: "For each feature, add one line on why you need it. \"Online booking, because most of our calls are people asking for a time slot\" tells a designer how prominent it should be. If a feature goes beyond what a plugin or off-the-shelf tool can do, flag it separately: that's [custom web development](/website-development) work, usually priced by the hour rather than in the design package.",
       },
       { type: "h3", text: "6. Examples you like, and why" },
       {

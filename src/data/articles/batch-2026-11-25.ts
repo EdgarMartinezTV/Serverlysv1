@@ -107,7 +107,7 @@ export const batch20261125: readonly Article[] = [
       {
         type: "callout",
         title: "Read the renewal price before you pay it",
-        text: "If the reason you stopped paying is that the renewal price was much higher than what you paid the first year, you are not alone. Our guide on [how to read hosting renewal pricing](/blog/how-to-read-hosting-renewal-pricing) explains how to compare real long-term costs before you renew or switch.",
+        text: "If the reason you stopped paying is that the renewal price was much higher than what you paid the first year, you are not alone. Our guide on [how to read hosting renewal pricing](/blog/how-to-read-hosting-renewal-pricing) explains how to compare real long-term costs before you renew or switch, and our [web hosting renewal prices](/web-hosting-renewal-prices) table puts the big hosts' intro and renewal rates side by side.",
       },
       { type: "h2", id: "leave-on-purpose", text: "Leaving on purpose? Do it in this order" },
       {
@@ -140,7 +140,7 @@ export const batch20261125: readonly Article[] = [
       },
       {
         type: "p",
-        text: "Daily backups are included on our hosting plans, but they are a service, not a replacement for your own copy. Keep one of your own as well. And if you are thinking of leaving a host where renewals have become hard to justify, our team moves your website for you as part of free [website migration](/migrations).",
+        text: "[Daily backups](/daily-backups) are included on our hosting plans, but they are a service, not a replacement for your own copy. Keep one of your own as well. And if you are thinking of leaving a host where renewals have become hard to justify, our team moves your website for you as part of free [website migration](/migrations).",
       },
       { type: "h2", id: "faq", text: "Common questions" },
       { type: "h3", text: "After how many days will Wix stop my website if I don't renew?" },

@@ -33,7 +33,7 @@ import { t as tx } from "@/i18n/t";
 
 const PATH = "/custom-development";
 
-const TITLE = "Custom development | WordPress plugins, website & CRM work | Serverlys";
+const TITLE = "Custom Development: WordPress Plugins & CRM | Serverlys";
 const DESCRIPTION =
   "Request custom work: WordPress plugins built for your business, changes and fixes on your website, CRM setup and integrations. Scoped on a free call, quoted in writing.";
 

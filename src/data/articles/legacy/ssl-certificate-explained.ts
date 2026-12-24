@@ -56,7 +56,7 @@ export const article: Article = {
     {
       type: "callout",
       title: "Serverlys Tip",
-      text: "Every [Serverlys hosting plan](/cloud-hosting) includes a free DV SSL certificate with automatic installation and renewal. There is nothing to configure — your site is encrypted from day one.",
+      text: "Every [Serverlys hosting plan](/cloud-hosting) includes a [free DV SSL certificate](/free-ssl) with automatic installation and renewal. There is nothing to configure — your site is encrypted from day one.",
     },
     { type: "h2", id: "how-to-get-an-ssl-certificate", text: "How to Get an SSL Certificate" },
     { type: "h3", text: "Option 1: Through Your Hosting Provider (Easiest)" },
@@ -98,7 +98,7 @@ export const article: Article = {
     {
       type: "callout",
       title: "Serverlys Tip",
-      text: "Our [managed hosting](/managed-hosting) includes automatic SSL configuration with TLS 1.3, HSTS headers, and OCSP stapling pre-configured. Your site scores A+ on SSL Labs without any manual server tuning.",
+      text: "Our [managed hosting](/managed-hosting) issues a free SSL certificate for every domain automatically and renews it before it expires, so there is nothing to install or remember.",
     },
     { type: "h2", id: "ssl-and-website-performance", text: "SSL and Website Performance" },
     { type: "p", text: "A common misconception is that HTTPS slows down your website. In 2026, the opposite is true. HTTPS is actually faster than HTTP for two reasons:" },

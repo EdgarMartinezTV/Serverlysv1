@@ -73,7 +73,7 @@ export const batch20261207GettingStarted: readonly Article[] = [
       { type: "h3", text: "2. Services or products pages" },
       {
         type: "p",
-        text: "This is where people decide whether to buy. If you offer several different services, give each one its own page instead of listing them all in one paragraph. A separate page lets you explain the service properly, answer its specific questions, and gives Google a clear page to show when someone searches for exactly that service.",
+        text: "This is where people decide whether to buy. If you offer several different services, give each one its own page instead of listing them all in one paragraph. A separate page lets you explain the service properly, answer its specific questions, and gives Google a clear page to show when someone searches for exactly that service. They're also the pages any good [SEO service](/seo) will work on first, so it pays to get them right from the start.",
       },
       {
         type: "p",

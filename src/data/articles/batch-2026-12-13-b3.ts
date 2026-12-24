@@ -82,7 +82,7 @@ export const batch20261213B3: readonly Article[] = [
       },
       {
         type: "p",
-        text: "**Copy this:** put your hours, address and the single most useful action (here, preordering) on the homepage, not three clicks deep. If your business has a quirk, such as selling out or a line, explain it plainly so visitors arrive prepared.",
+        text: "**Copy this:** put your hours, address and the single most useful action (here, preordering) on the homepage, not three clicks deep. If your business has a quirk, such as selling out or a line, explain it plainly so visitors arrive prepared. If you run a restaurant, our [restaurant websites](/restaurant-websites) include a digital menu on every plan and online ordering integrations from the Growth plan up.",
       },
       { type: "h3", text: "2. Tartine Bakery (San Francisco)" },
       {

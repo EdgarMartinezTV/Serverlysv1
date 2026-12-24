@@ -131,7 +131,7 @@ export const batch20261213B6: readonly Article[] = [
       },
       {
         type: "p",
-        text: "A good test: if nobody on your team will be reviewing logs and fixing prompts every week, do not build a custom agent. A hosted product with sensible defaults will usually beat a custom build that nobody maintains. If you are comparing tools more broadly, our roundup of [AI tools for small business](/blog/ai-tools-small-business) is a useful starting point.",
+        text: "A good test: if nobody on your team will be reviewing logs and fixing prompts every week, do not build a custom agent. A hosted product with sensible defaults will usually beat a custom build that nobody maintains. If you are comparing tools more broadly, our roundup of [AI tools for small business](/blog/ai-tools-small-business) is a useful starting point. If the custom route is right but you have no developer in-house, our [custom development](/custom-development) team scopes integrations like this and quotes them in writing before any work starts.",
       },
       { type: "h3", text: "How a RAG agent works, in plain terms" },
       {
@@ -251,7 +251,7 @@ export const batch20261213B6: readonly Article[] = [
       { type: "h2", id: "convoai", text: "Where ConvoAI fits (our product)" },
       {
         type: "p",
-        text: "Full disclosure: we make ConvoAI, the AI website chat agent sold by Serverlys, so weigh this section accordingly. It is the hosted-agent route from step 3. **ConvoAI Essentials** comes with every Serverlys hosting plan at $0 and includes one AI agent in the chat window on your website, 65 AI replies every 2 weeks, quick answers, smart AI routing, hallucination prevention, built-in CRM contacts and instant human handoff. **ConvoAI Pro** is $49 a month (or $468 a year) and adds unlimited AI replies, WhatsApp and email channels for the same agent, a knowledge base so the agent answers from your documents, appointment booking, automation workflows, A/B prompt testing and a REST API with webhooks for tools like Zapier, Make and n8n. **ConvoAI Enterprise** is custom-priced for several agents, brands or locations. For phone calls, **CallFlow** is a voice agent quoted for your setup.",
+        text: "Full disclosure: we make ConvoAI, the [AI chatbot for websites](/ai-chatbot) sold by Serverlys, so weigh this section accordingly. It is the hosted-agent route from step 3. **ConvoAI Essentials** comes with every Serverlys hosting plan at $0 and includes one AI agent in the chat window on your website, 65 AI replies every 2 weeks, quick answers, smart AI routing, hallucination prevention, built-in CRM contacts and instant human handoff. **ConvoAI Pro** is $49 a month (or $468 a year) and adds unlimited AI replies, WhatsApp and email channels for the same agent, a knowledge base so the agent answers from your documents, appointment booking, automation workflows, A/B prompt testing and a REST API with webhooks for tools like Zapier, Make and n8n. **ConvoAI Enterprise** is custom-priced for several agents, brands or locations. For phone calls, **CallFlow** is an [AI voice agent](/ai-voice-agent) quoted for your setup.",
       },
       {
         type: "image",
@@ -388,7 +388,7 @@ export const batch20261213B6: readonly Article[] = [
       },
       {
         type: "p",
-        text: "Leads and scheduling are usually the best place to start, because they are where a forgotten step loses money most directly. Customer support is a close third; if that is your priority, read our guide to [building an AI customer service agent](/blog/build-an-ai-customer-service-agent) before connecting anything.",
+        text: "Leads and scheduling are usually the best place to start, because they are where a forgotten step loses money most directly. Customer support is a close third; if that is your priority, read our guide to [building an AI customer service agent](/blog/build-an-ai-customer-service-agent) before connecting anything. If most of those questions arrive on WhatsApp, [WhatsApp automation](/whatsapp-automation) puts an AI agent on your business number.",
       },
       { type: "h2", id: "tools", text: "Step 3: Pick an automation tool" },
       {
@@ -514,7 +514,7 @@ export const batch20261213B6: readonly Article[] = [
       { type: "h3", text: "Do I need a developer to automate my business?" },
       {
         type: "p",
-        text: "Not for most first workflows. Zapier and Make are designed for non-developers, and many common automations take an hour or two to set up. A developer or an automation service becomes useful for complex logic, custom integrations with your own systems, self-hosting, or when nobody on the team has time to build and maintain workflows.",
+        text: "Not for most first workflows. Zapier and Make are designed for non-developers, and many common automations take an hour or two to set up. A developer or an automation service becomes useful for complex logic, custom integrations with your own systems, self-hosting, or when nobody on the team has time to build and maintain workflows. For integrations with your own systems, our [custom development](/custom-development) service starts with a free scoping call and a written quote.",
       },
       { type: "h2", id: "next-steps", text: "Next steps" },
       {

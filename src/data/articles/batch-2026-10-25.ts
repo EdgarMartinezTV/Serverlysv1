@@ -153,12 +153,12 @@ export const batch20261025: readonly Article[] = [
       { type: "h2", id: "phone-and-chat", text: "Phone and website: the same job on two channels" },
       {
         type: "p",
-        text: "Callers and website visitors want the same things: an answer now, and a booking without waiting. Many businesses run a voice agent on the phone and a chat agent on the website, trained on the same information so both give the same answers. Our guide to [what AI agents can do for a small business](/blog/what-ai-agents-can-do-for-a-small-business) covers both, and [answering every website visitor with ConvoAI](/blog/answer-every-website-visitor-with-convoai) covers the chat side in detail.",
+        text: "Callers and website visitors want the same things: an answer now, and a booking without waiting. Many businesses run a voice agent on the phone and a chat agent on the website, trained on the same information so both give the same answers. Our guide to [what AI agents can do for a small business](/blog/what-ai-agents-can-do-for-a-small-business) covers both, and [answering every website visitor with ConvoAI](/blog/answer-every-website-visitor-with-convoai) covers the chat side in detail. Our [AI chatbot for websites](/ai-chatbot) is the product page for that chat agent.",
       },
       {
         type: "callout",
         title: "The short version",
-        text: "An AI receptionist answers the calls you miss, books the slot and leaves you a transcript instead of a voicemail. Test it by calling it yourself, make sure it hands over to a person cleanly, keep its answers to facts you supplied, and check your state's call-recording rules. Serverlys offers this as [CallFlow](https://callflow.serverlys.com/); the [AI agents page](/ai-agents) shows how it fits with website chat.",
+        text: "An AI receptionist answers the calls you miss, books the slot and leaves you a transcript instead of a voicemail. Test it by calling it yourself, make sure it hands over to a person cleanly, keep its answers to facts you supplied, and check your state's call-recording rules. Serverlys offers this as CallFlow, our [AI voice agent](/ai-voice-agent); the [AI agents page](/ai-agents) shows how it fits with website chat.",
       },
     ],
   },
@@ -346,12 +346,12 @@ export const batch20261025: readonly Article[] = [
       { type: "h2", id: "competition", text: "8. Other sites are simply ahead for that search" },
       {
         type: "p",
-        text: "If you search for a broad phrase like \"bakery\" or \"web design\", you are competing with every business in the country. Search instead for your exact business name: a new site should appear for that first. Ranking for competitive phrases takes useful content, a fast site and other sites linking to you, which is a longer project. Start with the [local SEO guide](/blog/local-seo-guide) and the [WordPress SEO guide](/blog/wordpress-seo-guide).",
+        text: "If you search for a broad phrase like \"bakery\" or \"web design\", you are competing with every business in the country. Search instead for your exact business name: a new site should appear for that first. Ranking for competitive phrases takes useful content, a fast site and other sites linking to you, which is a longer project. Start with the [local SEO guide](/blog/local-seo-guide) and the [WordPress SEO guide](/blog/wordpress-seo-guide), and see [how to rank on Google](/blog/how-to-rank-on-google) for the full picture.",
       },
       { type: "h2", id: "manual-action", text: "9. A manual action or security issue" },
       {
         type: "p",
-        text: "Rarely, Google removes a site from results because it was hacked or broke Google's spam policies. Search Console has a **Manual actions** report and a **Security issues** report; both should read \"No issues detected\". If your site was hacked, follow [our recovery guide](/blog/website-hacked-recovery) before requesting a review.",
+        text: "Rarely, Google removes a site from results because it was hacked or broke Google's spam policies. Search Console has a **Manual actions** report and a **Security issues** report; both should read \"No issues detected\". If your site was hacked, follow [our recovery guide](/blog/website-hacked-recovery) before requesting a review. Regular malware scans and uptime monitoring, like those in our [website maintenance plans](/site-management), help you spot a problem like this early.",
       },
       { type: "h2", id: "local", text: "Local businesses: the map results are separate" },
       {
@@ -598,7 +598,7 @@ export const batch20261025: readonly Article[] = [
       { type: "h2", id: "local-seo", text: "6. Local search in both languages" },
       {
         type: "p",
-        text: "People search differently in each language, so research keywords separately rather than translating your English ones. \"Plomero cerca de mí\" and \"plumber near me\" are different searches with different competition. On Google Business Profile, you can mention that you serve customers in Spanish, and reviews in either language help. More in the [local SEO guide](/blog/local-seo-guide).",
+        text: "People search differently in each language, so research keywords separately rather than translating your English ones. \"Plomero cerca de mí\" and \"plumber near me\" are different searches with different competition. On Google Business Profile, you can mention that you serve customers in Spanish, and reviews in either language help. More in the [local SEO guide](/blog/local-seo-guide). If you're in South Florida, where many customers search in Spanish, our [Miami web design](/web-design-miami) team can put a Spanish version of your pages in the written scope from day one.",
       },
       { type: "h2", id: "everything-else", text: "7. The parts people forget" },
       {
@@ -620,7 +620,7 @@ export const batch20261025: readonly Article[] = [
       {
         type: "callout",
         title: "The short version",
-        text: "Give each language its own URLs (a `/es/` folder is usually best), have a fluent speaker review every translation, connect the pages with reciprocal hreflang tags, set `lang` on every page, and never auto-redirect by browser language. Serverlys builds bilingual sites as part of [website design](/website-design); our [Spanish restaurant website page](/es/restaurant-websites) is one example of the structure.",
+        text: "Give each language its own URLs (a `/es/` folder is usually best), have a fluent speaker review every translation, connect the pages with reciprocal hreflang tags, set `lang` on every page, and never auto-redirect by browser language. Serverlys builds bilingual sites as part of [website design](/website-design); our [Spanish restaurant website page](/es/restaurant-websites) is one example of the structure, and English plus Spanish is included from the Growth plan up on our [restaurant websites](/restaurant-websites).",
       },
     ],
   },

@@ -47,7 +47,7 @@ export const article: Article = {
     {
       type: "callout",
       title: "Serverlys Tip",
-      text: "All [Serverlys cloud hosting plans](/cloud-hosting) include automated daily backups with one-click restore. Your backups are stored independently from your web server, so even a total server failure will not affect your backup copies.",
+      text: "All [Serverlys cloud hosting plans](/cloud-hosting) include [automated daily backups](/daily-backups) with one-click restore. You can restore files, databases or email yourself from cPanel, and restores are free. Still keep your own off-site copy as well, as the rest of this guide explains.",
     },
     { type: "h2", id: "the-3-2-1-backup-rule", text: "The 3-2-1 Backup Rule" },
     { type: "p", text: "The 3-2-1 rule is the gold standard for backup strategy, used by IT professionals worldwide:" },
@@ -136,7 +136,7 @@ export const article: Article = {
     {
       type: "callout",
       title: "Serverlys Tip",
-      text: "Our [managed hosting plans](/managed-hosting) include one-click backup restoration directly from your hosting dashboard. You can restore your entire site to any daily backup point within seconds, no technical skills required.",
+      text: "Our [managed hosting plans](/managed-hosting) include one-click backup restoration directly from your hosting dashboard. You can restore a single file or the whole site from cPanel in a few clicks, and every restore is free.",
     },
     { type: "h2", id: "backup-retention-how-long-to-keep-backups", text: "Backup Retention: How Long to Keep Backups" },
     { type: "p", text: "Keeping only the most recent backup is risky. Malware infections, SEO spam injections, and database corruption can go undetected for days or weeks. If your only backup is from yesterday and the infection started two weeks ago, your \"clean\" backup is actually infected too." },

@@ -406,7 +406,7 @@ export const batch20261213B1: readonly Article[] = [
       { type: "h2", id: "serverlys", text: "Registering your domain with Serverlys" },
       {
         type: "p",
-        text: "You can search and register a domain at [serverlys.com/domain-name](/domain-name). WHOIS privacy is free on every domain we register, and the price list shows both the first-year price and the renewal price, so you know what year two costs. A .com is $17.95 for the first year and renews at $20.95 a year; .net is $18.95 and renews at $23.95.",
+        text: "You can search and register a domain at [serverlys.com/domain-name](/domain-name). WHOIS privacy is free on every domain we register, and the price list shows both the first-year price and the renewal price, so you know what year two costs. A .com is $17.95 for the first year and renews at $20.95 a year; .net is $18.95 and renews at $23.95. If you already own the name at another registrar, a [domain transfer](/transfer-domain) moves it into the same account and keeps the time you have paid for.",
       },
       {
         type: "image",

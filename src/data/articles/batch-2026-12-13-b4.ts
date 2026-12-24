@@ -792,7 +792,7 @@ export const batch20261213B4: readonly Article[] = [
       },
       {
         type: "p",
-        text: "For a full playbook beyond the first handful, read [how to get your first 100 customers](/blog/get-your-first-100-customers).",
+        text: "For a full playbook beyond the first handful, read [how to get your first 100 customers](/blog/get-your-first-100-customers). Once referrals are coming in and you want a steadier flow of local leads, our [marketing plans](/marketing) can run local SEO and Google Business Profile optimization for you.",
       },
       { type: "h2", id: "website-and-google-business-profile", text: "Your website and Google Business Profile" },
       {
@@ -882,25 +882,65 @@ export const batch20261213B4: readonly Article[] = [
   /* ───────────────────────── 4. how-to-rank-on-google ───────────────────────── */
   {
     slug: "how-to-rank-on-google",
-    title: "How to Rank Your Website on Google",
-    seoTitle: "How to Rank Your Website on Google: A Practical Guide",
+    title: "How to Rank on Google: A Practical Google SEO Ranking Guide",
+    seoTitle: "Google SEO Ranking: How to Rank on Google",
     description:
-      "How to rank your website on Google: how Search works, keyword research, on-page and technical SEO, helpful content, links, local search and measuring progress.",
+      "How to rank on Google: what Google's ranking systems look at, how to check your Google position in Search Console, and a realistic plan for small businesses.",
     category: "Marketing",
     published: "2026-12-13",
+    updated: "2026-12-24",
     body: [
       {
         type: "p",
-        text: "Ranking on Google comes down to three things: Google has to be able to find and understand your pages, your pages have to be the most useful answer to what people search, and other people have to trust your site enough to link to it and choose it. There's no trick or payment that shortcuts that. As Google puts it plainly, it [doesn't accept payment to crawl a site more frequently, or rank it higher](https://developers.google.com/search/docs/fundamentals/how-search-works).",
+        text: "Your Google SEO ranking is where your pages appear in Google's organic (unpaid) results for a given search. Ranking well comes down to three things: Google has to be able to find and understand your pages, your pages have to be the most useful answer to what people search, and other people have to trust your site enough to link to it and choose it. There's no trick or payment that shortcuts that. As Google puts it plainly, it [doesn't accept payment to crawl a site more frequently, or rank it higher](https://developers.google.com/search/docs/fundamentals/how-search-works).",
       },
       {
         type: "p",
-        text: "This guide explains how Google Search works and then walks through each part of search engine optimization (SEO) in the order that matters for a small business site: keyword research, on-page SEO, technical SEO, content quality, links, local search and measurement.",
+        text: "This guide answers the question directly, shows you how to check your current Google position for free, explains what Google's ranking systems actually look at, and then walks through each part of search engine optimization (SEO) in the order that matters for a small business: keyword research, on-page SEO, technical SEO, content quality, links and local search. It ends with a realistic step plan, how long ranking takes, and the mistakes that hold most small sites back.",
+      },
+      { type: "h2", id: "how-to-rank-on-google", text: "How do you rank on Google?" },
+      {
+        type: "p",
+        text: "You rank on Google by publishing pages that Google can crawl and index, that answer a specific search better than the pages already ranking, on a site that other people trust enough to link to and choose. Google's automated systems weigh the meaning of the search, the relevance and quality of your content, how usable your page is and the searcher's own context, so the only reliable path is steady improvement on each of those, measured in Google Search Console.",
       },
       {
         type: "callout",
         title: "The short version",
         text: "Make sure Google can crawl and index your site (set up Search Console and submit a sitemap). Pick one clear search topic per page, based on what your customers actually type. Write pages that answer that search better than anything else, with a descriptive title and headings. Keep the site fast, secure and mobile-friendly. Earn links by being worth linking to, and if you serve a local area, complete your Google Business Profile. Then measure in Search Console and improve what's close to page one. Expect months, not days.",
+      },
+      { type: "h2", id: "check-google-ranking", text: "How to check your Google ranking and position" },
+      {
+        type: "p",
+        text: "Searching for your own keywords in Google is a poor way to check your position: results change with your location, language, device and search history, so what you see isn't what your customers see. Use real data instead.",
+      },
+      { type: "h3", text: "Google Search Console (free, from Google)" },
+      {
+        type: "p",
+        text: "The [Performance report](https://support.google.com/webmasters/answer/7576553) in [Google Search Console](https://search.google.com/search-console/about) is the most accurate free Google SEO ranking report you can get, because it's built from Google's own data about your site. To check your position:",
+      },
+      {
+        type: "ol",
+        items: [
+          "Verify your site in Search Console (a domain property covers every version of your site).",
+          "Open **Performance**, then **Search results**. The default view shows the last three months.",
+          "Turn on the **Average position** metric alongside clicks, impressions and CTR.",
+          "Use the **Queries** tab to see the searches you appear for and your average position for each, and the **Pages** tab to see each URL's position.",
+          "Click a query, then switch to the Pages tab, to see which page ranks for it. Compare date ranges to see whether you're moving up.",
+        ],
+      },
+      {
+        type: "p",
+        text: "Read average position carefully. Google explains that in the chart it's “the average position of the topmost result from your entire site,” while in the table it's the average position for that specific query, page or other row. Position 1 is the top of the results, and the figure is an average across every time you appeared, so a page at 8.4 sometimes shows higher and sometimes lower. Totals in the chart and the table can differ because they're aggregated differently.",
+      },
+      { type: "h3", text: "Other ranking tools" },
+      {
+        type: "p",
+        text: "Third-party SEO ranking tools (rank trackers and SEO suites, many with free tiers or trials) check positions from a fixed location on a schedule and can track competitors' sites, which Search Console can't. Their numbers are estimates and won't match Search Console exactly; treat them as a second opinion, and use Search Console as the source of truth for your own site.",
+      },
+      {
+        type: "callout",
+        title: "What to look for first",
+        text: "Sort the Queries table by impressions and look for searches where your average position is roughly 8 to 20. Those pages already have Google's attention and are usually the quickest to move onto page one with better content, a clearer title and more internal links.",
       },
       { type: "h2", id: "how-google-search-works", text: "How Google Search works" },
       {
@@ -923,6 +963,41 @@ export const batch20261213B4: readonly Article[] = [
       {
         type: "p",
         text: "If your site doesn't appear in Google at all, that's an indexing problem, not a ranking problem. Fix it first with our guide to [why your website isn't showing on Google](/blog/website-not-showing-on-google), then come back to this one.",
+      },
+      { type: "h2", id: "ranking-systems", text: "What Google's ranking systems look at" },
+      {
+        type: "p",
+        text: "Google says its [automated ranking systems](https://developers.google.com/search/docs/appearance/ranking-systems-guide) “look at many factors and signals” to present the most relevant, useful results. It doesn't publish a weighted list, but its [How Search works](https://www.google.com/search/howsearchworks/how-search-works/ranking-results/) site names the main kinds of factor, and notes that how much each one counts varies by search:",
+      },
+      {
+        type: "table",
+        head: ["Factor", "What Google looks at", "What it means for your page"],
+        rows: [
+          ["Meaning of the query", "The intent behind the words, including spelling corrections and related terms", "Write for what the searcher wants, not just the exact phrase"],
+          ["Relevance of content", "Whether the page contains information related to the search, such as the keywords in headings or body text", "Use the words your customers use, in your title, headings and opening paragraph"],
+          ["Quality of content", "Signals of expertise, authoritativeness and trustworthiness, including whether prominent sites link to the page", "Show real experience, keep facts accurate and earn genuine links"],
+          ["Usability", "When other signals are similar, pages that are easier to use, such as mobile-friendly and fast-loading ones, may do better", "Keep the site fast, secure and comfortable on a phone"],
+          ["Context and settings", "The searcher's location, language, search history and settings", "Local businesses need local signals, such as a Google Business Profile"],
+        ],
+      },
+      {
+        type: "p",
+        text: "Google's guide to its ranking systems lists the individual systems behind those factors. A few that matter most for small business sites:",
+      },
+      {
+        type: "ul",
+        items: [
+          "**Link analysis systems and PageRank:** Google's systems understand how pages link to each other, which helps it judge what pages are about and which may be most helpful.",
+          "**Reviews system:** aims to reward high-quality reviews with insightful analysis and original research, which matters if you publish product or service comparisons.",
+          "**Passage ranking:** Google can identify an individual section of a long page that answers a search, so clear headings and focused sections help.",
+          "**Freshness systems:** for searches where up-to-date information is expected, fresher content may be shown.",
+          "**Original content systems:** help make sure original content is shown prominently in results, rather than pages that only repeat it.",
+          "**Spam detection systems:** including SpamBrain, which deal with content and behavior that break Google's spam policies.",
+        ],
+      },
+      {
+        type: "p",
+        text: "You'll also read about Google's “helpful content system”. Google's guide notes that it became part of its core ranking systems in March 2024, so it's no longer a separate system, but the idea is unchanged: its [helpful content guidance](https://developers.google.com/search/docs/fundamentals/creating-helpful-content) says the systems are designed to prioritize “helpful, reliable information that's created to benefit people,” not content made to manipulate rankings.",
       },
       { type: "h2", id: "google-search-essentials", text: "Start with Google Search Essentials" },
       {
@@ -1062,10 +1137,23 @@ export const batch20261213B4: readonly Article[] = [
         type: "p",
         text: "Our guide to [how to get backlinks](/blog/how-to-get-backlinks) goes through safe tactics in detail.",
       },
-      { type: "h2", id: "local-seo", text: "Local SEO: rank in your area" },
+      { type: "h2", id: "local-seo", text: "Local SEO: rank on Google in your area" },
       {
         type: "p",
-        text: "If customers find you by searching for a service in their area, local results matter as much as your website. Google says local ranking is based mainly on [relevance, distance and prominence](https://support.google.com/business/answer/7091). The essentials are a complete, accurate Google Business Profile, consistent business details across the web, a steady flow of genuine reviews and useful service and location pages on your site. Our [local SEO guide](/blog/local-seo-guide) covers each step.",
+        text: "If customers find you by searching for a service in their area, the map results (the local pack) can matter as much as your website's position. Google says local ranking is based mainly on [relevance, distance and prominence](https://support.google.com/business/answer/7091): how well your profile matches the search, how far you are from the searcher, and how well known your business is, which Google says draws on information such as links to your business and how many reviews you have. You can't change distance, so work on the other two:",
+      },
+      {
+        type: "ul",
+        items: [
+          "**Claim and complete your Google Business Profile:** the right primary category, accurate hours, service areas, photos and a description in plain words. Our [Google Business Profile setup guide](/blog/google-business-profile-setup) walks through every field.",
+          "**Keep your business details consistent:** the same name, website and contact details on your site, your profile and the directories you're listed in.",
+          "**Earn a steady flow of genuine reviews and reply to them.** Here's [how to get more Google reviews](/blog/how-to-get-more-google-reviews) without breaking Google's rules.",
+          "**Give each service a useful page on your website,** so Google has something relevant to match local searches to.",
+        ],
+      },
+      {
+        type: "p",
+        text: "Our [local SEO guide](/blog/local-seo-guide) covers each step in more depth.",
       },
       { type: "h2", id: "wordpress-sites", text: "If your site runs on WordPress" },
       {
@@ -1083,7 +1171,16 @@ export const batch20261213B4: readonly Article[] = [
           "**Be patient.** Changes can take weeks to be recrawled and longer to show in rankings. Judge progress over months, and watch for broad [core updates](/blog/google-november-2026-core-update) before reacting to a sudden drop.",
         ],
       },
-      { type: "h2", id: "first-30-days", text: "A simple plan for your first 30 days" },
+      { type: "h2", id: "how-long-to-rank", text: "How long does it take to rank on Google?" },
+      {
+        type: "p",
+        text: "There's no fixed timeline, and Google doesn't give one. Its [SEO Starter Guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide) says every change takes some time to be reflected: “Some changes might take effect in a few hours, others could take several months,” and suggests waiting a few weeks before judging whether a change helped.",
+      },
+      {
+        type: "p",
+        text: "In practice, how long it takes depends on how competitive the search is, how established your site is and how much better your page is than what already ranks. A specific, low-competition search (a niche service in your town) can move within weeks of a page being indexed. A broad, competitive term on a new site with few links usually takes many months of steady work, and may not be realistic at all at first. That's why the plan below starts with specific searches and builds from there.",
+      },
+      { type: "h2", id: "first-30-days", text: "A realistic ranking plan for a small business" },
       {
         type: "p",
         text: "If all of this feels like a lot, do it in this order. Each week builds on the one before, and none of it needs paid tools.",
@@ -1115,10 +1212,20 @@ export const batch20261213B4: readonly Article[] = [
         ],
       },
       { type: "h2", id: "faq", text: "Frequently asked questions" },
+      { type: "h3", text: "How can I check my Google ranking for free?" },
+      {
+        type: "p",
+        text: "Use the Performance report in Google Search Console. It shows the searches your site appears for, with clicks, impressions, click-through rate and average position, for each query and each page. It's free, it comes from Google's own data, and unlike searching yourself, it isn't skewed by your location or search history.",
+      },
+      { type: "h3", text: "Why is my position in Search Console different from what I see in Google?" },
+      {
+        type: "p",
+        text: "Search Console's position is an average across every search where your site appeared, for every searcher, location and device. When you search yourself you see one result set personalized to you. Both are real; Search Console is the better guide to how you rank overall.",
+      },
       { type: "h3", text: "How long does it take to rank on Google?" },
       {
         type: "p",
-        text: "There's no fixed timeline. New pages can be indexed within days, but building rankings for competitive searches usually takes months of steady work on content, technical health and links. Less competitive, very specific searches can move faster. Anyone who promises a fixed timeline or a guaranteed position is guessing.",
+        text: "There's no fixed timeline. Google's [SEO Starter Guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide) says some changes take effect in a few hours and others take several months. Specific, low-competition searches can move within weeks; competitive terms usually take months of steady work on content, technical health and links. Anyone who promises a fixed timeline or a guaranteed position is guessing.",
       },
       { type: "h3", text: "Can I pay Google to rank higher?" },
       {

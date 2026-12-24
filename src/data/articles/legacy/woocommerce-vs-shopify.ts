@@ -202,7 +202,7 @@ export const article: Article = {
         "You want full ownership of your site, code and data, and the freedom to move hosts.",
         "Content is central to how you sell, or you already have a WordPress site.",
         "You need custom features or integrations that go beyond what apps offer.",
-        "You are comfortable with WordPress, or you use a managed host that handles updates and backups.",
+        "You are comfortable with WordPress, or you use a [managed WordPress hosting](/wordpress-hosting) plan that handles updates and backups.",
       ],
     },
     { type: "h2", id: "switching-platforms", text: "Switching between Shopify and WooCommerce" },

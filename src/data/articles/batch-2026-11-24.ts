@@ -74,7 +74,7 @@ export const batch20261124: readonly Article[] = [
         items: [
           "**Write down how to restore it**, step by step, while you are calm. In the middle of a sale is the wrong time to read the instructions for the first time.",
           "**Remember that orders keep arriving.** Restoring yesterday's database also removes today's orders. If you ever need to roll back during the sale, export the latest orders first, so nothing is lost.",
-          "**Keep daily backups running** through the whole holiday period, not just before it. See our [website backup strategy](/blog/website-backup-strategy) for how many copies to keep and where.",
+          "**Keep daily backups running** through the whole holiday period, not just before it. See our [website backup strategy](/blog/website-backup-strategy) for how many copies to keep and where, and check that your host runs [daily backups with free restores](/daily-backups) automatically.",
         ],
       },
       { type: "h2", id: "test-checkout", text: "Test the full path to a paid order" },

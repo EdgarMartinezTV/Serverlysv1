@@ -133,7 +133,7 @@ export const batch20261109: readonly Article[] = [
       },
       {
         type: "p",
-        text: "Every plan shows its renewal price beside the sign-up price before you buy (the Starter plan renews at the same price), and comes with daily backups, free SSL and a 30-day money-back guarantee. Plans and prices are on the [pricing page](/pricing).",
+        text: "Every plan shows its renewal price beside the sign-up price before you buy (the Starter plan renews at the same price), and comes with [daily backups with free restores](/daily-backups), free SSL and a 30-day money-back guarantee. Plans and prices are on the [pricing page](/pricing).",
       },
     ],
   },
@@ -237,11 +237,11 @@ export const batch20261109: readonly Article[] = [
       { type: "h2", id: "serverlys", text: "How Serverlys manages your hosting" },
       {
         type: "p",
-        text: "Every Serverlys plan is [fully managed](/managed-hosting). We apply security patches as they are released, harden and monitor the server, take daily backups and verify them, do restores for free, and issue and renew SSL automatically. PHP, caching and firewall changes are a request, not a project. Your website, content and code stay yours, with full control panel access, and if something we manage breaks, fixing it is our job.",
+        text: "Every Serverlys plan is [fully managed](/managed-hosting). We apply security patches as they are released, harden and monitor the server, take [daily backups](/daily-backups) and verify them, do restores for free, and issue and renew SSL automatically. PHP, caching and firewall changes are a request, not a project. Your website, content and code stay yours, with full control panel access, and if something we manage breaks, fixing it is our job.",
       },
       {
         type: "p",
-        text: "Plans run on NVMe storage with LiteSpeed caching, include free migration, and renew at the same price you signed up at. Compare them on the [pricing page](/pricing).",
+        text: "Plans run on NVMe storage with LiteSpeed caching, include a [free website migration service](/migrations), and renew at the same price you signed up at. Compare them on the [pricing page](/pricing).",
       },
     ],
   },
@@ -323,9 +323,9 @@ export const batch20261109: readonly Article[] = [
         type: "ol",
         items: [
           "Register the domain in a company-owned account, with two-factor login turned on.",
-          "Put the marketing website on managed hosting with daily backups and free SSL.",
+          "Put the marketing website on [managed hosting](/managed-hosting) with daily backups and free SSL.",
           "Set up email on your own domain, with SPF, DKIM and DMARC records. Our [email security guide](/blog/email-security-spf-dkim-dmarc) explains them.",
-          "Write down every renewal date and renewal price in one place.",
+          "Write down every renewal date and renewal price in one place, and check intro vs renewal rates on a [web hosting renewal prices](/web-hosting-renewal-prices) comparison before you commit.",
           "Restore a backup once, on purpose, so you know it works.",
           "Check [Core Web Vitals](/blog/core-web-vitals-for-small-sites) on your landing page before you spend on ads or a launch.",
         ],
