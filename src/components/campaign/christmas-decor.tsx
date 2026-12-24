@@ -1,4 +1,6 @@
 import { useId } from "react";
+import Image from "next/image";
+import pineLights from "./pine-lights.json";
 import type { CampaignDecoration } from "@/campaigns/types";
 
 /**
@@ -31,120 +33,27 @@ function rand(seed: number) {
 
 /* ── Pine branch ──────────────────────────────────────────────────────────── */
 
+/*
+ * 2026-12-24 (Edgar: "something more real"): the branch is a rendered image of
+ * a procedural frosted blue spruce — ~30,000 individually shaded needles,
+ * bark, snow drifts, hoar frost, a defocused far branch and a string of warm
+ * bulbs. Drawn in code by scripts/xmas-pine (pine.html + render.mjs), not AI
+ * and not a photo; re-run that script to change it. Rendered once to WebP
+ * (~125 KB each) because drawing 30k needles in the visitor's browser would
+ * cost far more than the download. The bulbs' positions come out of the same
+ * render (pine-lights.json) so the twinkling glows sit exactly on them.
+ */
 const VB_W = 420;
 const VB_H = 300;
-
-type Pt = [number, number];
-type Stem = { p: [Pt, Pt, Pt, Pt]; needle: number; width: number };
-
-function bez(s: Stem, t: number): { pt: Pt; tan: Pt } {
-  const [a, b, c, d] = s.p;
-  const u = 1 - t;
-  const pt: Pt = [
-    u * u * u * a[0] + 3 * u * u * t * b[0] + 3 * u * t * t * c[0] + t * t * t * d[0],
-    u * u * u * a[1] + 3 * u * u * t * b[1] + 3 * u * t * t * c[1] + t * t * t * d[1],
-  ];
-  const tx = 3 * u * u * (b[0] - a[0]) + 6 * u * t * (c[0] - b[0]) + 3 * t * t * (d[0] - c[0]);
-  const ty = 3 * u * u * (b[1] - a[1]) + 6 * u * t * (c[1] - b[1]) + 3 * t * t * (d[1] - c[1]);
-  const len = Math.hypot(tx, ty) || 1;
-  return { pt, tan: [tx / len, ty / len] };
-}
-
-/** The branch, drawn growing in from the LEFT edge; the right one is mirrored. */
-const STEMS: Stem[] = [
-  { p: [[-30, 34], [110, 18], [250, 46], [404, 98]], needle: 30, width: 5 },
-  { p: [[96, 36], [130, 70], [160, 110], [196, 150]], needle: 22, width: 2.6 },
-  { p: [[214, 48], [246, 34], [282, 22], [318, 16]], needle: 20, width: 2.4 },
-  { p: [[268, 62], [296, 92], [322, 122], [346, 160]], needle: 21, width: 2.4 },
-  { p: [[30, 34], [44, 70], [52, 100], [58, 132]], needle: 20, width: 2.4 },
-];
-
-function buildBranch(seed: number) {
-  const r = rand(seed);
-  let back = "";
-  let mid = "";
-  let frost = "";
-  let snow: { x: number; y: number; rx: number; ry: number; rot: number }[] = [];
-  for (const [si, stem] of STEMS.entries()) {
-    const steps = si === 0 ? 84 : 32;
-    for (let i = 2; i < steps; i++) {
-      const t = i / steps;
-      const { pt, tan } = bez(stem, t);
-      const taper = 0.55 + 0.45 * Math.sin(Math.PI * Math.min(1, t * 1.05 + 0.1));
-      for (const side of [-1, 1]) {
-        for (let k = 0; k < 2; k++) {
-          // Needles sweep forward along the twig, both sides, some toward and
-          // some away from the viewer (shorter on screen = foreshortened).
-          const ang = Math.atan2(tan[1], tan[0]) + side * (0.55 + r() * 0.55);
-          const len = stem.needle * taper * (k ? 0.55 + r() * 0.3 : 0.8 + r() * 0.35);
-          const ex = pt[0] + Math.cos(ang) * len;
-          const ey = pt[1] + Math.sin(ang) * len;
-          // Integer, relative coordinates: these paths ship twice (HTML + RSC
-          // payload), so every character counts.
-          const x0 = Math.round(pt[0]);
-          const y0 = Math.round(pt[1]);
-          const seg = `M${x0} ${y0}l${Math.round(ex - x0)} ${Math.round(ey - y0)}`;
-          if (k) back += seg;
-          else mid += seg;
-          // Hoar frost on the outer third of the needle.
-          if (r() < 0.45) {
-            const fx = Math.round(pt[0] + Math.cos(ang) * len * 0.62);
-            const fy = Math.round(pt[1] + Math.sin(ang) * len * 0.62);
-            frost += `M${fx} ${fy}l${Math.round(ex - fx)} ${Math.round(ey - fy)}`;
-          }
-        }
-      }
-      // Snow settles in broken, lumpy clumps on the upper side of the twig —
-      // never one continuous roll.
-      if (i % (si === 0 ? 3 : 4) === 0 && t > 0.06 && t < 0.9 && r() > 0.3) {
-        const lumps = 1 + Math.floor(r() * 3);
-        for (let q = 0; q < lumps; q++) {
-          const rx = stem.needle * (0.16 + r() * 0.2) * taper * (si === 0 ? 1.25 : 1);
-          snow.push({
-            x: pt[0] + (r() - 0.5) * 10,
-            y: pt[1] - stem.needle * 0.18 - r() * 4,
-            rx,
-            ry: rx * (0.45 + r() * 0.25),
-            rot: (Math.atan2(tan[1], tan[0]) * 180) / Math.PI + (r() - 0.5) * 30,
-          });
-        }
-      }
-    }
-  }
-  snow = snow.filter((s) => s.x > -10);
-  const stems = STEMS.map((s) => ({ d: `M${s.p[0].join(" ")}C${s.p[1].join(" ")} ${s.p[2].join(" ")} ${s.p[3].join(" ")}`, w: s.width }));
-  // Light string: bulbs hang just under the main stem.
-  const bulbs = [0.1, 0.22, 0.35, 0.48, 0.6, 0.72, 0.84].map((t, i) => {
-    const { pt } = bez(STEMS[0], t);
-    return { x: pt[0], y: pt[1] + 9 + (i % 2) * 4, dur: 3.6 + r() * 4.2, delay: -r() * 6 };
-  });
-  bulbs.push(
-    ...[0.35, 0.7].map((t) => {
-      const { pt } = bez(STEMS[1], t);
-      return { x: pt[0] + 6, y: pt[1] + 4, dur: 4 + r() * 4, delay: -r() * 6 };
-    }),
-  );
-  const wire = `M${bulbs
-    .slice(0, 7)
-    .map((b) => `${b.x.toFixed(1)} ${(b.y - 3).toFixed(1)}`)
-    .join(" L")}`;
-  return { back, mid, frost, snow, stems, bulbs, wire };
-}
-
-const BRANCHES = new Map<number, ReturnType<typeof buildBranch>>();
-function branch(seed: number) {
-  let b = BRANCHES.get(seed);
-  if (!b) BRANCHES.set(seed, (b = buildBranch(seed)));
-  return b;
-}
+const LIGHTS = pineLights as unknown as Record<string, [number, number][]>;
 
 const FROM: Record<string, string> = { sm: "hidden sm:block", md: "hidden md:block", lg: "hidden lg:block" };
 
 export function PineBranch({ d }: { d: Extract<CampaignDecoration, { kind: "pine" }> }) {
-  const id = useId().replace(/[^a-zA-Z0-9]/g, "");
-  const b = branch(d.seed);
   const mirror = d.side === "right";
   const xPct = (x: number) => (mirror ? 100 - (x / VB_W) * 100 : (x / VB_W) * 100);
+  const bulbs = LIGHTS[String(d.seed)] ?? LIGHTS["5"];
+  const r = rand(d.seed);
   return (
     <div className={`absolute ${d.className}`}>
       <div className="relative">
@@ -162,66 +71,26 @@ export function PineBranch({ d }: { d: Extract<CampaignDecoration, { kind: "pine
           </div>
         ))}
 
-        <svg viewBox={`0 0 ${VB_W} ${VB_H}`} className={`relative block h-auto w-full overflow-visible ${mirror ? "-scale-x-100" : ""}`}>
-          <defs>
-            <radialGradient id={`sn${id}`} cx="0.45" cy="0.35" r="0.7">
-              <stop offset="0" stopColor="#ffffff" />
-              <stop offset="0.7" stopColor="#eef3ff" />
-              <stop offset="1" stopColor="#b8cbf2" />
-            </radialGradient>
-          </defs>
-          {/* Twigs */}
-          <g fill="none" stroke="#1a1724" strokeLinecap="round">
-            {b.stems.map((s, i) => (
-              <path key={i} d={s.d} strokeWidth={s.w} />
-            ))}
-          </g>
-          {/* Needles: far set darker, near set lit by the blue night */}
-          <path d={b.back} stroke="#071a33" strokeWidth="1.8" strokeLinecap="round" fill="none" />
-          {/* Stroke on the group, not the path, so the <use> below can recolour it. */}
-          <g stroke="#15385c" strokeWidth="1.6" strokeLinecap="round" fill="none">
-            <path id={`nd${id}`} d={b.mid} />
-          </g>
-          {/* Blue night light on the near needles: the same path, reused. */}
-          <use href={`#nd${id}`} stroke="#5f8bff" strokeWidth="1.4" strokeLinecap="round" fill="none" opacity="0.16" transform="translate(-0.6 -0.8)" />
-          {/* Hoar frost */}
-          <path d={b.frost} stroke="#dce8fb" strokeWidth="1.1" strokeLinecap="round" fill="none" opacity="0.55" />
-          {/* Snow on top: shadow, then the drift */}
-          <g fill="#0b2a8f" opacity="0.3">
-            {b.snow.map((s, i) => (
-              <ellipse key={i} cx={s.x + 0.8} cy={s.y + 2.4} rx={s.rx} ry={s.ry} transform={`rotate(${s.rot} ${s.x} ${s.y})`} />
-            ))}
-          </g>
-          <g fill={`url(#sn${id})`}>
-            {b.snow.map((s, i) => (
-              <ellipse key={i} cx={s.x} cy={s.y} rx={s.rx} ry={s.ry} transform={`rotate(${s.rot} ${s.x} ${s.y})`} />
-            ))}
-          </g>
-          {d.lights && (
-            <>
-              <path d={b.wire} fill="none" stroke="#2b2f3d" strokeWidth="0.9" opacity="0.9" />
-              <g>
-                {b.bulbs.map((l, i) => (
-                  <g key={i}>
-                    <circle cx={l.x} cy={l.y} r="3.4" fill="#fff4dc" />
-                    <circle cx={l.x - 0.8} cy={l.y - 0.8} r="1.2" fill="#ffffff" />
-                  </g>
-                ))}
-              </g>
-            </>
-          )}
-        </svg>
+        <Image
+          src={`/campaign/pine-${d.seed}.webp`}
+          alt=""
+          width={840}
+          height={600}
+          sizes="(min-width: 1280px) 420px, (min-width: 1024px) 360px, 300px"
+          className={`relative block h-auto w-full select-none ${mirror ? "-scale-x-100" : ""}`}
+          draggable={false}
+          unoptimized
+        />
 
-        {/* Light glow: separate elements (never repaints the needles). Every other
-            bulb breathes; the rest hold steady — fewer moving layers, and real
-            strings are mostly steady anyway. */}
+        {/* Light glow: separate elements (never repaints the branch). Every
+            other bulb breathes; the rest hold steady. */}
         {d.lights &&
-          b.bulbs.map((l, i) => (
+          bulbs.map(([x, y], i) => (
             <span
               key={i}
               aria-hidden="true"
-              className={`pointer-events-none absolute aspect-square w-[11%] -translate-x-1/2 -translate-y-1/2 rounded-full ${i % 2 ? "xmas-glow-still" : "xmas-glow"}`}
-              style={{ left: `${xPct(l.x)}%`, top: `${(l.y / VB_H) * 100}%`, ...(i % 2 ? {} : { animationDuration: `${l.dur}s`, animationDelay: `${l.delay}s` }) }}
+              className={`pointer-events-none absolute aspect-square w-[9%] -translate-x-1/2 -translate-y-1/2 rounded-full ${i % 2 ? "xmas-glow-still" : "xmas-glow"}`}
+              style={{ left: `${xPct(x)}%`, top: `${(y / VB_H) * 100}%`, ...(i % 2 ? {} : { animationDuration: `${(3.6 + r() * 4.2).toFixed(1)}s`, animationDelay: `${(-r() * 6).toFixed(1)}s` }) }}
             />
           ))}
       </div>
@@ -273,7 +142,7 @@ export function Bauble({ style, seed }: { style: "metallic-blue" | "silver" | "g
   const r = rand(seed);
   const warmX = 66 + r() * 8;
   return (
-    <svg viewBox="0 -6 100 112" className="block h-auto w-full overflow-visible" aria-hidden="true">
+    <svg viewBox="0 -6 100 112" className="block h-auto w-full overflow-visible" aria-hidden="true" data-snow-land="bauble">
       <defs>
         <radialGradient id={`b${id}`} cx="0.36" cy="0.32" r="0.78">
           {L.stops.map(([o, c, a]) => (
@@ -301,6 +170,11 @@ export function Bauble({ style, seed }: { style: "metallic-blue" | "silver" | "g
           <stop offset="0.4" stopColor="#ffd59a" stopOpacity="0.55" />
           <stop offset="1" stopColor="#ffd59a" stopOpacity="0" />
         </radialGradient>
+        <linearGradient id={`sn${id}`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#ffffff" />
+          <stop offset="0.6" stopColor="#f1f5ff" />
+          <stop offset="1" stopColor="#b9cbf0" />
+        </linearGradient>
         <linearGradient id={`c${id}`} x1="0" y1="0" x2="1" y2="0">
           <stop offset="0" stopColor="#5b6475" />
           <stop offset="0.3" stopColor="#f4f6fb" />
@@ -338,6 +212,11 @@ export function Bauble({ style, seed }: { style: "metallic-blue" | "silver" | "g
       {/* Warm reflection of the string lights */}
       <ellipse cx={warmX} cy="30" rx="5" ry="3.4" fill={`url(#w${id})`} />
 
+      {/* Snow settled on the crown. Grows as flakes land (hero-snow.tsx sets
+          --snow on the svg); a cool underside, a white body. */}
+      <g className="snow-cap">
+        <path d="M16 30.5C16 24 20 19 25 16.5C27 12 31 9.5 35 9C38 7 42 6.5 45 7L55 7C58 6.5 62 7 65 9C69 9.5 73 12 75 16.5C80 19 84 24 84 30.5A44 44 0 0 0 16 30.5Z" fill={`url(#sn${id})`} />
+      </g>
       {/* Cap, loop, and a pinch of snow */}
       <circle cx="50" cy="-1" r="4" fill="none" stroke="#cfd6e4" strokeWidth="1.6" />
       <path d="M40 15h20l-1.5-12h-17Z" fill={`url(#c${id})`} />
@@ -354,7 +233,7 @@ export function GiftBoxes({ d }: { d: Extract<CampaignDecoration, { kind: "gifts
   const g = (n: string) => `${n}${id}`;
   return (
     <div className={`absolute ${d.className}`}>
-      <svg viewBox="0 0 300 220" className="block h-auto w-full overflow-visible" aria-hidden="true">
+      <svg viewBox="0 0 300 220" className="block h-auto w-full overflow-visible" aria-hidden="true" data-snow-land="gifts">
         <defs>
           <linearGradient id={g("bf")} x1="0" y1="0" x2="1" y2="1">
             <stop offset="0" stopColor="#3a6bff" />
@@ -422,12 +301,16 @@ export function GiftBoxes({ d }: { d: Extract<CampaignDecoration, { kind: "gifts
         <path d="M193 80l8-4v110l-8 4Z" fill="#8e97aa" />
         <path d="M86 92h16l52-26h-16Z" fill="#dfe4ee" />
         <path d="M43 81 193 81 199 78 49 78Z" fill="#c9d0dc" />
-        {/* Snow on the lid */}
-        <g fill={`url(#${g("sn")})`}>
-          <ellipse cx="62" cy="82" rx="30" ry="7" />
-          <ellipse cx="172" cy="73" rx="34" ry="6.5" />
-          <ellipse cx="120" cy="86" rx="22" ry="5" />
-          <ellipse cx="196" cy="70" rx="18" ry="4.5" />
+        {/* Snow on the lid: a settled blanket over the whole top (with a soft
+            overhang on the front edge), then heaps that grow as flakes land. */}
+        <path d="M17 93C30 84 56 68 72 61C110 57 160 59 224 62C214 74 192 86 172 94C160 99 150 95 138 97C120 99 104 95 88 98C70 100 54 95 40 97C30 98 22 97 17 93Z" fill="#7d97cf" opacity="0.6" transform="translate(0 2.2)" />
+        <path d="M17 93C30 84 56 68 72 61C110 57 160 59 224 62C214 74 192 86 172 94C160 99 150 95 138 97C120 99 104 95 88 98C70 100 54 95 40 97C30 98 22 97 17 93Z" fill={`url(#${g("sn")})`} />
+        <g className="snow-cap" fill={`url(#${g("sn")})`}>
+          <path d="M28 90C34 74 62 66 86 70C98 74 100 84 96 90Z" />
+          <path d="M140 84C142 68 168 58 196 61C214 63 220 72 212 80C196 88 160 90 140 84Z" />
+          <path d="M94 74C100 62 122 58 140 62C150 66 150 74 142 78C126 82 104 82 94 74Z" />
+          <path d="M60 64C70 56 92 54 104 58C108 62 102 66 90 67C76 68 64 68 60 64Z" />
+          <path d="M150 62C164 55 190 54 208 57C214 60 208 64 194 64C176 65 158 66 150 62Z" />
         </g>
         {/* Bow */}
         <g>
@@ -450,9 +333,11 @@ export function GiftBoxes({ d }: { d: Extract<CampaignDecoration, { kind: "gifts
         <path d="M214 146h11l28-14h-11Z" fill="#1f55ff" />
         <path d="M192 140 276 140 280 138 196 138Z" fill="#0000d4" />
         <path d="M274 139l5-2.5v64l-5 2.5Z" fill="#00009a" />
-        <g fill={`url(#${g("sn")})`}>
-          <ellipse cx="200" cy="141" rx="18" ry="4" />
-          <ellipse cx="262" cy="136" rx="20" ry="3.8" />
+        <path d="M176 147C186 140 198 133 206 129C230 127 260 127 292 130C286 138 274 144 263 148C252 151 240 148 228 150C214 152 200 149 188 151C182 151 178 150 176 147Z" fill="#7d97cf" opacity="0.55" transform="translate(0 1.8)" />
+        <path d="M176 147C186 140 198 133 206 129C230 127 260 127 292 130C286 138 274 144 263 148C252 151 240 148 228 150C214 152 200 149 188 151C182 151 178 150 176 147Z" fill={`url(#${g("sn")})`} />
+        <g className="snow-cap" fill={`url(#${g("sn")})`}>
+          <path d="M184 146C188 134 206 128 222 132C228 136 226 143 220 146Z" />
+          <path d="M240 140C244 128 266 124 284 128C290 132 284 140 272 143C260 145 248 145 240 140Z" />
         </g>
         <path d="M232 139c-14-14-28-6-22 2 4 5 15 2 22-2Z" fill={`url(#${g("ribB")})`} />
         <path d="M232 139c14-14 30-6 22 2-4 5-15 2-22-2Z" fill={`url(#${g("ribB")})`} />

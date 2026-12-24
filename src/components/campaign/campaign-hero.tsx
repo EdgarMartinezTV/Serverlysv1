@@ -1,6 +1,7 @@
 import { Container } from "@/components/ui/container";
 import { Button } from "@/components/ui/button";
 import { CampaignDecor } from "@/components/campaign/campaign-decor";
+import { HeroSnow } from "@/components/campaign/hero-snow";
 import { MAX_DEAL_PCT } from "@/components/home/deal-plans";
 import type { ActiveCampaign } from "@/campaigns/types";
 import { groupById, formatPrice, quote, type Plan } from "@/data/pricing";
@@ -52,8 +53,9 @@ export function CampaignHero({ campaign }: { campaign: ActiveCampaign }) {
         </>
       )}
 
-      {/* 2026-12-24: the hero WebGL snowfall was replaced by the site-wide
-          Hostinger-style idle snow (components/campaign/idle-snow.tsx). */}
+      {/* 2026-12-24: snow that lands on the baubles, gifts and ice % and
+          builds up on them (replaces the WebGL snowfall). */}
+      {campaign.effect.engine === "snow" && <HeroSnow />}
 
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
         {/* Drawn in the browser — see campaign-decor.tsx for why. */}

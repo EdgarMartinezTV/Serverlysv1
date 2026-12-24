@@ -129,11 +129,11 @@ export function IcePercent({ tone, snowCap = false, seed = 1, glintEvery = 0, gl
   const L = LOOKS[tone];
   const depth = 14;
   const r = rand(seed);
-  const caps = snowCap ? [capPath(58, 56, r, 11), capPath(142, 144, r, 9)] : [];
+  const caps = snowCap ? [capPath(58, 56, r, 17), capPath(142, 144, r, 14)] : [];
 
   return (
     <div className="relative">
-      <svg viewBox="-10 -10 230 230" className="block h-auto w-full overflow-visible">
+      <svg viewBox="-10 -10 230 230" className="block h-auto w-full overflow-visible" data-snow-land={snowCap ? "ice" : undefined}>
         <defs>
           <linearGradient id={`e${id}`} x1="0" y1="0" x2="1" y2="1">
             <stop offset="0" stopColor={L.edge[0]} stopOpacity="0.95" />
@@ -201,13 +201,13 @@ export function IcePercent({ tone, snowCap = false, seed = 1, glintEvery = 0, gl
         {/* Snow resting on top: a cold contact shadow, the drift, a lit crest. */}
         {caps.length > 0 && (
           <>
-            <g fill="#0b2a8f" opacity="0.35" transform="translate(0.8 2.4)">
+            <g className="snow-cap" fill="#0b2a8f" opacity="0.35" transform="translate(0.8 2.4)">
               {caps.map((d, i) => <path key={i} d={d} />)}
             </g>
-            <g fill={`url(#s${id})`}>
+            <g className="snow-cap" fill={`url(#s${id})`}>
               {caps.map((d, i) => <path key={i} d={d} />)}
             </g>
-            <g filter={`url(#f${id})`} opacity="0.35">
+            <g className="snow-cap" filter={`url(#f${id})`} opacity="0.35">
               {caps.map((d, i) => <path key={i} d={d} fill="#fff" />)}
             </g>
           </>

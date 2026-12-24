@@ -1963,3 +1963,20 @@ html.mobile-nav-open #convoai-widget-host {
 @keyframes idle-snow-spin {
   to { rotate: 1turn; }
 }
+
+/* Snow caps that grow as flakes land (components/campaign/hero-snow.tsx sets
+   --snow on each [data-snow-land] object, 0.4 → 1). Each drift scales up
+   from its own base, so it piles UP onto the surface it sits on. */
+[data-snow-land] {
+  --snow: 0.4;
+}
+/* No engine runs under reduced motion: show the caps fully settled. */
+@media (prefers-reduced-motion: reduce) {
+  [data-snow-land] { --snow: 1; }
+}
+.snow-cap > * {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transform: scale(calc(0.8 + 0.2 * var(--snow)), var(--snow));
+  transition: transform 0.9s ease-out;
+}
