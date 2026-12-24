@@ -11,9 +11,9 @@ import { MIDNIGHT_BLUE_GROUND, NIGHT_SNOW_LAYERS, STANDARD_TICKER } from "./snow
  * day Dec 7). The Christmas look does not extend it. Running a Christmas Sale
  * past Dec 7 needs Edgar's approval and a WHMCS change first.
  *
- * COMPOSITION (desktop): frosted pine in both top corners with warm lights and
- * hanging baubles; gifts bottom-left; one ice % bottom-right. The centre column
- * stays clean for the offer. Mobile keeps one branch, one bauble, the gifts and
+ * COMPOSITION (desktop): ornaments hanging on threads in both top corners with
+ * a swag of warm lights (pine branches dropped 2026-12-24); gifts bottom-left; one ice % bottom-right. The centre column
+ * stays clean for the offer. Mobile keeps one light swag, one bauble, the gifts and
  * the % — smaller.
  */
 export const CHRISTMAS_SALE: Campaign = {
@@ -27,22 +27,31 @@ export const CHRISTMAS_SALE: Campaign = {
   background: MIDNIGHT_BLUE_GROUND,
   decorations: [
     {
-      kind: "pine",
+      kind: "hanging",
       side: "left",
       lights: true,
-      className: "left-0 top-14 hidden w-[300px] md:block lg:w-[360px] xl:w-[420px]",
+      className: "left-0 top-[68px] hidden w-[300px] md:block lg:w-[360px] xl:w-[420px]",
       seed: 5,
-      ornaments: [{ style: "metallic-blue", at: [52, 46], drop: 120, size: 84, sway: 6.4, from: "lg" }],
+      ornaments: [
+        { style: "snowflake", x: 9, drop: 40, size: 46, sway: 5.8, far: true, from: "lg" },
+        { style: "metallic-blue", x: 24, drop: 120, size: 84, sway: 6.4 },
+        { style: "glass", x: 44, drop: 62, size: 56, sway: 7.3, far: true, from: "lg" },
+        { style: "silver", x: 60, drop: 168, size: 64, sway: 5.1, from: "lg" },
+        { style: "snowflake", x: 80, drop: 92, size: 52, sway: 6.8 },
+      ],
     },
     {
-      kind: "pine",
+      kind: "hanging",
       side: "right",
       lights: true,
-      className: "right-0 top-14 w-[210px] sm:w-[280px] lg:w-[360px] xl:w-[420px]",
+      className: "right-0 top-[60px] w-[210px] sm:top-[68px] sm:w-[280px] lg:w-[360px] xl:w-[420px]",
       seed: 9,
       ornaments: [
-        { style: "silver", at: [40, 50], drop: 70, size: 66, sway: 5.3, from: "md" },
-        { style: "glass", at: [66, 42], drop: 150, size: 78, sway: 7.1, from: "lg" },
+        { style: "silver", x: 14, drop: 70, size: 66, sway: 5.3 },
+        { style: "snowflake", x: 32, drop: 150, size: 54, sway: 6.1, from: "md" },
+        { style: "metallic-blue", x: 50, drop: 44, size: 48, sway: 7.6, far: true, from: "lg" },
+        { style: "glass", x: 66, drop: 130, size: 78, sway: 7.1, from: "lg" },
+        { style: "snowflake", x: 86, drop: 60, size: 40, sway: 5.5, far: true, from: "lg" },
       ],
     },
     { kind: "gifts", className: "bottom-4 left-[3%] w-[150px] sm:bottom-6 sm:w-[210px] lg:left-[5%] lg:w-[250px] xl:left-[8%] xl:w-[290px]", seed: 13 },

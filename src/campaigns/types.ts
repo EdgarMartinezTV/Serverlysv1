@@ -41,22 +41,24 @@ export type CampaignDecoration =
     })
   | (Placed & { kind: "glossy-percent"; tone: GlossyTone; float: "float" | "float-slow"; delay?: string })
   | (Placed & {
-      kind: "pine";
-      /** Which corner the branch grows in from. */
+      kind: "hanging";
+      /** Which top corner the set hangs in. */
       side: "left" | "right";
-      /** Warm-white lights strung along it. */
+      /** A swag of warm-white bulbs draped across the corner. */
       lights?: boolean;
-      /** Ornaments hanging from the branch. */
-      ornaments?: {
-        style: "metallic-blue" | "silver" | "glass";
-        /** Where the thread meets the branch: % of the branch box. */
-        at: [number, number];
-        /** Thread length, px (scaled with the branch). */
+      /** Ornaments hanging on threads from the top edge of the hero. */
+      ornaments: {
+        style: "metallic-blue" | "silver" | "glass" | "snowflake";
+        /** Where the thread hangs from: % of the box width (from the outer edge). */
+        x: number;
+        /** Thread length, in the same units as size (box = 420 wide). */
         drop: number;
-        /** Diameter, px. */
+        /** Diameter, box units (box = 420 wide). */
         size: number;
         /** Sway period in seconds — each one different so none move in step. */
         sway: number;
+        /** Further away: smaller, softer, dimmer. */
+        far?: boolean;
         /** Hidden below this breakpoint (mobile composition). */
         from?: "sm" | "md" | "lg";
       }[];

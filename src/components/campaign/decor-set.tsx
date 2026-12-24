@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { GlossyPercent } from "@/components/home/glossy-percent";
 import { IcePercent } from "@/components/campaign/ice-percent";
-import { PineBranch, GiftBoxes } from "@/components/campaign/christmas-decor";
+import { HangingSet, GiftBoxes } from "@/components/campaign/christmas-decor";
 import type { CampaignDecoration } from "@/campaigns/types";
 
 /**
@@ -13,8 +13,8 @@ import type { CampaignDecoration } from "@/campaigns/types";
  */
 function Decoration({ d, i }: { d: CampaignDecoration; i: number }) {
   switch (d.kind) {
-    case "pine":
-      return <PineBranch d={d} />;
+    case "hanging":
+      return <HangingSet d={d} />;
     case "gifts":
       return <GiftBoxes d={d} />;
     case "ice-percent":

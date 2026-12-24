@@ -1,6 +1,4 @@
 import { useId } from "react";
-import Image from "next/image";
-import pineLights from "./pine-lights.json";
 import type { CampaignDecoration } from "@/campaigns/types";
 
 /**
@@ -8,17 +6,17 @@ import type { CampaignDecoration } from "@/campaigns/types";
  * AI-generated imagery; no stock assets to license, nothing to download —
  * every object is a few KB of SVG in the HTML and costs no request).
  *
- *   PineBranch  frosted spruce growing in from a top corner: navy needles with
- *               frost on the tips, snow along the upper side, warm-white lights
- *   Bauble      metallic electric blue · silver · clear glass, hung on a silver
- *               thread from the branch and swinging gently (CSS rotate)
+ *   HangingSet  ornaments on silver threads from the top edge of the hero,
+ *               swinging gently, with a swag of warm-white bulbs across the corner
+ *   Bauble      metallic electric blue · silver · clear glass
+ *   SnowflakeOrnament  a silver six-armed crystal
  *   GiftBoxes   a blue box with a silver satin bow and a silver box with a blue
  *               ribbon, snow on the lids, a contact shadow on the ground
  *
  * PERFORMANCE: each SVG is static (rasterised once). Everything that moves —
  * bauble swing, light twinkle — is a transform/opacity animation on its own
  * small element, so it runs on the compositor and never re-rasterises the
- * thousands of needles. All motion stops under reduced motion.
+ * artwork. All motion stops under reduced motion.
  */
 
 function rand(seed: number) {
@@ -31,70 +29,144 @@ function rand(seed: number) {
   };
 }
 
-/* ── Pine branch ──────────────────────────────────────────────────────────── */
+/* ── Hanging set ──────────────────────────────────────────────────────────── */
 
 /*
- * 2026-12-24 (Edgar: "something more real"): the branch is a rendered image of
- * a procedural frosted blue spruce — ~30,000 individually shaded needles,
- * bark, snow drifts, hoar frost, a defocused far branch and a string of warm
- * bulbs. Drawn in code by scripts/xmas-pine (pine.html + render.mjs), not AI
- * and not a photo; re-run that script to change it. Rendered once to WebP
- * (~125 KB each) because drawing 30k needles in the visitor's browser would
- * cost far more than the download. The bulbs' positions come out of the same
- * render (pine-lights.json) so the twinkling glows sit exactly on them.
+ * 2026-12-24 (Edgar did not like the pine branches): the top corners now hold
+ * ornaments hanging on silver threads from the top edge of the hero, at
+ * different heights and depths, with a swag of warm-white bulbs draped across
+ * the corner. All SVG/CSS, a few KB, no request.
  */
 const VB_W = 420;
 const VB_H = 300;
-const LIGHTS = pineLights as unknown as Record<string, [number, number][]>;
 
 const FROM: Record<string, string> = { sm: "hidden sm:block", md: "hidden md:block", lg: "hidden lg:block" };
 
-export function PineBranch({ d }: { d: Extract<CampaignDecoration, { kind: "pine" }> }) {
+type Pt = [number, number];
+/** Two swags across the corner (outer edge → middle → inner edge), x from the outer edge. */
+const SWAGS: [Pt, Pt, number][] = [
+  [[-10, 18], [190, 34], 46],
+  [[190, 34], [430, 10], 40],
+];
+const quad = (p0: Pt, p1: Pt, sag: number, t: number): Pt => {
+  const c: Pt = [(p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2 + sag * 2];
+  const u = 1 - t;
+  return [u * u * p0[0] + 2 * u * t * c[0] + t * t * p1[0], u * u * p0[1] + 2 * u * t * c[1] + t * t * p1[1]];
+};
+const BULBS: { p: Pt; a: number }[] = SWAGS.flatMap(([p0, p1, sag], si) => {
+  const n = si === 0 ? 7 : 8;
+  return Array.from({ length: n }, (_, i) => {
+    const t = (i + 0.5) / n;
+    const p = quad(p0, p1, sag, t);
+    const q = quad(p0, p1, sag, Math.min(1, t + 0.01));
+    // Hang roughly straight down, tipped a little by the wire's slope.
+    const a = (Math.atan2(q[1] - p[1], q[0] - p[0]) * 180) / Math.PI * 0.35 + (i % 2 ? 9 : -9);
+    return { p, a };
+  });
+}).filter(({ p }) => p[0] > 6 && p[0] < 414);
+
+export function HangingSet({ d }: { d: Extract<CampaignDecoration, { kind: "hanging" }> }) {
+  const id = useId().replace(/[^a-zA-Z0-9]/g, "");
   const mirror = d.side === "right";
   const xPct = (x: number) => (mirror ? 100 - (x / VB_W) * 100 : (x / VB_W) * 100);
-  const bulbs = LIGHTS[String(d.seed)] ?? LIGHTS["5"];
   const r = rand(d.seed);
+  const wire = SWAGS.map(([p0, p1, sag]) => `M${p0[0]} ${p0[1]}Q${(p0[0] + p1[0]) / 2} ${(p0[1] + p1[1]) / 2 + sag * 2} ${p1[0]} ${p1[1]}`).join("");
   return (
     <div className={`absolute ${d.className}`}>
-      <div className="relative">
-        {/* Baubles hang BEHIND the branch they hang from. */}
-        {d.ornaments?.map((o, i) => (
+      <div className="relative" style={{ aspectRatio: `${VB_W} / ${VB_H}` }}>
+        {d.ornaments.map((o, i) => (
           <div
             key={i}
-            className={`absolute -translate-x-1/2 ${o.from ? FROM[o.from] : ""}`}
-            style={{ left: `${xPct((o.at[0] / 100) * VB_W)}%`, top: `${o.at[1]}%`, width: `${(o.size / VB_W) * 100}%` }}
+            className={`absolute top-0 -translate-x-1/2 ${o.from ? FROM[o.from] : ""}`}
+            style={{ left: `${xPct((o.x / 100) * VB_W)}%`, width: `${(o.size / VB_W) * 100}%`, ...(o.far ? { filter: "blur(0.6px) brightness(0.82)", opacity: 0.85 } : {}) }}
           >
             <div className="xmas-sway origin-top" style={{ animationDuration: `${o.sway}s`, animationDelay: `${-i * 1.7}s` }}>
-              <div className="mx-auto w-px bg-gradient-to-b from-white/30 via-[#cfd6e4]/80 to-[#cfd6e4]" style={{ paddingTop: `${(o.drop / o.size) * 100}%` }} />
-              <Bauble style={o.style} seed={d.seed * 7 + i} />
+              <div className="mx-auto w-px bg-gradient-to-b from-white/10 via-[#cfd6e4]/60 to-[#dfe4ee]" style={{ paddingTop: `${(o.drop / o.size) * 100}%` }} />
+              {o.style === "snowflake" ? <SnowflakeOrnament /> : <Bauble style={o.style} seed={d.seed * 7 + i} />}
             </div>
           </div>
         ))}
 
-        <Image
-          src={`/campaign/pine-${d.seed}.webp`}
-          alt=""
-          width={840}
-          height={600}
-          sizes="(min-width: 1280px) 420px, (min-width: 1024px) 360px, 300px"
-          className={`relative block h-auto w-full select-none ${mirror ? "-scale-x-100" : ""}`}
-          draggable={false}
-          unoptimized
-        />
-
-        {/* Light glow: separate elements (never repaints the branch). Every
-            other bulb breathes; the rest hold steady. */}
-        {d.lights &&
-          bulbs.map(([x, y], i) => (
-            <span
-              key={i}
-              aria-hidden="true"
-              className={`pointer-events-none absolute aspect-square w-[9%] -translate-x-1/2 -translate-y-1/2 rounded-full ${i % 2 ? "xmas-glow-still" : "xmas-glow"}`}
-              style={{ left: `${xPct(x)}%`, top: `${(y / VB_H) * 100}%`, ...(i % 2 ? {} : { animationDuration: `${(3.6 + r() * 4.2).toFixed(1)}s`, animationDelay: `${(-r() * 6).toFixed(1)}s` }) }}
-            />
-          ))}
+        {d.lights && (
+          <>
+            <svg viewBox={`0 0 ${VB_W} ${VB_H}`} className={`pointer-events-none absolute inset-0 h-full w-full overflow-visible ${mirror ? "-scale-x-100" : ""}`} aria-hidden="true">
+              <defs>
+                <radialGradient id={`gl${id}`} cx="0.42" cy="0.3" r="0.75">
+                  <stop offset="0" stopColor="#ffffff" />
+                  <stop offset="0.35" stopColor="#fff3dc" />
+                  <stop offset="0.8" stopColor="#ffd08a" />
+                  <stop offset="1" stopColor="#e9a85a" />
+                </radialGradient>
+                <linearGradient id={`sk${id}`} x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stopColor="#3a4258" />
+                  <stop offset="0.45" stopColor="#c3cad8" />
+                  <stop offset="1" stopColor="#2a3144" />
+                </linearGradient>
+              </defs>
+              {/* Wire: dark core, a faint silver sheen on top. */}
+              <path d={wire} fill="none" stroke="#0b1438" strokeWidth="2.2" strokeLinecap="round" />
+              <path d={wire} fill="none" stroke="#9aa6c4" strokeOpacity="0.45" strokeWidth="0.8" strokeLinecap="round" transform="translate(0 -0.6)" />
+              {BULBS.map(({ p, a }, i) => (
+                <g key={i} transform={`translate(${p[0]} ${p[1]}) rotate(${a.toFixed(1)})`}>
+                  <rect x="-2.6" y="0" width="5.2" height="6" rx="1" fill={`url(#sk${id})`} />
+                  <path d="M-3.4 5.6C-5.2 9 -5.4 14 -3.2 17.6C-1.8 19.8 1.8 19.8 3.2 17.6C5.4 14 5.2 9 3.4 5.6Z" fill={`url(#gl${id})`} />
+                  <ellipse cx="-1.4" cy="10" rx="0.9" ry="2.6" fill="#fff" opacity="0.85" />
+                </g>
+              ))}
+            </svg>
+            {/* Glow: separate elements, so the SVG never repaints. Every
+                other bulb breathes; the rest hold steady. */}
+            {BULBS.map(({ p, a }, i) => {
+              const rad = (a * Math.PI) / 180;
+              const gx = p[0] - Math.sin(rad) * 12;
+              const gy = p[1] + Math.cos(rad) * 12;
+              return (
+                <span
+                  key={i}
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute aspect-square w-[8%] -translate-x-1/2 -translate-y-1/2 rounded-full ${i % 2 ? "xmas-glow-still" : "xmas-glow"}`}
+                  style={{ left: `${xPct(gx)}%`, top: `${(gy / VB_H) * 100}%`, ...(i % 2 ? {} : { animationDuration: `${(3.6 + r() * 4.2).toFixed(1)}s`, animationDelay: `${(-r() * 6).toFixed(1)}s` }) }}
+                />
+              );
+            })}
+          </>
+        )}
       </div>
     </div>
+  );
+}
+
+/* ── Snowflake ornament ───────────────────────────────────────────────────── */
+
+/** A silver six-armed crystal ornament: brushed-metal arms, a glint at the centre. */
+export function SnowflakeOrnament() {
+  const id = useId().replace(/[^a-zA-Z0-9]/g, "");
+  const arm = "M0 -6V-40M0 -18L-9 -27M0 -18L9 -27M0 -29L-6 -35M0 -29L6 -35";
+  return (
+    <svg viewBox="-50 -50 100 100" className="block h-auto w-full overflow-visible" aria-hidden="true">
+      <defs>
+        <linearGradient id={`m${id}`} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#ffffff" />
+          <stop offset="0.35" stopColor="#d9dfea" />
+          <stop offset="0.6" stopColor="#8f9ab0" />
+          <stop offset="1" stopColor="#eef2f8" />
+        </linearGradient>
+        <radialGradient id={`c${id}`} cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0" stopColor="#fff" stopOpacity="0.9" />
+          <stop offset="1" stopColor="#fff" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      <circle cx="0" cy="-46" r="3.4" fill="none" stroke="#cfd6e4" strokeWidth="1.4" />
+      {[0, 60, 120, 180, 240, 300].map((rot) => (
+        <g key={rot} transform={`rotate(${rot})`} strokeLinecap="round" strokeLinejoin="round" fill="none">
+          <path d={arm} stroke="#0a1440" strokeOpacity="0.55" strokeWidth="7" />
+          <path d={arm} stroke={`url(#m${id})`} strokeWidth="4.6" />
+          <path d={arm} stroke="#fff" strokeOpacity="0.7" strokeWidth="1.1" transform="translate(-0.8 0)" />
+        </g>
+      ))}
+      <path d="M0 -9L7.8 -4.5V4.5L0 9L-7.8 4.5V-4.5Z" fill={`url(#m${id})`} stroke="#0a1440" strokeOpacity="0.35" strokeWidth="1.2" />
+      <circle cx="-2" cy="-2" r="9" fill={`url(#c${id})`} />
+    </svg>
   );
 }
 
