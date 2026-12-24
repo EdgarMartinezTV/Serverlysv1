@@ -3,6 +3,7 @@ import { AnnouncementBar } from "@/components/navigation/announcement-bar";
 import { PromoTicker } from "@/components/navigation/promo-ticker";
 import { CookieConsent } from "@/components/consent/cookie-consent";
 import { SiteFooter } from "@/components/layout/site-footer";
+import { IdleSnow } from "@/components/campaign/idle-snow";
 import {
   analyticsDisclosures,
   marketingDisclosures,
@@ -60,6 +61,8 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
         {children}
       </main>
       <SiteFooter />
+      {/* December idle snow, site-wide (decides on the client whether to run). */}
+      <IdleSnow />
     </>
   );
 }

@@ -2,7 +2,6 @@ import { Container } from "@/components/ui/container";
 import { Button } from "@/components/ui/button";
 import { CampaignDecor } from "@/components/campaign/campaign-decor";
 import { MAX_DEAL_PCT } from "@/components/home/deal-plans";
-import { Snowfall } from "@/components/campaign/snowfall";
 import type { ActiveCampaign } from "@/campaigns/types";
 import { groupById, formatPrice, quote, type Plan } from "@/data/pricing";
 import { t as tx } from "@/i18n/t";
@@ -39,7 +38,6 @@ export function CampaignHero({ campaign }: { campaign: ActiveCampaign }) {
      The promo's own 37% is named in the fine print below. */
   const promoPct = `${Math.round(campaign.discountPct * 100)}%`;
   const pct = `${MAX_DEAL_PCT}%`;
-  const effect = campaign.effect;
   const cold = campaign.theme !== "classic";
   return (
     <section id={HERO_ID} className="relative isolate -mt-18 overflow-hidden bg-black" data-campaign={campaign.id} data-theme={campaign.theme}>
@@ -54,7 +52,8 @@ export function CampaignHero({ campaign }: { campaign: ActiveCampaign }) {
         </>
       )}
 
-      {effect.engine === "snow" && <Snowfall effect={effect} />}
+      {/* 2026-12-24: the hero WebGL snowfall was replaced by the site-wide
+          Hostinger-style idle snow (components/campaign/idle-snow.tsx). */}
 
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
         {/* Drawn in the browser — see campaign-decor.tsx for why. */}

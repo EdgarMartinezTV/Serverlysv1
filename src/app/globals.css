@@ -1892,3 +1892,74 @@ input[type="range"],
 html.mobile-nav-open #convoai-widget-host {
   visibility: hidden !important;
 }
+
+/* IDLE SNOW (components/campaign/idle-snow.tsx) — hostinger.com's December
+   snow, same timings and shapes. Fixed over the whole page, starts when the
+   visitor goes idle, melts on activity. Flake geometry comes from inline
+   custom properties set per flake. */
+.idle-snow {
+  --snow-melt: 4s;
+  --snow-hide: 2.5s;
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  overflow: hidden;
+  pointer-events: none;
+  visibility: hidden;
+  contain: strict;
+}
+.idle-snow--active,
+.idle-snow--melting {
+  visibility: visible;
+}
+@media (prefers-reduced-motion: reduce) {
+  .idle-snow { display: none; }
+}
+.idle-snow__flake {
+  position: absolute;
+  top: -24px;
+  left: var(--flake-x);
+  width: var(--flake-size);
+  height: var(--flake-size);
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    var(--color-white) 55%,
+    color-mix(in srgb, var(--color-white) 50%, transparent) 75%,
+    color-mix(in srgb, var(--color-ink-900) 18%, transparent) 88%,
+    transparent
+  );
+  opacity: 0;
+  transition: opacity var(--snow-hide) ease-in-out;
+  animation:
+    idle-snow-fall var(--flake-fall) linear calc(var(--snow-appear) + var(--flake-fall-delay)) infinite paused,
+    idle-snow-sway var(--flake-sway-time) ease-in-out calc(var(--snow-appear) + var(--flake-sway-delay)) infinite alternate paused;
+}
+.idle-snow__flake--crystal {
+  border-radius: 0;
+  background: var(--snow-crystal, none) center / 100% 100% no-repeat;
+  animation:
+    idle-snow-fall var(--flake-fall) linear calc(var(--snow-appear) + var(--flake-fall-delay)) infinite paused,
+    idle-snow-spin var(--flake-spin) linear var(--snow-appear) infinite var(--flake-spin-direction) paused;
+}
+.idle-snow__flake--wave-0 { --snow-appear: 0s; --snow-fade: 3s; }
+.idle-snow__flake--wave-1 { --snow-appear: calc(var(--snow-storm) * 0.3); --snow-fade: 15s; }
+.idle-snow__flake--wave-2 { --snow-appear: calc(var(--snow-storm) * 0.6); --snow-fade: 20s; }
+.idle-snow--active .idle-snow__flake {
+  opacity: var(--flake-alpha);
+  transition: opacity var(--snow-fade) ease-in var(--snow-appear);
+}
+.idle-snow--active .idle-snow__flake,
+.idle-snow--melting .idle-snow__flake {
+  animation-play-state: running;
+}
+@keyframes idle-snow-fall {
+  to { translate: var(--flake-drift) calc(100vh + 48px); }
+}
+@keyframes idle-snow-sway {
+  from { transform: translateX(calc(-1 * var(--flake-sway))); }
+  to { transform: translateX(var(--flake-sway)); }
+}
+@keyframes idle-snow-spin {
+  to { rotate: 1turn; }
+}
