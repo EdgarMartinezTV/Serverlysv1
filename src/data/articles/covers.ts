@@ -4,6 +4,16 @@
  * A new article without one falls back to the coded category thumbnail.
  */
 export const COVERS: ReadonlySet<string> = new Set([
+  "host-multiple-websites-on-one-hosting-account",
+  "what-is-a-domain-name",
+  "improve-largest-contentful-paint",
+  "llms-txt-file-explained",
+  "err-connection-timed-out",
+  "business-email-account-hacked",
+  "there-has-been-a-critical-error-on-this-website",
+  "prevent-chargebacks-online-store",
+  "google-business-profile-setup",
+  "website-design-brief",
   "ai-agents-for-web-hosting",
   "new-gtld-2026-round",
   "vibe-coded-website-core-web-vitals",
