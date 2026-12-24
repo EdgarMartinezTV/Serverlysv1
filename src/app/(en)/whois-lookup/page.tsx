@@ -26,7 +26,7 @@ const PATH = "/whois-lookup";
 export const metadata = pageMetadata({
   title: "Whois Lookup Tool – Find Out Who Owns a Domain | Serverlys",
   description:
-    "Free WHOIS domain lookup. See any domain's registrar, registration and expiry dates, status, nameservers and published contacts, read live from the registry. No account needed.",
+    "Free WHOIS lookup: see any domain's registrar, registration and expiry dates, status, nameservers and published contacts, live from the registry.",
   path: PATH,
 });
 

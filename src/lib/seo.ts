@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { company } from "@/data/company";
+import { AUTHOR_PERSON, company } from "@/data/company";
 import { ogCards, ogKeyFor } from "@/data/og-cards";
 import type { Faq } from "@/data/faqs";
 import { socialLinks } from "@/data/navigation";
@@ -19,13 +19,59 @@ import { ES_PATHS, esPath } from "@/i18n/paths";
  *     actively prevent Google resolving a site name or knowledge panel.
  *   - NO physical address, geo, openingHours, priceRange, or LocalBusiness
  *     typing. It is a plain Organization.
- *   - NO foundingDate or founder. Those facts have not been verified, and
- *     inventing entity data is worse than omitting it.
+ *   - NO foundingDate or founder on the Organization node. Articles and
+ *     tutorials name their author as a Person (AUTHOR_PERSON below): Edgar
+ *     Martinez, founder of Serverlys — stated on the site and on his own
+ *     LinkedIn profile. The publisher stays the Organization.
  */
 
 const ORG_ID = `${company.url}/#organization`;
 const SITE_ID = `${company.url}/#website`;
 const LOGO_ID = `${company.url}/#logo`;
+
+/** The blog/tutorial author (data in data/company.ts). Re-exported for pages. */
+export { AUTHOR_PERSON };
+const PERSON_ID = `${company.url}${AUTHOR_PERSON.path}#person`;
+
+/** Compact Person reference for author fields (full node lives on the author page). */
+function authorRef() {
+  return {
+    "@type": "Person",
+    "@id": PERSON_ID,
+    name: AUTHOR_PERSON.name,
+    url: canonical(AUTHOR_PERSON.path),
+    sameAs: [AUTHOR_PERSON.linkedin],
+  };
+}
+
+/** ProfilePage + Person graph for the author page. */
+export function personGraph(description: string) {
+  const url = canonical(AUTHOR_PERSON.path);
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ProfilePage",
+        "@id": `${url}#profile`,
+        url,
+        name: `${AUTHOR_PERSON.name} — ${AUTHOR_PERSON.jobTitle}`,
+        inLanguage: "en",
+        isPartOf: { "@id": SITE_ID },
+        mainEntity: { "@id": PERSON_ID },
+      },
+      {
+        "@type": "Person",
+        "@id": PERSON_ID,
+        name: AUTHOR_PERSON.name,
+        url,
+        jobTitle: AUTHOR_PERSON.jobTitle,
+        description,
+        worksFor: { "@id": ORG_ID },
+        sameAs: [AUTHOR_PERSON.linkedin],
+      },
+    ],
+  };
+}
 
 export function canonical(path: string): string {
   return path === "/" ? company.url : `${company.url}${path}`;
@@ -34,6 +80,23 @@ export function canonical(path: string): string {
 /** Absolute URL of a page's 1200x630 social card, falling back to the site card. */
 export function ogImageFor(path: string): string {
   return canonical(ogCards[path] ? `/og/${ogKeyFor(path)}` : "/opengraph-image");
+}
+
+/**
+ * Fits a description into a SERP snippet (≤158 chars) for <meta description>
+ * and og/twitter only — never use it on visible text. Cuts at the last
+ * sentence end that fits, else at the last word boundary plus "…". Text that
+ * already fits is returned unchanged.
+ */
+export function clampMeta(text: string, max = 158): string {
+  const t = text.trim();
+  if (t.length <= max) return t;
+  const head = t.slice(0, max);
+  const sentence = Math.max(head.lastIndexOf(". "), head.lastIndexOf("? "), head.lastIndexOf("! "));
+  if (sentence >= 80) return head.slice(0, sentence + 1);
+  if (/[.?!]$/.test(head) && head.length >= 80) return head;
+  const word = head.slice(0, max - 1).replace(/[\s,;:—–-]+\S*$/, "");
+  return `${word.replace(/[\s,;:—–-]+$/, "")}…`;
 }
 
 type PageMetaInput = {
@@ -111,11 +174,26 @@ const SERVICES = [
   { name: "WordPress hosting", path: "/wordpress-hosting" },
   { name: "Ecommerce hosting", path: "/ecommerce-hosting" },
   { name: "Domain registration", path: "/domain-name" },
-  // One page per AI service on serverlys.com since 2026-12-22.
-  { name: "AI chatbot", path: "/ai-chatbot" },
-  { name: "AI voice agent", path: "/ai-voice-agent" },
+  // Sister products on their own sites — the page that sells them is there.
+  { name: "AI chatbot", url: "https://convoai.cloud/" },
+  { name: "AI voice agent", url: "https://callflow.serverlys.com/" },
   { name: "Web development", path: "/website-development" },
   { name: "Business automations", path: "/automations" },
+] as const;
+
+/**
+ * Third-party company profiles that are about THIS Serverlys (serverlys.com,
+ * its plans/description), verified by loading each page on 2026-12-24.
+ * Not in the footer (no icons for them), so listed here for sameAs only.
+ * Checked and NOT present at that date: Capterra (404), AlternativeTo.
+ */
+const COMPANY_PROFILES = [
+  "https://www.linkedin.com/company/serverlys",
+  "https://www.youtube.com/@serverlys",
+  "https://www.crunchbase.com/organization/serverlys",
+  "https://www.trustpilot.com/review/serverlys.com",
+  "https://www.g2.com/products/serverlys/reviews",
+  "https://www.getapp.com/all-software/a/serverlys/",
 ] as const;
 
 export function organizationGraph() {
@@ -159,7 +237,7 @@ export function organizationGraph() {
          * perfect Organization markup and still never resolve to a knowledge
          * panel. Only add profiles that genuinely belong to the company.
          */
-        sameAs: socialLinks.map((link) => link.href),
+        sameAs: [...socialLinks.map((link) => link.href), ...COMPANY_PROFILES],
         /*
          * What Serverlys sells, enumerated.
          *
@@ -365,10 +443,9 @@ export function breadcrumbGraph(trail: ReadonlyArray<{ name: string; path: strin
 /**
  * Article graph for a blog post.
  *
- * `author` is the Organization, not an invented person — Serverlys has no
- * named bylines and fabricating one would misrepresent the entity. `publisher`
- * points at the same @id emitted once by the root layout, so the whole site
- * resolves to a single Organization node.
+ * `author` is Edgar Martinez (the visible byline links to his author page).
+ * `publisher` points at the Organization @id emitted once by the root layout,
+ * so the whole site resolves to a single Organization node.
  */
 export function articleGraph({
   headline,
@@ -406,7 +483,7 @@ export function articleGraph({
     inLanguage: "en",
     isPartOf: { "@id": SITE_ID },
     mainEntityOfPage: { "@type": "WebPage", "@id": url },
-    author: { "@id": ORG_ID },
+    author: authorRef(),
     publisher: { "@id": ORG_ID },
   };
 }
@@ -430,11 +507,17 @@ export function howToGraph({
   path,
   minutes,
   steps,
+  published,
+  image,
 }: {
   name: string;
   description: string;
   path: string;
   minutes: number;
+  /** ISO first-published date (data/tutorials). */
+  published?: string;
+  /** Absolute URL of the page's social card / lead image. */
+  image?: string;
   steps: ReadonlyArray<{ name: string; text: string; anchor: string; image?: string }>;
 }) {
   const url = canonical(path);
@@ -446,9 +529,12 @@ export function howToGraph({
     description,
     url,
     totalTime: `PT${minutes}M`,
+    ...(published ? { datePublished: published } : {}),
+    ...(image ? { image } : {}),
     inLanguage: "en",
     isPartOf: { "@id": SITE_ID },
     mainEntityOfPage: { "@type": "WebPage", "@id": url },
+    author: authorRef(),
     publisher: { "@id": ORG_ID },
     step: steps.map((s, i) => ({
       "@type": "HowToStep",

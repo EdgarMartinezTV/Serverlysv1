@@ -14,6 +14,9 @@ export function HtmlLang({ lang }: { lang: string }) {
   useEffect(() => {
     const root = document.documentElement;
     const previous = root.lang;
+    // /es pages already ship <html lang="es-US"> from their root layout
+    // (since 2026-12-24); don't downgrade that to a bare "es".
+    if (previous.split("-")[0] === lang.split("-")[0]) return;
     root.lang = lang;
     return () => {
       root.lang = previous;

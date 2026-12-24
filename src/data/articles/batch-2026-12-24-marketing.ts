@@ -391,7 +391,7 @@ export const batch20261224Marketing: readonly Article[] = [
       { type: "h3", text: "Chat and Q&A: what changed" },
       {
         type: "p",
-        text: "Older guides tell you to turn on messaging and seed your Q&A section. Both have changed. Google [ended Business Profile chat](https://support.google.com/business/answer/14919062) on July 31, 2024, along with call history and quote requests through the profile; Google suggests showing your phone number, and some eligible accounts can let customers reach them by text message or WhatsApp. Google also [discontinued the Q&A API](https://developers.google.com/my-business/content/sunset-dates) used by management tools on November 3, 2025, and the questions-and-answers section may not appear on your profile at all.",
+        text: "Older guides tell you to turn on messaging and seed your Q&A section. Both have changed. Google [ended Business Profile chat](https://support.google.com/business/answer/14919062) on July 31, 2024, along with call history and quote requests through the profile; Google suggests showing your phone number, and some eligible accounts can let customers reach them by text message or [WhatsApp](/whatsapp-automation). Google also [discontinued the Q&A API](https://developers.google.com/my-business/content/sunset-dates) used by management tools on November 3, 2025, and the questions-and-answers section may not appear on your profile at all.",
       },
       {
         type: "p",

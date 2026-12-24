@@ -218,7 +218,7 @@ export const batch20261220Hosting: readonly Article[] = [
       { type: "h2", id: "serverlys", text: "Where Serverlys stands" },
       {
         type: "p",
-        text: "To be clear: Serverlys does not offer an AI agent that manages your hosting. The AI agents we sell work with your customers, not your server: an [AI chatbot for your website](/ai-chatbot) and an [AI voice agent](/ai-voice-agent) for your phone line. What every plan does include is the groundwork that makes using your own AI tool safer: [cPanel](/pricing), where you can create separate FTP and database users and manage API tokens, and [free daily backups](/daily-backups) that you can restore yourself from cPanel, with free restores. Our [WordPress plans](/wordpress-hosting) add one-click staging, so an agent can work on a copy first.",
+        text: "To be clear: Serverlys does not offer an AI agent that manages your hosting. The AI agents we sell work with your customers, not your server: an AI chatbot for your website and an AI voice agent for your phone line, both on our [AI agents page](/ai-agents). What every plan does include is the groundwork that makes using your own AI tool safer: [cPanel](/pricing), where you can create separate FTP and database users and manage API tokens, and [free daily backups](/daily-backups) that you can restore yourself from cPanel, with free restores. Our [WordPress plans](/wordpress-hosting) add one-click staging, so an agent can work on a copy first.",
       },
       {
         type: "p",

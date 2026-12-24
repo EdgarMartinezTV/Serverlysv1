@@ -75,8 +75,8 @@ const money = (n: number) => `$${n.toFixed(2)}`;
 const FROM = BF ? bfPrice(PLANS[0].price) : PLANS[0].price;
 
 const DESCRIPTION = BF
-  ? `Professional email at your own domain from ${money(FROM)} for the first month (Christmas Sale), then ${money(PLANS[0].price)}/mo. Webmail, IMAP and secure SMTP, so it works in your browser, on your phone and in Outlook or Apple Mail.`
-  : `Professional email at your own domain from ${money(PLANS[0].price)}/mo. Webmail, IMAP and secure SMTP, so it works in your browser, on your phone and in Outlook or Apple Mail.`;
+  ? `Professional email at your own domain from ${money(FROM)} the first month (Christmas Sale), then ${money(PLANS[0].price)}/mo. Webmail, IMAP and SMTP for phone, Outlook or Apple Mail.`
+  : `Professional email at your own domain from ${money(PLANS[0].price)}/mo. Webmail, IMAP and secure SMTP: works in your browser, on your phone and in Outlook or Apple Mail.`;
 
 export const metadata = pageMetadata({
   /* 2026-12-24 SEO pass: ≤60 chars, keyword first; the sale wording still

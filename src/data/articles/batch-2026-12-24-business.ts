@@ -158,7 +158,7 @@ export const batch20261224Business: readonly Article[] = [
           "**Booking:** appointments, classes or rentals, and whether you already use a booking tool that has to be connected.",
           "**Online store:** roughly how many products, whether they have variations (sizes, colors), how you ship, and which payment methods you want.",
           "**Customer area:** logins, member content, downloads.",
-          "**Integrations:** email newsletter signup, live chat, maps, reviews, your CRM or accounting software.",
+          "**Integrations:** email newsletter signup, live chat, maps, reviews, [your CRM or accounting software](/custom-development).",
           "**Multiple languages**, a blog, an events calendar, a careers page.",
         ],
       },

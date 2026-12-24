@@ -304,7 +304,7 @@ export const batch20261214Ecommerce: readonly Article[] = [
       { type: "h2", id: "start-selling", text: "Start taking payments with confidence" },
       {
         type: "p",
-        text: "Pick the simplest method that fits how you sell, test it end to end, and keep card data with your provider. If you are building a full store, [Serverlys WooCommerce hosting](/ecommerce-hosting) gives you a secure, SSL-ready home for the checkout, and our [online store setup guide](/blog/online-store-setup-guide) walks through the rest of the launch.",
+        text: "Pick the simplest method that fits how you sell, test it end to end, and keep card data with your provider. If you are building a full store, [Serverlys WooCommerce hosting](/ecommerce-hosting) gives you a secure, SSL-ready home for the checkout, and our [online store setup guide](/blog/online-store-setup-guide) walks through the rest of the launch. If you need a booking or payment flow that no plugin offers, our [web development](/website-development) team can build it.",
       },
     ],
   },

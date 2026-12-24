@@ -6,7 +6,7 @@ import { JsonLd } from "@/components/ui/json-ld";
 import { RichText } from "@/components/ui/rich-text";
 import { ArticleCover } from "../_components/article-cover";
 import { COVERS } from "@/data/articles/covers";
-import { AUTHOR, BlogNav, PostCard } from "../_components/blog-ui";
+import { AUTHOR, AUTHOR_PATH, BlogNav, PostCard } from "../_components/blog-ui";
 import { ShareBar } from "../_components/share-bar";
 import {
   articles,
@@ -17,7 +17,7 @@ import {
   relatedArticles,
   type Block,
 } from "@/data/articles";
-import { pageMetadata, articleGraph, faqGraph, ogImageFor, canonical } from "@/lib/seo";
+import { pageMetadata, articleGraph, clampMeta, faqGraph, ogImageFor, canonical } from "@/lib/seo";
 import type { Faq } from "@/data/faqs";
 
 /**
@@ -65,7 +65,8 @@ export async function generateMetadata(props: PageProps<"/blog/[slug]">) {
   // article results anyway.
   const base = pageMetadata({
     title: article.seoTitle ?? article.title,
-    description: article.description,
+    // Snippet-length for the meta/og tags only; the page still shows the full text.
+    description: clampMeta(article.description),
     path: `/blog/${article.slug}`,
   });
 
@@ -325,7 +326,12 @@ export default async function ArticlePage(props: PageProps<"/blog/[slug]">) {
               Updated <time dateTime={article.updated}>{formatDate(article.updated)}</time>
             </span>
           ) : null}
-          <span>{AUTHOR}</span>
+          <span>
+            By{" "}
+            <Link href={AUTHOR_PATH} rel="author" className="hover:text-primary">
+              {AUTHOR}
+            </Link>
+          </span>
           <span className="font-normal text-fg-muted">{readingMinutes(article)} min read</span>
         </p>
         <h1 className="mt-5 font-display text-[34px] font-normal leading-[1.15] tracking-[-0.025em] text-fg sm:text-[46px] lg:text-[52px]">
@@ -334,6 +340,7 @@ export default async function ArticlePage(props: PageProps<"/blog/[slug]">) {
         <ArticleCover
           slug={article.slug}
           category={article.category}
+          alt={article.title}
           size="lg"
           priority
           sizes="(min-width: 800px) 704px, 100vw"
@@ -356,13 +363,17 @@ export default async function ArticlePage(props: PageProps<"/blog/[slug]">) {
           </span>
           <div>
             <p className="text-caption font-semibold uppercase tracking-[0.06em] text-fg-muted">The author</p>
-            <p className="mt-1 text-body-lg font-medium text-fg">{AUTHOR}</p>
-            <p className="mt-2 text-small leading-relaxed text-fg-secondary">
-              The people who run Serverlys hosting, domains and support. We write about what we see every
-              day helping small businesses keep their websites fast, safe and online.
+            <p className="mt-1 text-body-lg font-medium text-fg">
+              <Link href={AUTHOR_PATH} rel="author" className="hover:text-primary">
+                {AUTHOR}
+              </Link>
             </p>
-            <Link href="/blog" className="mt-3 inline-block text-small font-semibold text-primary hover:text-primary-hover">
-              More from {AUTHOR}
+            <p className="mt-2 text-small leading-relaxed text-fg-secondary">
+              Founder of Serverlys. He runs the company, which provides hosting, domains, web design and AI
+              tools for small businesses.
+            </p>
+            <Link href={AUTHOR_PATH} className="mt-3 inline-block text-small font-semibold text-primary hover:text-primary-hover">
+              About {AUTHOR}
             </Link>
           </div>
         </div>

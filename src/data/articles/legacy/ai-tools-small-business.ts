@@ -84,7 +84,7 @@ export const article: Article = {
     { type: "h3", text: "ConvoAI (our product)" },
     {
       type: "p",
-      text: "ConvoAI is the AI chat agent Serverlys makes, so weigh this entry accordingly. It runs in the messenger on your website, answers from the content you give it, adds visitors to a built-in CRM and hands the conversation to a person instantly when needed. **ConvoAI Essentials is $0 and included with every Serverlys hosting plan** (1 AI agent, 65 AI replies every 2 weeks, hallucination prevention, quick answers and human handoff). **ConvoAI Pro is $49 a month or $468 a year** and adds unlimited AI replies, the same agent on WhatsApp and email, a knowledge base that answers from your documents, appointment booking, automation workflows and an API. Limitation: the Essentials reply allowance suits a small site; busier sites need Pro. Details are on our [AI chatbot](/ai-chatbot) page.",
+      text: "ConvoAI is the AI chat agent Serverlys makes, so weigh this entry accordingly. It runs in the messenger on your website, answers from the content you give it, adds visitors to a built-in CRM and hands the conversation to a person instantly when needed. **ConvoAI Essentials is $0 and included with every Serverlys hosting plan** (1 AI agent, 65 AI replies every 2 weeks, hallucination prevention, quick answers and human handoff). **ConvoAI Pro is $49 a month or $468 a year** and adds unlimited AI replies, the same agent on WhatsApp and email, a knowledge base that answers from your documents, appointment booking, automation workflows and an API. Limitation: the Essentials reply allowance suits a small site; busier sites need Pro. Details are on our [AI agents page](/ai-agents).",
     },
     {
       type: "image",

@@ -154,7 +154,7 @@ export const batch20261124: readonly Article[] = [
         type: "ul",
         items: [
           "**Decide who is watching the store** during the sale, including evenings and the weekend. Have their phone numbers and your host's support contact in one place.",
-          "**Prepare answers to the questions you will get**: shipping dates, returns over the holidays, how to use the code, where an order is. If you use a chat assistant on the site, update it with these answers before the sale.",
+          "**Prepare answers to the questions you will get**: shipping dates, returns over the holidays, how to use the code, where an order is. If you use a [chat assistant](/ai-agents) on the site, update it with these answers before the sale.",
           "**Check that your support inbox works.** Send a test message through your contact form and make sure someone receives it.",
           "**Tell your host if you expect much more traffic than usual.** A heads-up costs nothing, and a good host will tell you whether your plan is likely to cope.",
         ],

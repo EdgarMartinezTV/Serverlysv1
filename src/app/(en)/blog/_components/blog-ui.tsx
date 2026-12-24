@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { categorySlug, readingMinutes, type Article, type ArticleCategory } from "@/data/articles";
 import { cn } from "@/lib/utils";
+import { AUTHOR_PERSON } from "@/data/company";
 import { ArticleCover } from "./article-cover";
 import { BlogSearch } from "./blog-search";
 
@@ -11,7 +12,9 @@ import { BlogSearch } from "./blog-search";
  * cards with "View all", and a paginated "All stories" list.
  */
 
-export const AUTHOR = "Serverlys team";
+/** The byline on every post. Person facts live in data/company.ts AUTHOR_PERSON. */
+export const AUTHOR = AUTHOR_PERSON.name;
+export const AUTHOR_PATH = AUTHOR_PERSON.path;
 
 /** "05 Oct, 2026" — the reference's card date. */
 export function shortDate(iso: string): string {
@@ -90,7 +93,7 @@ export function PostCard({ article }: { article: Article }) {
   );
 }
 
-/** "Serverlys team" byline with the brand mark as the avatar. */
+/** Author byline with the brand mark as the avatar. */
 export function Byline({ date }: { date: string }) {
   return (
     <div className="flex items-center gap-3">

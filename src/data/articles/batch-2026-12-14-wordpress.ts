@@ -113,7 +113,7 @@ export const batch20261214Wordpress: readonly Article[] = [
           ["Theme shortcodes", "Show up as plain text like `[button]` or `[testimonials]` in your pages", "Replace them with blocks, or keep them alive with a small plugin"],
           ["Theme-bundled post types (portfolio, team, testimonials)", "The entries stay in the database but their pages stop showing", "Use a plugin that registers the same post type, or move the content into normal pages"],
           ["Code pasted into the theme (analytics, pixels, functions.php snippets)", "Gone with the old theme's files", "Move it into a code-snippets or header-scripts plugin before switching"],
-          ["Theme-only page builder or layout options", "Pages built with the theme's own layout tools may fall back to plain content", "Rebuild those pages; budget the time before you commit"],
+          ["Theme-only page builder or layout options", "Pages built with the theme's own layout tools may fall back to plain content", "[Rebuild those pages](/website-development); budget the time before you commit"],
         ],
       },
       {

@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Tutorial } from "@/data/tutorials";
 import { tutorialPath } from "@/data/tutorials";
 import { categoryAnchor } from "./tutorial-ui";
+import { AUTHOR_PERSON } from "@/data/company";
 
 /**
  * Building blocks of the /tutorials index, laid out on hostinger.com/tutorials
@@ -127,7 +128,7 @@ export function TutorialCard({ t, byline = false }: { t: Tutorial; byline?: bool
           {t.minutes} min Read · {t.steps.length} steps · {shortDate(t.published)}
         </p>
         <p className="line-clamp-3 text-[16px] leading-6 text-[#797980]">{t.summary}</p>
-        {byline && <p className="mt-4 text-[14px] leading-[21px] font-bold text-[#18181a]">By the Serverlys team</p>}
+        {byline && <p className="mt-4 text-[14px] leading-[21px] font-bold text-[#18181a]">By {AUTHOR_PERSON.name}</p>}
       </div>
     </article>
   );

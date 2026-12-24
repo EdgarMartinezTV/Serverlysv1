@@ -17,7 +17,7 @@ import {
   type Tutorial,
 } from "@/data/tutorials";
 import { routeFor } from "@/data/routes";
-import { howToGraph, pageMetadata } from "@/lib/seo";
+import { AUTHOR_PERSON, clampMeta, howToGraph, ogImageFor, pageMetadata } from "@/lib/seo";
 import { PageHero } from "../../resources/_components/page-hero";
 import { categoryAnchor, TutorialsHelpCta } from "../_components/tutorial-ui";
 
@@ -48,7 +48,11 @@ export async function generateMetadata(props: PageProps<"/tutorials/[slug]">) {
       tutorial.title.length <= 46 && !/step by step/i.test(tutorial.title)
         ? `${tutorial.title}, step by step`
         : tutorial.title,
-    description: `${tutorial.summary} ${tutorial.steps.length} steps, about ${tutorial.minutes} minutes.`,
+    // The step/time suffix only when it fits a snippet; otherwise the summary alone, clamped.
+    description: (() => {
+      const full = `${tutorial.summary} ${tutorial.steps.length} steps, about ${tutorial.minutes} minutes.`;
+      return full.length <= 158 ? full : clampMeta(tutorial.summary);
+    })(),
     path: tutorialPath(tutorial),
   });
   return { ...base, openGraph: { ...base.openGraph, type: "article" } };
@@ -81,6 +85,8 @@ export default async function TutorialPage(props: PageProps<"/tutorials/[slug]">
           description: tutorial.summary,
           path,
           minutes: tutorial.minutes,
+          published: tutorial.published,
+          image: ogImageFor(path),
           steps: tutorial.steps.map((s, i) => ({ name: s.title, text: s.detail, anchor: stepAnchor(i), image: s.shot && screenSrc(s.shot.id) })),
         })}
       />
@@ -106,6 +112,13 @@ export default async function TutorialPage(props: PageProps<"/tutorials/[slug]">
           <span>{tutorial.steps.length} steps</span>
           <span aria-hidden="true">·</span>
           <span>About {tutorial.minutes} minutes</span>
+          <span aria-hidden="true">·</span>
+          <span>
+            By{" "}
+            <Link href={AUTHOR_PERSON.path} rel="author" className="font-medium text-fg hover:text-primary">
+              {AUTHOR_PERSON.name}
+            </Link>
+          </span>
         </p>
       </PageHero>
 

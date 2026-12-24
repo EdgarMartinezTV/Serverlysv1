@@ -226,7 +226,7 @@ export const batch20261214Performance: readonly Article[] = [
       },
       {
         type: "p",
-        text: "Yes, but less than many speed tools imply. Google's [page experience documentation](https://developers.google.com/search/docs/appearance/page-experience) says plainly that Core Web Vitals are used by its ranking systems. The same page says Google always tries to show the most relevant content, even when the page experience is sub-par, so a faster page will not outrank a much better answer. Think of passing Core Web Vitals as removing a handicap rather than winning a prize. Our article on [website speed and SEO](/blog/website-speed-seo) goes into the detail.",
+        text: "Yes, but less than many speed tools imply. Google's [page experience documentation](https://developers.google.com/search/docs/appearance/page-experience) says plainly that Core Web Vitals are used by its ranking systems. The same page says Google always tries to show the most relevant content, even when the page experience is sub-par, so a faster page will not outrank a much better answer. Think of passing Core Web Vitals as removing a handicap rather than winning a prize. Our article on [website speed and SEO](/blog/website-speed-seo) goes into the detail, and Core Web Vitals and speed work are included from the Growth tier of our [SEO services](/seo).",
       },
       {
         type: "h2",

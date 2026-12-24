@@ -153,12 +153,12 @@ export const batch20261025: readonly Article[] = [
       { type: "h2", id: "phone-and-chat", text: "Phone and website: the same job on two channels" },
       {
         type: "p",
-        text: "Callers and website visitors want the same things: an answer now, and a booking without waiting. Many businesses run a voice agent on the phone and a chat agent on the website, trained on the same information so both give the same answers. Our guide to [what AI agents can do for a small business](/blog/what-ai-agents-can-do-for-a-small-business) covers both, and [answering every website visitor with ConvoAI](/blog/answer-every-website-visitor-with-convoai) covers the chat side in detail. Our [AI chatbot for websites](/ai-chatbot) is the product page for that chat agent.",
+        text: "Callers and website visitors want the same things: an answer now, and a booking without waiting. Many businesses run a voice agent on the phone and a chat agent on the website, trained on the same information so both give the same answers. Our guide to [what AI agents can do for a small business](/blog/what-ai-agents-can-do-for-a-small-business) covers both, and [answering every website visitor with ConvoAI](/blog/answer-every-website-visitor-with-convoai) covers the chat side in detail. Our [AI agents page](/ai-agents) covers that chat agent and its plans.",
       },
       {
         type: "callout",
         title: "The short version",
-        text: "An AI receptionist answers the calls you miss, books the slot and leaves you a transcript instead of a voicemail. Test it by calling it yourself, make sure it hands over to a person cleanly, keep its answers to facts you supplied, and check your state's call-recording rules. Serverlys offers this as CallFlow, our [AI voice agent](/ai-voice-agent); the [AI agents page](/ai-agents) shows how it fits with website chat.",
+        text: "An AI receptionist answers the calls you miss, books the slot and leaves you a transcript instead of a voicemail. Test it by calling it yourself, make sure it hands over to a person cleanly, keep its answers to facts you supplied, and check your state's call-recording rules. Serverlys offers this as CallFlow, our AI voice agent; the [AI agents page](/ai-agents) shows how it fits with website chat.",
       },
     ],
   },
@@ -484,7 +484,7 @@ export const batch20261025: readonly Article[] = [
       {
         type: "callout",
         title: "The short version",
-        text: "Aim for WCAG 2.2 Level AA. Test with the keyboard, zoom to 200%, check contrast and alt text, and make forms explain their errors in words. Fix problems in the site itself rather than relying on an overlay, and publish an accessibility statement. If you would like help, our [website design](/website-design) team builds to this standard.",
+        text: "Aim for WCAG 2.2 Level AA. Test with the keyboard, zoom to 200%, check contrast and alt text, and make forms explain their errors in words. [Fix problems in the site itself](/website-development) rather than relying on an overlay, and publish an accessibility statement. If you would like help, our [website design](/website-design) team builds to this standard.",
       },
     ],
   },
@@ -598,14 +598,14 @@ export const batch20261025: readonly Article[] = [
       { type: "h2", id: "local-seo", text: "6. Local search in both languages" },
       {
         type: "p",
-        text: "People search differently in each language, so research keywords separately rather than translating your English ones. \"Plomero cerca de mí\" and \"plumber near me\" are different searches with different competition. On Google Business Profile, you can mention that you serve customers in Spanish, and reviews in either language help. More in the [local SEO guide](/blog/local-seo-guide). If you're in South Florida, where many customers search in Spanish, our [Miami web design](/web-design-miami) team can put a Spanish version of your pages in the written scope from day one.",
+        text: "People search differently in each language, so [research keywords](/seo) separately rather than translating your English ones. \"Plomero cerca de mí\" and \"plumber near me\" are different searches with different competition. On Google Business Profile, you can mention that you serve customers in Spanish, and reviews in either language help. More in the [local SEO guide](/blog/local-seo-guide). If many of your customers search in Spanish, our [website design](/website-design) team can put a Spanish version of your pages in the written scope from day one.",
       },
       { type: "h2", id: "everything-else", text: "7. The parts people forget" },
       {
         type: "ul",
         items: [
           "Contact and booking forms, their error messages and the confirmation emails.",
-          "Your chat widget and any AI assistant: it should answer in the language the visitor writes in.",
+          "Your chat widget and [any AI assistant](/ai-agents): it should answer in the language the visitor writes in.",
           "Phone answering: if Spanish-speaking customers call, someone or something should answer in Spanish. See [AI receptionists for small business](/blog/ai-receptionist-for-small-business).",
           "Legal pages, cookie banners and policies.",
           "Page titles and meta descriptions for every Spanish page, written in Spanish.",

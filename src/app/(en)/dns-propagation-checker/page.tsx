@@ -11,7 +11,7 @@ const PATH = "/dns-propagation-checker";
 export const metadata = pageMetadata({
   title: "DNS Checker: Check DNS Propagation Worldwide | Serverlys",
   description:
-    "Check DNS propagation for free. See which DNS servers around the world already return your new A, AAAA, CNAME, MX, NS, SRV, TXT, CAA or SOA records, and which still have the old ones.",
+    "Free DNS propagation checker: see which DNS servers worldwide already return your new A, CNAME, MX, NS, TXT and other records, and which still don't.",
   path: PATH,
 });
 

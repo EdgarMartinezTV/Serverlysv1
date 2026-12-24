@@ -12,7 +12,7 @@ const PATH = "/daily-backups";
 export const metadata = pageMetadata({
   title: "Daily Website Backups with Free Restores | Serverlys",
   description:
-    "Every Serverlys hosting plan is backed up daily: files, databases and email. Restore a single file or the whole site from cPanel in a few clicks, and every restore is free.",
+    "Every Serverlys hosting plan is backed up daily: files, databases and email. Restore one file or the whole site from cPanel, and every restore is free.",
   path: PATH,
 });
 

@@ -284,7 +284,7 @@ export const batch20261211Reached: readonly Article[] = [
       { type: "h3", text: "The web server is down, or the host has an outage" },
       {
         type: "p",
-        text: "If the A record is right, you are not blocked, and the error is the same from everywhere, the web server itself may be stopped or the whole server unreachable. On shared hosting, you cannot restart it yourself. Check your host's status page or announcements, then contact support. If you run your own VPS, log in by SSH and check that the web server is running and that the server's firewall allows ports 80 and 443.",
+        text: "If the A record is right, you are not blocked, and the error is the same from everywhere, the web server itself may be stopped or the whole server unreachable. On shared hosting, you cannot restart it yourself; on [managed hosting](/managed-hosting), a service that dies is restarted and investigated for you. Check your host's status page or announcements, then contact support. If you run your own VPS, log in by SSH and check that the web server is running and that the server's firewall allows ports 80 and 443.",
       },
       { type: "h3", text: "Other causes worth a quick look" },
       {

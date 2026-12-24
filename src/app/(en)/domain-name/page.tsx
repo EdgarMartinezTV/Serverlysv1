@@ -39,7 +39,7 @@ import { t as tx } from "@/i18n/t";
 const PATH = "/domain-name";
 
 const DESCRIPTION =
-  "Search domain availability against the registry and register your domain name at Serverlys. Free WHOIS privacy where allowed, and the renewal rate shown before you pay.";
+  "Search domain availability and register your domain name at Serverlys. Free WHOIS privacy where allowed, and the renewal rate shown before you pay.";
 
 /**
  * The one domain registration page (2026-12-22: /register-domain merged in and

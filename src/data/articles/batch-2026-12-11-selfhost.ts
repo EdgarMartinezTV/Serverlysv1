@@ -206,7 +206,7 @@ export const batch20261211Selfhost: readonly Article[] = [
         rows: [
           ["Cost", "No bill, but electricity, hardware and your time", "Free", "A low monthly fee", "More than shared; grows with size"],
           ["Setup effort", "High: router, DNS, SSL, server", "Low: upload files", "Low: control panel and one-click installs", "High: you set up the server yourself unless it is managed"],
-          ["Ongoing work", "All of it is yours", "Almost none", "Host runs the server; you update your site", "You patch the server unless it is managed"],
+          ["Ongoing work", "All of it is yours", "Almost none", "Host runs the server; you update your site", "You patch the server unless it is [managed](/managed-hosting)"],
           ["Uptime", "As good as your home power and internet", "Good, run by the provider", "Good, run in a data center", "Good, run in a data center"],
           ["Security", "You, on your home network", "Provider; little to attack", "Host secures the server", "You secure the server unless it is managed"],
           ["PHP, WordPress, databases", "Yes", "No", "Yes", "Yes"],

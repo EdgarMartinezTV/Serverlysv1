@@ -193,7 +193,7 @@ export const batch20261220Security: readonly Article[] = [
       },
       {
         type: "p",
-        text: "On a VPS or dedicated server that you manage yourself, all four jobs are yours. Update PHP through your operating system's package manager or your control panel, then restart the web server and PHP-FPM so the old workers stop running. The PHP advisory notes that Linux distributions received the patches in advance, so updated packages should already be waiting.",
+        text: "On a VPS or [dedicated server](/dedicated-servers) that you manage yourself, all four jobs are yours; on [managed hosting](/managed-hosting), patching the operating system and server software is the host's job. Update PHP through your operating system's package manager or your control panel, then restart the web server and PHP-FPM so the old workers stop running. The PHP advisory notes that Linux distributions received the patches in advance, so updated packages should already be waiting.",
       },
       { type: "h2", id: "update-safely", text: "How to update PHP safely" },
       {

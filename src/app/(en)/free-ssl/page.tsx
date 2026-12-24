@@ -12,7 +12,7 @@ const PATH = "/free-ssl";
 export const metadata = pageMetadata({
   title: "Free SSL Certificate with Every Hosting Plan | Serverlys",
   description:
-    "Get a free SSL certificate with Serverlys hosting: issued automatically for every domain, renewed before it expires, and trusted by every browser. HTTPS and the padlock at no extra cost.",
+    "Free SSL with Serverlys hosting: issued automatically for every domain, renewed before it expires and trusted by every browser. HTTPS at no extra cost.",
   path: PATH,
 });
 

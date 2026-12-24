@@ -227,7 +227,7 @@ export const batch20261214Domains: readonly Article[] = [
         items: [
           "**Compare the renewal price,** and the total over the years you plan to keep the name, not the first-year offer.",
           "**Pick a standard-priced extension** unless a specialised one is worth paying for every year.",
-          "**Take the free first year** if you need hosting anyway. On Serverlys cloud, WordPress and WooCommerce plans billed yearly or longer, a .com, .net, .org or .info domain is free for the first year.",
+          "**Take the free first year** if you need hosting anyway. On Serverlys cloud, WordPress and [WooCommerce plans](/ecommerce-hosting) billed yearly or longer, a .com, .net, .org or .info domain is free for the first year.",
           "**Keep auto-renew on** and your card up to date, so you never pay a restore fee.",
           "**Ignore unexpected renewal notices** from companies you have never used. They are a common scam; see [domain renewal scams](/blog/domain-renewal-scams).",
           "**Do not buy every extension** of your name by reflex. Protect the ones people are likely to type, and let the rest go.",

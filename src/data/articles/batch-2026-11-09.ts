@@ -186,7 +186,7 @@ export const batch20261109: readonly Article[] = [
         type: "ul",
         items: [
           "**Your content**: pages, products, images and copy.",
-          "**Your application code**: a custom theme, a bespoke plugin or your own app.",
+          "**Your application code**: a custom theme, a [bespoke plugin](/custom-development) or your own app.",
           "**Bugs in third-party plugins or themes**: the host can tell you which plugin is failing from the server logs, but fixing someone else's code is development work.",
           "**Your accounts**: strong passwords, two-factor login and who has admin access. See [who has access to your website](/blog/who-has-access-to-your-website).",
         ],
@@ -206,7 +206,7 @@ export const batch20261109: readonly Article[] = [
         rows: [
           ["Shared or cloud plan", "The usual small business setup: the host runs everything, you run the site", "Rare. Shared servers are almost always run by the host"],
           ["VPS", "You get your own resources, the host still patches and monitors", "You get root access and every admin job that comes with it"],
-          ["Dedicated server", "A whole machine, administered by the host", "A whole machine, and a full-time job if it is business-critical"],
+          ["[Dedicated server](/dedicated-servers)", "A whole machine, administered by the host", "A whole machine, and a full-time job if it is business-critical"],
         ],
       },
       {

@@ -43,7 +43,7 @@ const PATH = "/whatsapp-automation";
 
 const TITLE = "WhatsApp Automation: AI That Answers 24/7 | Serverlys";
 const DESCRIPTION =
-  "Run your business on WhatsApp? ConvoAI's AI Employee answers every chat 24/7, saves and scores leads, books appointments and follows up, on the official WhatsApp API.";
+  "ConvoAI's AI Employee answers every WhatsApp chat 24/7, saves and scores leads, books appointments and follows up, on the official WhatsApp API.";
 
 export const metadata = pageMetadata({
   title: TITLE,

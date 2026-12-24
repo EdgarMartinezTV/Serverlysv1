@@ -41,10 +41,10 @@ import { lh } from "@/i18n/href";
 
 const PATH = "/ai-agents";
 const PRO = formatAgentPrice(convoPro.monthly ?? 0);
-const PRO_LINE = BF_ON
-  ? `Pro is ${formatAgentPrice(bfPrice(convoPro.monthly ?? 0))} for the first month during the Christmas Sale, then ${PRO}/month`
-  : `Pro is ${PRO}/month`;
-const DESCRIPTION = `AI agents that answer customers in chat, WhatsApp, email and by phone, capture the lead and hand off to a person. Included with hosting; ${PRO_LINE}.`;
+/* ≤155 chars for the SERP snippet (2026-12-24 SEO pass). */
+const DESCRIPTION = BF_ON
+  ? `AI agents that answer chat, WhatsApp, email and phone, capture leads and hand off to a person. Pro: ${formatAgentPrice(bfPrice(convoPro.monthly ?? 0))} first month (Christmas Sale), then ${PRO}/mo.`
+  : `AI agents that answer chat, WhatsApp, email and phone, capture leads and hand off to a person. Included with hosting; Pro is ${PRO}/month.`;
 
 export const metadata = pageMetadata({
   title: "AI Agents for Small Business — Chat & Phone | Serverlys",
@@ -176,7 +176,7 @@ export default function AiAgentsPage() {
           { label: "Captures the lead", detail: "Name, need and contact land in the built-in CRM contacts.", icon: "book" },
           { label: "Speaks their language", detail: "Detects the customer’s language and replies in it, across more than 30.", icon: "globe" },
         ]}
-        cta={{ label: "See the AI chatbot", href: "/ai-chatbot" }}
+        cta={{ label: "See ConvoAI", href: "https://convoai.cloud/" }}
         visual={<ConvoChat />}
         side="right"
         surface="light"
@@ -208,7 +208,7 @@ export default function AiAgentsPage() {
           { label: "Warm transfer", detail: "Passes the caller to your team with the context, not a cold redirect.", icon: "lifebuoy" },
           { label: "Nothing lost after", detail: "Recording, searchable transcript, post-call analysis and an SMS follow-up.", icon: "chart" },
         ]}
-        cta={{ label: "See the AI voice agent", href: "/ai-voice-agent" }}
+        cta={{ label: "See CallFlow", href: "https://callflow.serverlys.com/" }}
         visual={<div className="flex justify-center"><CallFlowConsole /></div>}
         side="left"
         surface="dark"

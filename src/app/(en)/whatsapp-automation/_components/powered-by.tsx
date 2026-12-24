@@ -5,7 +5,7 @@ import { t as tx } from "@/i18n/t";
 /**
  * "Powered by ConvoAI" (Edgar 2026-12-23). A small pill with the real
  * ConvoAI app icon (public/brand), linking to the ConvoAI site
- * (https://convoai.cloud/, Edgar 2026-12-23; never /ai-chatbot).
+ * (https://convoai.cloud/, Edgar 2026-12-23).
  * Used under the hero CTA and under the plans heading.
  */
 export function PoweredByConvoAI({ className }: { className?: string }) {

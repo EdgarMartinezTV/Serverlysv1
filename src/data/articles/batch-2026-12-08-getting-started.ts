@@ -131,7 +131,7 @@ export const batch20261208GettingStarted: readonly Article[] = [
         items: [
           "**Turn on gridlines.** In your camera settings, switch on the grid. Place your subject on one of the lines instead of dead center, and keep horizons and counters level.",
           "**Shoot horizontal for wide spaces.** Banners at the top of a page and photos on desktop screens are usually wide, so take those shots with the phone turned sideways.",
-          "**Shoot vertical for phones and social.** Portraits, mobile layouts and social posts often suit tall photos. When in doubt, take the same shot both ways.",
+          "**Shoot vertical for phones and social.** Portraits, mobile layouts and [social media posts](/social-media) often suit tall photos. When in doubt, take the same shot both ways.",
           "**Leave space for text on hero images.** If a photo will sit behind your headline, keep the subject to one side and leave a calm area, such as a wall or sky, where the words will go.",
           "**Give everything room.** Step back a little so nothing important touches the edges. It is easy to crop later and impossible to add what you cut off.",
           "**Clear the clutter.** Move cables, bins, paperwork and personal items out of the frame before you shoot. It takes a minute and saves an hour of editing.",

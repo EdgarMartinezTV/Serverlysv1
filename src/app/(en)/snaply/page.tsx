@@ -36,7 +36,7 @@ const STORE_URL: string = "https://chromewebstore.google.com/detail/nkelhlncjjnf
 const AVAILABLE = STORE_URL !== "";
 
 const DESCRIPTION =
-  "Snaply is a free Chrome extension for screenshots, full-page captures and screen recordings, with an editor to annotate, blur, redact and trim. No account, no watermark, and nothing leaves your device.";
+  "Snaply is a free Chrome extension for screenshots and screen recordings, with an editor to annotate, blur, redact and trim. No account, no watermark.";
 
 export const metadata = pageMetadata({
   title: "Snaply — Free Screenshot & Screen Recorder for Chrome | Serverlys",

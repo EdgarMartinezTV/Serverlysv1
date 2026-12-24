@@ -209,7 +209,7 @@ export const batch20261207Performance: readonly Article[] = [
       { type: "h3", text: "Will upgrading my hosting plan make my site faster?" },
       {
         type: "p",
-        text: "Only if hosting is the bottleneck. If Resource Usage shows your account hitting its limits, or pages are slow even when cached, a bigger plan or a better host helps. If the problem is huge images or too many scripts, the same page will be just as heavy on a bigger plan.",
+        text: "Only if hosting is the bottleneck. If Resource Usage shows your account hitting its limits, or pages are slow even when cached, a bigger plan or a better host helps. If the problem is huge images or too many scripts, the same page will be just as heavy on a bigger plan, and the fix is in the site itself, which our [web development team](/website-development) can take on.",
       },
       { type: "h3", text: "What is a good PageSpeed Insights score?" },
       {

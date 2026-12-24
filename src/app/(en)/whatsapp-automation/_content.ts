@@ -475,7 +475,7 @@ export const TUTORIALS = {
   cards: [
     { key: "design", title: "A website built to bring in leads", href: "/website-design" },
     { key: "automations", title: "Automate the rest of your admin", href: "/automations" },
-    { key: "voice", title: "An AI voice agent for your phone line", href: "/ai-voice-agent" },
+    { key: "voice", title: "An AI voice agent for your phone line", href: "/ai-agents" },
   ],
 } as const;
 

@@ -216,7 +216,7 @@ export const batch20261219Marketing: readonly Article[] = [
           ["Your website", "A \"Review us on Google\" link on your contact page, footer or order-confirmation page."],
           ["Email signature", "A small text link under your name, for businesses that email customers a lot."],
           ["Business cards and leave-behinds", "The QR code on the back, for trades that leave paperwork after a visit."],
-          ["Chat and messaging", "Send the link at the end of a resolved support chat or WhatsApp conversation."],
+          ["Chat and messaging", "Send the link at the end of a resolved support chat or [WhatsApp conversation](/whatsapp-automation)."],
         ],
       },
       {

@@ -167,11 +167,11 @@ export const batch20261116: readonly Article[] = [
       { type: "h3", text: "Dedicated servers" },
       {
         type: "p",
-        text: "An entire physical server for one customer. Maximum power and isolation at the highest price, and usually only needed for very busy sites, heavy databases or compliance rules that forbid shared hardware.",
+        text: "An [entire physical server](/dedicated-servers) for one customer. Maximum power and isolation at the highest price, and usually only needed for very busy sites, heavy databases or compliance rules that forbid shared hardware.",
       },
       {
         type: "p",
-        text: "For a side-by-side view of all four infrastructure types, read [shared, cloud, VPS or dedicated](/blog/shared-cloud-vps-or-dedicated). On any of them, **managed** hosting means the provider also looks after updates, security and performance; our [managed hosting guide](/blog/managed-hosting-guide) explains what that should include.",
+        text: "For a side-by-side view of all four infrastructure types, read [shared, cloud, VPS or dedicated](/blog/shared-cloud-vps-or-dedicated). On any of them, **managed** hosting means the provider also looks after updates, security and performance; our [managed hosting guide](/blog/managed-hosting-guide) explains what that should include, and [our managed plans](/managed-hosting) list every job we take on.",
       },
       { type: "h2", id: "do-you-need-it", text: "Do you need web hosting?" },
       {

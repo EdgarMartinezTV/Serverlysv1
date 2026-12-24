@@ -97,7 +97,7 @@ export const batch20261213B2: readonly Article[] = [
       },
       {
         type: "p",
-        text: "At Serverlys, every cloud, WordPress and WooCommerce hosting plan bought for **12, 24 or 36 months** includes **one .com, .net, .org or .info registration free for the first year**. After that year it renews at the regular price for that extension. Monthly plans do not include the free domain, because one month of hosting does not cover a year of registry fees.",
+        text: "At Serverlys, every cloud, WordPress and [WooCommerce hosting](/ecommerce-hosting) plan bought for **12, 24 or 36 months** includes **one .com, .net, .org or .info registration free for the first year**. After that year it renews at the regular price for that extension. Monthly plans do not include the free domain, because one month of hosting does not cover a year of registry fees.",
       },
       {
         type: "image",
@@ -571,7 +571,7 @@ export const batch20261213B2: readonly Article[] = [
       { type: "h3", text: "Do I need to know how to code to build a WordPress site?" },
       {
         type: "p",
-        text: "No. With a block theme you can edit pages, headers, footers, colors and fonts visually in the Site Editor. Code becomes useful only for custom features or very specific design changes.",
+        text: "No. With a block theme you can edit pages, headers, footers, colors and fonts visually in the Site Editor. Code becomes useful only for [custom features](/custom-development) or very specific design changes.",
       },
       { type: "h3", text: "What is the difference between WordPress.com and WordPress.org?" },
       {

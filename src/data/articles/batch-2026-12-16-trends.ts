@@ -159,7 +159,7 @@ export const batch20261216Trends: readonly Article[] = [
       { type: "h2", id: "serverlys", text: "How Serverlys can help" },
       {
         type: "p",
-        text: "Serverlys covers each part of this list. Our [web hosting](/hosting) runs on NVMe storage with LiteSpeed caching, free SSL and daily backups. Our [website design](/website-design) team builds fast, accessible sites with your real photos. And [ConvoAI](/ai-agents) answers your website visitors around the clock and hands conversations to your team when a person is needed. Not sure where to start? [Contact support](/support).",
+        text: "Serverlys covers each part of this list. Our [web hosting](/hosting) runs on NVMe storage with LiteSpeed caching, free SSL and daily backups. Our [website design](/website-design) team builds fast, accessible sites with your real photos. And [ConvoAI](/ai-agents) answers your website visitors around the clock and hands conversations to your team when a person is needed. Our [SEO services](/seo) cover the search side, from a technical audit to monthly content on the Growth and Elite plans. Not sure where to start? [Contact support](/support).",
       },
       { type: "h2", id: "faq", text: "Frequently asked questions" },
       { type: "h3", text: "What is the biggest website trend for small businesses in 2027?" },

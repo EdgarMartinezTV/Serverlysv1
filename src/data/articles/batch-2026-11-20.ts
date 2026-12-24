@@ -176,7 +176,7 @@ export const batch20261120: readonly Article[] = [
       },
       {
         type: "p",
-        text: "These mostly affect custom plugins, headless sites and apps that talk to WordPress through its API. A typical brochure site or WooCommerce store using well-maintained plugins will not notice them, but it is worth asking whoever built your site.",
+        text: "These mostly affect [custom plugins](/custom-development), headless sites and apps that talk to WordPress through its API. A typical brochure site or WooCommerce store using well-maintained plugins will not notice them, but it is worth asking whoever built your site.",
       },
       { type: "h2", id: "test-safely", text: "How to test 7.2 without risking your live site" },
       {

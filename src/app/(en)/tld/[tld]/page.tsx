@@ -15,6 +15,7 @@ import { formatPrice } from "@/data/pricing";
 import type { Faq } from "@/data/faqs";
 import { PRICES_AS_OF, type TldEntry } from "@/data/tld-catalog";
 import { liveCatalog, liveTldBySlug } from "@/lib/domains/catalog-live";
+import { IANA_CHECKED, ianaUrl, registryFor, type TldRegistry } from "@/data/tld-registry";
 
 /**
  * One page per domain extension, as hostinger.com does with /tld/<ext>.
@@ -95,10 +96,27 @@ function namingNote(t: TldEntry): string {
   return `${base} Registries can reserve particular names or set a longer minimum; the search tells you if a name cannot be registered.`;
 }
 
+/** Long-form date for IANA's ISO dates, fixed to UTC so the day never shifts. */
+const isoDate = (iso: string) =>
+  new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
+
+/** "Who runs it" answer built from the IANA record (data/tld-registry.ts). */
+function registryAnswer(t: TldEntry, r: TldRegistry): string {
+  const dot = `.${t.slug}`;
+  const admin = r.adminContact ? ` Its administrative contact is ${r.adminContact}.` : "";
+  const since = r.delegated
+    ? ` ${dot} has been delegated in the root zone since ${isoDate(r.delegated)}.`
+    : r.ianaRecords?.[0]
+      ? ` The earliest IANA record for it is dated ${isoDate(r.ianaRecords[0].date)}.`
+      : "";
+  return `IANA’s Root Zone Database lists ${r.manager} (${r.managerCountry}) as the manager of ${dot}, a ${r.category === "Generic" ? "generic" : "country-code"} top-level domain.${admin}${since} You register through a registrar such as Serverlys; the registry sets the rules and the wholesale price.`;
+}
+
 function faqsFor(t: TldEntry): Faq[] {
   const dot = `.${t.slug}`;
   const path = pathFor(t);
   const scopes = [path];
+  const registry = registryFor(t.slug);
   return [
     {
       question: `How much does a ${dot} domain cost?`,
@@ -111,6 +129,7 @@ function faqsFor(t: TldEntry): Faq[] {
       scopes,
     },
     ...(t.extraFaqs ?? []).map((f) => ({ ...f, scopes })),
+    ...(registry ? [{ question: `Who runs the ${dot} registry?`, answer: registryAnswer(t, registry), scopes }] : []),
     {
       question: `Does the ${dot} price go up after the first year?`,
       answer:
@@ -250,6 +269,7 @@ export default async function TldPage(props: PageProps<"/tld/[tld]">) {
   const dot = `.${t.slug}`;
   const path = pathFor(t);
   const faqs = faqsFor(t);
+  const registry = registryFor(t.slug);
   const catalog = await liveCatalog();
   const related = t.related.map((s) => catalog.find((e) => e.slug === s)).filter((e): e is TldEntry => Boolean(e));
 
@@ -383,6 +403,59 @@ export default async function TldPage(props: PageProps<"/tld/[tld]">) {
             </ul>
           </div>
         </div>
+
+        {registry && (
+          <div className="mt-16 grid gap-12 lg:grid-cols-2 lg:gap-20">
+            <div>
+              <Heading id="tld-registry-heading" align="left" title={`${dot} registry facts`} />
+              <dl className="mt-8 overflow-hidden rounded-2xl bg-canvas text-body ring-1 ring-line">
+                {(
+                  [
+                    ["Type", registry.category === "Generic" ? "Generic top-level domain" : "Country-code top-level domain"],
+                    ["Registry (IANA manager)", `${registry.manager}, ${registry.managerCountry}`],
+                    ...(registry.adminContact ? [["Administrative contact", registry.adminContact] as const] : []),
+                    ...(registry.delegated ? [["In the root zone since", isoDate(registry.delegated)] as const] : []),
+                    ["Who may register", t.rules ? "Restricted: see the registration rules above" : "Anyone, with no residency or purpose requirement"],
+                  ] as const
+                ).map(([term, text]) => (
+                  <div key={term} className="grid gap-1 border-t border-line p-4 first:border-t-0 sm:grid-cols-[200px_1fr] sm:gap-4">
+                    <dt className="font-medium text-fg">{term}</dt>
+                    <dd className="text-fg-secondary">{text}</dd>
+                  </div>
+                ))}
+                {registry.ianaRecords && registry.ianaRecords.length > 0 && (
+                  <div className="grid gap-1 border-t border-line p-4 sm:grid-cols-[200px_1fr] sm:gap-4">
+                    <dt className="font-medium text-fg">IANA records</dt>
+                    <dd className="text-fg-secondary">
+                      <ul className="flex flex-col gap-1">
+                        {registry.ianaRecords.map((rec) => (
+                          <li key={rec.date + rec.text}>
+                            {isoDate(rec.date)}: {rec.text}
+                          </li>
+                        ))}
+                      </ul>
+                    </dd>
+                  </div>
+                )}
+              </dl>
+              <p className="mt-4 text-small text-fg-secondary">
+                Source:{" "}
+                <a href={ianaUrl(t.slug)} className={linkClass} rel="noopener noreferrer" target="_blank">
+                  IANA Root Zone Database, {dot}
+                </a>
+                , checked {isoDate(IANA_CHECKED)}. Registry website:{" "}
+                <a href={registry.website} className={linkClass} rel="nofollow noopener noreferrer" target="_blank">
+                  {registry.website.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")}
+                </a>
+                .
+              </p>
+            </div>
+            <div>
+              <Heading id="tld-fit-heading" align="left" title={`Is ${dot} a good fit?`} />
+              <p className="mt-8 text-body text-fg-secondary">{registry.fit}</p>
+            </div>
+          </div>
+        )}
       </Band>
 
       <Band labelledBy="tld-included-heading">

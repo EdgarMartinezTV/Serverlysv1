@@ -254,7 +254,7 @@ export const batch20261208Ecommerce: readonly Article[] = [
       { type: "h3", text: "Do product descriptions help SEO?" },
       {
         type: "p",
-        text: "Yes. Unique, useful text gives search engines something to understand and rank, and a clear title, meta description and image alt text help your page appear for the right searches. Accurate Product structured data can make the listing eligible for richer results.",
+        text: "Yes. Unique, useful text gives search engines something to understand and rank, and a clear title, meta description and image alt text help your page appear for the right searches. Accurate Product structured data can make the listing eligible for richer results. For help beyond product pages, our [search engine optimization plans](/seo) fix titles, meta descriptions, headings and images across the site.",
       },
       { type: "h3", text: "Is it OK to write product descriptions with AI?" },
       {

@@ -30,12 +30,15 @@ import { DealCountdown } from "@/components/campaign/deal-countdown";
 
 const PATH = "/pricing";
 
-/* Black Friday 2026: the "from" figure is the first-month sale price while it runs. */
+/* Black Friday 2026: the sale figure is the FIRST MONTH of the monthly term
+   (37% off the first payment), so the title says so — the homepage's lower
+   "from" figure is the 36-month rate and /hosting's is the regular monthly
+   rate; naming the term keeps the three from reading as a contradiction. */
 const TITLE = blackFridayActive()
-  ? `Web Hosting Plans & Pricing | Christmas Sale from $${lowestSaleRate.toFixed(2)}/mo`
+  ? `Web Hosting Pricing: $${lowestSaleRate.toFixed(2)} first month (Christmas Sale)`
   : `Web Hosting Plans & Pricing from $${lowestRate.toFixed(2)}/mo | Serverlys`;
 const DESCRIPTION = blackFridayActive()
-  ? `Christmas Sale: ${Math.round(BLACK_FRIDAY.pct * 100)}% off the first payment on cloud, WordPress and ecommerce hosting, email and ConvoAI Pro, with the renewal rate shown beside every price. 30-day money-back guarantee.`
+  ? `Christmas Sale: ${Math.round(BLACK_FRIDAY.pct * 100)}% off the first payment on hosting, email and ConvoAI Pro, with the renewal rate beside every price. 30-day money-back guarantee.`
   : "Cloud, WordPress and ecommerce hosting plus domains, with the renewal rate shown beside the monthly rate on every plan. 30-day money-back guarantee.";
 
 export const metadata = pageMetadata({

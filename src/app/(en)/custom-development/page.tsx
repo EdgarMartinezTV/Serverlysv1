@@ -35,7 +35,7 @@ const PATH = "/custom-development";
 
 const TITLE = "Custom Development: WordPress Plugins & CRM | Serverlys";
 const DESCRIPTION =
-  "Request custom work: WordPress plugins built for your business, changes and fixes on your website, CRM setup and integrations. Scoped on a free call, quoted in writing.";
+  "Custom WordPress plugins, website changes and fixes, CRM setup and integrations for your business. Scoped on a free call, quoted in writing.";
 
 export const metadata = pageMetadata({
   title: TITLE,

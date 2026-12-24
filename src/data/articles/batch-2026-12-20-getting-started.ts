@@ -277,7 +277,7 @@ export const batch20261220GettingStarted: readonly Article[] = [
       },
       {
         type: "p",
-        text: "AI assistants answer from the content you give them, so they only know your holiday hours once you add them. Add the same list from Step 1, plus the reopening date and what happens to orders or bookings in the meantime. Then test it yourself with the questions customers really ask: \"Are you open on the 26th?\", \"Will my order arrive before New Year's?\", \"When can I book?\". Every Serverlys hosting plan includes ConvoAI Essentials, an AI assistant for your website chat, and our guide to [adding a chatbot to your website](/blog/add-a-chatbot-to-your-website) covers the setup.",
+        text: "AI assistants answer from the content you give them, so they only know your holiday hours once you add them. Add the same list from Step 1, plus the reopening date and what happens to orders or bookings in the meantime. Then test it yourself with the questions customers really ask: \"Are you open on the 26th?\", \"Will my order arrive before New Year's?\", \"When can I book?\". Every Serverlys hosting plan includes ConvoAI Essentials, an [AI assistant for your website chat](/ai-agents), and our guide to [adding a chatbot to your website](/blog/add-a-chatbot-to-your-website) covers the setup.",
       },
       {
         type: "h2",
@@ -286,7 +286,7 @@ export const batch20261220GettingStarted: readonly Article[] = [
       },
       {
         type: "p",
-        text: "One post about a week before, and a short reminder the day before you close, catches most followers without being annoying. Use the same wording as your website banner and pin the first post to the top of your profile if the platform allows it. Update your profile's listed hours too, if it has them: Facebook pages and some booking apps show hours separately from your posts.",
+        text: "One post about a week before, and a short reminder the day before you close, catches most followers without being annoying. Use the same wording as your website banner and pin the first post to the top of your profile if the platform allows it. Update your profile's listed hours too, if it has them: Facebook pages and some booking apps show hours separately from your posts. If someone else runs your accounts, such as a [social media management](/social-media) service, send them the same wording.",
       },
       {
         type: "h2",

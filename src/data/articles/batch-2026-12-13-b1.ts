@@ -168,7 +168,7 @@ export const batch20261213B1: readonly Article[] = [
       },
       {
         type: "p",
-        text: "If your problem is only traffic or speed on a standard WordPress site, a larger managed cloud plan often solves it without the server administration. The broader comparison in [shared, cloud, VPS or dedicated](/blog/shared-cloud-vps-or-dedicated) covers that middle ground and the step beyond a VPS.",
+        text: "If your problem is only traffic or speed on a standard WordPress site, a larger managed cloud plan often solves it without the server administration. The broader comparison in [shared, cloud, VPS or dedicated](/blog/shared-cloud-vps-or-dedicated) covers that middle ground and the step beyond a VPS. If you already know you need a whole machine, see our [single-tenant dedicated servers](/dedicated-servers).",
       },
       { type: "h2", id: "common-mistakes", text: "Common mistakes" },
       {
@@ -241,7 +241,7 @@ export const batch20261213B1: readonly Article[] = [
       { type: "h2", id: "next-steps", text: "Which should you choose?" },
       {
         type: "p",
-        text: "If your site is a standard WordPress or HTML site and nobody on your team wants to administer a server, start on managed hosting and upgrade the plan as traffic grows; compare the [Serverlys cloud hosting plans](/hosting). If you need root access, custom software or background processes, a VPS is the right tool, and our pillar guide to [what web hosting is and how it works](/blog/what-is-web-hosting) is a good refresher on everything that happens on the server side.",
+        text: "If your site is a standard WordPress or HTML site and nobody on your team wants to administer a server, start on [managed hosting](/managed-hosting) and upgrade the plan as traffic grows; compare the [Serverlys cloud hosting plans](/hosting). If you need root access, custom software or background processes, a VPS is the right tool, and our pillar guide to [what web hosting is and how it works](/blog/what-is-web-hosting) is a good refresher on everything that happens on the server side.",
       },
     ],
   },

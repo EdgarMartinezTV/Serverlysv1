@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { JsonLd } from "@/components/ui/json-ld";
 import { canonical, pageMetadata, faqGraph, serviceGraph } from "@/lib/seo";
 import { designFromPrice, designPlans, formatDesignPrice } from "@/data/design-plans";
@@ -30,7 +31,8 @@ const PATH = "/website-design";
 const DESCRIPTION = `Custom website design for small businesses: a custom homepage, WordPress build, style guide, SEO-friendly blog and analytics. From ${formatDesignPrice(designFromPrice)}.`;
 
 export const metadata = pageMetadata({
-  title: `Custom Website Design | From ${formatDesignPrice(designFromPrice)} | Serverlys`,
+  // Keyword first, ≤60 chars (53 at $1,399); price read from data/design-plans.
+  title: `Small Business Website Design from ${formatDesignPrice(designFromPrice)} | Serverlys`,
   description: DESCRIPTION,
   path: PATH,
 });
@@ -106,6 +108,13 @@ export default function WebsiteDesignPage() {
             </h2>
             <p className="mx-auto mt-5 max-w-[620px] text-center text-[18px] text-white/70">
               Concept homepages in our style, one per trade. Yours is designed from scratch around your business.
+            </p>
+            <p className="mx-auto mt-3 max-w-[620px] text-center text-[16px] text-white/70">
+              See what we build for{" "}
+              <Link href="/restaurant-websites" className="text-white underline underline-offset-4 hover:text-[#8c9eff]">restaurants</Link>,{" "}
+              <Link href="/cleaning-company-websites" className="text-white underline underline-offset-4 hover:text-[#8c9eff]">cleaning companies</Link>{" "}
+              and{" "}
+              <Link href="/website-design/industries" className="text-white underline underline-offset-4 hover:text-[#8c9eff]">every other industry</Link>.
             </p>
           </Wrap>
           <div className="mt-14">

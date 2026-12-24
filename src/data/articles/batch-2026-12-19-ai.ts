@@ -177,7 +177,7 @@ export const batch20261219Ai: readonly Article[] = [
           ["How is it installed?", "Look for a copy-paste snippet or a plugin for your platform. You should not need a developer."],
           ["Where do the conversations go?", "You need one place to read them, reply and see captured contact details."],
           ["What happens to visitors' data?", "Chat messages often contain names, emails and phone numbers. Check how they are stored and whether they are used for anything else."],
-          ["Which channels can it cover later?", "If you also get questions on WhatsApp or email, one agent across channels saves training it twice."],
+          ["Which channels can it cover later?", "If you also get [questions on WhatsApp](/whatsapp-automation) or email, one agent across channels saves training it twice."],
         ],
       },
       {
@@ -190,7 +190,7 @@ export const batch20261219Ai: readonly Article[] = [
       },
       {
         type: "p",
-        text: "Serverlys makes an AI website chat agent called ConvoAI, so we are not neutral here. ConvoAI Essentials is included with every Serverlys hosting plan, and your ConvoAI account is created when your hosting goes live. It sits in the chat window on your site, answers from the content you give it, has hallucination prevention built in so it says when it does not know, replies in the visitor's language, and hands the conversation to a person when it should. ConvoAI Pro adds a knowledge base for your documents and puts the same agent on WhatsApp and email. Our [AI chatbot for your website](/ai-chatbot) page covers how ConvoAI answers, hands off and is priced, and the [AI agents page](/ai-agents) compares it with our voice agent.",
+        text: "Serverlys makes an AI website chat agent called ConvoAI, so we are not neutral here. ConvoAI Essentials is included with every Serverlys hosting plan, and your ConvoAI account is created when your hosting goes live. It sits in the chat window on your site, answers from the content you give it, has hallucination prevention built in so it says when it does not know, replies in the visitor's language, and hands the conversation to a person when it should. ConvoAI Pro adds a knowledge base for your documents and puts the same agent on WhatsApp and email. Our [AI agents page](/ai-agents) covers how ConvoAI answers, hands off and is priced, and compares it with our voice agent.",
       },
       {
         type: "image",
@@ -410,7 +410,7 @@ export const batch20261219Ai: readonly Article[] = [
       { type: "h3", text: "Should the chatbot answer the phone too?" },
       {
         type: "p",
-        text: "That is a separate tool: an AI receptionist that answers calls. If a lot of your customers phone rather than type, read our guide to an [AI receptionist for small business](/blog/ai-receptionist-for-small-business). Ours is CallFlow, described on the [AI voice agent](/ai-voice-agent) page.",
+        text: "That is a separate tool: an AI receptionist that answers calls. If a lot of your customers phone rather than type, read our guide to an [AI receptionist for small business](/blog/ai-receptionist-for-small-business). Ours is CallFlow, described on our [AI agents page](/ai-agents).",
       },
       {
         type: "h2",

@@ -168,7 +168,7 @@ export const batch20261219Domains: readonly Article[] = [
       },
       {
         type: "p",
-        text: "Two quick ways to pay less: if you need hosting anyway, Serverlys cloud, WordPress and WooCommerce plans billed yearly or longer include a free .com, .net, .org or .info for the first year; and skip add-ons you do not need at checkout. Our guide to [what a domain name costs](/blog/how-much-does-a-domain-name-cost) breaks down every fee.",
+        text: "Two quick ways to pay less: if you need hosting anyway, Serverlys cloud, WordPress and [WooCommerce store hosting](/ecommerce-hosting) plans billed yearly or longer include a free .com, .net, .org or .info for the first year; and skip add-ons you do not need at checkout. Our guide to [what a domain name costs](/blog/how-much-does-a-domain-name-cost) breaks down every fee.",
       },
       { type: "h2", id: "step-5-privacy", text: "Step 5: make sure privacy is included" },
       {

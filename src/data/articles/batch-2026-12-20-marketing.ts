@@ -285,7 +285,7 @@ export const batch20261220Marketing: readonly Article[] = [
       },
       {
         type: "p",
-        text: "Questions about getting your website ready for ads or AI search? Ask us through [support](/support), by email or ConvoAI chat.",
+        text: "If you would rather put next year's budget into search and local visibility first, our [marketing plans](/marketing) are built on our SEO plans. Questions about getting your website ready for ads or AI search? Ask us through [support](/support), by email or ConvoAI chat.",
       },
     ],
   },

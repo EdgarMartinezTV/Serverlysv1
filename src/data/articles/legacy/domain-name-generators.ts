@@ -9,6 +9,7 @@ export const article: Article = {
   body: [
     { type: "p", text: "With over 350 million domain names already registered worldwide, finding the right one for your business is a genuine challenge. Every short, memorable .com you think of is taken. Every clever word combination is parked. The frustration is real — and it's exactly why domain name generators have become an essential tool for entrepreneurs, marketers, and business owners." },
     { type: "p", text: "The best generators in 2026 go far beyond simple keyword mashups. They use AI to create brandable, linguistically pleasing names, check availability across dozens of TLDs in real time, and even verify trademark conflicts before you fall in love with a name you can't use." },
+    { type: "p", text: "Want ideas right now? Our free [domain name generator](/domain-name-generator) turns a keyword into prefix, suffix, compound and rhyming name ideas across the extensions we sell, and checks any of them against the registry in one click." },
     { type: "h2", id: "what-makes-a-great-domain-name", text: "What Makes a Great Domain Name" },
     { type: "p", text: "Before diving into tools, let's establish what you're actually looking for. A great domain name has these qualities:" },
     {

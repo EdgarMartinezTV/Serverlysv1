@@ -134,7 +134,7 @@ export const batch20261112: readonly Article[] = [
       },
       {
         type: "p",
-        text: "The strongest setup uses both: social media to start conversations, and a website to finish them. Our guide on [how to build a strong online presence](/blog/how-to-build-a-strong-online-presence) shows how the pieces fit together.",
+        text: "The strongest setup uses both: [social media to start conversations](/social-media), and a website to finish them. Our guide on [how to build a strong online presence](/blog/how-to-build-a-strong-online-presence) shows how the pieces fit together.",
       },
       { type: "h2", id: "cost-of-no-website", text: "What it costs not to have a website" },
       {
@@ -377,7 +377,7 @@ export const batch20261112: readonly Article[] = [
       { type: "h3", text: "What is online presence management?" },
       {
         type: "p",
-        text: "It is the ongoing work of keeping your information accurate, publishing new content, responding to reviews and monitoring what is said about your business across the web. Some owners do it themselves with a routine like the one above; others hire a service.",
+        text: "It is the ongoing work of keeping your information accurate, publishing new content, responding to reviews and monitoring what is said about your business across the web. Some owners do it themselves with a routine like the one above; others hire a [marketing service](/marketing).",
       },
       {
         type: "callout",
@@ -420,9 +420,9 @@ export const batch20261112: readonly Article[] = [
       {
         type: "ul",
         items: [
-          "**Website chat**: an [AI chatbot on your website](/ai-chatbot) answers visitors while they are deciding, which is when a fast reply matters most.",
+          "**Website chat**: an [AI chatbot on your website](/ai-agents) answers visitors while they are deciding, which is when a fast reply matters most.",
           "**Messaging and email**: drafts or sends replies to common questions on WhatsApp, email and social inboxes.",
-          "**Phone**: an [AI receptionist](/blog/ai-receptionist-for-small-business) can answer calls, take messages and book appointments, which is what our [AI voice agent](/ai-voice-agent), CallFlow, does.",
+          "**Phone**: an [AI receptionist](/blog/ai-receptionist-for-small-business) can answer calls, take messages and book appointments, which is what our AI voice agent, CallFlow, does.",
         ],
       },
       { type: "h2", id: "leads", text: "2. Capturing and qualifying leads" },
@@ -527,7 +527,7 @@ export const batch20261112: readonly Article[] = [
       { type: "h2", id: "serverlys", text: "Try AI on your own website with Serverlys" },
       {
         type: "p",
-        text: "Every Serverlys [hosting plan](/hosting) includes ConvoAI Essentials: an [AI agent](/ai-agents) in your website's chat that answers visitors from your information, captures contacts in a built-in CRM and hands the conversation to you instantly when a person is needed. When your business runs on conversations, ConvoAI Pro adds unlimited replies, WhatsApp and email channels, appointment booking and automation workflows. To see it in action, read [how ConvoAI answers every website visitor](/blog/answer-every-website-visitor-with-convoai).",
+        text: "Every Serverlys [hosting plan](/hosting) includes ConvoAI Essentials: an [AI agent](/ai-agents) in your website's chat that answers visitors from your information, captures contacts in a built-in CRM and hands the conversation to you instantly when a person is needed. When your business runs on conversations, ConvoAI Pro adds unlimited replies, [WhatsApp](/whatsapp-automation) and email channels, appointment booking and automation workflows. To see it in action, read [how ConvoAI answers every website visitor](/blog/answer-every-website-visitor-with-convoai).",
       },
     ],
   },

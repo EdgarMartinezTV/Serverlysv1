@@ -11,7 +11,7 @@ const PATH = "/tutorials";
 
 const TITLE = "Tutorials — step-by-step guides for your site and domain";
 const DESCRIPTION =
-  "Point a domain, set up DKIM and DMARC, move WordPress, fix database errors, transfer a domain. Complete procedures with the exact records, settings and commands.";
+  "Point a domain, set up DKIM and DMARC, move WordPress, fix database errors, transfer a domain: complete procedures with the exact records and commands.";
 
 export const metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: PATH });
 

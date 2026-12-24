@@ -12,9 +12,18 @@ import { cn } from "@/lib/utils";
  *
  * Two rows drift in opposite directions (CSS keyframes, transform only),
  * pause on hover, and stand still under prefers-reduced-motion.
+ *
+ * Perf (2026-12-24, mobile Lighthouse): this band was ~40% of the page's
+ * HTML and much of its layout work. The rows use `content-visibility: auto`
+ * with their measured height, so layout, paint and the drift are skipped
+ * until the band nears the screen. Keep the three copies per row: one copy
+ * of four cards (1,840px on sm+) is narrower than wide desktop screens, so
+ * two copies would show a gap at the loop point.
  */
 
-const serif = Instrument_Serif({ weight: "400", subsets: ["latin"], display: "swap" });
+/* Below the fold only, so it is not preloaded: a preload here competed with
+   the two site fonts the hero h1 (the LCP element) waits for. */
+const serif = Instrument_Serif({ weight: "400", subsets: ["latin"], display: "swap", preload: false });
 
 type Concept = {
   brand: string;
@@ -293,7 +302,10 @@ function Row({ items, reverse }: { items: Concept[]; reverse?: boolean }) {
 
 export function Showcase() {
   return (
-    <div aria-hidden="true" className="flex flex-col gap-6">
+    <div
+      aria-hidden="true"
+      className="flex flex-col gap-6 [content-visibility:auto] [contain-intrinsic-block-size:auto_582px] sm:[contain-intrinsic-block-size:auto_707px]"
+    >
       <style>{`@keyframes wd-marquee{from{transform:translateX(0)}to{transform:translateX(-33.3333%)}}@keyframes wd-marquee-r{from{transform:translateX(-33.3333%)}to{transform:translateX(0)}}`}</style>
       <Row items={ROW_A} />
       <Row items={ROW_B} reverse />

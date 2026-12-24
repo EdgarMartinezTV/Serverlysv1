@@ -22,7 +22,7 @@ import { PATH, SOURCE_DATE, SOURCE_LABEL, WIX_PLANS, WIX_EXPORT, com, growth, wh
 export const metadata = pageMetadata({
   title: "Wix Alternative: A Site Designed for You, on WordPress",
   description:
-    "A fair Wix alternative: instead of building it yourself, Serverlys designs your site on WordPress and hosts it, with renewal rates shown. Dated, sourced figures.",
+    "A fair Wix alternative: instead of building it yourself, Serverlys designs your site on WordPress and hosts it, renewal rates shown. Sourced figures.",
   path: PATH,
 });
 

@@ -173,7 +173,7 @@ export const batch20261125b: readonly Article[] = [
         type: "ul",
         items: [
           "**On shared and WordPress hosting, you choose your PHP version** from the supported list in cPanel, using either of the tools above. You can change it whenever you like and change it back just as easily.",
-          "**On managed hosting, just ask.** PHP version changes are part of what we do on request: open a ticket and we will switch it, check the site and tell you if any plugin needs attention.",
+          "**On managed hosting, just ask.** PHP version changes are part of our [managed hosting](/managed-hosting) service, done on request: open a ticket and we will switch it, check the site and tell you if any plugin needs attention.",
           "**Either way, our support team can help.** If you are not sure which version to pick, or a plugin breaks after the switch, open a ticket from your client area.",
         ],
       },

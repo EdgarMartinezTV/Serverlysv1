@@ -1,11 +1,21 @@
 import type { MetadataRoute } from "next";
 import { sitemapRoutes } from "@/data/routes";
 import { articles, articleCategories, categorySlug } from "@/data/articles";
-import { canonical } from "@/lib/seo";
+import { AUTHOR_PERSON, canonical } from "@/lib/seo";
 import { ES_PATHS, esPath } from "@/i18n/paths";
 
 const LANG = (path: string) => ({ "en-US": path, "es-US": esPath(path), "x-default": path });
 import { tutorials, tutorialPath } from "@/data/tutorials";
+
+/**
+ * Registry pairs (routes.ts `languages`) list en-US and es-US only, but every
+ * one of those pages declares x-default → the English URL in its <head>. The
+ * sitemap must say the same, so x-default is filled in from en-US.
+ */
+const withXDefault = (languages: Readonly<Record<string, string>>) =>
+  languages["x-default"] || !languages["en-US"]
+    ? languages
+    : { ...languages, "x-default": languages["en-US"] };
 
 /**
  * XML sitemap, generated from the route registry.
@@ -15,9 +25,8 @@ import { tutorials, tutorialPath } from "@/data/tutorials";
  * 404 is a bug, but submitting one to Google is a crawl-budget and trust
  * problem. `data/routes.ts` is the single place that decides.
  *
- * `lastModified` uses build time. That is honest — the deployment is genuinely
- * when this content last changed — and avoids the anti-pattern of stamping
- * "now" on every crawl, which teaches crawlers to distrust the field.
+ * `lastModified` is set only where a real date exists (articles, tutorials);
+ * registry pages carry none rather than a fake build-time stamp.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
   // NO lastModified on pages. It used to be `new Date()` — build time — which
@@ -43,7 +52,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       ? {
           alternates: {
             languages: Object.fromEntries(
-              Object.entries(route.languages).map(([lang, path]) => [lang, canonical(path)]),
+              Object.entries(withXDefault(route.languages)).map(([lang, path]) => [lang, canonical(path)]),
             ),
           },
         }
@@ -67,13 +76,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.5,
   }));
 
-  // Tutorials, likewise content rather than registry entries. They carry no
-  // date, so no lastModified — see the note on pages above.
+  // Tutorials, likewise content rather than registry entries. Each carries its
+  // real first-published date (data/tutorials, from the repo history), so that
+  // is the lastModified — never build time.
   const guides = tutorials.map((t) => ({
     url: canonical(tutorialPath(t)),
+    lastModified: new Date(`${t.published}T00:00:00Z`),
     changeFrequency: "yearly" as const,
     priority: 0.5,
   }));
 
-  return [...pages, ...categories, ...posts, ...guides];
+  // The blog's author page (see lib/seo.ts AUTHOR_PERSON). Content, not a
+  // registry route, so it is listed here beside the posts it signs.
+  const authors = [{ url: canonical(AUTHOR_PERSON.path), changeFrequency: "monthly" as const, priority: 0.4 }];
+
+  return [...pages, ...categories, ...authors, ...posts, ...guides];
 }

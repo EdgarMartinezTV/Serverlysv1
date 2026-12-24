@@ -24,6 +24,19 @@ export const company = {
 } as const;
 
 /**
+ * The author of the blog and tutorials. Only facts the site already states:
+ * his name and that he founded and runs Serverlys. `linkedin` is his own
+ * profile — exact URL (the "edgartmartineztv" spelling is someone else).
+ * Client-safe (no server imports), so client components can render the byline.
+ */
+export const AUTHOR_PERSON = {
+  name: "Edgar Martinez",
+  jobTitle: "Founder of Serverlys",
+  path: "/authors/edgar-martinez",
+  linkedin: "https://www.linkedin.com/in/edgarmartineztv",
+} as const;
+
+/**
  * The support address as it is SHOWN to a reader — capitalised local part.
  *
  * Derived from `company.email` rather than written out a second time, so the

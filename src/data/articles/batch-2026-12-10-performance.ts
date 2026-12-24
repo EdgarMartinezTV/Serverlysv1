@@ -231,7 +231,7 @@ export const batch20261210Performance: readonly Article[] = [
       { type: "h3", text: "Should I defer jQuery in WordPress?" },
       {
         type: "p",
-        text: "Only if you test carefully. Many themes and plugins run small inline scripts that expect jQuery to be ready immediately, and deferring it breaks them. If menus, sliders or forms stop working after you turn on deferred JavaScript, add jQuery to the plugin's exclude list.",
+        text: "Only if you test carefully. Many themes and plugins run small inline scripts that expect jQuery to be ready immediately, and deferring it breaks them. If menus, sliders or forms stop working after you turn on deferred JavaScript, add jQuery to the plugin's exclude list. If you would rather not test it yourself, our [developers](/website-development) make changes like this on a staged copy of your site first.",
       },
       { type: "h3", text: "Will fixing this improve my Google rankings?" },
       {

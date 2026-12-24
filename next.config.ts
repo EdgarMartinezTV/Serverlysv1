@@ -17,6 +17,13 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
 
+  // The site has multiple root layouts ((en) / es / (funnel), so /es serves
+  // <html lang="es-US"> statically) and no app/layout.tsx; unmatched URLs get
+  // app/global-not-found.tsx. See components/layout/root-document.tsx.
+  experimental: {
+    globalNotFound: true,
+  },
+
   images: {
     // AVIF first, WebP fallback — meaningful bytes saved on the hero and
     // product imagery, which is where this site's LCP lives.
@@ -94,6 +101,28 @@ const nextConfig: NextConfig = {
       { source: "/register-domain", destination: "/domain-name", permanent: true },
       { source: "/es/register-domain", destination: "/es/domain-name", permanent: true },
       { source: "/ai", destination: "/ai-agents", permanent: true },
+      /*
+       * 2026-12-24: /ai-chatbot and /ai-voice-agent (added 2026-12-22) were
+       * removed at Edgar's request; /ai-agents covers both agents and links
+       * to the product sites (convoai.cloud, callflow.serverlys.com).
+       */
+      { source: "/ai-chatbot", destination: "/ai-agents", permanent: true },
+      { source: "/ai-voice-agent", destination: "/ai-agents", permanent: true },
+      { source: "/es/ai-chatbot", destination: "/es/ai-agents", permanent: true },
+      { source: "/es/ai-voice-agent", destination: "/es/ai-agents", permanent: true },
+      /*
+       * 2026-12-24: no city/location pages (owner rule, one page per service).
+       * /web-design-miami was the only one; its service is /website-design.
+       */
+      { source: "/web-design-miami", destination: "/website-design", permanent: true },
+      /*
+       * The industry template lives at /website-design/<industry>, but cleaning
+       * and restaurants have their own dedicated pages, so those two slugs 404'd.
+       */
+      { source: "/website-design/cleaning", destination: "/cleaning-company-websites", permanent: true },
+      { source: "/website-design/restaurant", destination: "/restaurant-websites", permanent: true },
+      { source: "/es/website-design/cleaning", destination: "/es/cleaning-company-websites", permanent: true },
+      { source: "/es/website-design/restaurant", destination: "/es/restaurant-websites", permanent: true },
       { source: "/help", destination: "/support", permanent: true },
       /*
        * /contact-us pointed at /contact, and /contact was deleted. A permanent
@@ -367,7 +396,12 @@ const nextConfig: NextConfig = {
        */
       {
         source: "/bio",
-        headers: [{ key: "Content-Security-Policy", value: csp("https://calendar.google.com") }],
+        headers: [
+          { key: "Content-Security-Policy", value: csp("https://calendar.google.com") },
+          // A ~10-word link-in-bio page: thin content, so out of the index; its
+          // links are still followed (2026-12-24 SEO pass).
+          { key: "X-Robots-Tag", value: "noindex, follow" },
+        ],
       },
       /* /automations embeds the same booking page in its #book band (2026-12-22). */
       {

@@ -271,7 +271,7 @@ export const batch20261220Performance: readonly Article[] = [
       { type: "h3", text: "My site has no field data. What do I do?" },
       {
         type: "p",
-        text: "Use the lab test as your guide and aim for the thresholds above on the mobile run. Field data appears once enough Chrome users visit. If you want a second opinion on a slow AI-built site, [contact our support team](/support) by email or chat and we will take a look.",
+        text: "Use the lab test as your guide and aim for the thresholds above on the mobile run. Field data appears once enough Chrome users visit. If the code itself needs rework, you can [book development hours](/website-development) with our team. If you want a second opinion on a slow AI-built site, [contact our support team](/support) by email or chat and we will take a look.",
       },
     ],
   },

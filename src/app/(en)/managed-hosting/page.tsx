@@ -41,7 +41,7 @@ export const metadata = pageMetadata({
   title: BF
     ? `Managed Hosting Pricing: Christmas Sale ${FROM}/mo | Serverlys`
     : `Managed Hosting Pricing & Plans from ${FROM}/mo | Serverlys`,
-  description: `Managed hosting for small business from ${FROM}/mo (${AFTER}): patching, security, daily backups, free restores and migration included.`,
+  description: `Managed hosting from ${FROM}/mo (${AFTER}): patching, security, daily backups, free restores and migration included.`,
   path: PATH,
 });
 

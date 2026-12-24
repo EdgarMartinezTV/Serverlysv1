@@ -21,8 +21,11 @@ export const metadata = pageMetadata({
      so neither the SERP snippet nor a share card may read as if it were. */
   title: "VPS Hosting (coming soon) | Full root access | Serverlys",
   description:
-    "Serverlys VPS hosting is coming soon: reserved CPU and memory, NVMe storage and full root access, managed or unmanaged. See the planned sizes and get launch updates.",
+    "Serverlys VPS hosting is coming soon: reserved CPU and memory, NVMe storage and full root access. See the planned sizes and get launch updates.",
   path: PATH,
+  // Not sold yet: reachable from the menu, kept out of the index (and the
+  // sitemap, via routes.ts) until the product can be ordered.
+  index: false,
 });
 
 /**

@@ -9,7 +9,7 @@ import { ConvoAIEmbed } from "@/components/assistant/convoai-embed";
 import { WebMcp } from "@/components/agent/web-mcp";
 import { announcement } from "@/data/navigation";
 import { CONSENT_KEY } from "@/lib/consent";
-import "./globals.css";
+import "@/app/globals.css";
 
 /** Must match ANNOUNCEMENT_KEY in dismiss-announcement.tsx. */
 const ANNOUNCEMENT_STORAGE_KEY = `serverlys.announcement.${announcement.version}`;
@@ -66,7 +66,7 @@ const jetbrainsMono = JetBrains_Mono({
   preload: false,
 });
 
-export const metadata: Metadata = {
+export const rootMetadata: Metadata = {
   metadataBase: new URL(company.url),
   title: {
     default: `${company.name} — ${company.tagline}`,
@@ -90,17 +90,33 @@ export const metadata: Metadata = {
   },
 };
 
-export const viewport: Viewport = {
+export const rootViewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
   themeColor: "#ffffff",
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+/**
+ * The document shell every root layout renders: <html>, <head> pre-paint
+ * script, <body>, and the language-neutral site-wide components.
+ *
+ * Since 2026-12-24 there is no app/layout.tsx. The App Router's MULTIPLE ROOT
+ * LAYOUTS — app/(en)/layout.tsx, app/es/layout.tsx, app/(funnel)/layout.tsx and
+ * app/global-not-found.tsx — each render this with their own `lang`, so /es
+ * pages ship `<html lang="es-US">` in the server HTML while every page stays
+ * statically rendered (no headers()/cookies() needed to know the language).
+ * Navigating between two root layouts (English <-> Spanish, site <-> funnel) is
+ * a full page load, which is what a language switch did in practice anyway.
+ *
+ * Each root layout must also export `metadata = rootMetadata` and
+ * `viewport = rootViewport` (directly or merged), since there is no shared
+ * parent layout to inherit them from any more.
+ */
+export function RootDocument({ lang, children }: { lang: string; children: React.ReactNode }) {
   return (
     <html
-      lang="en"
+      lang={lang}
       /*
         Two pre-paint scripts mutate attributes on this element before React
         hydrates — `data-js` (scroll-reveal fail-safe) and `data-announcement`
@@ -121,6 +137,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       data-scroll-behavior="smooth"
       className={`${dmSans.variable} ${notoSans.variable} ${jetbrainsMono.variable} h-full`}
     >
+      {/* eslint-disable-next-line @next/next/no-head-element -- this IS the root layout's document, shared by every root layout. */}
       <head>
         {/*
           Runs before first paint so neither a dismissed announcement bar nor
@@ -143,8 +160,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/*
           * Language-specific chrome (skip link, cookie notice, ticker, header,
           * <main>, footer) lives in the language layouts since 2026-11-01:
-          * app/(en)/layout.tsx and app/es/layout.tsx, via <SiteChrome>. This root
-          * layout keeps only what is the same in every language.
+          * app/(en)/layout.tsx and app/es/layout.tsx, via <SiteChrome>. This
+          * shell keeps only what is the same in every language.
           */}
         {children}
 

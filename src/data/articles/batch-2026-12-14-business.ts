@@ -270,7 +270,7 @@ export const batch20261214Business: readonly Article[] = [
       { type: "h2", id: "next-steps", text: "Next steps" },
       {
         type: "p",
-        text: "Once your plan is written, the marketing and sales section usually starts with the same thing: a website people can find, trust and book from. If you'd rather not juggle separate suppliers, [Serverlys business solutions](/business-solutions) bring your website, hosting, SEO, email and AI together from one supplier on one bill, or our [website design](/website-design) team can build just the site your plan calls for.",
+        text: "Once your plan is written, the marketing and sales section usually starts with the same thing: a website people can find, trust and book from. If you'd rather not juggle separate suppliers, [Serverlys business solutions](/business-solutions) bring your website, hosting, SEO, email and AI together from one supplier on one bill, or our [website design](/website-design) team can build just the site your plan calls for. When you are ready to grow the channels in your plan, our [marketing plans](/marketing) include local SEO and Google Business Profile optimization.",
       },
     ],
   },

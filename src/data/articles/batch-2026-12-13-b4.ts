@@ -593,7 +593,7 @@ export const batch20261213B4: readonly Article[] = [
       { type: "h3", text: "Should I spend part of my $500 on ads?" },
       {
         type: "p",
-        text: "Usually not at the start. With a small budget, free channels such as your own network, referrals, a Google Business Profile and local community groups bring customers without spending. Try ads later, once you know what customers buy and what a customer is worth to you.",
+        text: "Usually not at the start. With a small budget, free channels such as your own network, referrals, a Google Business Profile and local community groups bring customers without spending. Try ads later, once you know what customers buy and what a customer is worth to you. When you are ready to pay for help, our [small business marketing](/marketing) plans include local SEO and Google Business Profile optimization.",
       },
       { type: "h2", id: "get-started", text: "Get your business online for less than $100" },
       {

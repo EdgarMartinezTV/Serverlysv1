@@ -136,7 +136,7 @@ export const batch20261129: readonly Article[] = [
         items: [
           "On your **Google Business Profile**, add **special hours** for each day you close early or open late. These show in Google Search and Maps for those dates only, then your normal hours come back by themselves.",
           "Put a short, dated note on your **website**, for example \"Closed December 24–26, back December 27\", and remember to remove it afterwards.",
-          "If you use an automatic reply or a chat assistant, update what it tells people about opening times.",
+          "If you use an automatic reply or an [AI chat assistant](/ai-agents), update what it tells people about opening times.",
         ],
       },
       { type: "h2", id: "copyright-year", text: "8. Update the copyright year (or make it update itself)" },
@@ -394,7 +394,7 @@ export const batch20261129: readonly Article[] = [
       { type: "h3", text: "How long does it take Google to notice a redirect?" },
       {
         type: "p",
-        text: "Visitors get the redirect straight away. Google picks it up the next time it visits the old address, which can be days or weeks. To speed it up, inspect the old address in Search Console and use **Request indexing** on the new one.",
+        text: "Visitors get the redirect straight away. Google picks it up the next time it visits the old address, which can be days or weeks. To speed it up, inspect the old address in Search Console and use **Request indexing** on the new one. Fixing broken links is part of the technical audit in every one of our [SEO plans](/seo).",
       },
     ],
   },

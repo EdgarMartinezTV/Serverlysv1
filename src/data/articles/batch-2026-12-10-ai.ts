@@ -226,11 +226,11 @@ export const batch20261210Ai: readonly Article[] = [
       },
       {
         type: "p",
-        text: "Instant human handoff is included on every ConvoAI plan, with a fallback message you write. You choose what the agent should never answer alone, and handed-off conversations land in one shared inbox with the conversation attached; once a teammate replies, the AI pauses on that conversation. It replies in the customer's language across more than 30 languages, and setup is one script tag pasted into your site. The [AI chatbot](/ai-chatbot) page has the step-by-step setup and the plans.",
+        text: "Instant human handoff is included on every ConvoAI plan, with a fallback message you write. You choose what the agent should never answer alone, and handed-off conversations land in one shared inbox with the conversation attached; once a teammate replies, the AI pauses on that conversation. It replies in the customer's language across more than 30 languages, and setup is one script tag pasted into your site. Our [AI agents page](/ai-agents) has the plans and how setup works.",
       },
       {
         type: "p",
-        text: "ConvoAI Pro adds a knowledge base so the agent answers from your own documents, the same agent on WhatsApp and email, and analytics and reports. To see a full day with it, read [how ConvoAI answers every website visitor](/blog/answer-every-website-visitor-with-convoai). If your customers mostly phone rather than chat, our [AI receptionist guide](/blog/ai-receptionist-for-small-business) covers the voice version, and CallFlow is our [AI voice agent](/ai-voice-agent) for the business line. Questions about setting it up? Our team is happy to help through [support](/support).",
+        text: "ConvoAI Pro adds a knowledge base so the agent answers from your own documents, [the same agent on WhatsApp](/whatsapp-automation) and email, and analytics and reports. To see a full day with it, read [how ConvoAI answers every website visitor](/blog/answer-every-website-visitor-with-convoai). If your customers mostly phone rather than chat, our [AI receptionist guide](/blog/ai-receptionist-for-small-business) covers the voice version, and CallFlow is our [AI voice agent](/ai-agents) for the business line. Questions about setting it up? Our team is happy to help through [support](/support).",
       },
       { type: "h2", id: "faq", text: "Frequently asked questions" },
       { type: "h3", text: "Is an AI chatbot better than live chat?" },

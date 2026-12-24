@@ -1,8 +1,8 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { billing } from "@/data/company";
-import { SiteChrome } from "@/components/layout/site-chrome";
+import { t } from "@/i18n/t";
+import { lh } from "@/i18n/href";
 
 /**
  * 404 — 2026-10-26 redesign, on Edgar's instruction: the page IS his artwork
@@ -30,12 +30,11 @@ import { SiteChrome } from "@/components/layout/site-chrome";
  * The plans panel that used to sit here is gone: it printed the derived
  * "standard" rate as a renewal price, which WHMCS does not charge.
  *
- * `noindex` so soft-404s never enter the index.
+ * Shared since 2026-12-24 by app/global-not-found.tsx (unmatched URLs) and
+ * the per-root-layout not-found.tsx files (notFound() calls), since there is
+ * no single root layout any more. Each of those sets its own noindex metadata.
+ * Text goes through t(), a no-op outside /es.
  */
-export const metadata: Metadata = {
-  title: "Page not found",
-  robots: { index: false, follow: true },
-};
 
 /** The recoloured art's background, measured at 0, 25, 38, 50, 63, 75, 88 and 100% of its height. */
 const GRADIENT =
@@ -57,7 +56,7 @@ const ELSEWHERE = [
   { name: "Support", href: "/support" },
 ] as const;
 
-function NotFoundContent() {
+export function NotFoundContent() {
   return (
     <section
       aria-labelledby="notfound-heading"
@@ -89,41 +88,40 @@ function NotFoundContent() {
               className="inline-flex items-center gap-2 rounded-md px-2.5 py-1 font-mono text-small font-semibold tracking-[0.08em] uppercase"
               style={{ backgroundColor: INK, color: SCREEN }}
             >
-              Error 404
+              {t("Error 404")}
             </p>
 
             <h1 id="notfound-heading" className="display-lg mt-5 max-w-[14ch]" style={{ color: INK }}>
-              This page does not exist
+              {t("This page does not exist")}
             </h1>
 
             <p className="mt-5 max-w-[46ch] text-body-lg" style={{ color: "rgb(6 26 77 / 0.78)" }}>
-              The link may be out of date, or the address may have a typo. Nothing is wrong with
-              your site or your account.
+              {t("The link may be out of date, or the address may have a typo. Nothing is wrong with your site or your account.")}
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <Link
-                href="/"
+                href={lh("/")}
                 className="inline-flex h-12 items-center rounded-xl bg-primary px-6 text-body font-semibold text-white shadow-[0_6px_0_0_var(--color-brand-900)] transition-[transform,background-color] duration-fast hover:-translate-y-0.5 hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2"
                 style={{ outlineColor: INK }}
               >
-                Back to home
+                {t("Back to home")}
               </Link>
               <a
-                href={billing.login}
+                href={lh(billing.login)}
                 className="inline-flex h-12 items-center rounded-xl border-2 px-6 text-body font-semibold transition-colors duration-fast hover:bg-[rgb(6_26_77_/_0.06)] focus-visible:outline-2 focus-visible:outline-offset-2"
                 style={{ borderColor: INK, color: INK, outlineColor: INK }}
               >
-                Client login
+                {t("Client login")}
               </a>
             </div>
 
-            <nav aria-label="Popular pages" className="mt-8">
+            <nav aria-label={t("Popular pages")} className="mt-8">
               <ul className="flex flex-wrap gap-x-5 gap-y-2 text-small font-semibold">
                 {ELSEWHERE.map((l) => (
                   <li key={l.href}>
-                    <Link href={l.href} className="underline decoration-2 underline-offset-4 hover:opacity-70" style={{ color: INK }}>
-                      {l.name}
+                    <Link href={lh(l.href)} className="underline decoration-2 underline-offset-4 hover:opacity-70" style={{ color: INK }}>
+                      {t(l.name)}
                     </Link>
                   </li>
                 ))}
@@ -159,14 +157,5 @@ function NotFoundContent() {
         </div>
       </div>
     </section>
-  );
-}
-
-/** Renders inside the root layout, which has no chrome since 2026-11-01 — so it brings its own. */
-export default function NotFound() {
-  return (
-    <SiteChrome>
-      <NotFoundContent />
-    </SiteChrome>
   );
 }

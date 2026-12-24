@@ -67,16 +67,6 @@ const PAGES: Record<string, OgCard> = {
     title: "Nobody should reach a ringing phone.",
     detail: "Chat and voice agents that capture the lead instead of losing it.",
   },
-  "/ai-chatbot": {
-    eyebrow: "AI chatbot",
-    title: "The chat on your website, answered by AI.",
-    detail: "ConvoAI answers from your content, saves the lead and hands off to your team.",
-  },
-  "/ai-voice-agent": {
-    eyebrow: "AI voice agent",
-    title: "Every call answered, booked or transferred.",
-    detail: "CallFlow is the AI receptionist for your business line.",
-  },
   "/automations": {
     eyebrow: "Automations",
     title: "The daily work, done without anyone remembering.",
@@ -86,11 +76,6 @@ const PAGES: Record<string, OgCard> = {
     eyebrow: "Website design",
     title: "A site built to be found and to convert.",
     detail: "Designed around what your customers actually came to do.",
-  },
-  "/web-design-miami": {
-    eyebrow: "Miami web design",
-    title: "Websites for Miami businesses, in English and Spanish.",
-    detail: "Custom design, built on WordPress by a Miami team. Fixed prices.",
   },
   "/restaurant-websites": {
     eyebrow: "Restaurant websites",

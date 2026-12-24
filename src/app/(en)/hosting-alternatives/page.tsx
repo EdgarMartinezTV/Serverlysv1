@@ -19,7 +19,7 @@ const PATH = "/hosting-alternatives";
 export const metadata = pageMetadata({
   title: "Hosting Alternatives: Serverlys vs Hostinger, GoDaddy & More",
   description:
-    "Serverlys compared head to head with Hostinger, GoDaddy, Bluehost, SiteGround, Namecheap, Wix and Squarespace: prices, renewals, migration, backups and support, with dated, sourced figures.",
+    "Serverlys compared with Hostinger, GoDaddy, Bluehost, SiteGround, Namecheap, Wix and Squarespace: prices, renewals, backups and support, sourced.",
   path: PATH,
 });
 

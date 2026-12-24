@@ -306,7 +306,7 @@ export const batch20261213B5: readonly Article[] = [
       },
       {
         type: "p",
-        text: "This guide explains how pay-per-lead marketplaces work, then lays out the channels you can own: a website, your Google Business Profile, Google's Local Services Ads, reviews, referrals, Nextdoor and local SEO, plus the habit that makes all of them work better: answering fast. You do not have to quit any platform to start. The goal is that, over time, more of your work comes from channels you control.",
+        text: "This guide explains how pay-per-lead marketplaces work, then lays out the channels you can own: a website, your Google Business Profile, Google's Local Services Ads, reviews, referrals, Nextdoor and [local SEO marketing](/marketing), plus the habit that makes all of them work better: answering fast. You do not have to quit any platform to start. The goal is that, over time, more of your work comes from channels you control.",
       },
       {
         type: "callout",
@@ -444,7 +444,7 @@ export const batch20261213B5: readonly Article[] = [
       {
         type: "ul",
         items: [
-          "**Turn on instant notifications** for form submissions, Google Business Profile messages and calls you miss, and reply with a quick text when you cannot pick up. If missed calls are the bigger leak, an [AI voice agent](/ai-voice-agent) can answer them and book the job.",
+          "**Turn on instant notifications** for form submissions, Google Business Profile messages and calls you miss, and reply with a quick text when you cannot pick up. If missed calls are the bigger leak, an [AI voice agent](/ai-agents) can answer them and book the job.",
           "**Use a short quote form** that captures the essentials (service, address or zip, size, preferred date) so your first reply can include a price range or a booking time.",
           "**Publish your answers.** A clear pricing and FAQ page answers the questions that would otherwise wait for a callback.",
           "**Answer after hours.** Many people request quotes in the evening. An AI chat agent on your website can answer common questions, collect the job details and contact information, and hand the conversation to you in the morning.",
@@ -452,7 +452,7 @@ export const batch20261213B5: readonly Article[] = [
       },
       {
         type: "p",
-        text: "That last point is what our own product does. ConvoAI is the Serverlys [AI chatbot for your website](/ai-chatbot): it answers visitors in the messenger on your site, captures them as contacts in a built-in CRM, and hands off to a person instantly when needed. ConvoAI Essentials is included at $0 with every Serverlys hosting plan (1 agent, 65 AI replies every 2 weeks), and ConvoAI Pro at $49 a month adds unlimited replies, WhatsApp and email channels, a knowledge base and appointment booking. We cover the setup in [what AI agents can do for a small business](/blog/what-ai-agents-can-do-for-a-small-business).",
+        text: "That last point is what our own product does. ConvoAI is the Serverlys [AI chatbot for your website](/ai-agents): it answers visitors in the messenger on your site, captures them as contacts in a built-in CRM, and hands off to a person instantly when needed. ConvoAI Essentials is included at $0 with every Serverlys hosting plan (1 agent, 65 AI replies every 2 weeks), and ConvoAI Pro at $49 a month adds unlimited replies, [WhatsApp automation](/whatsapp-automation) and email channels, a knowledge base and appointment booking. We cover the setup in [what AI agents can do for a small business](/blog/what-ai-agents-can-do-for-a-small-business).",
       },
       AI_AGENT_PLANS_IMG,
       { type: "h2", id: "common-mistakes", text: "Common mistakes" },
@@ -532,7 +532,7 @@ export const batch20261213B5: readonly Article[] = [
         type: "ol",
         items: [
           "**What is the one action you want?** A phone call, a quote request, a booking, a purchase, a message. Pick one per campaign.",
-          "**Where will people take that action?** A landing page on your website, a Meta instant form, Messenger or WhatsApp. If it is your website, the page must load fast on a phone and make the action obvious.",
+          "**Where will people take that action?** A landing page on your website, a Meta instant form, Messenger or [WhatsApp](/whatsapp-automation). If it is your website, the page must load fast on a phone and make the action obvious.",
           "**What is a customer worth?** Roughly how much profit does a new customer bring in, including repeat business? This tells you how much you can afford to pay per lead or sale.",
         ],
       },
@@ -940,7 +940,7 @@ export const batch20261213B5: readonly Article[] = [
           "**Prices or price ranges** where you can. Hidden pricing makes many people leave instead of asking.",
           "**Proof:** real reviews, photos of your work, your face and name. Never invent testimonials.",
           "**Fast and mobile-friendly.** Most visitors are on a phone; a slow page loses them before they read anything.",
-          "**Answer questions instantly.** A clear FAQ helps, and a website chat agent can answer questions and capture contacts when you are busy.",
+          "**Answer questions instantly.** A clear FAQ helps, and a [website chat agent](/ai-agents) can answer questions and capture contacts when you are busy.",
         ],
       },
       {

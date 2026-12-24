@@ -210,7 +210,7 @@ export const batch20261220Business: readonly Article[] = [
           "**Content.** Photos, short videos, blog posts and service pages. Mostly time rather than money, unless you hire help, such as a [social media management](/social-media) plan that handles posting for you.",
           "**Reviews and referrals.** A review request routine, a small referral reward, printed cards with a QR code. Cheap, and referrals are still the top lead source. See [how to get more Google reviews](/blog/how-to-get-more-google-reviews).",
           "**Email.** Your cheapest repeat-sales channel once a list exists. See [email marketing for small business](/blog/email-marketing-for-small-business).",
-          "**Local search.** Keeping your Google Business Profile and directory listings accurate and active. The [local SEO guide](/blog/local-seo-guide) covers the free basics.",
+          "**Local search.** Keeping your Google Business Profile and directory listings accurate and active. The [local SEO guide](/blog/local-seo-guide) covers the free basics; our [small business marketing plans](/marketing) can take this on for you.",
           "**Events, sponsorships and print.** Fine if you can track them, for example with a dedicated phone extension, a promo code or a QR code that goes to a specific page.",
         ],
       },

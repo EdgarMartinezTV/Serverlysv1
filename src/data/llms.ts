@@ -120,7 +120,7 @@ export const LLMS_SECTIONS = [
   },
   {
     title: "Domains",
-    paths: ["/domain-name", "/transfer-domain", "/whois-lookup"],
+    paths: ["/domain-name", "/transfer-domain", "/whois-lookup", "/domain-name-generator", "/email-dns-checker"],
   },
   {
     title: "AI agents and automation",
@@ -129,8 +129,6 @@ export const LLMS_SECTIONS = [
       "n8n and run on Serverlys infrastructure, owned by the customer.",
     paths: [
       "/ai-agents",
-      "/ai-chatbot",
-      "/ai-voice-agent",
       "https://convoai.cloud/",
       "https://callflow.serverlys.com/",
       "/automations",
@@ -252,13 +250,13 @@ export const LLMS_SUMMARIES: Record<string, string> = {
     "Move a domain to Serverlys without downtime. Remaining registration carries over, DNS keeps resolving, and the 60-day ICANN rule is explained up front.",
   "/whois-lookup":
     "Free tool. Look up any domain's registrar, registration and expiry dates, nameservers and transfer lock, live from the registry over RDAP. No account needed.",
+  "/domain-name-generator":
+    "Free tool. Turns one to three keywords into brandable domain name ideas (prefix, suffix, compound, rhyme, two-word and brandable patterns) across every extension Serverlys sells, with a one-click registry check per name. Runs in the browser, no AI.",
+  "/email-dns-checker":
+    "Free tool. Checks a domain's MX records, SPF record (with the RFC 7208 10-lookup count), DKIM keys on common or custom selectors and DMARC policy, with plain-English fixes. No account needed.",
 
   "/ai-agents":
     `Serverlys AI agents answer your customers in website chat, WhatsApp, email and on the phone, capture the lead and hand the rest to a person. ConvoAI Essentials ($0) comes with every hosting plan, ConvoAI Pro is $49/month, Enterprise and CallFlow voice are quoted.${blackFridayActive() ? ` Christmas Sale: ConvoAI Pro is ${Math.round(BLACK_FRIDAY.pct * 100)}% off the first payment (${formatPrice(bfPrice(49))} first month), then $49/month.` : ""}`,
-  "/ai-chatbot":
-    "ConvoAI, the AI chatbot for your website: answers visitors from your own content, captures the lead and hands off to your team. $0 with Serverlys hosting; Pro adds WhatsApp, email and unlimited replies for $49/month.",
-  "/ai-voice-agent":
-    "CallFlow, the AI voice agent and receptionist for your business line: answers calls, books into your calendar, warm-transfers to your team and sends an SMS follow-up. Usage-based, quoted.",
   "https://convoai.cloud/":
     "ConvoAI is the Serverlys chat agent: trained on your own content, it answers customers around the clock, captures the lead and hands the rest to a person.",
   "https://callflow.serverlys.com/":

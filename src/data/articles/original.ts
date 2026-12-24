@@ -1241,11 +1241,11 @@ export const originalArticles: readonly Article[] = [
       { type: "h2", id: "where", text: "Putting it to work" },
       {
         type: "p",
-        text: "[ConvoAI, our AI chatbot for websites](/ai-chatbot), is built around exactly this process. You describe your business when you create the agent, and on the Pro plan you can upload your own documents (price lists, policies, FAQs) for it to answer from. When it does not know something, it brings in your team instead of guessing, and every conversation lands in one inbox where you can see what customers really ask. You can start on the free plan with no credit card.",
+        text: "[ConvoAI, our AI chatbot for websites](/ai-agents), is built around exactly this process. You describe your business when you create the agent, and on the Pro plan you can upload your own documents (price lists, policies, FAQs) for it to answer from. When it does not know something, it brings in your team instead of guessing, and every conversation lands in one inbox where you can see what customers really ask. You can start on the free plan with no credit card.",
       },
       {
         type: "p",
-        text: "If you would rather have it set up for you, including a phone agent as well as chat, our [AI agents service](/ai-agents) can set it up for you, on chat and on the phone. And for a broader view of where AI fits a small business, see [what an AI agent can genuinely do](/blog/what-ai-agents-can-do-for-a-small-business). If more of your customers phone than type, our [AI voice agent](/ai-voice-agent) answers calls from the same kind of written answers.",
+        text: "If you would rather have it set up for you, including a phone agent as well as chat, our [AI agents service](/ai-agents) can set it up for you, on chat and on the phone. And for a broader view of where AI fits a small business, see [what an AI agent can genuinely do](/blog/what-ai-agents-can-do-for-a-small-business). If more of your customers phone than type, our AI voice agent answers calls from the same kind of written answers.",
       },
     ],
   },
@@ -1445,7 +1445,7 @@ export const originalArticles: readonly Article[] = [
       },
       {
         type: "p",
-        text: "The Free plan is enough to find out whether visitors use it, and they usually ask more than you expect. If the free replies run out, the AI pauses until they reset two weeks later, while new messages keep arriving in your inbox for you to answer and you get a notification, so no lead is lost. Prices and plan details are as published on [ConvoAI's pricing page](https://convoai.cloud/pricing) on the day this was written. Our [AI chatbot](/ai-chatbot) page keeps the current plans, including the ConvoAI Essentials plan that comes with every Serverlys hosting plan.",
+        text: "The Free plan is enough to find out whether visitors use it, and they usually ask more than you expect. If the free replies run out, the AI pauses until they reset two weeks later, while new messages keep arriving in your inbox for you to answer and you get a notification, so no lead is lost. Prices and plan details are as published on [ConvoAI's pricing page](https://convoai.cloud/pricing) on the day this was written. Our [AI agents page](/ai-agents) keeps the current plans, including the ConvoAI Essentials plan that comes with every Serverlys hosting plan.",
       },
       { type: "h2", id: "small-claim", text: "A small promise you can check" },
       {
@@ -1641,7 +1641,7 @@ export const originalArticles: readonly Article[] = [
       { type: "h2", id: "dedicated", text: "Dedicated" },
       {
         type: "p",
-        text: "The whole physical machine. You take it for sustained heavy load, for compliance requirements that forbid shared tenancy, or for workloads that need consistent I/O. It is the most expensive option and the least elastic — scaling means provisioning another box.",
+        text: "The whole physical machine. You take it for sustained heavy load, for compliance requirements that forbid shared tenancy, or for workloads that need consistent I/O. It is the most expensive option and the least elastic — scaling means provisioning another box. Our [dedicated servers](/dedicated-servers) are specified to your workload and quoted before they are built.",
       },
       {
         type: "h2",
@@ -1792,7 +1792,7 @@ export const originalArticles: readonly Article[] = [
       },
       {
         type: "p",
-        text: "Scoped this way, the measurable result is not 'AI transformation'. It is that calls outside business hours turn into leads on Monday morning instead of into nothing. That is a small claim, and it is one you can check. Serverlys runs both kinds: an [AI voice agent](/ai-voice-agent) for the phone and an [AI chatbot for your website](/ai-chatbot).",
+        text: "Scoped this way, the measurable result is not 'AI transformation'. It is that calls outside business hours turn into leads on Monday morning instead of into nothing. That is a small claim, and it is one you can check. Serverlys runs both kinds, an AI voice agent for the phone and an AI chatbot for your website, described on our [AI agents page](/ai-agents).",
       },
     ],
   },

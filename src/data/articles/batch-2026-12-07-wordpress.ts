@@ -216,7 +216,7 @@ export const batch20261207Wordpress: readonly Article[] = [
       { type: "h3", text: "What if the plugin I need has been abandoned?" },
       {
         type: "p",
-        text: "Look for an actively maintained alternative that does the same job, test it on staging, and switch over. If the plugin does something unique to your business, a developer can often rebuild that feature in a smaller, simpler way that you control.",
+        text: "Look for an actively maintained alternative that does the same job, test it on staging, and switch over. If the plugin does something unique to your business, a developer can often [rebuild that feature](/custom-development) in a smaller, simpler way that you control.",
       },
     ],
   },

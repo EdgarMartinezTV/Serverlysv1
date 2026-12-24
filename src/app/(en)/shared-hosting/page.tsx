@@ -26,6 +26,9 @@ export const metadata = pageMetadata({
   description:
     "Serverlys shared hosting is coming soon. What shared hosting is good for, where it runs out, what the plan will include, and what to use today instead.",
   path: PATH,
+  // Not sold yet: reachable from the menu, kept out of the index (and the
+  // sitemap, via routes.ts) until the product can be ordered.
+  index: false,
 });
 
 /**

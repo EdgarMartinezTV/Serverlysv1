@@ -260,7 +260,7 @@ export const batch20261224Wordpress: readonly Article[] = [
       },
       {
         type: "p",
-        text: "The right fix is to update the plugin or theme to a version that supports the newer PHP, or replace it if it is abandoned. If you need the site back immediately, switch PHP back to the previous version in cPanel, which takes a minute, then sort out the outdated code before you try again. Our [PHP 8.2 end-of-life guide](/blog/php-8-2-end-of-life-update-php-version) explains where the PHP setting lives in cPanel and how to test a new version safely.",
+        text: "The right fix is to update the plugin or theme to a version that supports the newer PHP, or replace it if it is abandoned; if no maintained plugin does the same job, a [custom plugin built for your site](/custom-development) is another option. If you need the site back immediately, switch PHP back to the previous version in cPanel, which takes a minute, then sort out the outdated code before you try again. Our [PHP 8.2 end-of-life guide](/blog/php-8-2-end-of-life-update-php-version) explains where the PHP setting lives in cPanel and how to test a new version safely.",
       },
       { type: "h3", text: "4. PHP ran out of memory" },
       {

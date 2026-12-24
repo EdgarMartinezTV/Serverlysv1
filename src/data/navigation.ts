@@ -129,7 +129,8 @@ const PRODUCT_CATEGORIES: readonly MegaCategory[] = [
         items: [
           {
             label: "ConvoAI",
-            href: "/ai-chatbot",
+            href: "https://convoai.cloud/",
+            external: true,
             icon: "chat",
             badge: { text: "Live", tone: "success" },
             description: "Answers your customers around the clock.",
@@ -177,7 +178,7 @@ const PRODUCT_CATEGORIES: readonly MegaCategory[] = [
       brand: "convoai",
       title: "An agent that answers at 2am",
       body: "Hours, bookings and pricing answered the moment they are asked — and handed over when they are not routine.",
-      cta: { label: "Explore ConvoAI", href: "/ai-chatbot" },
+      cta: { label: "Explore ConvoAI", href: "https://convoai.cloud/", external: true },
       visual: "ai",
     },
   },
@@ -625,6 +626,8 @@ export const footerNav: readonly NavColumn[] = [
       { label: "Domain extensions", href: "/tld" },
       { label: "WHOIS lookup", href: "/whois-lookup" },
       { label: "DNS propagation checker", href: "/dns-propagation-checker" },
+      { label: "Email DNS checker", href: "/email-dns-checker" },
+      { label: "Domain name generator", href: "/domain-name-generator" },
       { label: "Free SSL certificate", href: "/free-ssl" },
     ],
   },
@@ -632,7 +635,6 @@ export const footerNav: readonly NavColumn[] = [
     heading: "Services",
     links: [
       { label: "Web design", href: "/website-design" },
-      { label: "Miami web design", href: "/web-design-miami" },
       { label: "Restaurant websites", href: "/restaurant-websites" },
       { label: "Cleaning company websites", href: "/cleaning-company-websites" },
       { label: "Custom development", href: "/custom-development" },
@@ -646,8 +648,9 @@ export const footerNav: readonly NavColumn[] = [
   {
     heading: "Tools",
     links: [
-      { label: "AI chatbot (ConvoAI)", href: "/ai-chatbot" },
-      { label: "AI voice agent (CallFlow)", href: "/ai-voice-agent" },
+      { label: "AI agents", href: "/ai-agents" },
+      { label: "ConvoAI", href: "https://convoai.cloud/", external: true },
+      { label: "CallFlow AI", href: "https://callflow.serverlys.com/", external: true },
       { label: "Automations", href: "/automations" },
       { label: "WhatsApp automation", href: "/whatsapp-automation" },
       { label: "AI tools", href: "/ai-tools" },
@@ -806,7 +809,7 @@ export const announcement = {
   titleShort: "Your phone, answered by AI",
   /** Dropped below md, where there is no room for a second clause. */
   detail: "CallFlow books the job and sends you the transcript.",
-  href: "/ai-voice-agent",
+  href: "https://callflow.serverlys.com/",
   linkLabel: "Hear it answer",
   linkLabelShort: "Hear it",
 } as const;

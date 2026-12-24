@@ -114,7 +114,7 @@ export const batch20261216MarketShare: readonly Article[] = [
         head: ["If you…", "Consider", "Why"],
         rows: [
           ["Want full ownership and room to grow", "WordPress", "Open source, any host, huge range of plugins, your data stays yours"],
-          ["Mostly sell products online", "WooCommerce (WordPress) or a dedicated store platform", "Both work. WooCommerce keeps the store on your own hosting; a hosted platform handles more for you at a monthly cost"],
+          ["Mostly sell products online", "WooCommerce (WordPress) or a dedicated store platform", "Both work. WooCommerce keeps the store on [your own hosting](/ecommerce-hosting); a hosted platform handles more for you at a monthly cost"],
           ["Want to do everything yourself, quickly, and never touch updates", "A hosted site builder", "Simple, all-in-one, but harder to leave and less flexible"],
           ["Built a site with an AI tool", "Static or custom hosting", "Fast and simple, but every change needs the tool or code again"],
           ["Do not want to build or maintain it at all", "Have it built and managed for you", "You get the site; someone else handles updates and security"],

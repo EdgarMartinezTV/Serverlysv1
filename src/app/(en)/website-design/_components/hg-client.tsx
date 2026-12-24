@@ -1,7 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 
 /**
@@ -49,6 +48,42 @@ export function SectionNav({ items }: { items: readonly { id: string; label: str
   );
 }
 
+/* ── Tab panel swap ──────────────────────────────────────────────────────
+ * Same choreography the tabs had with motion/react's
+ * <AnimatePresence mode="wait" initial={false}>: the old panel fades and
+ * rises out (0.3s), then the new one fades and rises in (0.3s); no animation
+ * on first paint. Done with CSS keyframes and one timer so this page no
+ * longer ships the motion library (2026-12-24 mobile TBT pass).
+ */
+
+const SWAP_MS = 300;
+const SWAP_EASE = "cubic-bezier(0.32,0.72,0,1)";
+const SWAP_CSS = `@keyframes hg-in-12{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}@keyframes hg-out-8{from{opacity:1;transform:none}to{opacity:0;transform:translateY(-8px)}}@keyframes hg-in-10{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}@keyframes hg-out-6{from{opacity:1;transform:none}to{opacity:0;transform:translateY(-6px)}}.hg-in-12{animation:hg-in-12 ${SWAP_MS}ms ${SWAP_EASE}}.hg-out-8{animation:hg-out-8 ${SWAP_MS}ms ${SWAP_EASE} forwards}.hg-in-10{animation:hg-in-10 ${SWAP_MS}ms ${SWAP_EASE}}.hg-out-6{animation:hg-out-6 ${SWAP_MS}ms ${SWAP_EASE} forwards}@media (prefers-reduced-motion:reduce){.hg-in-12,.hg-out-8,.hg-in-10,.hg-out-6{animation:none}}`;
+
+function useTabSwap() {
+  const [selected, setSelected] = useState(0);
+  const [shown, setShown] = useState(0);
+  const [phase, setPhase] = useState<"idle" | "out" | "in">("idle");
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => () => {
+    if (timer.current) clearTimeout(timer.current);
+  }, []);
+
+  const select = (n: number) => {
+    if (n === selected) return;
+    setSelected(n);
+    setPhase("out");
+    if (timer.current) clearTimeout(timer.current);
+    timer.current = setTimeout(() => {
+      setShown(n);
+      setPhase("in");
+    }, SWAP_MS);
+  };
+
+  return { selected, shown, phase, select };
+}
+
 /* ── Underlined text tabs (product-type tabs) ───────────────────────────── */
 
 export function LineTabs({
@@ -58,16 +93,17 @@ export function LineTabs({
   tabs: readonly string[];
   panels: readonly React.ReactNode[];
 }) {
-  const [i, setI] = useState(0);
+  const { selected: i, shown, phase, select } = useTabSwap();
   return (
     <div>
+      <style>{SWAP_CSS}</style>
       <div role="tablist" className="mx-auto flex w-max max-w-full gap-6 overflow-x-auto border-b border-black/[0.08] px-2">
         {tabs.map((t, n) => (
           <button
             key={t}
             role="tab"
             aria-selected={i === n}
-            onClick={() => setI(n)}
+            onClick={() => select(n)}
             className={cn(
               "-mb-px shrink-0 border-b-2 pb-3 text-[15px] font-semibold whitespace-nowrap transition-colors",
               i === n ? "border-primary text-primary" : "border-transparent text-[#36344d] hover:text-[#18181a]",
@@ -78,18 +114,9 @@ export function LineTabs({
         ))}
       </div>
       <div className="mt-10">
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.div
-            key={i}
-            role="tabpanel"
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.3, ease: [0.32, 0.72, 0, 1] }}
-          >
-            {panels[i]}
-          </motion.div>
-        </AnimatePresence>
+        <div key={shown} role="tabpanel" className={phase === "out" ? "hg-out-8" : phase === "in" ? "hg-in-12" : undefined}>
+          {panels[shown]}
+        </div>
       </div>
     </div>
   );
@@ -104,16 +131,17 @@ export function PanelTabs({
   tabs: readonly string[];
   panels: readonly React.ReactNode[];
 }) {
-  const [i, setI] = useState(0);
+  const { selected: i, shown, phase, select } = useTabSwap();
   return (
     <div>
+      <style>{SWAP_CSS}</style>
       <div role="tablist" className="flex flex-wrap gap-2">
         {tabs.map((t, n) => (
           <button
             key={t}
             role="tab"
             aria-selected={i === n}
-            onClick={() => setI(n)}
+            onClick={() => select(n)}
             className={cn(
               "rounded-full px-4 py-2 text-[14px] font-semibold transition-colors",
               i === n ? "bg-[#18181a] text-white" : "bg-white/15 text-white/90 hover:bg-white/25",
@@ -123,18 +151,9 @@ export function PanelTabs({
           </button>
         ))}
       </div>
-      <AnimatePresence mode="wait" initial={false}>
-        <motion.div
-          key={i}
-          role="tabpanel"
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -6 }}
-          transition={{ duration: 0.3, ease: [0.32, 0.72, 0, 1] }}
-        >
-          {panels[i]}
-        </motion.div>
-      </AnimatePresence>
+      <div key={shown} role="tabpanel" className={phase === "out" ? "hg-out-6" : phase === "in" ? "hg-in-10" : undefined}>
+        {panels[shown]}
+      </div>
     </div>
   );
 }
