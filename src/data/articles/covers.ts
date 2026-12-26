@@ -4,6 +4,16 @@
  * A new article without one falls back to the coded category thumbnail.
  */
 export const COVERS: ReadonlySet<string> = new Set([
+  "504-gateway-timeout-error",
+  "how-to-sell-a-domain-name",
+  "fix-cumulative-layout-shift",
+  "ai-policy-for-small-business",
+  "create-a-qr-code-for-your-website",
+  "stop-contact-form-spam",
+  "duplicate-a-page-in-wordpress",
+  "sales-tax-for-online-stores",
+  "google-ads-for-small-business",
+  "llc-vs-sole-proprietorship",
   "host-multiple-websites-on-one-hosting-account",
   "what-is-a-domain-name",
   "improve-largest-contentful-paint",

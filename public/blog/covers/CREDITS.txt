@@ -70,3 +70,8 @@ Same method (scripts/blog-cover-mockups, scenes-e-*.mjs); fictional businesses, 
 Coded product mockups, NOT AI-generated (2026-12-24), 10 covers:
 host-multiple-websites-on-one-hosting-account what-is-a-domain-name improve-largest-contentful-paint llms-txt-file-explained err-connection-timed-out business-email-account-hacked there-has-been-a-critical-error-on-this-website prevent-chargebacks-online-store google-business-profile-setup website-design-brief 
 Same method (scripts/blog-cover-mockups, scenes-f-*.mjs); fictional businesses, domains and figures; no photos.
+
+
+Coded product mockups, NOT AI-generated (2026-12-26), 10 covers:
+504-gateway-timeout-error how-to-sell-a-domain-name fix-cumulative-layout-shift ai-policy-for-small-business create-a-qr-code-for-your-website stop-contact-form-spam duplicate-a-page-in-wordpress sales-tax-for-online-stores google-ads-for-small-business llc-vs-sole-proprietorship
+Same method (scripts/blog-cover-mockups, scenes-g-*.mjs); fictional businesses, domains and figures; no photos.

@@ -162,7 +162,7 @@ export const article: Article = {
     { type: "h3", text: "Akismet Integration" },
     { type: "p", text: "Akismet is WordPress's built-in spam filtering service. Contact Form 7 integrates with Akismet natively. Add Akismet tags to your form fields to enable filtering:" },
     { type: "code", code: "[email* your-email akismet:author_email]\n[text* your-name akismet:author]" },
-    { type: "quote", text: "The best anti-spam strategy combines multiple methods. Use reCAPTCHA v3 for bot detection, a honeypot field for simple bots, and Akismet for content-level spam filtering. Together, they block 99%+ of spam." },
+    { type: "quote", text: "The best anti-spam strategy combines multiple methods. Use reCAPTCHA v3 for bot detection, a honeypot field for simple bots, and Akismet for content-level spam filtering. Each one catches spam the others miss." },
     { type: "h2", id: "testing-your-contact-form", text: "Testing Your Contact Form" },
     { type: "p", text: "Before announcing your site to the world, test your contact form thoroughly:" },
     {
